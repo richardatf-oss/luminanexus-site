@@ -100,7 +100,7 @@
         }
       }
     }
-    const match = String(reference).match(/(?:^|\\s)(\\d+):(\\d+)/);
+    const match = String(reference).match(/(?:^|\s)(\d+):(\d+)/);
     return match ? `${match[1]}:${Number(match[2]) + index}` : String(index + 1);
   }
 
