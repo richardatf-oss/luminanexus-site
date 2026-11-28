@@ -34,6 +34,7 @@
   const readingDay = document.querySelector('#weekly-reading-day');
   const passageStatus = document.querySelector('#weekly-passage-status');
   const passageBody = document.querySelector('#weekly-passage');
+  const passageVerses = document.querySelector('#weekly-verses');
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   try { if (localStorage.getItem('luminanexus-reading-region') === '0') region.value = '0'; } catch (_) {}
 
@@ -58,6 +59,83 @@
       decoder.innerHTML = item.replace(/<[^>]*>/g, '');
       return decoder.value.replace(/\[([^\]]+)\]\(https?:[^)]+\)/g, '$1');
     }).join('\n\n').trim();
+  }
+
+  function collectVersePairs(hebrew, english) {
+    const pairs = [];
+    function visit(he, en, path = []) {
+      const heArray = Array.isArray(he);
+      const enArray = Array.isArray(en);
+      if (heArray || enArray) {
+        const heCount = heArray ? he.length : (typeof he === 'string' ? 1 : 0);
+        const enCount = enArray ? en.length : (typeof en === 'string' ? 1 : 0);
+        const count = Math.max(heCount, enCount);
+        for (let index = 0; index < count; index++) {
+          visit(heArray ? he[index] : index === 0 ? he : undefined,
+            enArray ? en[index] : index === 0 ? en : undefined, [...path, index]);
+        }
+        return;
+      }
+      const heText = typeof he === 'string' ? plainText(he) : '';
+      const enText = typeof en === 'string' ? plainText(en) : '';
+      if (heText || enText) pairs.push({ path, he: heText, en: enText });
+    }
+    visit(hebrew, english);
+    return pairs;
+  }
+
+  function verseLabel(pair, index, data, reference) {
+    const sections = Array.isArray(data.sections) ? data.sections : [];
+    const toSections = Array.isArray(data.toSections) ? data.toSections : [];
+    if (sections.length >= 2) {
+      const startChapter = Number(sections.at(-2));
+      const startVerse = Number(sections.at(-1));
+      const endChapter = Number(toSections.at(-2) ?? startChapter);
+      if (Number.isFinite(startChapter) && Number.isFinite(startVerse)) {
+        if (startChapter === endChapter) return `${startChapter}:${startVerse + index}`;
+        if (pair.path.length >= 2) {
+          const chapterOffset = pair.path[0];
+          const verseOffset = pair.path.at(-1);
+          return `${startChapter + chapterOffset}:${chapterOffset === 0 ? startVerse + verseOffset : verseOffset + 1}`;
+        }
+      }
+    }
+    const match = String(reference).match(/(?:^|\s)(\d+):(\d+)/);
+    return match ? `${match[1]}:${Number(match[2]) + index}` : String(index + 1);
+  }
+
+  function renderWeeklyVerses(data, reference) {
+    const pairs = collectVersePairs(data.he, data.en);
+    if (!pairs.length) throw Error('No verse text returned');
+    const fragment = document.createDocumentFragment();
+    pairs.forEach((pair, index) => {
+      const row = document.createElement('article');
+      row.className = 'weekly-verse-pair';
+      row.setAttribute('role', 'listitem');
+      const number = document.createElement('h4');
+      number.className = 'weekly-verse-number';
+      number.textContent = `Verse ${verseLabel(pair, index, data, reference)}`;
+      row.append(number);
+      for (const [kind, label, value, lang, dir, fallback] of [
+        ['hebrew', 'Hebrew source', pair.he, 'he', 'rtl', 'Hebrew text is unavailable for this verse.'],
+        ['english', 'English translation', pair.en, 'en', 'ltr', 'English translation is unavailable for this verse.']
+      ]) {
+        const cell = document.createElement('p');
+        cell.className = `weekly-verse-text weekly-verse-${kind}`;
+        const language = document.createElement('span');
+        language.className = 'weekly-verse-language';
+        language.textContent = label;
+        const text = document.createElement('span');
+        text.lang = lang;
+        text.dir = dir;
+        text.textContent = value || fallback;
+        if (!value) text.classList.add('is-missing');
+        cell.append(language, text);
+        row.append(cell);
+      }
+      fragment.append(row);
+    });
+    passageVerses.replaceChildren(fragment);
   }
 
   function chavrutaLink(reference = '') {
@@ -86,12 +164,7 @@
       const response = await fetch('/.netlify/functions/sefaria?' + new URLSearchParams({ref:reference}), {signal:controller.signal});
       if (!response.ok) throw Error('Passage unavailable');
       const data = await response.json(); if (request !== passageSequence) return;
-      const he = plainText(data.he), en = plainText(data.en);
-      if (!he && !en) throw Error('No text returned');
-      const hebrew = document.querySelector('#weekly-hebrew');
-      hebrew.textContent = he || 'No Hebrew text is available for this edition.';
-      hebrew.lang = he ? 'he' : 'en'; hebrew.dir = he ? 'rtl' : 'ltr';
-      document.querySelector('#weekly-english').textContent = en || 'No English translation is available in this edition. Open Sefaria to choose another.';
+      renderWeeklyVerses(data, reference);
       passageBody.hidden = false;
       passageStatus.textContent = `${reference} is ready to study.`;
     } catch (_) {

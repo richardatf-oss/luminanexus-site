@@ -64,6 +64,8 @@ export async function handler(event) {
         ref: data.ref || ref,
         he: hebrewVersion ? hebrewVersion.text : '',
         en: englishVersion ? englishVersion.text : '',
+        sections: data.sections || [],
+        toSections: data.toSections || [],
         url: `https://www.sefaria.org/${encodeURIComponent(ref.replaceAll(' ', '.'))}`,
       }),
     }
