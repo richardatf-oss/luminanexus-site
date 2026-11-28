@@ -26,7 +26,7 @@
       "goal": "Track a Hebrew line from right to left, one word at a time.",
       "practice": [
         "Track a whole line from right to left with your finger.",
-        "Pause at the space between words, then continue from the next word on the right."
+        "Pause at the space between words, then continue from the next word on the left."
       ],
       "href": "/aleph-track.html#lesson-3"
     },

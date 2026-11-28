@@ -34,6 +34,16 @@ test('sample renderer separates English explanations from Hebrew words',()=> {
   assert.match(mixed,/<bdi[^>]*lang="he" dir="rtl">בַּת<\/bdi> \(daughter\)/);
   assert.match(hebrew,/lang="he" dir="rtl">א ב ג/);
 });
+test('Aleph lesson 3 names the next word on the left and lesson 36 shows real Hebrew words',()=> {
+  const lessons=JSON.parse(readFileSync('docs/curriculum/aleph-track.json','utf8')).lessons;
+  assert.match(lessons[2].practice.join(' '),/next word on the left/i);
+  assert.doesNotMatch(lessons[2].practice.join(' '),/next word on the right/i);
+  assert.ok(lessons[35].examples.includes('בַּת · אוֹר · שָׁלוֹם'));
+  const html=readFileSync('public/aleph-track.html','utf8');
+  assert.match(html,/continue from the next word on the left/i);
+  assert.match(html,/בַּת · אוֹר · שָׁלוֹם/);
+  assert.doesNotMatch(html,/Choose one word to read/);
+});
 test('the public editable Aleph workbook matches its current source',()=>{
   assert.deepEqual(readFileSync('public/downloads/Aleph_Track_Printable.docx'),readFileSync('docs/workbooks-source/Aleph_Track_Curriculum.docx'));
 });
