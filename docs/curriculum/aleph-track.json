@@ -75,7 +75,7 @@
       ],
       "practice": [
         "Track a whole line from right to left with your finger.",
-        "Pause at the space between words, then continue from the next word on the right."
+        "Pause at the space between words, then continue from the next word on the left."
       ],
       "check": "Track a Hebrew line from right to left, one word at a time.",
       "question": "Which way do you follow a Hebrew line?",
@@ -996,7 +996,7 @@
       ],
       "examples": [
         "א · ב · ג · ד · ה · ו",
-        "Choose one word to read"
+        "בַּת · אוֹר · שָׁלוֹם"
       ],
       "practice": [
         "Choose a letter or word you can now read more confidently.",

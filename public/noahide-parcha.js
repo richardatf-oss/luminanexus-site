@@ -66,7 +66,7 @@
   }
 
   function updateStudyLinks() {
-    document.querySelectorAll('a[href*="chavrutaMode=noahide-parcha"]').forEach(link => { link.href = chavrutaLink(selectedReference); });
+    document.querySelectorAll('a[href*="chavrutaMode=noahide-parcha"], .ln-navigation .ln-chavruta').forEach(link => { link.href = chavrutaLink(selectedReference); });
   }
 
   async function readWeeklyPassage() {
