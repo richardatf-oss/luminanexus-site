@@ -32,6 +32,7 @@
   let weekly = null;
   let selectedReference = '';
   let loadedLocalDate = '';
+  let calendarVerified = false;
   const weeklyPanel = document.querySelector('#weekly-study');
   const readingDay = document.querySelector('#weekly-reading-day');
   const passageStatus = document.querySelector('#weekly-passage-status');
@@ -142,12 +143,16 @@
 
   function chavrutaLink(reference = '') {
     const calendarName = region.value === '1' ? 'Diaspora' : 'Israel';
-    const calendarContext = manualInput.dataset.manual === 'true'
+    const manuallySelected = manualInput.dataset.manual === 'true';
+    const verifiedPortion = calendarVerified && currentPortion;
+    const calendarContext = manuallySelected
       ? `The portion above was entered manually and is not verified as current.`
-      : currentPortion
+      : verifiedPortion
         ? `The Sefaria ${calendarName} calendar verified ${currentPortion} for Shabbat ${calendarDate}.`
-        : `The current portion has not been verified yet.`;
-    const portion = currentPortion ? `${currentPortion}${reference ? `, ${reference}` : ''}` : "this week's parsha";
+        : `The current portion is not verified. Do not present any previously loaded portion as current.`;
+    const portion = (manuallySelected || verifiedPortion)
+      ? `${currentPortion}${reference ? `, ${reference}` : ''}`
+      : "this week's parsha";
     const question = `Selected calendar: Sefaria ${calendarName}. ${calendarContext} Help me study ${portion} from a Noahide perspective. When checking this week's reading, use this selected region; if calendar verification is unavailable, say so and do not substitute another region. Explain the passage, distinguish commentary from reflection, and give me one practical question.`;
     return '/?' + new URLSearchParams({chavrutaMode:'noahide-parcha', chavrutaQuestion:question}) + '#chavruta';
   }
@@ -305,6 +310,8 @@
     calendarController?.abort();
     const controller = new AbortController(); calendarController = controller;
     calendarLoadInFlight = true;
+    calendarVerified = false;
+    updateStudyLinks();
     passageSequence++; passageController?.abort();
     weeklyPanel.hidden = true; weekly = null; selectedReference = '';
     current.textContent = 'Current portion: checking this week’s calendar';
@@ -318,11 +325,14 @@
       if (request !== calendarSequence || manualInput.dataset.manual === 'true') return;
       if (!payload.name || !payload.ref || !Array.isArray(payload.readings) || !payload.readings.length) throw Error('No weekly reading returned');
       loadedLocalDate = payload.date;
+      calendarVerified = true;
       setPortion(payload.name, sourceUrl(payload.ref), payload.shabbat, `Verified for Shabbat ${payload.shabbat} · Sefaria ${region.value === "1" ? "Diaspora" : "Israel"} calendar · ${timezone}.`);
       textLink.textContent = `Open all of ${payload.name} on Sefaria`;
       showWeeklyStudy(payload);
     } catch (error) {
       if (request !== calendarSequence || manualInput.dataset.manual === 'true') return;
+      calendarVerified = false;
+      updateStudyLinks();
       current.textContent = "Current portion: choose it from the calendar below";
       textLink.href = 'https://www.sefaria.org/calendars'; textLink.textContent = 'Open the Sefaria weekly calendar';
       status.textContent = "The current reading could not be verified. Refresh to retry, or open Sefaria’s calendar and enter its portion below; your journal is still available.";
