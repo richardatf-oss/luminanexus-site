@@ -141,7 +141,14 @@
   }
 
   function chavrutaLink(reference = '') {
-    const question = currentPortion ? `Help me study ${currentPortion}${reference ? `, ${reference}` : ''} from a Noahide perspective. Explain the passage, distinguish commentary from reflection, and give me one practical question.` : "Help me study this week's parsha from a Noahide perspective.";
+    const calendarName = region.value === '1' ? 'Diaspora' : 'Israel';
+    const calendarContext = manualInput.dataset.manual === 'true'
+      ? `The portion above was entered manually and is not verified as current.`
+      : currentPortion
+        ? `The Sefaria ${calendarName} calendar verified ${currentPortion} for Shabbat ${calendarDate}.`
+        : `The current portion has not been verified yet.`;
+    const portion = currentPortion ? `${currentPortion}${reference ? `, ${reference}` : ''}` : "this week's parsha";
+    const question = `Selected calendar: Sefaria ${calendarName}. ${calendarContext} Help me study ${portion} from a Noahide perspective. When checking this week's reading, use this selected region; if calendar verification is unavailable, say so and do not substitute another region. Explain the passage, distinguish commentary from reflection, and give me one practical question.`;
     return '/?' + new URLSearchParams({chavrutaMode:'noahide-parcha', chavrutaQuestion:question}) + '#chavruta';
   }
 
