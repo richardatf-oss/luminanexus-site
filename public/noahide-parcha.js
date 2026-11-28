@@ -25,6 +25,8 @@
   let journalTimer = 0;
   let calendarSequence = 0;
   let calendarController = null;
+  let calendarLoadInFlight = false;
+  let lastCalendarDateCheck = '';
   let passageSequence = 0;
   let passageController = null;
   let weekly = null;
@@ -295,6 +297,7 @@
     const request = ++calendarSequence;
     calendarController?.abort();
     const controller = new AbortController(); calendarController = controller;
+    calendarLoadInFlight = true;
     passageSequence++; passageController?.abort();
     weeklyPanel.hidden = true; weekly = null; selectedReference = '';
     current.textContent = 'Current portion: checking this week’s calendar';
@@ -318,6 +321,7 @@
       status.textContent = "The current reading could not be verified. Refresh to retry, or open Sefaria’s calendar and enter its portion below; your journal is still available.";
     } finally {
       window.clearTimeout(timeout);
+      if (request === calendarSequence) calendarLoadInFlight = false;
     }
   }
 
@@ -375,9 +379,16 @@
     journalReference.value = selectedReference; renderJournalSource(); saveJournal();
     document.querySelector('#reflection-journal-section').scrollIntoView({block:'start'}); journalReference.focus({preventScroll:true});
   });
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && manualInput.dataset.manual !== 'true' && loadedLocalDate !== localDate()) loadCalendar();
-  });
+  function refreshIfLocalDateChanged() {
+    const today = localDate();
+    if (document.hidden || manualInput.dataset.manual === 'true' || calendarLoadInFlight ||
+        loadedLocalDate === today || lastCalendarDateCheck === today) return;
+    lastCalendarDateCheck = today;
+    loadCalendar();
+  }
+  document.addEventListener('visibilitychange', refreshIfLocalDateChanged);
+  window.addEventListener('focus', refreshIfLocalDateChanged);
+  window.setInterval(refreshIfLocalDateChanged, 60000);
   document.querySelectorAll("[data-journal-target]").forEach((button) => {
     button.addEventListener("click", () => {
       const field = document.getElementById(button.dataset.journalTarget);
