@@ -4,6 +4,11 @@ import {readFileSync} from 'node:fs';
 import {enforceNoahidePassageAccuracy} from '../netlify/functions/chavruta.js';
 
 const source=readFileSync('public/noahide-parcha.js','utf8');
+const functionSource=readFileSync('netlify/functions/chavruta.js','utf8');
+
+test('the response handler returns the guarded answer',()=>{
+  assert.match(functionSource,/body:\s*JSON\.stringify\(\{\s*answer:\s*guardedAnswer\s*\}\)/);
+});
 
 test('the global Chavruta header link receives the active Noahide study context',()=>{
   assert.match(source,/function chavrutaLink\(reference = ''\)/);
