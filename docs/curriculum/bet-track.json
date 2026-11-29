@@ -2330,7 +2330,7 @@
       ],
       "questions": [
         {
-          "prompt": "Which word or phrase means what is this??",
+          "prompt": "Which phrase asks ‘What is this?’",
           "options": [
             "מָה זֶה?",
             "זֶה מָה?",
