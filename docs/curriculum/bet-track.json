@@ -2325,7 +2325,7 @@
       ],
       "steps": [
         "Point to the rightmost letter first, then move left as you read.",
-        "Say the word or phrase aloud: mah zeh?.",
+        "Say the question aloud: mah zeh?",
         "Tell the meaning in your own words, then check the picture."
       ],
       "questions": [
@@ -2337,7 +2337,7 @@
             "מִי זֶה?"
           ],
           "answer": 0,
-          "why": "מָה זֶה? means what is this?. Read its letters and vowel marks before checking the picture."
+          "why": "The words מָה זֶה? ask “What is this?” Read their letters and vowel marks before checking the picture."
         },
         {
           "prompt": "Which word asks what?",
@@ -2364,13 +2364,13 @@
           "מָה זֶה?"
         ]
       ],
-      "check": "I can read מָה זֶה? and explain that it means what is this?.",
+      "check": "I can read מָה זֶה? and explain its meaning: “What is this?”",
       "answers": [
-        "Read מָה זֶה?: mah zeh?.",
-        "Circle מָה זֶה?, meaning what is this?.",
-        "Copy מָה זֶה?; mark מ ה ז."
+        "Read מָה זֶה? Say it aloud: mah zeh?",
+        "Circle the line that means “What is this?”",
+        "Copy מָה זֶה? and mark the focus vowel."
       ],
-      "alt": "A clear classroom illustration for what is this?, paired with the Hebrew word מָה זֶה?.",
+      "alt": "A clear classroom illustration paired with the Hebrew question מָה זֶה?",
       "answerTargets": [
         "מָה זֶה?",
         "מָה זֶה?",
