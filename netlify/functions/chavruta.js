@@ -19,21 +19,14 @@ export function validateStudyRequest(body) {
 }
 
 export function enforceNoahidePassageAccuracy(question, answer) {
-  const asksForGenesis36Lists = /\bGenesis\s*36:20\s*[-–]\s*(?:36\s*:\s*)?43\b/i.test(question || "");
+  const asksForGenesis36Lists = /\\bGenesis\\s*36:20\\s*[-–]\\s*(?:36\\s*:\\s*)?43\\b/i.test(question || "");
   if (!asksForGenesis36Lists) return answer;
 
-  const unsupportedClaims = [
-    /(?:Horites?|Seir)[^.?!\n]{0,100}\b(?:before|prior to|preceded|earlier than)\b[^.?!\n]{0,60}\bEdomites?\b/i,
-    /\b(?:Seir|Horites?)[^.?!\n]{0,100}\bdescendants? of Esau\b/i,
-    /\bNoahide\b[^.?!\n]{0,100}\b(?:courts?|justice)\b/i,
-    /(?:Hebrew word|Horite)[^.\n]{0,80}(?:הָרוֹי|הוֹרִי)/,
-    /(?:lineage|leadership|political organization)[^.?!\n]{0,100}(?:modern|communities|community|societ(?:y|ies)|influence|shape)/i,
-  ];
-  if (!unsupportedClaims.some((pattern) => pattern.test(answer || ""))) return answer;
-
+  // Keep this known list-heavy passage strictly source-based. A fixed response
+  // prevents generated reflections from inventing chronology or modern lessons.
   return `**Portion:** Vayishlach
 
-**Passage summary:** Genesis 36:20–43 contains three separate lists. Verses 20–30 name Seir the Horite and the Horite clans. Verses 31–39 list the kings who ruled in Edom before any king ruled over Israel. Verses 40–43 name the chiefs of Esau. The passage does not say that the Horites lived before the Edomites.
+**Passage summary:** Genesis 36:20–43 contains three separate lists. Verses 20–30 name Seir the Horite and the Horite clans. Verses 31–39 list the kings who ruled in Edom before any king ruled over Israel. Verses 40–43 name the chiefs of Esau.
 
 **Hebrew word (optional):** הַחֹרִי (Genesis 36:20, “the Horite”)
 
