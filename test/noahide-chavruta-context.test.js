@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {enforceNoahidePassageAccuracy} from '../netlify/functions/chavruta.js';
 
 const source=readFileSync('public/noahide-parcha.js','utf8');
 
@@ -15,4 +16,19 @@ test('the Hebrew classroom guidance separates geresh from dagesh by position',()
   const source=readFileSync('netlify/functions/chavruta.js','utf8');
   assert.match(source,/geresh, sometimes called a chupchik/);
   assert.match(source,/geresh \(׳\).*after a letter, as in צ׳; dagesh \(ּ\).*inside a letter, as in בּ/);
+});
+
+
+test('a Genesis 36 answer with an unsupported Horite chronology falls back to a text-grounded summary',()=>{
+  const generated='Verses 20-30 name Seir the Horite. The Horites lived in the land before the Edomites.';
+  const answer=enforceNoahidePassageAccuracy('Study Genesis 36:20-43',generated);
+  assert.match(answer,/Verses 20–30 name Seir the Horite and the Horite clans/);
+  assert.match(answer,/הַחֹרִי/);
+  assert.doesNotMatch(answer,/Horites lived in the land before the Edomites/);
+});
+
+test('a correct Genesis 36 answer and answers about other passages pass through unchanged',()=>{
+  const correct='Genesis 36:20–43 contains three lists, and no direct Seven Laws connection is apparent.';
+  assert.equal(enforceNoahidePassageAccuracy('Study Genesis 36:20–43',correct),correct);
+  assert.equal(enforceNoahidePassageAccuracy('Study Genesis 33:1–20','Jacob meets Esau.'),'Jacob meets Esau.');
 });
