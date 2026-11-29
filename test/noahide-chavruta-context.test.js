@@ -58,3 +58,12 @@ test('a list-based answer that invents a modern leadership lesson falls back to 
   assert.match(answer,/Make three short notes/);
   assert.doesNotMatch(answer,/influence modern communities/i);
 });
+test('calendar refresh clears the previous portion link before requesting new verification',()=>{
+  const start=source.indexOf('async function loadCalendar()');
+  const end=source.indexOf('checks.forEach(check => check.addEventListener',start);
+  const handler=source.slice(start,end);
+  const resetLink=handler.indexOf("textLink.href = 'https://www.sefaria.org/calendars';");
+  const resetLabel=handler.indexOf("textLink.textContent = 'Open the Sefaria weekly calendar';");
+  const request=handler.indexOf('fetch(`/.netlify/functions/weekly-portion?');
+  assert.ok(resetLink>=0 && resetLabel>resetLink && request>resetLabel,'the source link should not identify the prior portion while a new calendar is being verified');
+});

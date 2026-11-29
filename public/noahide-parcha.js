@@ -312,6 +312,8 @@
     calendarLoadInFlight = true;
     calendarVerified = false;
     updateStudyLinks();
+    textLink.href = 'https://www.sefaria.org/calendars';
+    textLink.textContent = 'Open the Sefaria weekly calendar';
     passageSequence++; passageController?.abort();
     weeklyPanel.hidden = true; weekly = null; selectedReference = '';
     current.textContent = 'Current portion: checking this week’s calendar';
