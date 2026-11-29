@@ -32,3 +32,11 @@ test('a correct Genesis 36 answer and answers about other passages pass through 
   assert.equal(enforceNoahidePassageAccuracy('Study Genesis 36:20–43',correct),correct);
   assert.equal(enforceNoahidePassageAccuracy('Study Genesis 33:1–20','Jacob meets Esau.'),'Jacob meets Esau.');
 });
+
+
+test('a list-based answer that invents a modern leadership lesson falls back to textual study',()=>{
+  const generated='Practical step: Reflect on the significance of lineage and leadership in shaping communities. Reflection question: How do ancient leadership structures influence modern communities?';
+  const answer=enforceNoahidePassageAccuracy('Study Genesis 36:20-43',generated);
+  assert.match(answer,/Make three short notes/);
+  assert.doesNotMatch(answer,/influence modern communities/i);
+});
