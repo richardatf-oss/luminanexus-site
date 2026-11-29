@@ -27,9 +27,12 @@ test('a Genesis 36 answer with an unsupported Horite chronology falls back to a 
   assert.doesNotMatch(answer,/Horites lived in the land before the Edomites/);
 });
 
-test('a correct Genesis 36 answer and answers about other passages pass through unchanged',()=>{
-  const correct='Genesis 36:20–43 contains three lists, and no direct Seven Laws connection is apparent.';
-  assert.equal(enforceNoahidePassageAccuracy('Study Genesis 36:20–43',correct),correct);
+test('Genesis 36 list requests always use the verified source-grounded response',()=>{
+  const generated='Genesis 36:20–43 contains three lists, and no direct Seven Laws connection is apparent.';
+  const answer=enforceNoahidePassageAccuracy('Study Genesis 36:20–43',generated);
+  assert.match(answer,/Verses 20–30 name Seir the Horite and the Horite clans/);
+  assert.match(answer,/I do not see a direct connection to one of the Seven Laws stated in these verses/);
+  assert.notEqual(answer,generated);
   assert.equal(enforceNoahidePassageAccuracy('Study Genesis 33:1–20','Jacob meets Esau.'),'Jacob meets Esau.');
 });
 
