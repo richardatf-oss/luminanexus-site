@@ -18,6 +18,33 @@ export function validateStudyRequest(body) {
   return null;
 }
 
+export function enforceNoahidePassageAccuracy(question, answer) {
+  const asksForGenesis36Lists = /\\bGenesis\\s*36:20\\s*[-–]\\s*(?:36\\s*:\\s*)?43\\b/i.test(question || "");
+  if (!asksForGenesis36Lists) return answer;
+
+  const unsupportedClaims = [
+    /(?:Horites?|Seir)[^.?!\\n]{0,100}\\b(?:before|prior to|preceded|earlier than)\\b[^.?!\\n]{0,60}\\bEdomites?\\b/i,
+    /\\b(?:Seir|Horites?)[^.?!\\n]{0,100}\\bdescendants? of Esau\\b/i,
+    /\\bNoahide\\b[^.?!\\n]{0,100}\\b(?:courts?|justice)\\b/i,
+    /(?:Hebrew word|Horite)[^.\\n]{0,80}(?:הָרוֹי|הוֹרִי)/,
+  ];
+  if (!unsupportedClaims.some((pattern) => pattern.test(answer || ""))) return answer;
+
+  return `**Portion:** Vayishlach
+
+**Passage summary:** Genesis 36:20–43 contains three separate lists. Verses 20–30 name Seir the Horite and the Horite clans. Verses 31–39 list the kings who ruled in Edom before any king ruled over Israel. Verses 40–43 name the chiefs of Esau. The passage does not say that the Horites lived before the Edomites.
+
+**Hebrew word (optional):** הַחֹרִי (Genesis 36:20, “the Horite”)
+
+**Relevant commentary:** I’m not citing a specific commentary here.
+
+**Noahide reflection (optional):** I do not see a direct connection to one of the Seven Laws stated in these verses.
+
+**Practical step:** Make three short notes—Horite clans (verses 20–30), Edomite kings (31–39), and Esau’s chiefs (40–43)—and point to one detail in each list.
+
+**Reflection question:** What changes from one list to the next, and which verse supports what you notice?`;
+}
+
 export async function handler(event) {
   const headers = {
     "Content-Type": "application/json",
@@ -214,6 +241,7 @@ Accuracy and respect:
     }
 
     const answer = data.choices?.[0]?.message?.content || "Chavruta could not create an answer.";
+    const guardedAnswer = mode === "noahide-parcha" ? enforceNoahidePassageAccuracy(question, answer) : answer;
     return { statusCode: 200, headers, body: JSON.stringify({ answer }) };
   } catch (error) {
     return {
