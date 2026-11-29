@@ -1,0 +1,64 @@
+:root{--wg-ink:#17243c;--wg-muted:#52616b;--wg-blue:#1c5e78;--wg-blue-dark:#12445a;--wg-gold:#c79138;--wg-line:#dbe5e9;--wg-leaf:#2e7859;--wg-soft:#f3f8f6;--wg-white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#f8fbf9;color:var(--wg-ink);font-family:Arial,Helvetica,sans-serif;font-size:1rem;line-height:1.65}
+button,select{font:inherit}
+.wg-hero{background:linear-gradient(132deg,#e7f4f2 0%,#f8f2df 100%);border-bottom:1px solid var(--wg-line)}
+.wg-hero-inner,.wg-main,.wg-footer{width:min(920px,92vw);margin-inline:auto}
+.wg-hero-inner{padding:3.1rem 0 2.7rem}
+.wg-eyebrow{margin:0 0 .35rem;color:#3a6b60;font-size:.85rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.wg-hero h1{margin:.1rem 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.5rem,7vw,4rem);line-height:1.1}
+.wg-lead{margin:.55rem 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.2rem,3.5vw,1.6rem)}
+.wg-main{padding:1.25rem 0 3.5rem}
+.wg-back{margin:.25rem 0 1rem}
+.wg-back a,.wg-review-link{color:var(--wg-blue-dark);text-underline-offset:.2em}
+.wg-card{padding:clamp(1.15rem,4vw,2.2rem);border:1px solid var(--wg-line);border-radius:24px;background:var(--wg-white);box-shadow:0 16px 42px rgba(23,36,60,.08)}
+.wg-card-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.wg-card h2{margin:.1rem 0 .5rem;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.5rem,4vw,2rem);line-height:1.2}
+.wg-badge{display:grid;place-items:center;flex:none;width:58px;height:58px;border:1px solid #d5e8df;border-radius:50%;background:#edf7f0;color:var(--wg-leaf);font-size:1.15rem;font-weight:700;direction:rtl}
+.wg-intro{max-width:680px;color:var(--wg-muted)}
+.wg-setup{margin-top:1.5rem;padding:1.1rem;border-radius:16px;background:var(--wg-soft)}
+.wg-setup label{display:block;margin-bottom:.4rem;font-weight:700}
+.wg-setup-controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.wg-setup select{min-height:48px;min-width:180px;padding:.65rem .8rem;border:1px solid #8fa7ae;border-radius:10px;background:white;color:var(--wg-ink)}
+.wg-button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:.65rem 1rem;border:2px solid transparent;border-radius:12px;text-align:center;text-decoration:none;font-weight:750;cursor:pointer}
+.wg-button-primary{background:var(--wg-blue);color:white}
+.wg-button-primary:hover:not(:disabled){background:var(--wg-blue-dark)}
+.wg-button-secondary{border-color:#9bb6bd;background:white;color:var(--wg-blue-dark)}
+.wg-button:disabled{cursor:not-allowed;opacity:.62}
+.wg-button:focus-visible,.wg-choice:focus-visible,.wg-setup select:focus-visible,.wg-review-link:focus-visible,.wg-back a:focus-visible{outline:3px solid var(--wg-gold);outline-offset:3px}
+.wg-small-note{margin:.55rem 0 0;color:var(--wg-muted);font-size:.95rem}
+.wg-error{color:#8a342d;font-weight:700}
+.wg-round{margin-top:1.6rem}
+.wg-round-header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}
+.wg-counter,.wg-score{margin:0;font-weight:750}
+.wg-score{color:var(--wg-leaf)}
+.wg-progress-track{height:10px;margin:.5rem 0 1.2rem;overflow:hidden;border-radius:99px;background:#e8efed}
+.wg-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:var(--wg-leaf);transition:width .22s ease}
+.wg-word-card{padding:1.1rem 1rem 1.3rem;border:1px solid var(--wg-line);border-radius:18px;background:#fbfdfc;text-align:center}
+.wg-word-card .wg-eyebrow{color:var(--wg-muted);letter-spacing:.03em;text-transform:none}
+.wg-hebrew{margin:.1rem 0;font-family:"Frank Ruhl Libre",David,serif;font-size:clamp(3rem,13vw,5.2rem);line-height:1.6}
+.wg-instruction{margin:.2rem 0;color:var(--wg-muted)}
+.wg-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.wg-choice{min-height:58px;padding:.7rem .8rem;border:1.5px solid #a9bdc3;border-radius:12px;background:white;color:var(--wg-ink);font-weight:700;cursor:pointer}
+.wg-choice:hover:not(:disabled){border-color:var(--wg-blue);background:#f2f8fa}
+.wg-choice:disabled{cursor:default}
+.wg-choice.is-correct{border-color:#3e8665;background:#eaf5ee;color:#194d36}
+.wg-choice.is-practice{border-color:#c89a4d;background:#fbf4e7;color:#65471c}
+.wg-feedback{margin:.7rem 0;padding:.75rem 1rem;border-radius:12px;font-weight:700}
+.wg-feedback.is-positive{background:#eaf5ee;color:#194d36}
+.wg-feedback.is-gentle{background:#fbf4e7;color:#65471c}
+.wg-review-link{display:inline-block;margin:.2rem 0 .75rem}
+.wg-next{display:flex}
+.wg-results{margin-top:1.8rem;padding:1.2rem;border-radius:16px;background:var(--wg-soft)}
+.wg-results h2{margin-top:0}
+.wg-result-score{margin:.25rem 0;font-size:1.3rem;font-weight:800}
+.wg-garden{display:flex;gap:.5rem;align-items:center;margin:1rem 0;color:var(--wg-leaf);font-size:2rem}
+.wg-seed{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#eaf4ed}
+.wg-seed.is-seed{background:#f3efe4;color:#8a7345}
+.wg-result-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+.wg-footer{padding:1.2rem 0 2rem;border-top:1px solid var(--wg-line);color:var(--wg-muted);font-size:.9rem}
+.game-invitation{display:block;padding:1rem 1.1rem;border:1px solid #c8dfd4;border-radius:14px;background:#f1f8f3;color:var(--wg-blue-dark);text-decoration:none}
+.game-invitation strong{margin-right:.35rem}
+[hidden]{display:none!important}
+@media(max-width:620px){.wg-hero-inner{padding:2.25rem 0}.wg-card{border-radius:18px}.wg-choices{grid-template-columns:1fr}.wg-choice{min-height:52px}.wg-setup-controls>*{width:100%}.wg-setup select{min-width:0}.wg-round-header{align-items:start}.wg-result-actions>*{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

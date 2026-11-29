@@ -1,0 +1,635 @@
+{
+  "title": "Word Garden",
+  "stages": [
+    {
+      "throughLesson": 6,
+      "cards": [
+        {
+          "hebrew": "אִמָּא",
+          "meaning": "mother",
+          "lessonId": 1
+        },
+        {
+          "hebrew": "אַבָּא",
+          "meaning": "father",
+          "lessonId": 1
+        },
+        {
+          "hebrew": "יָם",
+          "meaning": "sea",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "יָד",
+          "meaning": "hand",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "מִי",
+          "meaning": "who",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "אוֹר",
+          "meaning": "light",
+          "lessonId": 3
+        },
+        {
+          "hebrew": "סוּס",
+          "meaning": "horse",
+          "lessonId": 4
+        },
+        {
+          "hebrew": "תּוּת",
+          "meaning": "strawberry",
+          "lessonId": 4
+        },
+        {
+          "hebrew": "לֶחֶם",
+          "meaning": "bread",
+          "lessonId": 5
+        },
+        {
+          "hebrew": "בֵּן",
+          "meaning": "son",
+          "lessonId": 5
+        },
+        {
+          "hebrew": "שָׁלוֹם",
+          "meaning": "peace / hello / goodbye",
+          "lessonId": 6
+        }
+      ]
+    },
+    {
+      "throughLesson": 12,
+      "cards": [
+        {
+          "hebrew": "אִמָּא",
+          "meaning": "mother",
+          "lessonId": 1
+        },
+        {
+          "hebrew": "אַבָּא",
+          "meaning": "father",
+          "lessonId": 1
+        },
+        {
+          "hebrew": "יָם",
+          "meaning": "sea",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "יָד",
+          "meaning": "hand",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "מִי",
+          "meaning": "who",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "אוֹר",
+          "meaning": "light",
+          "lessonId": 3
+        },
+        {
+          "hebrew": "סוּס",
+          "meaning": "horse",
+          "lessonId": 4
+        },
+        {
+          "hebrew": "תּוּת",
+          "meaning": "strawberry",
+          "lessonId": 4
+        },
+        {
+          "hebrew": "לֶחֶם",
+          "meaning": "bread",
+          "lessonId": 5
+        },
+        {
+          "hebrew": "בֵּן",
+          "meaning": "son",
+          "lessonId": 5
+        },
+        {
+          "hebrew": "שָׁלוֹם",
+          "meaning": "peace / hello / goodbye",
+          "lessonId": 6
+        },
+        {
+          "hebrew": "דָּג",
+          "meaning": "fish",
+          "lessonId": 7
+        },
+        {
+          "hebrew": "בֵּן",
+          "meaning": "son",
+          "lessonId": 8
+        },
+        {
+          "hebrew": "בַּת",
+          "meaning": "daughter",
+          "lessonId": 8
+        },
+        {
+          "hebrew": "פֶּה",
+          "meaning": "mouth",
+          "lessonId": 9
+        },
+        {
+          "hebrew": "טוֹב",
+          "meaning": "good",
+          "lessonId": 10
+        },
+        {
+          "hebrew": "כֶּלֶב",
+          "meaning": "dog",
+          "lessonId": 11
+        },
+        {
+          "hebrew": "זֶה",
+          "meaning": "this",
+          "lessonId": 12
+        }
+      ]
+    },
+    {
+      "throughLesson": 18,
+      "cards": [
+        {
+          "hebrew": "אִמָּא",
+          "meaning": "mother",
+          "lessonId": 1
+        },
+        {
+          "hebrew": "אַבָּא",
+          "meaning": "father",
+          "lessonId": 1
+        },
+        {
+          "hebrew": "יָם",
+          "meaning": "sea",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "יָד",
+          "meaning": "hand",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "מִי",
+          "meaning": "who",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "אוֹר",
+          "meaning": "light",
+          "lessonId": 3
+        },
+        {
+          "hebrew": "סוּס",
+          "meaning": "horse",
+          "lessonId": 4
+        },
+        {
+          "hebrew": "תּוּת",
+          "meaning": "strawberry",
+          "lessonId": 4
+        },
+        {
+          "hebrew": "לֶחֶם",
+          "meaning": "bread",
+          "lessonId": 5
+        },
+        {
+          "hebrew": "בֵּן",
+          "meaning": "son",
+          "lessonId": 5
+        },
+        {
+          "hebrew": "שָׁלוֹם",
+          "meaning": "peace / hello / goodbye",
+          "lessonId": 6
+        },
+        {
+          "hebrew": "דָּג",
+          "meaning": "fish",
+          "lessonId": 7
+        },
+        {
+          "hebrew": "בֵּן",
+          "meaning": "son",
+          "lessonId": 8
+        },
+        {
+          "hebrew": "בַּת",
+          "meaning": "daughter",
+          "lessonId": 8
+        },
+        {
+          "hebrew": "פֶּה",
+          "meaning": "mouth",
+          "lessonId": 9
+        },
+        {
+          "hebrew": "טוֹב",
+          "meaning": "good",
+          "lessonId": 10
+        },
+        {
+          "hebrew": "כֶּלֶב",
+          "meaning": "dog",
+          "lessonId": 11
+        },
+        {
+          "hebrew": "זֶה",
+          "meaning": "this",
+          "lessonId": 12
+        },
+        {
+          "hebrew": "עֵץ",
+          "meaning": "tree",
+          "lessonId": 13
+        },
+        {
+          "hebrew": "קוֹל",
+          "meaning": "voice or sound",
+          "lessonId": 14
+        },
+        {
+          "hebrew": "לֵב",
+          "meaning": "heart",
+          "lessonId": 15
+        },
+        {
+          "hebrew": "נֵר",
+          "meaning": "candle",
+          "lessonId": 16
+        },
+        {
+          "hebrew": "קָטָן",
+          "meaning": "small",
+          "lessonId": 17
+        },
+        {
+          "hebrew": "גָּדוֹל",
+          "meaning": "big",
+          "lessonId": 18
+        }
+      ]
+    },
+    {
+      "throughLesson": 24,
+      "cards": [
+        {
+          "hebrew": "אִמָּא",
+          "meaning": "mother",
+          "lessonId": 1
+        },
+        {
+          "hebrew": "אַבָּא",
+          "meaning": "father",
+          "lessonId": 1
+        },
+        {
+          "hebrew": "יָם",
+          "meaning": "sea",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "יָד",
+          "meaning": "hand",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "מִי",
+          "meaning": "who",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "אוֹר",
+          "meaning": "light",
+          "lessonId": 3
+        },
+        {
+          "hebrew": "סוּס",
+          "meaning": "horse",
+          "lessonId": 4
+        },
+        {
+          "hebrew": "תּוּת",
+          "meaning": "strawberry",
+          "lessonId": 4
+        },
+        {
+          "hebrew": "לֶחֶם",
+          "meaning": "bread",
+          "lessonId": 5
+        },
+        {
+          "hebrew": "בֵּן",
+          "meaning": "son",
+          "lessonId": 5
+        },
+        {
+          "hebrew": "שָׁלוֹם",
+          "meaning": "peace / hello / goodbye",
+          "lessonId": 6
+        },
+        {
+          "hebrew": "דָּג",
+          "meaning": "fish",
+          "lessonId": 7
+        },
+        {
+          "hebrew": "בֵּן",
+          "meaning": "son",
+          "lessonId": 8
+        },
+        {
+          "hebrew": "בַּת",
+          "meaning": "daughter",
+          "lessonId": 8
+        },
+        {
+          "hebrew": "פֶּה",
+          "meaning": "mouth",
+          "lessonId": 9
+        },
+        {
+          "hebrew": "טוֹב",
+          "meaning": "good",
+          "lessonId": 10
+        },
+        {
+          "hebrew": "כֶּלֶב",
+          "meaning": "dog",
+          "lessonId": 11
+        },
+        {
+          "hebrew": "זֶה",
+          "meaning": "this",
+          "lessonId": 12
+        },
+        {
+          "hebrew": "עֵץ",
+          "meaning": "tree",
+          "lessonId": 13
+        },
+        {
+          "hebrew": "קוֹל",
+          "meaning": "voice or sound",
+          "lessonId": 14
+        },
+        {
+          "hebrew": "לֵב",
+          "meaning": "heart",
+          "lessonId": 15
+        },
+        {
+          "hebrew": "נֵר",
+          "meaning": "candle",
+          "lessonId": 16
+        },
+        {
+          "hebrew": "קָטָן",
+          "meaning": "small",
+          "lessonId": 17
+        },
+        {
+          "hebrew": "גָּדוֹל",
+          "meaning": "big",
+          "lessonId": 18
+        },
+        {
+          "hebrew": "יוֹם",
+          "meaning": "day",
+          "lessonId": 19
+        },
+        {
+          "hebrew": "מַיִם",
+          "meaning": "water",
+          "lessonId": 20
+        },
+        {
+          "hebrew": "שֶׁמֶשׁ",
+          "meaning": "sun",
+          "lessonId": 21
+        },
+        {
+          "hebrew": "עִיר",
+          "meaning": "city",
+          "lessonId": 22
+        },
+        {
+          "hebrew": "רֹאשׁ",
+          "meaning": "head",
+          "lessonId": 23
+        },
+        {
+          "hebrew": "סֵפֶר טוֹב",
+          "meaning": "a good book",
+          "lessonId": 24
+        }
+      ]
+    },
+    {
+      "throughLesson": 32,
+      "cards": [
+        {
+          "hebrew": "אִמָּא",
+          "meaning": "mother",
+          "lessonId": 1
+        },
+        {
+          "hebrew": "אַבָּא",
+          "meaning": "father",
+          "lessonId": 1
+        },
+        {
+          "hebrew": "יָם",
+          "meaning": "sea",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "יָד",
+          "meaning": "hand",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "מִי",
+          "meaning": "who",
+          "lessonId": 2
+        },
+        {
+          "hebrew": "אוֹר",
+          "meaning": "light",
+          "lessonId": 3
+        },
+        {
+          "hebrew": "סוּס",
+          "meaning": "horse",
+          "lessonId": 4
+        },
+        {
+          "hebrew": "תּוּת",
+          "meaning": "strawberry",
+          "lessonId": 4
+        },
+        {
+          "hebrew": "לֶחֶם",
+          "meaning": "bread",
+          "lessonId": 5
+        },
+        {
+          "hebrew": "בֵּן",
+          "meaning": "son",
+          "lessonId": 5
+        },
+        {
+          "hebrew": "שָׁלוֹם",
+          "meaning": "peace / hello / goodbye",
+          "lessonId": 6
+        },
+        {
+          "hebrew": "דָּג",
+          "meaning": "fish",
+          "lessonId": 7
+        },
+        {
+          "hebrew": "בֵּן",
+          "meaning": "son",
+          "lessonId": 8
+        },
+        {
+          "hebrew": "בַּת",
+          "meaning": "daughter",
+          "lessonId": 8
+        },
+        {
+          "hebrew": "פֶּה",
+          "meaning": "mouth",
+          "lessonId": 9
+        },
+        {
+          "hebrew": "טוֹב",
+          "meaning": "good",
+          "lessonId": 10
+        },
+        {
+          "hebrew": "כֶּלֶב",
+          "meaning": "dog",
+          "lessonId": 11
+        },
+        {
+          "hebrew": "זֶה",
+          "meaning": "this",
+          "lessonId": 12
+        },
+        {
+          "hebrew": "עֵץ",
+          "meaning": "tree",
+          "lessonId": 13
+        },
+        {
+          "hebrew": "קוֹל",
+          "meaning": "voice or sound",
+          "lessonId": 14
+        },
+        {
+          "hebrew": "לֵב",
+          "meaning": "heart",
+          "lessonId": 15
+        },
+        {
+          "hebrew": "נֵר",
+          "meaning": "candle",
+          "lessonId": 16
+        },
+        {
+          "hebrew": "קָטָן",
+          "meaning": "small",
+          "lessonId": 17
+        },
+        {
+          "hebrew": "גָּדוֹל",
+          "meaning": "big",
+          "lessonId": 18
+        },
+        {
+          "hebrew": "יוֹם",
+          "meaning": "day",
+          "lessonId": 19
+        },
+        {
+          "hebrew": "מַיִם",
+          "meaning": "water",
+          "lessonId": 20
+        },
+        {
+          "hebrew": "שֶׁמֶשׁ",
+          "meaning": "sun",
+          "lessonId": 21
+        },
+        {
+          "hebrew": "עִיר",
+          "meaning": "city",
+          "lessonId": 22
+        },
+        {
+          "hebrew": "רֹאשׁ",
+          "meaning": "head",
+          "lessonId": 23
+        },
+        {
+          "hebrew": "סֵפֶר טוֹב",
+          "meaning": "a good book",
+          "lessonId": 24
+        },
+        {
+          "hebrew": "בַּיִת · גַּן",
+          "meaning": "house · garden",
+          "lessonId": 25
+        },
+        {
+          "hebrew": "גָּדוֹל · קָטָן",
+          "meaning": "big · small",
+          "lessonId": 26
+        },
+        {
+          "hebrew": "מָה זֶה?",
+          "meaning": "what is this?",
+          "lessonId": 27
+        },
+        {
+          "hebrew": "זֶה סֵפֶר",
+          "meaning": "this is a book",
+          "lessonId": 28
+        },
+        {
+          "hebrew": "כֶּלֶב גָּדוֹל",
+          "meaning": "a big dog",
+          "lessonId": 29
+        },
+        {
+          "hebrew": "דָּג קָטָן",
+          "meaning": "a small fish",
+          "lessonId": 30
+        },
+        {
+          "hebrew": "אַבָּא · אִמָּא · בֵּן · בַּת",
+          "meaning": "father · mother · son · daughter",
+          "lessonId": 31
+        },
+        {
+          "hebrew": "מָה זֶה? זֶה דָּג. דָּג קָטָן.",
+          "meaning": "What is this? This is a fish. A small fish.",
+          "lessonId": 32
+        }
+      ]
+    }
+  ]
+}
