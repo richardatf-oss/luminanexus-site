@@ -2750,7 +2750,7 @@
       ],
       "steps": [
         "Point to the rightmost letter first, then move left as you read.",
-        "Say the word or phrase aloud: mah zeh? zeh dag. dag katan..",
+        "Say the passage aloud: mah zeh? zeh dag. dag katan.",
         "Tell the meaning in your own words, then check the picture."
       ],
       "questions": [
@@ -2789,13 +2789,13 @@
           "מָה זֶה? זֶה דָּג. דָּג קָטָן."
         ]
       ],
-      "check": "I can read מָה זֶה? זֶה דָּג. דָּג קָטָן. and explain that it means What is this? This is a fish. A small fish..",
+      "check": "I can read מָה זֶה? זֶה דָּג. דָּג קָטָן. and explain: What is this? This is a fish. A small fish.",
       "answers": [
-        "Read מָה זֶה? זֶה דָּג. דָּג קָטָן.: mah zeh? zeh dag. dag katan..",
-        "Circle מָה זֶה? זֶה דָּג. דָּג קָטָן., meaning What is this? This is a fish. A small fish..",
-        "Copy מָה זֶה? זֶה דָּג. דָּג קָטָן.; mark Review."
+        "Read מָה זֶה? זֶה דָּג. דָּג קָטָן.: mah zeh? zeh dag. dag katan.",
+        "Circle the line that matches the meaning: What is this? This is a fish. A small fish.",
+        "Copy the passage and mark the focus letter or vowel."
       ],
-      "alt": "A clear classroom illustration for What is this? This is a fish. A small fish., paired with the Hebrew word מָה זֶה? זֶה דָּג. דָּג קָטָן..",
+      "alt": "A clear classroom illustration of a small fish, paired with the Hebrew passage מָה זֶה? זֶה דָּג. דָּג קָטָן.",
       "answerTargets": [
         "מָה זֶה? זֶה דָּג. דָּג קָטָן.",
         "מָה זֶה? זֶה דָּג. דָּג קָטָן.",
