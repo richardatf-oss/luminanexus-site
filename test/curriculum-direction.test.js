@@ -52,7 +52,7 @@ test('curriculum copy has no doubled sentence punctuation',()=> {
   for(const name of ['aleph','bet','gimel']) {
     const data=JSON.parse(readFileSync(`docs/curriculum/${name}-track.json`,'utf8'));
     const inspect=(value,lesson,path='lesson')=> {
-      if(typeof value==='string') assert.doesNotMatch(value,/(?:\.\.|[?!]\.)/u,`${name} lesson ${lesson.id} ${path}: ${value}`);
+      if(typeof value==='string') assert.doesNotMatch(value,/[?!.]{2,}/u,`${name} lesson ${lesson.id} ${path}: ${value}`);
       else if(Array.isArray(value)) value.forEach((item,index)=>inspect(item,lesson,`${path}[${index}]`));
       else if(value&&typeof value==='object') Object.entries(value).forEach(([key,item])=>inspect(item,lesson,`${path}.${key}`));
     };
