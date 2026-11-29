@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A calm Hebrew reading game that practices words already taught in the Bet Track.">
+  <title>Word Garden | Ivrit HaOr</title>
+  <link rel="stylesheet" href="/styles/hebrew.css">
+  <link rel="stylesheet" href="/styles/site-navigation.css">
+  <link rel="stylesheet" href="/styles/word-garden.css">
+  <script src="/site-navigation.js" defer></script>
+  <script src="/word-garden.js" defer></script>
+</head>
+<body>
+  <luminanexus-navigation></luminanexus-navigation>
+  <header class="wg-hero">
+    <div class="wg-hero-inner">
+      <p class="wg-eyebrow">Ivrit HaOr · Bet Track game</p>
+      <h1>Word Garden</h1>
+      <p class="wg-lead">Read a Hebrew word. Choose its meaning. Grow your garden.</p>
+      <p>No timer and no lives to lose. Take your time sounding out each word.</p>
+    </div>
+  </header>
+
+  <main class="wg-main">
+    <p class="wg-back"><a href="/bet-track.html">Back to Bet Track</a></p>
+    <section class="wg-card" aria-labelledby="game-title">
+      <div class="wg-card-heading">
+        <div>
+          <p class="wg-eyebrow">A five word round</p>
+          <h2 id="game-title">Practice words you have learned</h2>
+        </div>
+        <span class="wg-badge" aria-hidden="true">א · ב</span>
+      </div>
+      <p class="wg-intro">Choose the latest Bet lesson you have finished. The game will only use words introduced by that lesson.</p>
+
+      <div class="wg-setup" id="game-setup">
+        <label for="lesson-range">I have finished through</label>
+        <div class="wg-setup-controls">
+          <select id="lesson-range" disabled>
+            <option>Loading lessons…</option>
+          </select>
+          <button class="wg-button wg-button-primary" id="start-round" type="button" disabled>Start a round</button>
+        </div>
+        <p class="wg-small-note">Your score stays on this page. Nothing is saved or ranked.</p>
+        <p class="wg-error" id="load-error" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <section class="wg-round" id="round-panel" aria-label="Word Garden round" hidden>
+        <div class="wg-round-header">
+          <p class="wg-counter" id="round-counter">Word 1 of 5</p>
+          <p class="wg-score" id="round-score">Garden: 0 blooms</p>
+        </div>
+        <div class="wg-progress-track" id="round-progress" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <span id="round-progress-fill"></span>
+        </div>
+        <div class="wg-word-card">
+          <p class="wg-eyebrow" id="lesson-source">From Bet Lesson 1</p>
+          <p class="wg-hebrew" id="hebrew-word" lang="he" dir="rtl">אִמָּא</p>
+          <p class="wg-instruction">Read from right to left, then choose the meaning.</p>
+        </div>
+        <div class="wg-choices" id="answer-choices" role="group" aria-label="Choose the word meaning"></div>
+        <div class="wg-feedback" id="answer-feedback" role="status" aria-live="polite" hidden></div>
+        <a class="wg-review-link" id="review-lesson" href="/bet-track.html#lesson-1" hidden>Review this lesson</a>
+        <button class="wg-button wg-button-primary wg-next" id="next-word" type="button" hidden>Next word</button>
+      </section>
+
+      <section class="wg-results" id="round-results" aria-labelledby="results-title" hidden>
+        <p class="wg-eyebrow">Your garden is growing</p>
+        <h2 id="results-title" tabindex="-1">Round complete</h2>
+        <p class="wg-result-score" id="final-score"></p>
+        <p id="result-message">Every word you read is practice worth keeping.</p>
+        <div class="wg-garden" id="garden-blooms" aria-label="Garden growth from this round"></div>
+        <div class="wg-result-actions">
+          <button class="wg-button wg-button-primary" id="play-again" type="button">Grow another garden</button>
+          <a class="wg-button wg-button-secondary" href="/bet-track.html">Back to Bet Track</a>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="wg-footer">LuminaNexus Foundation · Ivrit HaOr</footer>
+</body>
+</html>
