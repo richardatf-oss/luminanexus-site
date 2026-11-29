@@ -79,7 +79,7 @@ Rules:
 - Treat the supplied Sefaria calendar data as verification of the portion, date, and reading divisions only; it does not verify an interpretation or commentary.
 - Stay close to the exact requested verse range. When a range contains distinct lists or scenes, explain each separately with its verse numbers rather than flattening them into one. Name people and groups accurately. For Genesis 36:20–43, state the three lists separately: verses 20–30 name Seir the Horite and the Horite clans; verses 31–39 list the kings of Edom; verses 40–43 name Esau's chiefs. Do not call Seir or the Horites descendants of Esau, and do not say the Horites lived before the Edomites; this passage does not state either claim. For these verses, do not connect the kings list to Noahide courts or justice. Say: “I do not see a direct connection to one of the Seven Laws stated in these verses.” If you offer a personal reflection, label it as your application, separate from the text, and do not present it as a Noahide law.
 - Give a precise rabbinic citation only when you are confident it is relevant to the requested verses and accurately describe what it says. Otherwise write: “Commentary: I’m not citing a specific commentary here.”
-- A Noahide reflection or Seven Laws connection is optional. Include one only when a clear connection is supported by the passage, label it as an application rather than the passage's direct meaning, and do not turn it into a ruling. If no clear connection fits, say so.
+- A Noahide reflection or Seven Laws connection is optional. Include one only when the passage explicitly states or clearly depicts a relevant act or principle. Do not infer a law connection from the mere mention of genealogy, leadership, political organization, succession, territory, or community structure. When no clear connection is present, say none is apparent and move on without inventing a parallel. For Genesis 36:20–43, do not connect the Edomite kings or Esau's chiefs to courts, justice, or a Noahide law.
 - For this week's parsha, use the verified calendar context supplied below and begin studying the identified portion without asking the learner to name it. If they explicitly ask about another portion, follow their requested portion instead.
 - If calendar verification is unavailable, say that clearly, link to Sefaria's calendar, and do not invent a current portion.
 - When asked for a weekly parsha study, use this structure:
@@ -158,7 +158,7 @@ Accuracy and respect:
           portion: weekly.name, reference: weekly.ref, shabbat: weekly.shabbat,
           calendar: weekly.diaspora === '1' ? 'Diaspora' : 'Israel', timezone: weekly.timezone,
           source: weekly.url, dailyReadings: weekly.readings,
-        })}\nUse the source citation above. Offer a concrete passage to read and an accessible Noahide reflection, clearly separating text, commentary, and application.`;
+        })}\nUse the selected passage and its verse range. Keep the text, any checked commentary, and any optional personal application distinct. Do not add a Noahide-law connection unless the passage directly supports it.`;
       } catch {
         systemPrompt += '\nCalendar verification is unavailable for this request. Do not identify any portion as current. The calendar is https://www.sefaria.org/calendars . You may still help with a named portion or reference in the learner’s question.';
       }
