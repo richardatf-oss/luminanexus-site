@@ -236,7 +236,7 @@ Accuracy and respect:
 
     const answer = data.choices?.[0]?.message?.content || "Chavruta could not create an answer.";
     const guardedAnswer = mode === "noahide-parcha" ? enforceNoahidePassageAccuracy(question, answer) : answer;
-    return { statusCode: 200, headers, body: JSON.stringify({ answer }) };
+    return { statusCode: 200, headers, body: JSON.stringify({ answer: guardedAnswer }) };
   } catch (error) {
     return {
       statusCode: 500,
