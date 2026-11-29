@@ -19,7 +19,7 @@ export function validateStudyRequest(body) {
 }
 
 export function enforceNoahidePassageAccuracy(question, answer) {
-  const asksForGenesis36Lists = /\\bGenesis\\s*36:20\\s*[-–]\\s*(?:36\\s*:\\s*)?43\\b/i.test(question || "");
+  const asksForGenesis36Lists = /\bGenesis\s*36:20\s*[-–]\s*(?:36\s*:\s*)?43\b/i.test(question || "");
   if (!asksForGenesis36Lists) return answer;
 
   // Keep this known list-heavy passage strictly source-based. A fixed response
