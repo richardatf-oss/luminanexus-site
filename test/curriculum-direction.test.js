@@ -47,3 +47,15 @@ test('Aleph lesson 3 names the next word on the left and lesson 36 shows real He
 test('the public editable Aleph workbook matches its current source',()=>{
   assert.deepEqual(readFileSync('public/downloads/Aleph_Track_Printable.docx'),readFileSync('docs/workbooks-source/Aleph_Track_Curriculum.docx'));
 });
+
+test('curriculum copy has no doubled sentence punctuation',()=> {
+  for(const name of ['aleph','bet','gimel']) {
+    const data=JSON.parse(readFileSync(`docs/curriculum/${name}-track.json`,'utf8'));
+    const inspect=(value,lesson,path='lesson')=> {
+      if(typeof value==='string') assert.doesNotMatch(value,/(?:\.\.|[?!]\.)/u,`${name} lesson ${lesson.id} ${path}: ${value}`);
+      else if(Array.isArray(value)) value.forEach((item,index)=>inspect(item,lesson,`${path}[${index}]`));
+      else if(value&&typeof value==='object') Object.entries(value).forEach(([key,item])=>inspect(item,lesson,`${path}.${key}`));
+    };
+    data.lessons.forEach(lesson=>inspect(lesson,lesson));
+  }
+});
