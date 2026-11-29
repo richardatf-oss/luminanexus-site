@@ -27,6 +27,7 @@ export function enforceNoahidePassageAccuracy(question, answer) {
     /\b(?:Seir|Horites?)[^.?!\n]{0,100}\bdescendants? of Esau\b/i,
     /\bNoahide\b[^.?!\n]{0,100}\b(?:courts?|justice)\b/i,
     /(?:Hebrew word|Horite)[^.\n]{0,80}(?:הָרוֹי|הוֹרִי)/,
+    /(?:lineage|leadership|political organization)[^.?!\n]{0,100}(?:modern|communities|community|societ(?:y|ies)|influence|shape)/i,
   ];
   if (!unsupportedClaims.some((pattern) => pattern.test(answer || ""))) return answer;
 
