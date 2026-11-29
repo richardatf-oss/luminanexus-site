@@ -5,6 +5,16 @@ import {enforceNoahidePassageAccuracy} from '../netlify/functions/chavruta.js';
 
 const source=readFileSync('public/noahide-parcha.js','utf8');
 const functionSource=readFileSync('netlify/functions/chavruta.js','utf8');
+const classroomSource=readFileSync('src/components/ChavrutaClassroom.jsx','utf8');
+
+test('the Noahide Chavruta submit handler blocks duplicate in-flight requests',()=>{
+  const guard=classroomSource.indexOf('if (inFlight.current) return;');
+  const lock=classroomSource.indexOf('inFlight.current = true;',guard);
+  const unlock=classroomSource.indexOf('inFlight.current = false;',lock);
+  assert.ok(guard>=0 && lock>guard && unlock>lock,'the request lock should wrap the async submission');
+  assert.match(classroomSource,/finally\s*\{\s*inFlight\.current = false;/);
+  assert.match(classroomSource,/type="submit" disabled=\{loading\}/);
+});
 
 test('the response handler returns the guarded answer',()=>{
   assert.match(functionSource,/body:\s*JSON\.stringify\(\{\s*answer:\s*guardedAnswer\s*\}\)/);
