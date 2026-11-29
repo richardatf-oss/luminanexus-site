@@ -19,14 +19,14 @@ export function validateStudyRequest(body) {
 }
 
 export function enforceNoahidePassageAccuracy(question, answer) {
-  const asksForGenesis36Lists = /\\bGenesis\\s*36:20\\s*[-–]\\s*(?:36\\s*:\\s*)?43\\b/i.test(question || "");
+  const asksForGenesis36Lists = /\bGenesis\s*36:20\s*[-–]\s*(?:36\s*:\s*)?43\b/i.test(question || "");
   if (!asksForGenesis36Lists) return answer;
 
   const unsupportedClaims = [
-    /(?:Horites?|Seir)[^.?!\\n]{0,100}\\b(?:before|prior to|preceded|earlier than)\\b[^.?!\\n]{0,60}\\bEdomites?\\b/i,
-    /\\b(?:Seir|Horites?)[^.?!\\n]{0,100}\\bdescendants? of Esau\\b/i,
-    /\\bNoahide\\b[^.?!\\n]{0,100}\\b(?:courts?|justice)\\b/i,
-    /(?:Hebrew word|Horite)[^.\\n]{0,80}(?:הָרוֹי|הוֹרִי)/,
+    /(?:Horites?|Seir)[^.?!\n]{0,100}\b(?:before|prior to|preceded|earlier than)\b[^.?!\n]{0,60}\bEdomites?\b/i,
+    /\b(?:Seir|Horites?)[^.?!\n]{0,100}\bdescendants? of Esau\b/i,
+    /\bNoahide\b[^.?!\n]{0,100}\b(?:courts?|justice)\b/i,
+    /(?:Hebrew word|Horite)[^.\n]{0,80}(?:הָרוֹי|הוֹרִי)/,
   ];
   if (!unsupportedClaims.some((pattern) => pattern.test(answer || ""))) return answer;
 
