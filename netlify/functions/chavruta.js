@@ -20,7 +20,19 @@ export function validateStudyRequest(body) {
 
 export function enforceNoahidePassageAccuracy(question, answer) {
   const asksForGenesis36Lists = /\bGenesis\s*36:20\s*[-–]\s*(?:36\s*:\s*)?43\b/i.test(question || "");
-  if (!asksForGenesis36Lists) return answer;
+  if (!asksForGenesis36Lists) {
+    // A response must not concede that a law connection is absent and then
+    // reintroduce it as an unsupported "broader principle" in the same field.
+    return answer.replace(/(^|\n)((?:\*\*)?Noahide reflection(?: \(optional\))?(?::\*\*|\*\*:|:)[ \t]*)([\s\S]*?)(?=\n[ \t]*(?:\*\*)?(?:Portion|Passage summary|Hebrew word|Relevant commentary|Practical step|Reflection question)[^\n:]*:|$)/gi,
+      (field, prefix, heading, reflection) => {
+        const noDirectConnection = /\b(?:no|not|isn't|doesn't|without)\b[^.!?\n]*(?:direct(?:ly)?|explicit(?:ly)?|clear(?:ly)?|specific(?:ally)?)\b/i.test(reflection);
+        const mentionsLaw = /\b(?:Seven Laws|Noahide law|Noahide obligation)s?\b/i.test(reflection);
+        const broadBridge = /\b(?:broader|general|indirect|underlying)\s+(?:ethical\s+)?(?:principle|connection|lesson|theme)|\b(?:related to|aligned? with|resonates? with|can be seen as)\b/i.test(reflection);
+        return noDirectConnection && mentionsLaw && broadBridge
+          ? `${prefix}${heading}No direct Seven Laws connection has been established in this response. Keep any personal application separate from what the passage states.\n`
+          : field;
+      });
+  }
 
   // Keep this known list-heavy passage strictly source-based. A fixed response
   // prevents generated reflections from inventing chronology or modern lessons.
@@ -102,6 +114,7 @@ Rules:
 - Optional Hebrew words: provide one only when you can verify its spelling in the cited Hebrew text. Copy the text exactly, including its vowel marks; do not reverse-transliterate an English label or guess the niqqud. If you cannot verify it, omit the Hebrew word. In Genesis 36:20, the word for the Horite in the verse is הַחֹרִי; do not write הָרוֹי or הוֹרִי. For a passage chiefly made of names or lists, keep the practical step to a text-based observation and do not infer character, causes, or modern ethical lessons from names alone. Do not call Seir or the Horites descendants of Esau, and do not say the Horites lived before the Edomites; this passage does not state either claim. For these verses, do not connect the kings list to Noahide courts or justice. Say: “I do not see a direct connection to one of the Seven Laws stated in these verses.” If you offer a personal reflection, label it as your application, separate from the text, and do not present it as a Noahide law.
 - Give a precise rabbinic citation only when you are confident it is relevant to the requested verses and accurately describe what it says. Otherwise write: “Commentary: I’m not citing a specific commentary here.”
 - A Noahide reflection or Seven Laws connection is optional. Include one only when the passage explicitly states or clearly depicts a relevant act or principle. Do not infer a law connection from the mere mention of genealogy, leadership, political organization, succession, territory, or community structure. When no clear connection is present, say none is apparent and move on without inventing a parallel. For Genesis 36:20–43, do not connect the Edomite kings or Esau's chiefs to courts, justice, or a Noahide law.
+- Favoritism, jealousy, family harmony, or a general ethical theme does not by itself establish a Seven Laws connection. Name a specific law and a supporting verse when a connection is justified. After saying that no direct or explicit law connection is present, do not add an indirect connection or a "broader principle related to the Seven Laws". Keep a personal application clearly separate from Noahide law.
 - For this week's parsha, use the verified calendar context supplied below and begin studying the identified portion without asking the learner to name it. If they explicitly ask about another portion, follow their requested portion instead.
 - If calendar verification is unavailable, say that clearly, link to Sefaria's calendar, and do not invent a current portion.
 - When asked for a weekly parsha study, use this structure:

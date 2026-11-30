@@ -67,3 +67,30 @@ test('calendar refresh clears the previous portion link before requesting new ve
   const request=handler.indexOf('fetch(`/.netlify/functions/weekly-portion?');
   assert.ok(resetLink>=0 && resetLabel>resetLink && request>resetLabel,'the source link should not identify the prior portion while a new calendar is being verified');
 });
+
+test('a reflection cannot concede no explicit law connection and then invent a broader Seven Laws principle',()=>{
+  const summary='**Passage summary:** Joseph shares his dreams with his family.';
+  const practical='**Practical step:** Notice how each family member responds.';
+  const answer=`${summary}\n\n**Noahide reflection (optional):** In this passage, we observe themes of family dynamics, favoritism, and the consequences of jealousy. While the text does not explicitly connect to a Noahide law, it does illustrate the importance of harmony within families and communities, which can be seen as a broader principle related to the Seven Laws.\n\n${practical}`;
+  const guarded=enforceNoahidePassageAccuracy('Study Genesis 37:1-11',answer);
+  assert.ok(guarded.includes(summary));
+  assert.ok(guarded.includes(practical));
+  assert.match(guarded,/No direct Seven Laws connection has been established/);
+  assert.doesNotMatch(guarded,/broader principle related to the Seven Laws/);
+});
+
+test('plain-text reflection fields receive the same contradiction check',()=>{
+  const answer='Noahide reflection: No clear connection to a Noahide law is present, but the underlying principle is related to the Seven Laws.\n\nPractical step: Compare the responses.';
+  const guarded=enforceNoahidePassageAccuracy('Study Genesis 37',answer);
+  assert.match(guarded,/No direct Seven Laws connection has been established/);
+  assert.match(guarded,/Practical step: Compare the responses/);
+  assert.doesNotMatch(guarded,/underlying principle/);
+});
+
+test('a direct cited connection and an honest no-connection answer remain unchanged',()=>{
+  for(const answer of [
+    '**Noahide reflection (optional):** Genesis 9:6 directly addresses shedding human blood and is relevant to the prohibition of murder.\n\n**Practical step:** Read the verse in context.',
+    '**Noahide reflection (optional):** No direct Seven Laws connection is apparent in these verses.\n\n**Practical step:** Compare the names in the lists.',
+    '**Passage summary:** No explicit law is stated here; the scene concerns general family relationships.\n\n**Reflection question:** How do the brothers respond?',
+  ]) assert.equal(enforceNoahidePassageAccuracy('Study the selected passage',answer),answer);
+});
