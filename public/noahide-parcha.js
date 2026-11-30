@@ -38,6 +38,11 @@
   const passageStatus = document.querySelector('#weekly-passage-status');
   const passageBody = document.querySelector('#weekly-passage');
   const passageVerses = document.querySelector('#weekly-verses');
+  const retryPassageButton = document.querySelector('#retry-weekly-passage');
+  const refreshCalendarButton = document.querySelector('#refresh-weekly-portion');
+  const journalDrafts = new Map();
+  const unsavedJournals = new Set();
+  let pendingJournalDraft = null;
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   try { if (localStorage.getItem('luminanexus-reading-region') === '0') region.value = '0'; } catch (_) {}
 
@@ -115,7 +120,7 @@
       const row = document.createElement('article');
       row.className = 'weekly-verse-pair';
       row.setAttribute('role', 'listitem');
-      const number = document.createElement('h4');
+      const number = document.createElement('h3');
       number.className = 'weekly-verse-number';
       number.textContent = `Verse ${verseLabel(pair, index, data, reference)}`;
       row.append(number);
@@ -129,8 +134,8 @@
         language.className = 'weekly-verse-language';
         language.textContent = label;
         const text = document.createElement('span');
-        text.lang = lang;
-        text.dir = dir;
+        text.lang = value ? lang : 'en';
+        text.dir = value ? dir : 'ltr';
         text.textContent = value || fallback;
         if (!value) text.classList.add('is-missing');
         cell.append(language, text);
@@ -168,6 +173,8 @@
     selectedReference = readingDay.value;
     const reference = selectedReference;
     passageBody.hidden = true;
+    retryPassageButton.hidden = true;
+    passageVerses.setAttribute('aria-busy', 'true');
     passageStatus.textContent = `Opening ${reference}…`;
     document.querySelector('#weekly-passage-link').href = sourceUrl(reference);
     document.querySelector('#weekly-passage-link').textContent = `Read ${reference} with commentary on Sefaria`;
@@ -182,8 +189,14 @@
       passageBody.hidden = false;
       passageStatus.textContent = `${reference} is ready to study.`;
     } catch (_) {
-      if (request === passageSequence) passageStatus.textContent = 'The passage could not load here. Open the source link below and use the study prompts; the verified weekly reading is still shown above.';
-    } finally { clearTimeout(timeout); }
+      if (request === passageSequence) {
+        passageStatus.textContent = 'The passage could not load here. Retry this passage, or open the source link below; the verified weekly reading is still shown above.';
+        retryPassageButton.hidden = false;
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (request === passageSequence) passageVerses.setAttribute('aria-busy', 'false');
+    }
   }
 
   function showWeeklyStudy(data) {
@@ -263,15 +276,23 @@
       : "Choose or enter this week’s portion above to begin.";
     journalKey = progressKey ? `${progressKey}:journal` : "";
     let saved = {};
-    if (progressKey) saved = storedWeekValue(':journal', {});
+    if (progressKey) saved = journalDrafts.get(journalKey) || storedWeekValue(':journal', {});
     if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
+    const adoptDraft = journalKey && pendingJournalDraft;
+    if (adoptDraft) {
+      saved = { ...saved, ...pendingJournalDraft };
+      pendingJournalDraft = null;
+    }
     journalFields.forEach((field) => {
       field.value = typeof saved[field.id] === "string" ? saved[field.id] : "";
     });
     renderJournalSource();
     journalStatus.textContent = journalKey
-      ? "Entries save locally on this device."
+      ? unsavedJournals.has(journalKey)
+        ? "The journal remains open on this page, but this browser could not save it."
+        : "Entries save locally on this device."
       : "Choose a portion first; entries will then save by portion and week.";
+    if (adoptDraft) saveJournal();
   }
 
   function saveJournal() {
@@ -280,8 +301,12 @@
       return;
     }
     const values = Object.fromEntries(journalFields.map((field) => [field.id, field.value]));
+    // Keep the open draft across refreshes and portion changes even if storage fails.
+    journalDrafts.set(journalKey, values);
+    unsavedJournals.add(journalKey);
     try {
       localStorage.setItem(journalKey, JSON.stringify(values));
+      unsavedJournals.delete(journalKey);
       journalStatus.textContent = "Journal saved on this device.";
     } catch (_) {
       journalStatus.textContent = "The journal remains open on this page, but this browser could not save it.";
@@ -310,6 +335,7 @@
     calendarController?.abort();
     const controller = new AbortController(); calendarController = controller;
     calendarLoadInFlight = true;
+    refreshCalendarButton.disabled = true;
     calendarVerified = false;
     updateStudyLinks();
     textLink.href = 'https://www.sefaria.org/calendars';
@@ -325,7 +351,16 @@
       if (!response.ok) throw new Error(`Calendar request returned ${response.status}`);
       const payload = await response.json();
       if (request !== calendarSequence || manualInput.dataset.manual === 'true') return;
-      if (!payload.name || !payload.ref || !Array.isArray(payload.readings) || !payload.readings.length) throw Error('No weekly reading returned');
+      const torahReference = /^(Genesis|Exodus|Leviticus|Numbers|Deuteronomy) \d+:\d+(?:-(?:\d+:)?\d+)?$/;
+      const today = localDate();
+      const studyDay = new Date(`${today}T12:00:00Z`).getUTCDay() + 1;
+      if (!payload || typeof payload.name !== 'string' || !payload.name.trim() ||
+          !torahReference.test(payload.ref) || payload.date !== today || payload.shabbat !== weekEnd() ||
+          payload.studyDay !== studyDay || payload.diaspora !== region.value || payload.timezone !== timezone ||
+          !Array.isArray(payload.readings) || ![1, 7].includes(payload.readings.length) ||
+          !payload.readings.every(ref => typeof ref === 'string' && torahReference.test(ref))) {
+        throw Error('No verified weekly reading returned');
+      }
       loadedLocalDate = payload.date;
       calendarVerified = true;
       setPortion(payload.name, sourceUrl(payload.ref), payload.shabbat, `Verified for Shabbat ${payload.shabbat} · Sefaria ${region.value === "1" ? "Diaspora" : "Israel"} calendar · ${timezone}.`);
@@ -337,15 +372,19 @@
       updateStudyLinks();
       current.textContent = "Current portion: choose it from the calendar below";
       textLink.href = 'https://www.sefaria.org/calendars'; textLink.textContent = 'Open the Sefaria weekly calendar';
-      status.textContent = "The current reading could not be verified. Refresh to retry, or open Sefaria’s calendar and enter its portion below; your journal is still available.";
+      status.textContent = "The current reading could not be verified. Use Refresh this week’s reading to retry, or open Sefaria’s calendar and enter its portion below; your journal is still available.";
     } finally {
       window.clearTimeout(timeout);
-      if (request === calendarSequence) calendarLoadInFlight = false;
+      if (request === calendarSequence) {
+        calendarLoadInFlight = false;
+        refreshCalendarButton.disabled = false;
+      }
     }
   }
 
   checks.forEach(check => check.addEventListener("change", saveProgress));
   function scheduleJournalSave(field) {
+    if (!journalKey) pendingJournalDraft = { ...pendingJournalDraft, [field.id]: field.value };
     if (field === journalReference) renderJournalSource();
     window.clearTimeout(journalTimer);
     journalStatus.textContent = "Saving journal…";
@@ -358,8 +397,11 @@
   printJournalButton.addEventListener("click", () => window.print());
   clearJournalButton.addEventListener("click", () => {
     window.clearTimeout(journalTimer);
+    pendingJournalDraft = null;
     journalFields.forEach((field) => { field.value = ""; });
     if (journalKey) {
+      journalDrafts.delete(journalKey);
+      unsavedJournals.delete(journalKey);
       try { localStorage.removeItem(journalKey); } catch (_) {}
     }
     renderJournalSource();
@@ -379,6 +421,8 @@
     }
     manualInput.dataset.manual = "true";
     calendarSequence++; calendarController?.abort(); passageSequence++; passageController?.abort();
+    calendarLoadInFlight = false;
+    refreshCalendarButton.disabled = false;
     weeklyPanel.hidden = true; weekly = null; selectedReference = '';
     textLink.textContent = 'Open the Sefaria weekly calendar';
     setPortion(name, "https://www.sefaria.org/calendars", weekEnd(), `Using your chosen portion: ${name}. The calendar link remains available for the source text.`);
@@ -390,7 +434,8 @@
     loadCalendar();
   });
   readingDay.addEventListener('change', readWeeklyPassage);
-  document.querySelector('#refresh-weekly-portion').addEventListener('click', () => {
+  retryPassageButton.addEventListener('click', readWeeklyPassage);
+  refreshCalendarButton.addEventListener('click', () => {
     manualInput.dataset.manual = 'false'; manualInput.value = ''; loadCalendar();
   });
   document.querySelector('#weekly-use-passage').addEventListener('click', () => {
@@ -407,6 +452,10 @@
   }
   document.addEventListener('visibilitychange', refreshIfLocalDateChanged);
   window.addEventListener('focus', refreshIfLocalDateChanged);
+  window.addEventListener('pagehide', () => {
+    window.clearTimeout(journalTimer);
+    if (journalKey) saveJournal();
+  });
   window.setInterval(refreshIfLocalDateChanged, 60000);
   document.querySelectorAll("[data-journal-target]").forEach((button) => {
     button.addEventListener("click", () => {
