@@ -1,0 +1,241 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { studyWeek } from '../netlify/functions/lib/weeklyPortion.js';
+
+const source = readFileSync('public/noahide-parcha.js', 'utf8');
+const html = readFileSync('public/noahide-parcha.html', 'utf8');
+
+// A small DOM adapter runs the unmodified page controller and its event handlers.
+// It tests request/storage behavior, not browser layout or assistive technology.
+class Element {
+  constructor(tag = 'div') {
+    this.tagName = tag.toUpperCase();
+    this.children = [];
+    this.dataset = {};
+    this.listeners = {};
+    this.attributes = {};
+    this.hidden = false;
+    this.disabled = false;
+    this.checked = false;
+    this.textContent = '';
+    this._value = '';
+    this.classList = { add() {} };
+  }
+  get value() {
+    return this.tagName === 'SELECT' && this.children.length
+      ? this.children[this.selectedIndex]?.value || '' : this._value;
+  }
+  set value(value) {
+    this._value = value;
+    if (this.tagName === 'SELECT' && this.children.length) {
+      this.selectedIndex = this.children.findIndex(child => child.value === value);
+    }
+  }
+  set innerHTML(value) { this._value = value; }
+  append(...children) { this.children.push(...children); }
+  replaceChildren(...children) {
+    this.children = children.flatMap(child => child.tagName === 'FRAGMENT' ? child.children : [child]);
+    this.selectedIndex = this.children.length ? 0 : -1;
+  }
+  setAttribute(key, value) { this.attributes[key] = value; }
+  addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
+  async fire(type) { await Promise.all((this.listeners[type] || []).map(fn => fn({ target: this }))); }
+  focus() {}
+  scrollIntoView() {}
+}
+
+function page({ timezone = 'America/Phoenix', now = '2026-11-29T19:00:00Z', storageFails = false, fetcher } = {}) {
+  const elements = new Map();
+  for (const match of html.matchAll(/<(\w+)[^>]*\bid="([^"]+)"[^>]*>/g)) {
+    const element = new Element(match[1]);
+    element.id = match[2];
+    element.hidden = /\bhidden\b/.test(match[0]);
+    elements.set(element.id, element);
+  }
+  const get = id => elements.get(id);
+  get('calendar-region').value = '1';
+  const journalFields = [...html.matchAll(/<(input|textarea|select)\b[^>]*\bid="(journal-[^"]+)"/g)].map(match => get(match[2]));
+  get('reflection-journal').querySelectorAll = () => journalFields;
+  const checks = Array.from({ length: 7 }, () => new Element('input'));
+  const links = [new Element('a'), new Element('a')];
+  const document = new Element();
+  document.hidden = false;
+  document.querySelector = selector => get(selector.slice(1));
+  document.querySelectorAll = selector => selector === '#daily-plan input[type=checkbox]' ? checks
+    : selector.includes('chavrutaMode') ? links : [];
+  document.createElement = tag => new Element(tag);
+  document.createDocumentFragment = () => new Element('fragment');
+  const storage = new Map();
+  const localStorage = {
+    getItem: key => storage.get(key) ?? null,
+    setItem(key, value) { if (storageFails) throw Error('Storage blocked'); storage.set(key, value); },
+    removeItem: key => storage.delete(key),
+  };
+  const window = new Element();
+  const timers = new Map();
+  let timerId = 0;
+  const setTimeout = (fn, delay) => { timers.set(++timerId, { fn, delay }); return timerId; };
+  const clearTimeout = id => timers.delete(id);
+  const intervals = [];
+  Object.assign(window, { setTimeout, clearTimeout, setInterval: fn => intervals.push(fn) });
+  let clock = new Date(now);
+  class Clock extends Date { constructor(...args) { super(...(args.length ? args : [clock.getTime()])); } }
+  const intl = { DateTimeFormat: function (locale, options) {
+    return new Intl.DateTimeFormat(locale, { timeZone: timezone, ...options });
+  } };
+  const calls = [];
+  const payload = (url) => {
+    const params = new URL(url, 'https://example.test').searchParams;
+    return { ...studyWeek(clock, timezone), diaspora: params.get('diaspora'), timezone,
+      name: 'Vayeshev', ref: 'Genesis 37:1-40:23', readings: ['Genesis 37:1-37:11'], description: '' };
+  };
+  const passage = { he: ['שָׁלוֹם'], en: ['Peace'], sections: [37, 1], toSections: [37, 1] };
+  const ok = data => ({ ok: true, json: async () => data });
+  const fetch = async (url, options) => {
+    calls.push({ url, options });
+    const data = url.includes('weekly-portion') ? payload(url) : passage;
+    return fetcher ? fetcher(url, options, data, ok) : ok(data);
+  };
+  vm.runInNewContext(source, { document, window, localStorage, fetch, Intl: intl, Date: Clock,
+    URLSearchParams, AbortController, setTimeout, clearTimeout });
+  return { get, document, window, calls, links, storage, checks,
+    setNow: value => { clock = new Date(value); },
+    async tick() { intervals.forEach(fn => fn()); await settle(); },
+    async flushSave() {
+      for (const [id, timer] of timers) if (timer.delay === 300) { timers.delete(id); timer.fn(); }
+      await settle();
+    },
+  };
+}
+
+async function settle() { await new Promise(resolve => setImmediate(resolve)); }
+
+test('invalid or stale calendar responses never become verified and manual refresh recovers', async () => {
+  for (const invalid of [null, { date: '2026-11-28' }, { shabbat: '2026-12-12' },
+    { studyDay: 9 }, { diaspora: '0' }, { readings: ['not a Torah reference'] }]) {
+    let fail = true;
+    const ui = page({ fetcher: (url, options, data, ok) => ok(url.includes('weekly-portion') && fail
+      ? invalid === null ? null : { ...data, ...invalid } : data) });
+    await settle();
+    assert.match(ui.get('portion-status').textContent, /could not be verified/);
+    assert.equal(ui.get('weekly-study').hidden, true);
+    assert.equal(ui.get('refresh-weekly-portion').disabled, false);
+    assert.doesNotMatch(decodeURIComponent(ui.links[0].href), /calendar.verified.Vayeshev/);
+    fail = false;
+    await ui.get('refresh-weekly-portion').fire('click');
+    await settle();
+    assert.match(ui.get('portion-status').textContent, /Verified for Shabbat 2026-12-05/);
+    assert.equal(ui.get('weekly-study').hidden, false);
+    assert.equal(ui.get('weekly-passage').hidden, false);
+  }
+});
+
+test('passage failure retries in place without another calendar lookup; missing Hebrew is labeled English', async () => {
+  let passageFails = true;
+  const ui = page({ fetcher: (url, options, data, ok) => url.includes('weekly-portion') ? ok(data)
+    : passageFails ? { ok: false } : ok({ ...data, he: [] }) });
+  await settle();
+  assert.equal(ui.get('retry-weekly-passage').hidden, false);
+  assert.equal(ui.get('weekly-passage').hidden, true);
+  passageFails = false;
+  await ui.get('retry-weekly-passage').fire('click');
+  assert.equal(ui.calls.filter(call => call.url.includes('weekly-portion')).length, 1);
+  assert.equal(ui.get('retry-weekly-passage').hidden, true);
+  assert.equal(ui.get('weekly-passage').hidden, false);
+  const row = ui.get('weekly-verses').children[0];
+  assert.equal(row.children[0].tagName, 'H3');
+  const missing = row.children[1].children[1];
+  assert.match(missing.textContent, /Hebrew text is unavailable/);
+  assert.equal(missing.lang, 'en');
+  assert.equal(missing.dir, 'ltr');
+  assert.equal(ui.get('weekly-verses').attributes['aria-busy'], 'false');
+});
+
+test('an open journal survives refresh and region round trips when local storage fails', async () => {
+  const ui = page({ storageFails: true });
+  await settle();
+  ui.get('journal-observation').value = 'Keep my unfinished observation.';
+  await ui.get('journal-observation').fire('input');
+  await ui.get('refresh-weekly-portion').fire('click');
+  await settle();
+  assert.equal(ui.get('journal-observation').value, 'Keep my unfinished observation.');
+  assert.match(ui.get('journal-status').textContent, /could not save/);
+  ui.get('calendar-region').value = '0';
+  await ui.get('calendar-region').fire('change');
+  await settle();
+  assert.equal(ui.get('journal-observation').value, '');
+  ui.get('calendar-region').value = '1';
+  await ui.get('calendar-region').fire('change');
+  await settle();
+  assert.equal(ui.get('journal-observation').value, 'Keep my unfinished observation.');
+  await ui.get('clear-journal').fire('click');
+  await ui.get('refresh-weekly-portion').fire('click');
+  await settle();
+  assert.equal(ui.get('journal-observation').value, '');
+});
+
+test('typing while the first calendar lookup is pending is retained and saved when it completes', async () => {
+  let release;
+  const ui = page({ fetcher: (url, options, data, ok) => url.includes('weekly-portion')
+    ? new Promise(resolve => { release = () => resolve(ok(data)); }) : ok(data) });
+  ui.get('journal-observation').value = 'Written before the calendar finished.';
+  await ui.get('journal-observation').fire('input');
+  release();
+  await settle();
+  assert.equal(ui.get('journal-observation').value, 'Written before the calendar finished.');
+  const saved = [...ui.storage.entries()].find(([key]) => key.endsWith(':journal'));
+  assert.equal(JSON.parse(saved[1])['journal-observation'], 'Written before the calendar finished.');
+});
+
+test('leaving the page flushes a journal edit before the delayed autosave', async () => {
+  const ui = page();
+  await settle();
+  ui.get('journal-observation').value = 'Last keystroke before navigation.';
+  await ui.get('journal-observation').fire('input');
+  await ui.window.fire('pagehide');
+  const saved = [...ui.storage.entries()].find(([key]) => key.endsWith(':journal'));
+  assert.equal(JSON.parse(saved[1])['journal-observation'], 'Last keystroke before navigation.');
+});
+
+test('Sunday rollover advances the week and retains the previous journal in storage', async () => {
+  const ui = page({ now: '2026-11-29T06:59:00Z' }); // Saturday in Phoenix.
+  await settle();
+  assert.match(ui.get('journal-portion').textContent, /2026-11-28/);
+  ui.get('journal-observation').value = 'Saturday journal';
+  await ui.get('journal-observation').fire('input');
+  ui.setNow('2026-11-29T07:01:00Z');
+  await ui.tick();
+  assert.match(ui.get('journal-portion').textContent, /2026-12-05/);
+  assert.equal(ui.get('journal-observation').value, '');
+  const old = [...ui.storage.entries()].find(([key]) => key.includes('2026-11-28') && key.endsWith(':journal'));
+  assert.equal(JSON.parse(old[1])['journal-observation'], 'Saturday journal');
+  assert.equal(ui.calls.filter(call => call.url.includes('weekly-portion')).length, 2);
+  await ui.tick();
+  assert.equal(ui.calls.filter(call => call.url.includes('weekly-portion')).length, 2);
+});
+
+test('a superseded region response cannot overwrite the latest calendar or reenable a pending refresh', async () => {
+  let release;
+  let hold = false;
+  const ui = page({ fetcher: (url, options, data, ok) => {
+    if (hold && url.includes('weekly-portion') && data.diaspora === '0') {
+      return new Promise(resolve => { release = () => resolve(ok({ ...data, name: 'Older region response' })); });
+    }
+    return ok(data);
+  } });
+  await settle();
+  hold = true;
+  ui.get('calendar-region').value = '0';
+  await ui.get('calendar-region').fire('change');
+  assert.equal(ui.get('refresh-weekly-portion').disabled, true);
+  ui.get('calendar-region').value = '1';
+  await ui.get('calendar-region').fire('change');
+  await settle();
+  release();
+  await settle();
+  assert.equal(ui.get('portion-current').textContent, 'Current portion: Vayeshev');
+  assert.equal(ui.get('refresh-weekly-portion').disabled, false);
+  assert.match(ui.get('portion-status').textContent, /Diaspora/);
+});
