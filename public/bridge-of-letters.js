@@ -36,6 +36,7 @@ export function isValidState(state) {
   if (state.findIndex !== state.collected.filter(id => TARGET_ORDER.includes(id)).length) return false;
   if (["build", "read", "complete"].includes(state.stage) && state.findIndex !== 3) return false;
   if (state.stage === "read" && !same(state.placed, TARGET_ORDER)) return false;
+  if (state.stage === "complete" && !state.earnedBadge) return false;
   return true;
 }
 
@@ -55,7 +56,6 @@ export function transition(state, action) {
       if (id !== targetFor(state)) {
         return { ...next, message: "Good try. Look again at the letter named in the prompt. You can ask for a clue." };
       }
-      const stone = STONES.find(item => item.id === id);
       next.collected.push(id);
       next.findIndex += 1;
       next.hintLevel = 0;
@@ -129,6 +129,7 @@ if (root) {
   }
 
   const stoneById = id => STONES.find(stone => stone.id === id);
+  const announcement = document.getElementById("game-announcement");
   const escapeText = value => String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
@@ -163,21 +164,22 @@ if (root) {
         const highlighted = state.message.startsWith("The named stone is highlighted") && stone.id === target.id;
         return '<button type="button" class="stone-button' + (found ? " is-found" : "") + (highlighted ? " is-highlighted" : "") + '" data-action="chooseStone" data-id="' + stone.id + '" ' + (found ? "disabled" : "") + ' aria-label="' + escapeText(stone.name + (found ? ", collected" : "")) + '">' + he(stone.glyph, "stone-glyph") + '<span>' + (found ? "Collected" : escapeText(stone.name)) + '</span></button>';
       }).join("");
-      stageMarkup = panel("Find " + names[target.id], '<p class="task-copy">Choose the stone named below. Look carefully at its shape and marks.</p><p class="target-prompt">' + escapeText(names[target.id]) + (target.id === "cholam" ? " — the dot above Vav" : "") + '</p><div class="progress-dots" aria-label="Letters collected: ' + state.collected.length + ' of 3">' + TARGET_ORDER.map(id => '<span class="' + (state.collected.includes(id) ? "is-complete" : "") + '">' + (state.collected.includes(id) ? "✓" : "•") + '</span>').join("") + '</div><div class="stone-grid" aria-label="Six letter stones">' + tiles + '</div><div class="game-actions"><button type="button" class="secondary-button" data-action="help">Help me</button><button type="button" class="quiet-button" data-action="showTarget">Show me</button></div><p class="live-message" role="status" aria-live="polite">' + escapeText(clues || state.message) + '</p>');
+      stageMarkup = panel("Find " + names[target.id], '<p class="task-copy">Choose the stone named below. Look carefully at its shape and marks.</p><p class="target-prompt">' + escapeText(names[target.id]) + (target.id === "cholam" ? " — the dot above Vav" : "") + '</p><div class="progress-dots" aria-label="Letters collected: ' + state.collected.length + ' of 3">' + TARGET_ORDER.map(id => '<span class="' + (state.collected.includes(id) ? "is-complete" : "") + '">' + (state.collected.includes(id) ? "✓" : "•") + '</span>').join("") + '</div><div class="stone-grid" aria-label="Six letter stones">' + tiles + '</div><div class="game-actions"><button type="button" class="secondary-button" data-action="help">Help me</button><button type="button" class="quiet-button" data-action="showTarget">Show me</button></div><p class="live-message">' + escapeText(clues || state.message) + '</p>');
     } else if (state.stage === "build") {
       const slotButtons = TARGET_ORDER.map((id, index) => '<div class="word-slot"><span class="slot-number" aria-hidden="true">' + (index + 1) + '</span><span class="slot-glyph">' + (state.placed[index] ? he(stoneById(state.placed[index]).glyph, "slot-hebrew") : '<span aria-hidden="true">·</span>') + '</span></div>').join("");
       const available = state.collected.filter(id => !state.placed.includes(id)).map(id => {
         const stone = stoneById(id);
         return '<button type="button" class="tray-button" data-action="placeStone" data-id="' + id + '" aria-label="Place ' + escapeText(stone.name) + '">' + he(stone.glyph, "tray-glyph") + '<span>' + escapeText(stone.name) + '</span></button>';
       }).join("");
-      stageMarkup = panel("Build the word", '<p>Place the stones in reading order. Start at the right edge. The dot stays with Vav.</p><div class="word-builder" dir="rtl" lang="he" aria-label="Word slots, first slot on the right">' + slotButtons + '</div><div class="letter-tray" aria-label="Collected stones">' + available + '</div><div class="game-actions"><button type="button" data-action="checkWord">Check the word</button><button type="button" class="secondary-button" data-action="undo">Undo</button><button type="button" class="secondary-button" data-action="resetWord">Start word again</button><button type="button" class="quiet-button" data-action="help">Help me</button></div><p class="live-message" role="status" aria-live="polite">' + escapeText(state.message) + '</p>');
+      stageMarkup = panel("Build the word", '<p>Place the stones in reading order. Start at the right edge. The dot stays with Vav.</p><div class="word-builder" dir="rtl" lang="he" aria-label="Word slots, first slot on the right">' + slotButtons + '</div><div class="letter-tray" aria-label="Collected stones">' + available + '</div><div class="game-actions"><button type="button" data-action="checkWord">Check the word</button><button type="button" class="secondary-button" data-action="undo">Undo</button><button type="button" class="secondary-button" data-action="resetWord">Start word again</button><button type="button" class="quiet-button" data-action="help">Help me</button></div><p class="live-message">' + escapeText(state.message) + '</p>');
     } else if (state.stage === "read") {
-      stageMarkup = panel("Read and connect", '<p>Look at the word. Read from the right edge, then choose what it means.</p><div class="meaning-card">' + he("אוֹר", "game-word") + '</div><div class="meaning-options" role="group" aria-label="Choose the English meaning">' + MEANINGS.map(meaning => '<button type="button" data-action="chooseMeaning" data-meaning="' + meaning + '">' + meaning + '</button>').join("") + '</div><div class="game-actions"><button type="button" class="quiet-button" data-action="help">Help me</button></div><p class="live-message" role="status" aria-live="polite">' + escapeText(state.message) + '</p>');
+      stageMarkup = panel("Read and connect", '<p>Look at the word. Read from the right edge, then choose what it means.</p><div class="meaning-card">' + he("אוֹר", "game-word") + '</div><div class="meaning-options" role="group" aria-label="Choose the English meaning">' + MEANINGS.map(meaning => '<button type="button" data-action="chooseMeaning" data-meaning="' + meaning + '">' + meaning + '</button>').join("") + '</div><div class="game-actions"><button type="button" class="quiet-button" data-action="help">Help me</button></div><p class="live-message">' + escapeText(state.message) + '</p>');
     } else {
       stageMarkup = panel("The lantern is shining", '<p>' + he("אוֹר", "game-word") + ' means <strong>light</strong>. Elijah and Blaze can cross the restored bridge together.</p><div class="reward-card"><span class="reward-icon" aria-hidden="true">✦</span><div><strong>Lantern Keeper</strong><span>Badge earned · Story complete</span></div></div><div class="game-actions"><button type="button" data-action="replay">Play again</button><a class="secondary-button" href="/aleph-track.html#lesson-31">Return to Aleph lesson 31</a></div>');
     }
     const restored = state.stage === "complete";
-    root.innerHTML = savedNotice + '<div class="game-progress"><span>Adventure progress</span><strong>' + ["intro", "find", "build", "read", "complete"].indexOf(state.stage) + ' / 4</strong></div><div class="scene-frame' + (restored ? " is-restored" : "") + '"><img class="scene scene-before"' + (restored ? ' aria-hidden="true" alt=""' : ' alt="A twilight garden with an unlit lantern and a broken wooden bridge. Elijah points toward the crossing, and Blaze stands beside him."') + ' src="/images/bridge-of-letters/broken-bridge.webp" width="1536" height="1024"><img class="scene scene-after"' + (restored ? ' alt="The garden lantern glows above the restored bridge. Elijah and Blaze celebrate beside the safe crossing."' : ' aria-hidden="true" alt=""') + ' src="/images/bridge-of-letters/restored-bridge.webp" width="1536" height="1024"></div>' + stageMarkup;
+    root.innerHTML = savedNotice + '<div class="game-progress"><span>Adventure progress</span><strong>' + ["intro", "find", "build", "read", "complete"].indexOf(state.stage) + ' / 4</strong></div><div class="scene-frame' + (restored ? " is-restored" : "") + '"><img class="scene scene-before"' + (restored ? ' aria-hidden="true" alt=""' : ' alt="A twilight garden with an unlit lantern and a broken wooden bridge. Elijah points toward the crossing, and Blaze stands beside him."') + ' src="/images/bridge-of-letters/broken-bridge.webp" width="960" height="640"><img class="scene scene-after"' + (restored ? ' alt="The garden lantern glows above the restored bridge. Elijah and Blaze celebrate beside the safe crossing."' : ' aria-hidden="true" alt=""') + ' src="/images/bridge-of-letters/restored-bridge.webp" width="960" height="640"></div>' + stageMarkup;
+    if (announcement) announcement.textContent = state.message;
   }
 
   root.addEventListener("click", event => {
@@ -199,11 +201,11 @@ if (root) {
     }
     let focusTarget = null;
     if (action === "chooseStone") {
-      focusTarget = state.findIndex > (TARGET_ORDER.indexOf(chosenId)) && state.stage === "find"
-        ? root.querySelector('[data-action="chooseStone"][data-id="' + TARGET_ORDER[state.findIndex] + '"]')
+      focusTarget = state.collected.includes(chosenId)
+        ? root.querySelector("#stage-title")
         : root.querySelector('[data-action="chooseStone"][data-id="' + chosenId + '"]');
     } else if (action === "placeStone") {
-      focusTarget = root.querySelector('[data-action="placeStone"]') || root.querySelector('[data-action="checkWord"]');
+      focusTarget = root.querySelector('[data-action="checkWord"]');
     } else if (action === "chooseMeaning") {
       focusTarget = root.querySelector('[data-action="chooseMeaning"][data-meaning="' + button.dataset.meaning + '"]');
     } else {
