@@ -5,6 +5,7 @@ const navigation = [
     ["Aleph · First letters", "/aleph-track.html"],
     ["Bet · Build words", "/bet-track.html"],
     ["Gimel · Read with meaning", "/gimel-track.html"],
+    ["The Living Aleph-Bet", "/living-aleph-bet.html"],
     ["About Ivrit HaOr", "/#ivrit-haor"],
   ]],
   ["Study", [
