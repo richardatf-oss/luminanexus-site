@@ -51,8 +51,11 @@ test("the correct word and meaning complete once and preserve the earned badge o
   assert.equal(isValidState(state), true);
 });
 
-test("invalid stored state is discarded safely", () => {
-  const invalid = createInitialState({ version: 1, stage: "read", findIndex: 0, collected: [], placed: [], hintLevel: 0, earnedBadge: false, message: "" });
-  assert.equal(invalid.stage, "intro");
-  assert.equal(isValidState(invalid), true);
+test("invalid stored states and incomplete completion records are discarded safely", () => {
+  const invalidStage = createInitialState({ version: 1, stage: "find", findIndex: 3, collected: [...TARGET_ORDER], placed: [], hintLevel: 0, earnedBadge: false, message: "" });
+  const incompleteWin = createInitialState({ version: 1, stage: "complete", findIndex: 3, collected: [...TARGET_ORDER], placed: [...TARGET_ORDER], hintLevel: 0, earnedBadge: false, message: "" });
+  assert.equal(invalidStage.stage, "intro");
+  assert.equal(incompleteWin.stage, "intro");
+  assert.equal(isValidState(invalidStage), true);
+  assert.equal(isValidState(incompleteWin), true);
 });

@@ -33,10 +33,12 @@ export function isValidState(state) {
       state.placed.some(id => !state.collected.includes(id)) ||
       !Number.isInteger(state.hintLevel) || state.hintLevel < 0 || state.hintLevel > 3 ||
       typeof state.earnedBadge !== "boolean" || typeof state.message !== "string") return false;
-  if (state.findIndex !== state.collected.filter(id => TARGET_ORDER.includes(id)).length) return false;
-  if (["build", "read", "complete"].includes(state.stage) && state.findIndex !== 3) return false;
+  if (!same(state.collected, TARGET_ORDER.slice(0, state.findIndex))) return false;
+  if (state.stage === "intro" && (state.findIndex !== 0 || state.collected.length || state.placed.length)) return false;
+  if (state.stage === "find" && (state.findIndex >= TARGET_ORDER.length || state.placed.length)) return false;
+  if (["build", "read", "complete"].includes(state.stage) && state.findIndex !== TARGET_ORDER.length) return false;
   if (state.stage === "read" && !same(state.placed, TARGET_ORDER)) return false;
-  if (state.stage === "complete" && !state.earnedBadge) return false;
+  if (state.stage === "complete" && (!state.earnedBadge || !same(state.placed, TARGET_ORDER))) return false;
   return true;
 }
 
