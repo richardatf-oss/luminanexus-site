@@ -12,8 +12,8 @@ function choose(i){
  $("selected").textContent=names[i]+" · Letter "+(i+1)+" of 22 · Numerical value "+values[i];
  $("comparison").replaceChildren();
  for(const [label,glyph,lang,cls] of [["Modern Hebrew",letters[i],"he","hebrew"],["Phoenician",ph(i),"phn",""],["Samaritan",sa(i),"smp",""]]){
-  const card=node("article",undefined,"tile"),g=node("div",glyph,"glyph "+cls);
-  g.lang=lang;g.dir="rtl";card.append(node("h3",label),g,node("p","U+"+glyph.codePointAt(0).toString(16).toUpperCase().padStart(4,"0"),"muted"));$("comparison").append(card);
+  const card=node("article",undefined,"tile"),g=node("div",glyph,"glyph "+cls),codePoint="U+"+glyph.codePointAt(0).toString(16).toUpperCase().padStart(4,"0");
+  g.lang=lang;g.dir="rtl";g.setAttribute("role","img");g.setAttribute("aria-label",label+" form corresponding to "+names[i]+" ("+codePoint+")");card.append(node("h3",label),g,node("p",codePoint,"muted"));$("comparison").append(card);
  }
 }
 letters.forEach((l,i)=>{const b=node("button");b.type="button";b.setAttribute("aria-label",names[i]);b.setAttribute("aria-pressed","false");b.append(node("b",l),node("small",names[i]));b.firstChild.lang="he";b.addEventListener("click",()=>choose(i));buttons.push(b);$("alphabet").append(b);});choose(0);
@@ -25,5 +25,5 @@ function convert(){let skipped=0;const map=$("script").value==="ph"?ph:sa;let ou
 $("source").addEventListener("input",convert);$("script").addEventListener("change",convert);convert();
 let current=-1,done=0,correct=0,solved=false;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function round(){let i;do{i=Math.floor(Math.random()*22);}while(i===current);current=i;solved=false;$("question").textContent=letters[i];$("feedback").textContent="";$("next").disabled=true;$("answers").replaceChildren();const options=shuffle([i,...shuffle(letters.map((_,j)=>j).filter(j=>j!==i)).slice(0,3)]);for(const j of options){const b=node("button",ph(j));b.type="button";b.lang="phn";b.style.fontSize="2rem";b.setAttribute("aria-label","Phoenician option "+(options.indexOf(j)+1));b.addEventListener("click",()=>{if(solved)return;if(j===i){solved=true;done++;correct++;$("feedback").textContent="Correct! "+names[i]+".";Array.from($("answers").children).forEach(x=>x.disabled=true);$("next").disabled=false;$("next").focus();$("score").textContent=correct+" letters matched";}else{$("feedback").textContent="Not quite. Try another shape.";b.disabled=true;}});$("answers").append(b);}}
+function round(){let i;do{i=Math.floor(Math.random()*22);}while(i===current);current=i;solved=false;$("question").textContent=letters[i];$("feedback").textContent="";$("next").disabled=true;$("answers").replaceChildren();const options=shuffle([i,...shuffle(letters.map((_,j)=>j).filter(j=>j!==i)).slice(0,3)]);for(const j of options){const b=node("button",ph(j));b.type="button";b.lang="phn";b.style.fontSize="2rem";b.setAttribute("aria-label","Phoenician letter corresponding to Hebrew "+names[j]);b.addEventListener("click",()=>{if(solved)return;if(j===i){solved=true;done++;correct++;$("feedback").textContent="Correct! "+names[i]+".";Array.from($("answers").children).forEach(x=>x.disabled=true);$("next").disabled=false;$("next").focus();$("score").textContent=correct+" letters matched";}else{$("feedback").textContent="Not quite. Try another shape.";b.disabled=true;}});$("answers").append(b);}}
 $("next").addEventListener("click",()=>{round();$("answers").firstChild.focus();});round();
