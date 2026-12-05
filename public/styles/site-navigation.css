@@ -16,6 +16,8 @@
 .ln-navigation .ln-actions { display: flex; align-items: center; gap: .75rem; order: 1; }
 .ln-navigation .ln-chavruta { display: block; padding: .65rem 1rem; border: 1px solid #14213d; border-radius: 8px; color: #fff; background: #14213d; text-decoration: none; font: 700 .95rem/1.5 Arial, sans-serif; }
 .ln-navigation .ln-chavruta:hover { background: #1f3b73; }
+.ln-navigation .ln-game { display: block; padding: .65rem 1rem; border: 1px solid #d6aa44; border-radius: 8px; color: #14213d; background: #f2c14e; text-decoration: none; font: 700 .95rem/1.5 Arial, sans-serif; white-space: nowrap; }
+.ln-navigation .ln-game:hover { background: #e5b63f; }
 .ln-navigation .ln-group { position: relative; margin: 0; padding: 0; border: 0; }
 .ln-navigation summary { display: flex; align-items: center; gap: .55rem; min-height: 44px; margin: 0; padding: .5rem 0; color: #14213d; cursor: pointer; list-style: none; font: 600 .95rem/1.5 Arial, sans-serif; white-space: nowrap; }
 .ln-navigation summary::-webkit-details-marker { display: none; }
@@ -48,6 +50,7 @@ html { scroll-padding-top: 90px; }
   .ln-navigation .ln-mark { width: 32px; height: 32px; font-size: 1.3rem; }
   .ln-navigation .ln-actions { gap: .4rem; }
   .ln-navigation .ln-chavruta { padding: .65rem .6rem; font-size: .875rem; }
+  .ln-navigation .ln-game { padding: .65rem .55rem; font-size: .875rem; }
   .ln-navigation .ln-toggle { padding: .5rem; font-size: .875rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
