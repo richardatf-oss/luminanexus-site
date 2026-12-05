@@ -102,6 +102,7 @@ export default function App() {
           <div className="home-path-grid">
             <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">א</span><h3>Learn Hebrew</h3><p>Letters, sounds, words, and meaning. Three gentle tracks meet you where you are.</p><a href="#tracks">Choose a Hebrew track</a></article>
             <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">ס</span><h3>Explore Jewish study</h3><p>Read a source, explore the 231 Gates, or follow the Noahide daily study path.</p><a href="/study.html">Find a study path</a></article>
+            <article className="home-path"><span className="home-path-mark" aria-hidden="true">✦</span><h3>Play a Hebrew game</h3><p>Cross the Lantern Bridge by matching Hebrew letters and building words as you play.</p><a href="/bridge-of-letters.html">Play Lantern Bridge</a></article>
             <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">מ</span><h3>Teach a class</h3><p>A teacher guide, a first lesson, and practical tools to help every learner begin.</p><a href="/teacher-resources.html">Open teacher resources</a></article>
           </div>
         </section>
