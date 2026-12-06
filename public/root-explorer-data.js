@@ -347,5 +347,503 @@ export const families = [
         "Noun"
       ]
     ]
+  },
+  {
+    "root": "אכל",
+    "theme": "Eating",
+    "words": [
+      [
+        "אָכַל",
+        "akhal",
+        "he ate",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "אוֹכֵל",
+        "okhel",
+        "eats / is eating (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "אֹכֶל",
+        "okhel",
+        "food",
+        "Noun"
+      ],
+      [
+        "אֲכִילָה",
+        "akhilah",
+        "eating",
+        "Action noun"
+      ]
+    ]
+  },
+  {
+    "root": "שתה",
+    "theme": "Drinking",
+    "words": [
+      [
+        "שָׁתָה",
+        "shatah",
+        "he drank",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "שׁוֹתֶה",
+        "shoteh",
+        "drinks / is drinking (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "שְׁתִיָּה",
+        "shtiyah",
+        "drinking / beverage",
+        "Noun"
+      ]
+    ]
+  },
+  {
+    "root": "ישב",
+    "theme": "Sitting and settlement",
+    "words": [
+      [
+        "יָשַׁב",
+        "yashav",
+        "he sat / dwelt",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "יוֹשֵׁב",
+        "yoshev",
+        "sits (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "מוֹשָׁב",
+        "moshav",
+        "seat / settlement",
+        "Noun"
+      ],
+      [
+        "יְשִׁיבָה",
+        "yeshivah",
+        "sitting / session / Torah academy",
+        "Noun"
+      ]
+    ]
+  },
+  {
+    "root": "קום",
+    "theme": "Rising and establishing",
+    "words": [
+      [
+        "קָם",
+        "kam",
+        "he rose / rises (m.)",
+        "Verb · Pa'al, past or present"
+      ],
+      [
+        "הֵקִים",
+        "hekim",
+        "he established / set up",
+        "Verb · Hif'il, past"
+      ],
+      [
+        "הֲקָמָה",
+        "hakamah",
+        "establishment / setting up",
+        "Action noun"
+      ]
+    ]
+  },
+  {
+    "root": "הלך",
+    "theme": "Walking and going",
+    "words": [
+      [
+        "הָלַךְ",
+        "halakh",
+        "he went / walked",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "הוֹלֵךְ",
+        "holekh",
+        "goes / walks (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "הֲלִיכָה",
+        "halikhah",
+        "walking",
+        "Action noun"
+      ]
+    ]
+  },
+  {
+    "root": "ראה",
+    "theme": "Seeing",
+    "words": [
+      [
+        "רָאָה",
+        "ra'ah",
+        "he saw",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "רוֹאֶה",
+        "ro'eh",
+        "sees (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "רְאִיָּה",
+        "re'iyah",
+        "sight / seeing",
+        "Noun"
+      ]
+    ]
+  },
+  {
+    "root": "ידע",
+    "theme": "Knowing and informing",
+    "words": [
+      [
+        "יָדַע",
+        "yada",
+        "he knew",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "יוֹדֵעַ",
+        "yodea",
+        "knows (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "יֶדַע",
+        "yeda",
+        "knowledge",
+        "Noun"
+      ],
+      [
+        "הוֹדִיעַ",
+        "hodia",
+        "he informed / announced",
+        "Verb · Hif'il, past"
+      ]
+    ]
+  },
+  {
+    "root": "זכר",
+    "theme": "Remembering",
+    "words": [
+      [
+        "זָכַר",
+        "zakhar",
+        "he remembered",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "זוֹכֵר",
+        "zokher",
+        "remembers (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "זִכָּרוֹן",
+        "zikaron",
+        "memory",
+        "Noun"
+      ],
+      [
+        "הִזְכִּיר",
+        "hizkir",
+        "he reminded / mentioned",
+        "Verb · Hif'il, past"
+      ]
+    ]
+  },
+  {
+    "root": "סגר",
+    "theme": "Closing",
+    "words": [
+      [
+        "סָגַר",
+        "sagar",
+        "he closed",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "סוֹגֵר",
+        "soger",
+        "closes (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "נִסְגַּר",
+        "nisgar",
+        "it closed / was closed (m.)",
+        "Verb · Nif'al, past"
+      ],
+      [
+        "סְגִירָה",
+        "sgirah",
+        "closing / closure",
+        "Action noun"
+      ]
+    ]
+  },
+  {
+    "root": "גדל",
+    "theme": "Growing and raising",
+    "words": [
+      [
+        "גָּדַל",
+        "gadal",
+        "he grew",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "גָּדֵל",
+        "gadel",
+        "grows (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "גִּדֵּל",
+        "gidel",
+        "he raised / grew something",
+        "Verb · Pi'el, past"
+      ],
+      [
+        "גָּדוֹל",
+        "gadol",
+        "big / great (m.)",
+        "Adjective"
+      ]
+    ]
+  },
+  {
+    "root": "קרא",
+    "theme": "Reading and calling",
+    "words": [
+      [
+        "קָרָא",
+        "kara",
+        "he read / called",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "קוֹרֵא",
+        "kore",
+        "reads / calls (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "קְרִיאָה",
+        "kri'ah",
+        "reading / call",
+        "Action noun"
+      ],
+      [
+        "מִקְרָא",
+        "mikra",
+        "Scripture / reading",
+        "Noun"
+      ]
+    ]
+  },
+  {
+    "root": "דבר",
+    "theme": "Speaking",
+    "words": [
+      [
+        "דִּבֵּר",
+        "diber",
+        "he spoke",
+        "Verb · Pi'el, past"
+      ],
+      [
+        "מְדַבֵּר",
+        "medaber",
+        "speaks (m.)",
+        "Verb · Pi'el, present"
+      ],
+      [
+        "דִּבּוּר",
+        "dibur",
+        "speech",
+        "Action noun"
+      ]
+    ]
+  },
+  {
+    "root": "שאל",
+    "theme": "Asking",
+    "words": [
+      [
+        "שָׁאַל",
+        "sha'al",
+        "he asked",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "שׁוֹאֵל",
+        "sho'el",
+        "asks (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "שְׁאֵלָה",
+        "she'elah",
+        "question",
+        "Noun"
+      ]
+    ]
+  },
+  {
+    "root": "ענה",
+    "theme": "Answering",
+    "words": [
+      [
+        "עָנָה",
+        "anah",
+        "he answered",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "עוֹנֶה",
+        "oneh",
+        "answers (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "מַעֲנֶה",
+        "ma'aneh",
+        "response / answer",
+        "Noun"
+      ]
+    ]
+  },
+  {
+    "root": "חבר",
+    "theme": "Joining and connection",
+    "words": [
+      [
+        "חִבֵּר",
+        "khiber",
+        "he connected / composed",
+        "Verb · Pi'el, past"
+      ],
+      [
+        "מְחַבֵּר",
+        "mekhaber",
+        "connects / author (m.)",
+        "Verb · Pi'el, present / noun"
+      ],
+      [
+        "חִבּוּר",
+        "khibur",
+        "connection / composition",
+        "Noun"
+      ],
+      [
+        "חָבֵר",
+        "khaver",
+        "friend (m.)",
+        "Noun"
+      ]
+    ]
+  },
+  {
+    "root": "שמח",
+    "theme": "Rejoicing",
+    "words": [
+      [
+        "שָׂמַח",
+        "samakh",
+        "he rejoiced",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "שָׂמֵחַ",
+        "sameakh",
+        "happy / rejoices (m.)",
+        "Adjective / present"
+      ],
+      [
+        "שִׂמְחָה",
+        "simkhah",
+        "joy",
+        "Noun"
+      ],
+      [
+        "שִׂמֵּחַ",
+        "simeakh",
+        "he made someone happy",
+        "Verb · Pi'el, past"
+      ]
+    ]
+  },
+  {
+    "root": "חשב",
+    "theme": "Thinking and calculation",
+    "words": [
+      [
+        "חָשַׁב",
+        "khashav",
+        "he thought",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "חוֹשֵׁב",
+        "khoshev",
+        "thinks (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "מַחֲשָׁבָה",
+        "makhashavah",
+        "thought",
+        "Noun"
+      ],
+      [
+        "חִשֵּׁב",
+        "khishev",
+        "he calculated",
+        "Verb · Pi'el, past"
+      ]
+    ]
+  },
+  {
+    "root": "בחר",
+    "theme": "Choosing",
+    "words": [
+      [
+        "בָּחַר",
+        "bakhar",
+        "he chose",
+        "Verb · Pa'al, past"
+      ],
+      [
+        "בּוֹחֵר",
+        "bokher",
+        "chooses (m.)",
+        "Verb · Pa'al, present"
+      ],
+      [
+        "בְּחִירָה",
+        "bekhirah",
+        "choice / selection",
+        "Action noun"
+      ],
+      [
+        "נִבְחַר",
+        "nivkhar",
+        "he was chosen / elected",
+        "Verb · Nif'al, past"
+      ]
+    ]
   }
 ];
