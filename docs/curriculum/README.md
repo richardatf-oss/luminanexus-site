@@ -1,6 +1,6 @@
 # Ivrit HaOr curriculum sources
 
-Each reading track has one canonical lesson source. The build scripts generate the online material and printable workbook from those records.
+Each reading track has one canonical lesson source. The build scripts generate the online material and printable workbook from those records. All three tracks share `letter-vowel-foundations.json`, a required prerequisite covering 22 letters, five final forms, and 13 common vowel signs, including the three reduced hataf vowels.
 
 - `aleph-track.json` contains the active 36-lesson Aleph sequence, including its class vowel cues and interactive checks.
 - `bet-track.json` contains the 32-lesson Bet decoding course.
@@ -10,6 +10,6 @@ Run `python scripts/build_hebrew_tracks.py` to regenerate all three tracks. Pass
 
 Regeneration requires Python 3, `python-docx`, LibreOffice (`soffice`), Pillow, fontTools, and ReportLab. Bet’s illustration/PDF builder uses Pillow, fontTools, and ReportLab. Aleph and Gimel use python-docx and LibreOffice.
 
-The build creates the Aleph and Gimel lesson pages, Gimel runtime data, editable DOCX workbooks under `docs/workbooks-source/`, and matching PDFs under `public/downloads/`. Bet has its own generator and the same canonical-source rule. Hebrew display uses Frank Ruhl Libre. Classroom cues are memory aids; teacher notes preserve pronunciation differences and vowel scope.
+The build creates the Aleph and Gimel lesson pages, Gimel runtime data, editable DOCX workbooks under `docs/workbooks-source/`, and matching PDFs under `public/downloads/`. Bet has its own generator and the same canonical-source rule. Hebrew display uses Frank Ruhl Libre. Classroom cues are memory aids; teacher notes preserve pronunciation differences and vowel scope. The shared workbook foundation is added before Lesson 1 in Aleph, Bet, and Gimel; the online tracks link to the same required lesson. Qamatz qatan is taught as a word-specific reading of the qamatz sign, and dagesh is explicitly distinguished from vowels.
 
 Directionality is rendered by `scripts/curriculum_text.py`. English examples remain left-to-right; Hebrew runs are isolated right-to-left. Direction demonstrations use fixed physical positions rather than neutral arrow characters inside mixed-script strings. The workbook builder sets complex-script fonts and sizes explicitly and checks that Frank Ruhl Libre is available before PDF conversion. Regenerating Aleph also refreshes the public editable DOCX so it matches the active 36-lesson sequence.

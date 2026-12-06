@@ -15,6 +15,7 @@ import shutil
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches, Pt, RGBColor
+from letter_vowel_workbook import add_to_docx
 
 ROOT = Path(__file__).resolve().parents[1]
 CURRICULUM = ROOT / "docs" / "curriculum"
@@ -54,8 +55,8 @@ def make_page(data):
 <script src="/learning-journey.js" defer></script>
 </head>
 <body><luminanexus-navigation></luminanexus-navigation><header><p>Ivrit HaOr · LuminaNexus Foundation</p><h1>{escape(track)} Track</h1><p class="lead">{escape(data['description'])}</p></header>
-<nav class="course-nav" aria-label="{escape(track)} Track navigation"><a href="/downloads/{escape(track)}_Track_Printable.pdf">Printable workbook</a><a href="#lessons">Lesson map</a></nav>
-<main id="main-content" tabindex="-1"><section class="intro"><h2>Welcome to {escape(track)}</h2><p>{escape(data['description'])}</p><p>Use a steady rhythm: look carefully, listen to a model, practice together, then try independently. The printable workbook and online lessons follow this same sequence.</p></section>
+<nav class="course-nav" aria-label="{escape(track)} Track navigation"><a href="/downloads/{escape(track)}_Track_Printable.pdf">Printable workbook</a><a href="#lessons">Lesson map</a>{'<a href="/bridge-of-letters.html">Play the Lantern Bridge game with Elijah and Blaze</a><a href="/bridge-campaign.html">Play the three-adventure story trail</a>' if track == 'Aleph' else ''}<a href="/letter-vowel-foundations.html">All letters and vowels</a></nav>
+<main id="main-content" tabindex="-1"><section class="curriculum-foundations" aria-labelledby="foundation-title"><h2 id="foundation-title">Start here: the full Hebrew letter and vowel set</h2><p>Before Lesson 1, study all 22 letters, five ending forms, and common vowel marks. This required shared foundation is part of every Ivrit HaOr track.</p><p><a href="/letter-vowel-foundations.html">Open the Hebrew Letters and Vowels lesson</a></p></section><section class="intro"><h2>Welcome to {escape(track)}</h2><p>{escape(data['description'])}</p><p>Use a steady rhythm: look carefully, listen to a model, practice together, then try independently. The printable workbook and online lessons follow this same sequence.</p></section>
 <section id="lessons"><h2>{len(lessons)} lessons</h2><ol class="lesson-map">'''
     for lesson in lessons:
         html += f'<li><a href="#lesson-{lesson["id"]}">{escape(lesson["title"])}</a><p>{escape(lesson["goal"])}</p></li>'
@@ -159,8 +160,7 @@ def make_workbook(data):
     doc.add_paragraph(data["description"])
     doc.add_paragraph(f"{len(data['lessons'])} lessons · Look carefully · Read gently · Explain meaning")
     doc.add_paragraph("Student: _____________________________________    Hebrew name: __________________________")
-    doc.add_page_break()
-
+    add_to_docx(doc)
     doc.add_heading("Lesson map", 0)
     for lesson in data["lessons"]:
         goal = lesson.get("goal", lesson.get("focus", lesson.get("meaning", "")))
@@ -260,3 +260,4 @@ def build(track):
 if __name__ == "__main__":
     for track in sys.argv[1:] or ["Aleph", "Gimel"]:
         build(track)
+
