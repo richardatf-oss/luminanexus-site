@@ -64,7 +64,8 @@
   .stone-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
   .stone-button { min-height: 76px; }
   .game-actions > * { flex: 1 1 9rem; }
-  .word-builder { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .word-slot { min-height: 78px; }
+  .word-builder { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .word-slot { min-height: 78px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
