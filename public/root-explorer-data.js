@@ -973,5 +973,215 @@ export const families = [
         "Proverbs 1:7"
       ]
     ]
+  },
+  {
+    "root": "נפל",
+    "theme": "Falling",
+    "words": [
+      [
+        "וַיִּפֹּל",
+        "vayyippol",
+        "and he fell",
+        "Verb · Pa'al, Biblical past",
+        "https://www.sefaria.org/Genesis.17.3",
+        "Genesis 17:3"
+      ],
+      [
+        "וַיִּפְּלוּ",
+        "vayyippelu",
+        "and they fell",
+        "Verb · Pa'al, Biblical past",
+        "https://www.sefaria.org/Genesis.14.10",
+        "Genesis 14:10"
+      ],
+      [
+        "נוֹפֵל",
+        "nofel",
+        "falling / falls (m.)",
+        "Verb · Pa'al, Biblical participle",
+        "https://www.sefaria.org/Job.14.18",
+        "Job 14:18"
+      ]
+    ]
+  },
+  {
+    "root": "עור",
+    "theme": "Waking and awakening",
+    "words": [
+      [
+        "עוּרִי",
+        "uri",
+        "awake! (f.)",
+        "Verb · Pa'al, Biblical imperative",
+        "https://www.sefaria.org/Isaiah.51.9",
+        "Isaiah 51:9"
+      ],
+      [
+        "הִתְעוֹרְרִי",
+        "hit'oreri",
+        "rouse yourself! (f.)",
+        "Verb · Hitpa'el, Biblical imperative",
+        "https://www.sefaria.org/Isaiah.51.17",
+        "Isaiah 51:17"
+      ],
+      [
+        "מִתְעוֹרֵר",
+        "mit'orer",
+        "rousing himself / awakening",
+        "Verb · Hitpa'el, Biblical participle",
+        "https://www.sefaria.org/Isaiah.64.6",
+        "Isaiah 64:6"
+      ]
+    ]
+  },
+  {
+    "root": "קבל",
+    "theme": "Receiving and accepting",
+    "words": [
+      [
+        "קִבֵּל",
+        "kibel",
+        "he received",
+        "Verb · Pa'al, Mishnaic past",
+        "https://www.sefaria.org/Pirkei_Avot.1.3",
+        "Pirkei Avot 1:3"
+      ],
+      [
+        "לְקַבֵּל",
+        "lekabel",
+        "to receive",
+        "Verb · Pa'al, Mishnaic infinitive",
+        "https://www.sefaria.org/Pirkei_Avot.1.3",
+        "Pirkei Avot 1:3"
+      ],
+      [
+        "קִבְּלוּ",
+        "kiblu",
+        "they received",
+        "Verb · Pa'al, Mishnaic past",
+        "https://www.sefaria.org/Pirkei_Avot.1.4",
+        "Pirkei Avot 1:4"
+      ]
+    ]
+  },
+  {
+    "root": "חזק",
+    "theme": "Strength and courage",
+    "words": [
+      [
+        "חֲזַק",
+        "khazak",
+        "be strong! (m.)",
+        "Verb · Pa'al, Biblical imperative",
+        "https://www.sefaria.org/Joshua.1.9",
+        "Joshua 1:9"
+      ],
+      [
+        "וַיְחַזֵּק",
+        "vayekhazek",
+        "and he hardened / strengthened",
+        "Verb · Hif'il, Biblical past",
+        "https://www.sefaria.org/Exodus.9.12",
+        "Exodus 9:12"
+      ],
+      [
+        "חִזְקוּ",
+        "khizku",
+        "be strong! (plural)",
+        "Verb · Pa'al, Biblical imperative",
+        "https://www.sefaria.org/Deuteronomy.31.6",
+        "Deuteronomy 31:6"
+      ]
+    ]
+  },
+  {
+    "root": "טמא",
+    "theme": "Ritual impurity",
+    "words": [
+      [
+        "טָמֵא",
+        "tame",
+        "impure / unclean (m.)",
+        "Biblical adjective",
+        "https://www.sefaria.org/Leviticus.13.45",
+        "Leviticus 13:45"
+      ],
+      [
+        "מִטֻּמְאָתָם",
+        "mittum'atam",
+        "from their impurity",
+        "Biblical noun · inflected form",
+        "https://www.sefaria.org/Leviticus.15.31",
+        "Leviticus 15:31"
+      ],
+      [
+        "טְמֵאָה",
+        "teme'ah",
+        "impure / unclean (f.)",
+        "Biblical adjective",
+        "https://www.sefaria.org/Leviticus.15.33",
+        "Leviticus 15:33"
+      ]
+    ]
+  },
+  {
+    "root": "כעס",
+    "theme": "Anger and irritation",
+    "words": [
+      [
+        "לִכְעוֹס",
+        "likh'os",
+        "to become angry",
+        "Verb · Pa'al, Biblical infinitive",
+        "https://www.sefaria.org/Ecclesiastes.7.9",
+        "Ecclesiastes 7:9"
+      ],
+      [
+        "כַּעַס",
+        "ka'as",
+        "anger / vexation",
+        "Biblical noun",
+        "https://www.sefaria.org/Ecclesiastes.7.9",
+        "Ecclesiastes 7:9"
+      ],
+      [
+        "כִּעֲסוּנִי",
+        "ki'asuni",
+        "they angered me",
+        "Verb · Pi'el, Biblical past",
+        "https://www.sefaria.org/Deuteronomy.32.21",
+        "Deuteronomy 32:21"
+      ]
+    ]
+  },
+  {
+    "root": "צוה",
+    "theme": "Commanding and instruction",
+    "words": [
+      [
+        "צִוָּה",
+        "tzivah",
+        "he commanded",
+        "Verb · Pi'el, Biblical past",
+        "https://www.sefaria.org/Leviticus.8.31",
+        "Leviticus 8:31"
+      ],
+      [
+        "הַמִּצְוָה",
+        "hamitzvah",
+        "the commandment",
+        "Biblical noun",
+        "https://www.sefaria.org/Deuteronomy.6.1",
+        "Deuteronomy 6:1"
+      ],
+      [
+        "צַו",
+        "tzav",
+        "precept / command",
+        "Biblical noun",
+        "https://www.sefaria.org/Isaiah.28.10",
+        "Isaiah 28:10"
+      ]
+    ]
   }
 ];
