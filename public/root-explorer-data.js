@@ -1,4 +1,4 @@
-// Curated introductory Modern Hebrew examples. Root letters use medial forms.
+// Curated introductory Hebrew examples. Biblical text forms link to their source context.
 export const families = [
   {
     "root": "כתב",
@@ -453,6 +453,14 @@ export const families = [
         "hakamah",
         "establishment / setting up",
         "Action noun"
+      ],
+      [
+        "קוּם",
+        "qum",
+        "get up! (masculine singular imperative)",
+        "Biblical verb · Pa'al imperative",
+        "https://www.sefaria.org/Genesis.13.17",
+        "Genesis 13:17"
       ]
     ]
   },
@@ -843,6 +851,126 @@ export const families = [
         "nivkhar",
         "he was chosen / elected",
         "Verb · Nif'al, past"
+      ]
+    ]
+  },
+  {
+    "root": "נגש",
+    "theme": "Pressing and exacting labor",
+    "words": [
+      [
+        "נֹגְשֵׂי",
+        "nog'sei",
+        "taskmasters of the people (construct plural)",
+        "Biblical noun · plural construct",
+        "https://www.sefaria.org/Exodus.5.10",
+        "Exodus 5:10"
+      ],
+      [
+        "וְהַנֹּגְשִׂים",
+        "veha-nog'sim",
+        "and the taskmasters",
+        "Biblical noun · plural participle",
+        "https://www.sefaria.org/Exodus.5.13",
+        "Exodus 5:13"
+      ],
+      [
+        "נֹגְשִׂים",
+        "nog'sim",
+        "taskmasters (masculine plural)",
+        "Biblical noun · participle",
+        "https://www.sefaria.org/Exodus.5.13",
+        "Exodus 5:13"
+      ]
+    ]
+  },
+  {
+    "root": "צדק",
+    "theme": "Justice and righteousness",
+    "words": [
+      [
+        "צֶדֶק",
+        "tzedek",
+        "justice / righteousness",
+        "Biblical noun",
+        "https://www.sefaria.org/Deuteronomy.16.20",
+        "Deuteronomy 16:20"
+      ],
+      [
+        "צַדִּיק",
+        "tzadik",
+        "righteous (masculine)",
+        "Biblical adjective",
+        "https://www.sefaria.org/Genesis.6.9",
+        "Genesis 6:9"
+      ],
+      [
+        "צְדָקָה",
+        "tzedakah",
+        "righteousness / justice",
+        "Biblical noun",
+        "https://www.sefaria.org/Deuteronomy.6.25",
+        "Deuteronomy 6:25"
+      ]
+    ]
+  },
+  {
+    "root": "צעק",
+    "theme": "Crying out",
+    "words": [
+      [
+        "הַכְּצַעֲקָתָהּ",
+        "hak-tza'akatah",
+        "according to her outcry",
+        "Biblical inflected form",
+        "https://www.sefaria.org/Genesis.18.21",
+        "Genesis 18:21"
+      ],
+      [
+        "וַיִּצְעַק",
+        "vayitz'ak",
+        "and he cried out",
+        "Biblical verb · Pa'al, past",
+        "https://www.sefaria.org/Genesis.27.34",
+        "Genesis 27:34"
+      ],
+      [
+        "צְעָקָה",
+        "tze'akah",
+        "a cry / outcry",
+        "Biblical noun",
+        "https://www.sefaria.org/Genesis.27.34",
+        "Genesis 27:34"
+      ]
+    ]
+  },
+  {
+    "root": "חכם",
+    "theme": "Wisdom",
+    "words": [
+      [
+        "חָכָם",
+        "chakham",
+        "wise (masculine)",
+        "Biblical adjective",
+        "https://www.sefaria.org/Genesis.41.33",
+        "Genesis 41:33"
+      ],
+      [
+        "חֲכָמִים",
+        "chakhamim",
+        "wise people / sages",
+        "Biblical adjective · masculine plural",
+        "https://www.sefaria.org/Proverbs.1.5",
+        "Proverbs 1:5"
+      ],
+      [
+        "חָכְמָה",
+        "chokhmah",
+        "wisdom",
+        "Biblical noun",
+        "https://www.sefaria.org/Proverbs.1.7",
+        "Proverbs 1:7"
       ]
     ]
   }

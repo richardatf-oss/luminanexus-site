@@ -124,7 +124,7 @@ import { families } from './root-explorer-data.js';
       `${first[1]} — ${first[3]}: ${first[4]}; ${first[5]}. ${second[1]} — ${second[3]}: ${second[4]}; ${second[5]}. These correspondences follow the Gra Version of Sefer Yetzirah; other recensions and translations differ.`;
     gateRootMatches.replaceChildren();
     if (matches.length) {
-      gateRootNote.textContent = "Both letters occur in " + matches.length + " root " + (matches.length === 1 ? "family" : "families") + " in LuminaNexus’s curated collection of 30 Hebrew Root Explorer families. These are word-family connections, not translations of the gate."; 
+      gateRootNote.textContent = "Both letters occur in " + matches.length + " root " + (matches.length === 1 ? "family" : "families") + " in LuminaNexus’s curated collection of " + families.length + " Hebrew Root Explorer families. These are word-family connections, not translations of the gate."; 
       matches.slice(0, 4).forEach(family => {
         const item = document.createElement("li");
         item.className = "root-match";
@@ -135,10 +135,12 @@ import { families } from './root-explorer-data.js';
         const examples = document.createElement("ul"); examples.className = "root-examples";
         const pairExamples = family.words.filter(([word]) => wordContainsPair(word, first, second)).slice(0, 2);
         if (pairExamples.length) {
-          pairExamples.forEach(([word, say, meaning]) => {
+          pairExamples.forEach(([word, say, meaning, , sourceURL, sourceLabel]) => {
             const example = document.createElement("li");
             const hebrew = document.createElement("bdi"); hebrew.lang = "he"; hebrew.dir = "rtl"; hebrew.textContent = word;
-            example.append(hebrew, document.createTextNode(" · " + say + " · " + meaning)); examples.append(example);
+            example.append(hebrew, document.createTextNode(" · " + say + " · " + meaning));
+            if (sourceURL) { const source = document.createElement("a"); source.href = sourceURL; source.target = "_blank"; source.rel = "noopener noreferrer"; source.textContent = "Source: " + (sourceLabel || "Hebrew text"); example.append(document.createTextNode(" · "), source); }
+            examples.append(example);
           });
         } else {
           const note = document.createElement("li"); note.className = "source";
