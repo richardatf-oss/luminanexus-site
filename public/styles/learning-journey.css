@@ -21,3 +21,8 @@ nav.learning-nav .learning-help { margin-left: auto; border-color: transparent; 
 @media print { .course-journey, nav.learning-nav { display: none; } }
 
 main section[id^="lesson-"][tabindex="-1"]:focus { outline: none; }
+
+/* Focus is reversible; the full workbook remains available in print and without JavaScript. */
+@media screen { .journey-inactive { display:none !important; } }
+.course-journey .journey-view { margin-top: .8rem; min-height:44px; border:1px solid #aebccc; border-radius:8px; background:white; color:#14213d; padding:.6rem .9rem; font:600 .95rem/1.5 Arial,sans-serif; cursor:pointer; }
+.course-journey .journey-view:focus-visible { outline:3px solid #a16a27; outline-offset:3px; }
