@@ -14,6 +14,7 @@ from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import ImageReader
+from letter_vowel_workbook import add_to_reportlab
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/'docs/curriculum/bet-track.json').read_text())
 L=DATA['lessons'];TMP=ROOT/'tmp/bet-review';TMP.mkdir(parents=True,exist_ok=True)
@@ -95,10 +96,10 @@ header='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 
 <link rel="stylesheet" href="/styles/learning-journey.css">
 <script src="/learning-journey.js" defer></script>
-</head><body><luminanexus-navigation></luminanexus-navigation><header><p>Ivrit HaOr · LuminaNexus Foundation</p><h1>Bet Track</h1><p class="lead">Building and Reading Words</p><p>Blend the sounds. Read the word. Tell its meaning.</p></header><nav class="course-nav" aria-label="Bet Track navigation"><a href="/downloads/Bet_Track_Printable.pdf">Print the 77 page workbook</a><a href="#lessons">Lesson map</a><a href="#teacher-key">Teacher answers</a><a href="/word-garden.html">Play Word Garden</a></nav><main id="main-content" tabindex="-1"><section id="start"><h2>Ready for Bet</h2><p>Start here when you can find Hebrew's starting side, recognize several letters, and use the ahhh Stick Vowels and eee Pea Vowel with help. Each lesson introduces any new consonants before using them. This course develops decoding; it does not repeat Aleph's tracing sequence.</p><p>If a foundation feels unfamiliar, <a href="/aleph-track.html#lesson-4">review it in Aleph</a> and return. Read the letters and vowel marks before looking to the picture for meaning.</p><p>The online lessons and printable workbook follow the same 32 lesson sequence. Sound labels use our class cues. Community pronunciation differences are respected.</p><p><a class="game-invitation" href="/word-garden.html"><strong>Ready to play?</strong> Read a Hebrew word, choose its meaning, and grow a five word garden. Choose a lesson range you have finished.</a></p></section><section id="lessons"><h2>Your 32 lesson journey</h2><ol class="lesson-map">'''
-html=header+''.join(f'<li><a href="#lesson-{l["id"]}">{escape(l["title"])}</a><p>{escape(l["goal"])}</p><small>Workbook pages {l["id"]*2} and {l["id"]*2+1}</small></li>' for l in L)+'</ol><p>Work at a comfortable pace. Spend one session on a lesson, or split it into teaching and practice.</p></section>'
+</head><body><luminanexus-navigation></luminanexus-navigation><header><p>Ivrit HaOr · LuminaNexus Foundation</p><h1>Bet Track</h1><p class="lead">Building and Reading Words</p><p>Blend the sounds. Read the word. Tell its meaning.</p></header><nav class="course-nav" aria-label="Bet Track navigation"><a href="/downloads/Bet_Track_Printable.pdf">Print the 79 page workbook</a><a href="#lessons">Lesson map</a><a href="#teacher-key">Teacher answers</a><a href="/word-garden.html">Play Word Garden</a><a href="/letter-vowel-foundations.html">Letters and vowels</a></nav><main id="main-content" tabindex="-1"><section class="curriculum-foundations" aria-labelledby="foundation-title"><h2 id="foundation-title">Start here: the full Hebrew letter and vowel set</h2><p>Before the reading lessons, study all 22 letters, five ending forms, and common vowel marks. This required shared foundation is part of every Ivrit HaOr track.</p><p><a href="/letter-vowel-foundations.html">Open the Hebrew Letters and Vowels lesson</a></p></section><section id="start"><h2>Ready for Bet</h2><p>Start here when you can find Hebrew's starting side, recognize several letters, and use the ahhh Stick Vowels and eee Pea Vowel with help. Each lesson introduces any new consonants before using them. This course develops decoding; it does not repeat Aleph's tracing sequence.</p><p>If a foundation feels unfamiliar, <a href="/aleph-track.html#lesson-4">review it in Aleph</a> and return. Read the letters and vowel marks before looking to the picture for meaning.</p><p>The online lessons and printable workbook follow the same 32 lesson sequence. Sound labels use our class cues. Community pronunciation differences are respected.</p><p><a class="game-invitation" href="/word-garden.html"><strong>Ready to play?</strong> Read a Hebrew word, choose its meaning, and grow a five word garden. Choose a lesson range you have finished.</a></p></section><section id="lessons"><h2>Your 32 lesson journey</h2><ol class="lesson-map">'''
+html=header+''.join(f'<li><a href="#lesson-{l["id"]}">{escape(l["title"])}</a><p>{escape(l["goal"])}</p><small>Workbook pages {l["id"]*2+2} and {l["id"]*2+3}</small></li>' for l in L)+'</ol><p>Work at a comfortable pace. Spend one session on a lesson, or split it into teaching and practice.</p></section>'
 for l in L:
- n=l['id'];html+=f'<section class="bet-lesson" id="lesson-{n}"><p class="eyebrow">Bet Lesson {n} · Workbook pages {n*2} and {n*2+1}</p><h2>{escape(l["title"])}</h2><p><strong>Goal</strong> {escape(l["goal"])}</p><h3>Meet the sounds you will use</h3><div class="sound-grid">'
+ n=l['id'];html+=f'<section class="bet-lesson" id="lesson-{n}"><p class="eyebrow">Bet Lesson {n} · Workbook pages {n*2+2} and {n*2+3}</p><h2>{escape(l["title"])}</h2><p><strong>Goal</strong> {escape(l["goal"])}</p><h3>Meet the sounds you will use</h3><div class="sound-grid">'
  html+=''.join(f'<div>{he(g)}<p>{escape(t)}</p></div>' for g,t in l['new'])+'</div><h3>Learn before you practice</h3>'
  html+=''.join(f'<p>{escape(t)}</p>' for t in l['teach'])+'<h3>Watch the word grow</h3><div class="model-grid">'+''.join(f'<div>{he(g)}<p>{escape(t)}</p></div>' for g,t in l['model'])+'</div>'
  img_path=ROOT/f'public/images/bet-track/lesson-{n}.webp';img=Image.open(img_path);img_url=f'/images/bet-track/lesson-{n}.webp'
@@ -107,7 +108,7 @@ for l in L:
   html+=f'<form class="practice-check" data-answer="{q["answer"]}" data-correct="{escape(q["why"],quote=True)}" data-retry="Look at the taught examples above. Blend slowly, then try again."><fieldset><legend>{escape(q["prompt"])}</legend>'
   for k,op in enumerate(q['options']):html+=f'<label><input type="radio" name="bet-{n}-{j}" value="{k}">{he(op) if any(0x590<=ord(c)<=0x5ff for c in op) else escape(op)}</label>'
   html+='</fieldset><button type="submit">Check my answer</button><p class="practice-feedback" role="status" aria-live="polite"></p></form>'
- html+=f'<p><strong>Readiness check</strong> {escape(l["check"])}</p><div class="lesson-actions"><a href="{escape(helpurl(l),quote=True)}">Ask Chavruta about lesson {n}</a><a href="/downloads/Bet_Track_Printable.pdf#page={n*2}">Print this lesson</a><a href="#'+(f'lesson-{n+1}' if n<len(L) else 'ready-for-gimel')+'">'+('Next lesson' if n<len(L) else 'Check readiness for Gimel')+'</a></div></section>'
+ html+=f'<p><strong>Readiness check</strong> {escape(l["check"])}</p><div class="lesson-actions"><a href="{escape(helpurl(l),quote=True)}">Ask Chavruta about lesson {n}</a><a href="/downloads/Bet_Track_Printable.pdf#page={n*2+2}">Print this lesson</a><a href="#'+(f'lesson-{n+1}' if n<len(L) else 'ready-for-gimel')+'">'+('Next lesson' if n<len(L) else 'Check readiness for Gimel')+'</a></div></section>'
 html+='''<section id="ready-for-gimel"><h2>Ready to read with meaning</h2><p>Ask a teacher or study partner to listen as you read a selection of the learned words without picture hints. Explain each meaning, then read both greetings. Notice the marks, blend, close the word, and explain it.</p><p>Confidence is not a race. If you need a model, revisit the matching lesson. If you can read and explain these short items with growing independence, begin Gimel with your teacher.</p><div class="lesson-actions"><a href="/gimel-track.html#lesson-1">Explore Gimel Lesson 1</a><a href="/placement-quick-check.html">Teacher placement guidance</a></div></section><section id="teacher-key"><h2>Teacher answer key and teaching notes</h2><p>Model first, then cover the picture during decoding. Accept the pronunciation used consistently by the teacher or community. A successful guess from an illustration is not yet evidence of decoding.</p>'''
 for l in L:
  html+=f'<details><summary>Lesson {l["id"]} answers</summary><ol>'+''.join(f'<li>{escape(q["why"])}</li>' for q in l['questions'])+'</ol><h3>Printable practice</h3><ol>'+''.join(f'<li>{he(a) if False else escape(a)}</li>' for a in l['answers'])+'</ol></details>'
@@ -159,9 +160,10 @@ y=para('Before you begin: recognize several letters, begin on the right, and rev
 tx(47,420,'Your lesson map',15,True)
 for i,l in enumerate(L):
  col=0 if i<16 else 1;row=i if i<16 else i-16
- tx(54+col*265,414+row*16,f"{l['id']}. {l['title']} · p.{l['id']*2}-{l['id']*2+1}",8.5)
+ tx(54+col*265,414+row*16,f"{l['id']}. {l['title']} · p.{l['id']*2+2}-{l['id']*2+3}",8.5)
 y=para('Read each word before using the picture. The readiness review and teacher key follow the lessons.',375,9)
 end()
+add_to_reportlab(c, begin, end, tx, glyph, para)
 for l in L:
  n=l['id'];begin(l['title'],f'Lesson {n}  |  Teach and model')
  picture(n,110,145);y=para(l['goal'],280,13)
@@ -203,6 +205,7 @@ for start in range(0,len(L),3):
  if y>738:raise ValueError(('Key overflow',y))
  end()
 c.save();print('Built',P,'pages',page)
-expected=1+2*len(L)+1+(len(L)+2)//3
+expected=1+2+2*len(L)+1+(len(L)+2)//3
 if page!=expected:raise ValueError((page,expected))
+
 

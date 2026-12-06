@@ -1,0 +1,51 @@
+{
+  "letters": [
+    ["א", "Aleph", "often silent; may carry a vowel"],
+    ["ב", "Bet", "b; often v without dagesh"],
+    ["ג", "Gimel", "g"],
+    ["ד", "Dalet", "d"],
+    ["ה", "Hey", "h"],
+    ["ו", "Vav", "v; can carry a vowel"],
+    ["ז", "Zayin", "z"],
+    ["ח", "Chet", "kh / ch; follow your teacher"],
+    ["ט", "Tet", "t"],
+    ["י", "Yod", "y; can mark a vowel"],
+    ["כ", "Kaf", "k; often kh without dagesh"],
+    ["ל", "Lamed", "l"],
+    ["מ", "Mem", "m"],
+    ["נ", "Nun", "n"],
+    ["ס", "Samekh", "s"],
+    ["ע", "Ayin", "often silent in Israeli Hebrew"],
+    ["פ", "Peh", "p; often f without dagesh"],
+    ["צ", "Tsadi", "ts"],
+    ["ק", "Qof", "k; q in some transliterations"],
+    ["ר", "Resh", "r"],
+    ["שׁ / שׂ", "Shin / Sin", "sh / s; dot position matters"],
+    ["ת", "Tav", "t; traditions differ"]
+  ],
+  "final_forms": [
+    ["Kaf", "כ", "ך"], ["Mem", "מ", "ם"], ["Nun", "נ", "ן"],
+    ["Peh", "פ", "ף"], ["Tsadi", "צ", "ץ"]
+  ],
+  "vowels": [
+    ["מַ", "Patach", "short ah · Stick Vowel"],
+    ["מָ", "Qamatz", "usually ah in beginner words"],
+    ["מִ", "Hiriq", "i / ee · Pea Vowel"],
+    ["מֶ", "Segol", "eh · Three Eggs"],
+    ["מֵ", "Tsere", "e in common Israeli pronunciation; follow the class model"],
+    ["מֹ", "Holam", "oh · over-dot cue"],
+    ["מוֹ", "Vav with Holam", "oh; Vav carries the vowel"],
+    ["מֻ", "Qubutz", "oo · OOOH belly"],
+    ["מוּ", "Shuruk", "oo; dot inside Vav carries the vowel"],
+    ["מְ", "Sheva", "very short or silent, depending on the word"],
+    ["אֲ", "Hataf Patach", "reduced ah; commonly with guttural letters"],
+    ["אֱ", "Hataf Segol", "reduced eh; commonly with guttural letters"],
+    ["אֳ", "Hataf Qamatz", "reduced o / ah by tradition; commonly with guttural letters"]
+  ],
+  "practice": [
+    "Point to each letter and say its name, moving from right to left.",
+    "Match the five ending forms with their regular letters.",
+    "Name each vowel mark before practicing its sound cue.",
+    "Explain that dagesh is a consonant mark, not a vowel; notice the dot in Bet, Kaf, Peh, Shin, and Sin."
+  ]
+}
