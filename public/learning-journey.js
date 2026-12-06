@@ -39,6 +39,33 @@
       if (saved?.track === track && Number.isInteger(saved.lesson) && index >= 0) showPlace(index, true);
     } catch {}
     document.querySelector('main').prepend(bar);
+    const view = document.createElement('button');
+    view.type = 'button';
+    view.className = 'journey-view';
+    bar.append(view);
+    let showAll = false;
+    let activeIndex = -1;
+    function renderView() {
+      const focused = !showAll && activeIndex >= 0;
+      lessons.forEach((lesson,index) => lesson.classList.toggle('journey-inactive', focused && index !== activeIndex));
+      // Keep supporting exercises, teacher keys, readiness reviews and fallback content intact.
+      if (map) {
+        const mapSection = map.closest('section') || map;
+        mapSection.classList.toggle('journey-inactive', focused && !mapSection.contains(lessons[activeIndex]));
+      }
+      view.textContent = focused ? 'Show all lessons' : 'Focus on one lesson';
+      view.setAttribute('aria-pressed', String(focused));
+    }
+    view.addEventListener('click', () => {
+      if (activeIndex < 0) {
+        showAll = false;
+        location.hash = resume.hash || '#lesson-1';
+        return;
+      }
+      showAll = !showAll;
+      renderView();
+      if (!showAll) lessons[activeIndex].scrollIntoView({block:'start',behavior:'instant'});
+    });
     let lastSaved = null;
     function remember(index) {
       if (index === lastSaved || index < 0) return;
@@ -53,11 +80,18 @@
     }
     function alignLesson() {
       const index = lessons.findIndex(lesson => `#${lesson.id}` === location.hash);
-      if (index < 0) return;
+      activeIndex = index;
+      renderView();
+      if (index < 0) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
+        return;
+      }
       remember(index);
       const heading = lessons[index].querySelector('h2');
       heading?.setAttribute('tabindex', '-1');
       heading?.focus({preventScroll:true});
+      requestAnimationFrame(() => lessons[index].scrollIntoView({block:'start',behavior:'instant'}));
     }
     jump.addEventListener('change', () => {
       if (!jump.value) return;
