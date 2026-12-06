@@ -82,7 +82,7 @@ export default function App() {
             <p className="hero-text">Learn Hebrew. Explore Jewish wisdom. Find a place to begin, and a study partner for the journey.</p>
             <div className="hero-actions">
               <a className="button primary" href="#tracks">Start learning Hebrew</a>
-              <a className="button secondary" href="#chavruta">Meet Chavruta</a>
+              
             </div>
             <p className="home-welcome">No student is late to Hebrew. Start by readiness, at any age.</p>
           </div>
@@ -102,10 +102,12 @@ export default function App() {
           <div className="home-path-grid">
             <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">א</span><h3>Learn Hebrew</h3><p>Letters, sounds, words, and meaning. Three gentle tracks meet you where you are.</p><a href="#tracks">Choose a Hebrew track</a></article>
             <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">ס</span><h3>Explore Jewish study</h3><p>Read a source, explore the 231 Gates, or follow the Noahide daily study path.</p><a href="/study.html">Find a study path</a></article>
-            <article className="home-path"><span className="home-path-mark" aria-hidden="true">✦</span><h3>Play a Hebrew game</h3><p>Cross the Lantern Bridge by matching Hebrew letters and building words as you play.</p><a href="/bridge-of-letters.html">Play Lantern Bridge</a></article>
+            <article className="home-path"><span className="home-path-mark" aria-hidden="true">✦</span><h3>Play &amp; Discover</h3><p>Explore Hebrew through adventures, letter patterns and interactive tools.</p><a href="/discover.html">Open the Discovery Center</a></article>
             <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">מ</span><h3>Teach a class</h3><p>A teacher guide, a first lesson, and practical tools to help every learner begin.</p><a href="/teacher-resources.html">Open teacher resources</a></article>
           </div>
         </section>
+
+        <aside className="home-resume" aria-label="Weekly Torah study"><div><span className="eyebrow">Weekly Torah study</span><p><strong>Read this week’s portion</strong></p><small>Hebrew, English, guided reflection and source links.</small></div><a className="button primary" href="/noahide-parcha.html#portion">Open weekly reading</a></aside>
 
         <section id="ivrit-haor" className="section home-learning">
           <div id="tracks" className="section-heading"><p className="eyebrow">Ivrit HaOr · Hebrew of Light</p><h2>From the first letter<br />to the meaning of a word.</h2><p className="section-intro">Choose by what feels familiar, rather than age or grade. Each track pairs online lessons with a printable workbook. Repeat a lesson whenever it helps.</p></div>
@@ -122,11 +124,6 @@ export default function App() {
 
         <section id="resources" className="section home-teachers">
           <div className="home-teacher-intro"><div className="section-heading"><p className="eyebrow">For teachers & families</p><h2>A little preparation.<br />A welcoming first lesson.</h2><p className="section-intro">Plan a weekly session, find each learner’s starting point, and use the matching workbook. The tools are ready when you are.</p><a className="home-text-link" href="/teacher-resources.html">Browse workbooks and plan a lesson</a></div><img src="/images/teacher-dashboard.webp" alt="A teacher’s workspace with Hebrew letter blocks, lesson materials, and a notebook" loading="lazy" width="1536" height="1024" /></div>
-          <div className="home-tool-grid">
-            <article><p className="eyebrow">Plan</p><h3>Teacher Guide</h3><p>Lesson rhythm, track maps, classroom practice, and teaching notes.</p><a href="/teacher-guide.html">Read the guide</a></article>
-            <article><p className="eyebrow">Place</p><h3>Placement Quick-Check</h3><p>Observe what a learner can do and choose a comfortable starting track.</p><a href="/placement-quick-check.html">Find a starting point</a></article>
-            <article><p className="eyebrow">Teach</p><h3>Week 1 Packet</h3><p>A ready-to-teach session with activities, practice, and an answer key.</p><a href="/week-1-teaching-packet.html">Prepare the first lesson</a></article>
-          </div>
         </section>
 
         <ChavrutaClassroom />
