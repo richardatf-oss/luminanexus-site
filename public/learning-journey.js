@@ -8,17 +8,23 @@
       .sort((a, b) => Number(a.id.slice(7)) - Number(b.id.slice(7)));
     if (!lessons.length) return;
     const key = 'luminanexus-learning-place-v1';
+    const foundationKey = 'luminanexus-letter-vowel-foundation-reviewed-v1';
     const map = document.getElementById('lesson-map') || document.getElementById('lessons');
     lessons.forEach(lesson => lesson.setAttribute('tabindex', '-1'));
     const titles = lessons.map(lesson => (lesson.querySelector('h2')?.textContent.trim() || lesson.id).slice(0,160));
     const bar = document.createElement('section');
     bar.className = 'course-journey';
     bar.setAttribute('aria-label', `${track} learning path`);
-    bar.innerHTML = '<div class="course-journey-heading"><div><p class="journey-eyebrow"></p><h2>Your next small step.</h2><p class="journey-place"></p></div><a class="journey-continue">Start lesson 1</a></div><label class="journey-jump">Go to a lesson<span class="journey-select"><select aria-label="Go to a lesson"></select></span></label><p class="journey-storage">Your last opened lesson stays on this device. No account needed.</p>';
+    bar.innerHTML = '<div class="course-journey-heading"><div><p class="journey-eyebrow"></p><h2>Your next small step.</h2><p class="journey-place"></p></div><a class="journey-continue">Start lesson 1</a></div><aside class="journey-foundation" aria-label="Required Hebrew foundation"><p><strong>Before your first reading lesson:</strong> Study all 22 letters, five final forms, and common vowel signs in the shared foundation.</p><p><a class="journey-foundation-link" href="/letter-vowel-foundations.html">Open Hebrew Letters and Vowels</a></p><button class="journey-foundation-complete" type="button">I’ve studied the foundation — continue</button></aside><label class="journey-jump">Go to a lesson<span class="journey-select"><select aria-label="Go to a lesson"></select></span></label><p class="journey-storage">Your last opened lesson stays on this device. No account needed.</p>';
     bar.querySelector('.journey-eyebrow').textContent = `${track} Track · ${lessons.length} lessons`;
     const resume = bar.querySelector('.journey-continue');
     const place = bar.querySelector('.journey-place');
     const jump = bar.querySelector('select');
+    const foundationNotice = bar.querySelector('.journey-foundation');
+    const foundationComplete = bar.querySelector('.journey-foundation-complete');
+    let foundationReviewed = false;
+    try { foundationReviewed = localStorage.getItem(foundationKey) === 'yes'; } catch {}
+    foundationNotice.hidden = foundationReviewed;
     const first = document.createElement('option');
     first.value = ''; first.textContent = 'Choose a lesson'; jump.append(first);
     lessons.forEach((lesson,index) => {
@@ -32,6 +38,12 @@
       resume.textContent = returning ? `Continue lesson ${index + 1}` : 'Start lesson 1';
       place.textContent = returning ? `Last opened: ${titles[index]}` : 'Choose a lesson, take your time, and return whenever you like.';
     }
+    foundationComplete.addEventListener('click', () => {
+      foundationReviewed = true;
+      try { localStorage.setItem(foundationKey, 'yes'); } catch {}
+      foundationNotice.hidden = true;
+      if (lessons.some(lesson => `#${lesson.id}` === location.hash)) alignLesson();
+    });
     showPlace(0);
     try {
       const saved = JSON.parse(localStorage.getItem(key));
@@ -84,10 +96,17 @@
       renderView();
       if (index < 0) {
         const target = document.getElementById(location.hash.slice(1));
-        if (target) requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
+        if (target) requestAnimationFrame(() => {
+          const destination = !foundationReviewed && location.hash === '#lessons' ? foundationNotice : target;
+          destination.scrollIntoView({block:'start',behavior:'instant'});
+        });
         return;
       }
       remember(index);
+      if (!foundationReviewed) {
+        requestAnimationFrame(() => foundationNotice.scrollIntoView({block:'start',behavior:'instant'}));
+        return;
+      }
       const heading = lessons[index].querySelector('h2');
       heading?.setAttribute('tabindex', '-1');
       heading?.focus({preventScroll:true});
@@ -135,7 +154,10 @@
     alignLesson();
     // Content added above an initial fragment can shift the browser's first scroll.
     if (lessons.some(lesson => `#${lesson.id}` === location.hash)) {
-      requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant',block:'start'}));
+      requestAnimationFrame(() => {
+        const destination = foundationReviewed ? document.getElementById(location.hash.slice(1)) : foundationNotice;
+        destination?.scrollIntoView({behavior:'instant',block:'start'});
+      });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeJourney, {once:true});
