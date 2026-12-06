@@ -53,11 +53,17 @@ const he = (value, className = "") => '<bdi lang="he" dir="rtl"' + (className ? 
 const escapeText = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
 function loadCampaign() {
+  let data = { version: 1, done: {}, runs: {} };
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (parsed && parsed.version === 1 && parsed.done && typeof parsed.done === "object") return parsed;
+    if (parsed && parsed.version === 1 && parsed.done && typeof parsed.done === "object") data = parsed;
   } catch (_) { /* use a fresh local save */ }
-  return { version: 1, done: {}, runs: {} };
+  try {
+    const lantern = JSON.parse(localStorage.getItem("luminanexus.bridge-of-letters.v1") || "null");
+    if (lantern && lantern.stage === "complete") data.done.or = true;
+    else if (lantern && lantern.stage && lantern.stage !== "intro" && !data.done.or) data.runs.or = { stage: lantern.stage };
+  } catch (_) { /* the story map remains available without a legacy save */ }
+  return data;
 }
 let campaign = loadCampaign();
 let storageAvailable = true;
@@ -82,6 +88,15 @@ if (adventure) {
 }
 
 function targetIndex() { return state.found.length; }
+function clusterHint(glyph) {
+  const clues = {
+    "א": "Look for Aleph’s diagonal stroke and two arms.", "וֹ": "The Cholam dot sits above Vav and stays attached to it.",
+    "ר": "Look for Resh’s rounded upper corner.", "שָׁ": "Shin has its dot on the right side; the Patach is beneath it.",
+    "ל": "Lamed is the tall letter with a stroke above the usual letter height.", "ם": "Final Mem is the closed form used at the end of this word.",
+    "בַּ": "Bet has a dot inside; Patach sits beneath the letter.", "יִ": "Yod is small, with Chirik beneath it.", "ת": "Look for Tav’s distinctive crossbar and corners."
+  };
+  return clues[glyph] || "Look closely at the full letter cluster, including any marks.";
+}
 function targetName() { return adventure.targets[targetIndex()] || ""; }
 function isCorrect(id) { return id === adventure.clusters[targetIndex()]; }
 function transition(action) {
@@ -91,6 +106,7 @@ function transition(action) {
   } else if (action.type === "choose" && state.stage === "find") {
     if (!isCorrect(action.id)) next.message = "Good try. Check the letter shape and its marks. Help can offer a clue.";
     else {
+      next.highlight = "";
       next.found.push(action.id); next.hint = 0;
       if (next.found.length === adventure.clusters.length) {
         next.stage = "build"; next.message = "You found every cluster. Build the word starting at the right edge.";
@@ -111,11 +127,16 @@ function transition(action) {
       next.stage = "complete"; next.message = adventure.reveal;
       campaign.done[adventure.id] = true;
     } else next.message = "Not quite. Read the Hebrew again before choosing. A clue is available.";
+  } else if (action.type === "show" && state.stage === "find") {
+    next.highlight = adventure.clusters[targetIndex()];
+    next.message = "The named cluster is highlighted. Choose it when you are ready.";
   } else if (action.type === "help") {
     next.hint = Math.min(3, state.hint + 1);
-    if (state.stage === "find") next.message = "Clue: " + STONE_POOL.find(item => item.glyph === adventure.clusters[targetIndex()])?.name + ". Compare the mark and letter together.";
-    else if (state.stage === "build") next.message = "Start at the right edge. Your next cluster is " + adventure.targets[next.placed.length] + ".";
-    else if (state.stage === "read") next.message = "Say the word before looking at the choices. It can connect to the story in more than one way.";
+    if (state.stage === "find") {
+      const glyph = adventure.clusters[targetIndex()];
+      next.message = next.hint === 1 ? clusterHint(glyph) : next.hint === 2 ? "Compare the choices side by side. A dot or vowel mark can change what you are looking at." : "Show me will highlight the named cluster. Selecting it is still your choice.";
+    } else if (state.stage === "build") next.message = next.hint === 1 ? "Start at the right edge. Place " + adventure.targets[next.placed.length] + " next." : "The slots follow Hebrew reading order. The first open slot is the rightmost one.";
+    else if (state.stage === "read") next.message = "Read the full word before choosing. The English meaning appears after your answer.";
   } else if (action.type === "replay") {
     state = freshState(); next.stage = "find"; next.message = "Find " + adventure.targets[0] + ".";
     next.found = []; next.placed = []; next.hint = 0;
@@ -130,8 +151,9 @@ function mapMarkup() {
     const finished = Boolean(campaign.done[item.id]);
     const running = campaign.runs[item.id] && campaign.runs[item.id].stage !== "intro" && !finished;
     const status = finished ? "Adventure complete" : running ? "In progress" : "Ready to play";
+    const href = item.id === "or" ? "/bridge-of-letters.html" : "/bridge-campaign.html?adventure=" + item.id;
     const image = '<div class="trail-art trail-art-' + item.scene + '" aria-hidden="true"><span></span><span></span><span></span></div>';
-    return '<article class="trail-card">' + image + '<div class="trail-card-body"><p class="eyebrow">Aleph lesson ' + item.lesson + '</p><h2>' + item.title + '</h2><p>Read ' + he(item.word) + ' and connect it to ' + escapeText(item.gloss) + '.</p><p class="trail-status">' + status + '</p><a class="trail-play" href="/bridge-campaign.html?adventure=' + item.id + '">' + (running ? "Continue" : finished ? "Replay" : "Play adventure") + '</a></div></article>';
+    return '<article class="trail-card">' + image + '<div class="trail-card-body"><p class="eyebrow">Aleph lesson ' + item.lesson + '</p><h2>' + item.title + '</h2><p>Read ' + he(item.word) + ' and connect it to ' + escapeText(item.gloss) + '.</p><p class="trail-status">' + status + '</p><a class="trail-play" href="' + href + '">' + (running ? "Continue" : finished ? "Replay" : "Play adventure") + '</a></div></article>';
   }).join("");
   return '<section class="trail-map" aria-labelledby="trail-title"><p class="eyebrow">Ivrit HaOr · Aleph lessons 31–33</p><h1 id="trail-title">Blaze and the Bridge of Letters</h1><p class="trail-lead">Three short adventures. Read each Hebrew word first, build it from right to left, then use it in the story. Help and replay are always available.</p><div class="trail-cards">' + cards + '</div><p class="trail-footnote">These are practice adventures. Your progress stays in this browser; it is not a mastery score.</p></section>';
 }
@@ -150,15 +172,15 @@ function renderAdventure() {
     const pool = candidateGlyphs.map(glyph => ({ glyph, name: STONE_POOL.find(item => item.glyph === glyph)?.name || glyph })).slice(0, 12);
     const tiles = pool.map(item => {
       const found = state.found.includes(item.glyph);
-      return '<button class="stone-button' + (found ? ' is-found' : '') + '" data-action="choose" data-id="' + escapeText(item.glyph) + '" ' + (found ? 'disabled' : '') + ' aria-label="' + escapeText(item.name) + '">' + he(item.glyph, "stone-glyph") + '<span>' + escapeText(item.name) + '</span></button>';
+      return '<button class="stone-button' + (found ? ' is-found' : '') + (state.highlight === item.glyph ? ' is-highlighted' : '') + '" data-action="choose" data-id="' + escapeText(item.glyph) + '" ' + (found ? 'disabled' : '') + ' aria-label="' + escapeText(item.name) + '">' + he(item.glyph, "stone-glyph") + '<span>' + escapeText(item.name) + '</span></button>';
     }).join("");
-    content = panel("Find " + escapeText(targetName()), '<p>Choose the named letter cluster. Keep any vowel mark or dot attached to its letter.</p><p class="target-prompt">' + escapeText(targetName()) + '</p><div class="progress-dots" aria-label="Clusters found: ' + state.found.length + ' of ' + adventure.clusters.length + '">' + adventure.clusters.map((id, index) => '<span class="' + (index < state.found.length ? 'is-complete' : '') + '">' + (index < state.found.length ? '✓' : '•') + '</span>').join("") + '</div><div class="stone-grid" aria-label="Letter cluster choices">' + tiles + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(state.message) + '</p>');
+    content = panel("Find " + escapeText(targetName()), '<p>Choose the named letter cluster. Keep any vowel mark or dot attached to its letter.</p><p class="target-prompt">' + escapeText(targetName()) + '</p><div class="progress-dots" aria-label="Clusters found: ' + state.found.length + ' of ' + adventure.clusters.length + '">' + adventure.clusters.map((id, index) => '<span class="' + (index < state.found.length ? 'is-complete' : '') + '">' + (index < state.found.length ? '✓' : '•') + '</span>').join("") + '</div><div class="stone-grid" aria-label="Letter cluster choices">' + tiles + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><button class="quiet-button" data-action="show">Show me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(state.message) + '</p>');
   } else if (state.stage === "build") {
     const slots = adventure.clusters.map((id, i) => '<div class="word-slot"><span class="slot-number" aria-hidden="true">' + (i + 1) + '</span><span class="slot-glyph">' + (state.placed[i] ? he(state.placed[i], "slot-hebrew") : '<span aria-hidden="true">·</span>') + '</span></div>').join("");
     const tray = state.found.filter(id => !state.placed.includes(id)).map(id => '<button class="tray-button" data-action="place" data-id="' + escapeText(id) + '" aria-label="Place ' + escapeText(STONE_POOL.find(item => item.glyph === id)?.name || id) + '">' + he(id, "tray-glyph") + '<span>' + escapeText(STONE_POOL.find(item => item.glyph === id)?.name || id) + '</span></button>').join("");
     content = panel("Build the word", '<p>Place every cluster in reading order. The first cluster belongs on the right.</p><div class="word-builder" dir="rtl" lang="he" aria-label="Word slots, first slot on the right">' + slots + '</div><div class="letter-tray" aria-label="Found clusters">' + tray + '</div><div class="game-actions"><button data-action="check">Check the word</button><button class="secondary-button" data-action="undo">Undo</button><button class="secondary-button" data-action="reset">Start word again</button><button class="quiet-button" data-action="help">Help me</button></div><p class="live-message">' + escapeText(state.message) + '</p>');
   } else if (state.stage === "read") {
-    content = panel("Read, then choose", '<p class="dialogue"><strong>Blaze:</strong> ' + escapeText(adventure.context) + '</p><div class="meaning-card">' + he(adventure.word, "game-word") + '</div><div class="meaning-options" role="group" aria-label="Choose the answer">' + adventure.choices.map((choice, i) => '<button data-action="chooseMeaning" data-index="' + i + '">' + escapeText(choice) + '</button>').join("") + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(state.message) + '</p>');
+    content = panel("Read, then choose", '<p class="dialogue"><strong>Blaze:</strong> ' + escapeText(adventure.context) + '</p><div class="meaning-card">' + he(adventure.word, "game-word") + '</div><div class="meaning-options" role="group" aria-label="Choose the answer">' + adventure.choices.map((choice, i) => '<button data-action="chooseMeaning" data-index="' + i + '">' + escapeText(choice) + '</button>').join("") + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><button class="quiet-button" data-action="show">Show me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(state.message) + '</p>');
   } else {
     content = panel("Adventure complete", '<p class="dialogue"><strong>Elijah:</strong> ' + escapeText(adventure.reveal) + '</p><div class="hebrew-card">' + he(adventure.word, "game-word") + '<span lang="en">' + escapeText(adventure.gloss) + '</span></div><div class="reward-card"><span class="reward-icon" aria-hidden="true">✦</span><div><strong>' + adventure.badge + '</strong><span>Story stop complete · Lesson ' + adventure.lesson + '</span></div></div><div class="game-actions"><a href="/bridge-campaign.html">Back to story map</a><button class="secondary-button" data-action="replay">Play again</button><a class="secondary-button" href="' + adventure.returnLink + '">Return to lesson ' + adventure.lesson + '</a></div>');
   }
