@@ -67,6 +67,17 @@ import { families } from './root-explorer-data.js';
     return `${letters[gate.left][1]} · ${letters[gate.right][1]}`;
   }
 
+  function unpointed(text) {
+    return text.normalize("NFD")
+      .replace(/[\u0591-\u05C7]/g, "")
+      .replace(/[ךםןףץ]/g, letter => ({ "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" })[letter]);
+  }
+
+  function wordContainsPair(word, first, second) {
+    const lettersInWord = unpointed(word);
+    return lettersInWord.includes(first[0]) && lettersInWord.includes(second[0]);
+  }
+
   function rootMatches(first, second) {
     return families.filter(family => family.root.includes(first[0]) && family.root.includes(second[0]));
   }
@@ -99,18 +110,32 @@ import { families } from './root-explorer-data.js';
         title.textContent = Array.from(family.root).join("־") + " · " + family.theme;
         item.append(title);
         const examples = document.createElement("ul"); examples.className = "root-examples";
-        family.words.slice(0, 2).forEach(([word, say, meaning]) => {
-          const example = document.createElement("li");
-          const hebrew = document.createElement("bdi"); hebrew.lang = "he"; hebrew.dir = "rtl"; hebrew.textContent = word;
-          example.append(hebrew, document.createTextNode(" · " + say + " · " + meaning)); examples.append(example);
-        });
+        const pairExamples = family.words.filter(([word]) => wordContainsPair(word, first, second)).slice(0, 2);
+        if (pairExamples.length) {
+          pairExamples.forEach(([word, say, meaning]) => {
+            const example = document.createElement("li");
+            const hebrew = document.createElement("bdi"); hebrew.lang = "he"; hebrew.dir = "rtl"; hebrew.textContent = word;
+            example.append(hebrew, document.createTextNode(" · " + say + " · " + meaning)); examples.append(example);
+          });
+        } else {
+          const note = document.createElement("li"); note.className = "source";
+          note.textContent = "The root contains both letters; common forms in this family may change or omit a weak consonant.";
+          examples.append(note);
+        }
         const link = document.createElement("a"); link.href = "/root-explorer.html?root=" + encodeURIComponent(family.root); link.textContent = "Explore this root family";
         item.append(examples, link); gateRootMatches.append(item);
       });
       if (matches.length > 4) { const more = document.createElement("li"); more.className = "source"; more.textContent = (matches.length - 4) + " more matching families are in the Root Explorer."; gateRootMatches.append(more); }
-      const sample = matches[0], word = sample.words[0];
-      gateMysticism.textContent = "The source gives these letters their own associations; it does not define this pair as a word. A separate Hebrew connection appears in the root " + Array.from(sample.root).join("־") + " (" + sample.theme + "), including " + word[0] + " (" + word[2] + "). Keep the root’s dictionary meaning distinct from your reflection on the gate.";
-      mysticQuestion.textContent = "In " + word[0] + ", where do you notice " + first[1] + " and " + second[1] + "? What can the real word teach you about the letters without turning it into a fixed meaning for the gate?";
+      const sample = matches.find(family => family.words.some(([word]) => wordContainsPair(word, first, second)));
+      if (sample) {
+        const word = sample.words.find(([entry]) => wordContainsPair(entry, first, second));
+        gateMysticism.textContent = "The source gives these letters their own associations; it does not define this pair as a word. A separate Hebrew connection appears in the root " + Array.from(sample.root).join("־") + " (" + sample.theme + "), including " + word[0] + " (" + word[2] + "). Keep the root’s dictionary meaning distinct from your reflection on the gate.";
+        mysticQuestion.textContent = "In " + word[0] + ", where do you notice " + first[1] + " and " + second[1] + "? What can the real word teach you about the letters without turning it into a fixed meaning for the gate?";
+      } else {
+        const sampleRoot = matches[0];
+        gateMysticism.textContent = "The source gives these letters their own associations; it does not define this pair as a word. Both letters appear in the root " + Array.from(sampleRoot.root).join("־") + " (" + sampleRoot.theme + "), but common word forms may change or omit a weak consonant. Keep that root relationship distinct from any proposed meaning for the gate.";
+        mysticQuestion.textContent = "In the root " + Array.from(sampleRoot.root).join("־") + ", where do both selected letters appear? How does a real root differ from an assigned meaning for the gate?";
+      }
     } else {
       gateRootNote.textContent = "No root in LuminaNexus’s current collection of 30 teaching families contains both letters. That describes this introductory collection, not the Hebrew language as a whole.";
       const more = document.createElement("li"); more.className = "source"; more.textContent = "Choose a Hebrew word source or ask a qualified teacher to find a real root containing both letters."; gateRootMatches.append(more);
