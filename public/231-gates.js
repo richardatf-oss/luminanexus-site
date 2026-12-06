@@ -49,6 +49,7 @@ import { families } from './root-explorer-data.js';
   const mysticQuestion = document.querySelector("#mystic-question");
   const saveButton = document.querySelector("#save-gate");
   const savedList = document.querySelector("#saved-list");
+  const coverageSummary = document.querySelector("#coverage-summary");
   const savedEmpty = document.querySelector("#saved-empty");
   const savedKey = "luminanexus-231-gates-v1";
   let saved = new Set();
@@ -80,6 +81,28 @@ import { families } from './root-explorer-data.js';
 
   function rootMatches(first, second) {
     return families.filter(family => family.root.includes(first[0]) && family.root.includes(second[0]));
+  }
+
+  function summarizeCoverage() {
+    let wordBacked = 0;
+    let rootOnly = 0;
+    gates.forEach(gate => {
+      const first = letters[gate.left];
+      const second = letters[gate.right];
+      const matches = rootMatches(first, second);
+      const hasWord = matches.some(family =>
+        family.words.some(([word]) => wordContainsPair(word, first, second))
+      );
+      if (hasWord) wordBacked += 1;
+      else if (matches.length) rootOnly += 1;
+    });
+    const noCuratedRoot = gates.length - wordBacked - rootOnly;
+    const rootOnlyText = rootOnly === 0
+      ? "No additional pair appears in a listed root without a word example"
+      : `${rootOnly} additional ${rootOnly === 1 ? "pair appears" : "pairs appear"} in a listed root without a word example`;
+    const noRootNoun = noCuratedRoot === 1 ? "pair has" : "pairs have";
+    coverageSummary.textContent =
+      `Audit: ${wordBacked} of ${gates.length} pairs have a word example containing both letters in the ${families.length} curated root families; ${rootOnlyText}; ${noCuratedRoot} ${noRootNoun} no match in this collection. A missing match here does not mean that no Hebrew word contains both letters.`;
   }
 
   function renderSelected() {
@@ -212,7 +235,13 @@ import { families } from './root-explorer-data.js';
     renderSelected();
   }
 
-  if (gates.length !== 231) throw new Error(`Expected 231 unique letter pairs, generated ${gates.length}`);
+  const uniqueLetterShapes = new Set(letters.map(([letter]) => letter));
+  const uniquePairIndexes = new Set(gates.map(gate => `${gate.left}:${gate.right}`));
+  if (letters.length !== 22 || uniqueLetterShapes.size !== 22 ||
+      gates.length !== 231 || uniquePairIndexes.size !== 231 ||
+      gates.some(gate => gate.left >= gate.right)) {
+    throw new Error(`Gate audit failed: ${letters.length} letters, ${gates.length} pairs, ${uniquePairIndexes.size} unique pairs`);
+  }
 
   search.addEventListener("input", renderGrid);
   document.querySelector("#random-gate").addEventListener("click", () => {
@@ -235,6 +264,7 @@ import { families } from './root-explorer-data.js';
     persist();
   });
 
+  summarizeCoverage();
   renderGrid();
   renderSaved();
   renderSelected();
