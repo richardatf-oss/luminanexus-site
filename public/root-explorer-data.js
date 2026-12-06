@@ -458,7 +458,7 @@ export const families = [
         "קוּם",
         "qum",
         "get up! (masculine singular imperative)",
-        "Biblical verb · Pa'al imperative",
+        "Verb · Pa'al, Biblical imperative",
         "https://www.sefaria.org/Genesis.13.17",
         "Genesis 13:17"
       ]
@@ -930,7 +930,7 @@ export const families = [
         "וַיִּצְעַק",
         "vayitz'ak",
         "and he cried out",
-        "Biblical verb · Pa'al, past",
+        "Verb · Pa'al, Biblical past",
         "https://www.sefaria.org/Genesis.27.34",
         "Genesis 27:34"
       ],
