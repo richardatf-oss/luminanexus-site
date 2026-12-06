@@ -1,3 +1,5 @@
+import { families } from './root-explorer-data.js';
+
 (() => {
   // Letter classes and correspondences follow one Gra Version of Sefer Yetzirah.
   // These are source associations for contemplation, not fixed definitions of individual gates.
@@ -41,6 +43,8 @@
   const gateMeaning = document.querySelector("#gate-meaning");
   const gateReflection = document.querySelector("#gate-reflection");
   const gateCorrespondences = document.querySelector("#gate-correspondences");
+  const gateRootNote = document.querySelector("#gate-root-note");
+  const gateRootMatches = document.querySelector("#gate-root-matches");
   const gateMysticism = document.querySelector("#gate-mysticism");
   const mysticQuestion = document.querySelector("#mystic-question");
   const saveButton = document.querySelector("#save-gate");
@@ -63,74 +67,56 @@
     return `${letters[gate.left][1]} · ${letters[gate.right][1]}`;
   }
 
-  function mysticalReading(first, second) {
-    const firstClass = first[3];
-    const secondClass = second[3];
-    const firstTheme = first[4].split(" ↔ ")[0];
-    const secondTheme = second[4].split(" ↔ ")[0];
-    const firstShadow = first[4].split(" ↔ ")[1];
-    const secondShadow = second[4].split(" ↔ ")[1];
-    let scene;
-    let question;
-
-    if (firstClass === "Mother" && secondClass === "Mother") {
-      scene = `Let ${firstTheme} and ${secondTheme} meet in the first deep of creation. The Gra Version places these Mother-currents in a world of elemental balance.`;
-      question = "What new balance might arise when these forces meet, and what must remain distinct?";
-    } else if ((firstClass === "Mother" && secondClass === "Double") || (firstClass === "Double" && secondClass === "Mother")) {
-      const element = firstClass === "Mother" ? first : second;
-      const power = firstClass === "Double" ? first : second;
-      const theme = power[4].split(" ↔ ")[0];
-      const shadow = power[4].split(" ↔ ")[1];
-      scene = `Let ${element[4]} breathe through ${theme}. The paired shadow, ${shadow}, belongs to this current too; the gate asks how a power can create without becoming its opposite.`;
-      question = `Where do you sense ${theme} and ${shadow} as two sides of one human possibility?`;
-    } else if ((firstClass === "Mother" && secondClass === "Simple") || (firstClass === "Simple" && secondClass === "Mother")) {
-      const element = firstClass === "Mother" ? first : second;
-      const faculty = firstClass === "Simple" ? first : second;
-      scene = `Let ${element[4]} enter the vessel of ${faculty[4]}. Here a cosmic current becomes a human act, perception, or inward movement.`;
-      question = `How might ${element[4]} illuminate ${faculty[4]} in an ordinary moment of life?`;
-    } else if (firstClass === "Double" && secondClass === "Double") {
-      scene = `Set ${firstTheme} beside ${secondTheme} in the turning wheel. Their shadows—${firstShadow} and ${secondShadow}—form two mirrors around the meeting.`;
-      question = `What balance could hold ${firstTheme} with ${secondTheme} while acknowledging ${firstShadow} and ${secondShadow}?`;
-    } else if ((firstClass === "Double" && secondClass === "Simple") || (firstClass === "Simple" && secondClass === "Double")) {
-      const power = firstClass === "Double" ? first : second;
-      const faculty = firstClass === "Simple" ? first : second;
-      const theme = power[4].split(" ↔ ")[0];
-      const shadow = power[4].split(" ↔ ")[1];
-      scene = `Let ${theme} descend through ${faculty[4]}. Its shadow, ${shadow}, asks the faculty to become discerning rather than automatic.`;
-      question = `How might ${theme} be expressed through ${faculty[4]} while staying awake to ${shadow}?`;
-    } else {
-      scene = `Let ${first[4]} become a doorway into ${second[4]}; two faculties of the soul touch across one threshold.`;
-      question = `What message might pass from ${first[4]} into ${second[4]}—and what is revealed when the order turns?`;
-    }
-
-    return {
-      scene: `LuminaNexus contemplation—not a fixed definition assigned to this gate: ${first[1]} (${first[4]}) meets ${second[1]} (${second[4]}). ${scene}`,
-      question,
-    };
+  function rootMatches(first, second) {
+    return families.filter(family => family.root.includes(first[0]) && family.root.includes(second[0]));
   }
 
   function renderSelected() {
     const gate = gates[selected - 1];
     const first = letters[gate.left];
     const second = letters[gate.right];
+    const matches = rootMatches(first, second);
     const samePlace = first[2] === second[2];
-    const direction = samePlace
-      ? `a within-${first[2]} pairing`
-      : `a ${first[2]}-to-${second[2]} path`;
-    const reflection = mysticalReading(first, second);
 
     display.textContent = label(gate);
     pairName.textContent = names(gate);
     pairNumber.textContent = `Gate ${gate.id} of ${gates.length}`;
     gateMeaning.textContent =
-      `In Sefer Yetzirah’s five-place articulation map (2:3), ${first[1]} is grouped at the ${first[2]} and ${second[1]} at the ${second[2]}. Read in this order, ${first[1]} followed by ${second[1]}, this gate offers ${direction} through speech. The reverse order, ${second[1]} followed by ${first[1]}, is the same gate read in the wheel’s other direction.`;
+      `Sefer Yetzirah 2:3 groups ${first[1]} at the ${first[2]} and ${second[1]} at the ${second[2]}. In this study activity, follow the pair in this order, then reverse it to compare the articulation places. The verse lists letter groups; this directional exercise is a learning prompt, not a separate traditional pronunciation rule.`;
     gateReflection.textContent = samePlace
       ? `Both letters belong to the source’s ${first[2]} group. Say or identify them in a real word, then compare what changes when ${second[1]} comes first. Can you verify a word containing this adjacent pair?`
       : `Notice the shift from the ${first[2]} group to the ${second[2]} group. Try ${first[1]} followed by ${second[1]} and then ${second[1]} followed by ${first[1]}. What changes in the mouth and in the word? Verify any example in a Hebrew source.`;
     gateCorrespondences.textContent =
       `${first[1]} — ${first[3]}: ${first[4]}; ${first[5]}. ${second[1]} — ${second[3]}: ${second[4]}; ${second[5]}. These correspondences follow the Gra Version of Sefer Yetzirah; other recensions and translations differ.`;
-    gateMysticism.textContent = reflection.scene;
-    mysticQuestion.textContent = reflection.question;
+    gateRootMatches.replaceChildren();
+    if (matches.length) {
+      gateRootNote.textContent = "Both letters occur in " + matches.length + " root " + (matches.length === 1 ? "family" : "families") + " in LuminaNexus’s curated collection of 30 Hebrew Root Explorer families. These are word-family connections, not translations of the gate."; 
+      matches.slice(0, 4).forEach(family => {
+        const item = document.createElement("li");
+        item.className = "root-match";
+        const title = document.createElement("h4");
+        title.lang = "he"; title.dir = "rtl";
+        title.textContent = Array.from(family.root).join("־") + " · " + family.theme;
+        item.append(title);
+        const examples = document.createElement("ul"); examples.className = "root-examples";
+        family.words.slice(0, 2).forEach(([word, say, meaning]) => {
+          const example = document.createElement("li");
+          const hebrew = document.createElement("bdi"); hebrew.lang = "he"; hebrew.dir = "rtl"; hebrew.textContent = word;
+          example.append(hebrew, document.createTextNode(" · " + say + " · " + meaning)); examples.append(example);
+        });
+        const link = document.createElement("a"); link.href = "/root-explorer.html?root=" + encodeURIComponent(family.root); link.textContent = "Explore this root family";
+        item.append(examples, link); gateRootMatches.append(item);
+      });
+      if (matches.length > 4) { const more = document.createElement("li"); more.className = "source"; more.textContent = (matches.length - 4) + " more matching families are in the Root Explorer."; gateRootMatches.append(more); }
+      const sample = matches[0], word = sample.words[0];
+      gateMysticism.textContent = "The source gives these letters their own associations; it does not define this pair as a word. A separate Hebrew connection appears in the root " + Array.from(sample.root).join("־") + " (" + sample.theme + "), including " + word[0] + " (" + word[2] + "). Keep the root’s dictionary meaning distinct from your reflection on the gate.";
+      mysticQuestion.textContent = "In " + word[0] + ", where do you notice " + first[1] + " and " + second[1] + "? What can the real word teach you about the letters without turning it into a fixed meaning for the gate?";
+    } else {
+      gateRootNote.textContent = "No root in LuminaNexus’s current collection of 30 teaching families contains both letters. That describes this introductory collection, not the Hebrew language as a whole.";
+      const more = document.createElement("li"); more.className = "source"; more.textContent = "Choose a Hebrew word source or ask a qualified teacher to find a real root containing both letters."; gateRootMatches.append(more);
+      gateMysticism.textContent = "The source gives " + first[1] + " and " + second[1] + " their own associations; it does not assign this pair one fixed translation. Keep source associations, actual word meanings, and your own reflection in separate steps.";
+      mysticQuestion.textContent = "Which articulation place is easier to notice for " + first[1] + " and which for " + second[1] + "? What changes when you reverse their order?";
+    }
     saveButton.setAttribute("aria-pressed", String(saved.has(gate.id)));
     saveButton.textContent = saved.has(gate.id) ? "Remove saved gate" : "Save this gate";
     grid.querySelectorAll(".gate-item").forEach(button => {
