@@ -16,8 +16,15 @@ nav.learning-nav a:hover { background: #eef3f8; }
 nav.learning-nav .learning-next { color: white; background: #14213d; border-color: #14213d; }
 nav.learning-nav .learning-next:hover { background: #1f3b73; }
 nav.learning-nav .learning-help { margin-left: auto; border-color: transparent; text-decoration: underline; text-underline-offset: .2em; background: none; }
-:is(.course-journey, .learning-nav) :is(a,select):focus-visible { outline: 3px solid #a16a27; outline-offset: 3px; }
-@media(max-width:600px) { .course-journey { padding: 1rem; }.course-journey .course-journey-heading { flex-direction: column; align-items: flex-start; gap: 1rem; }.course-journey .journey-jump { grid-template-columns: 1fr; gap: .4rem; }nav.learning-nav .learning-help { margin-left: 0; width: 100%; } }
+
+.course-journey .journey-foundation { margin-top: 1.25rem; padding: 1rem; border-inline-start: 5px solid #d9a441; border-radius: 8px; background: #fff8e8; color: #253047; }
+.course-journey .journey-foundation[hidden] { display: none; }
+.course-journey .journey-foundation p { margin: 0 0 .7rem; }
+.course-journey .journey-foundation-link { color: #1c4266; font-weight: 700; text-underline-offset: .2em; }
+.course-journey .journey-foundation-complete { display: inline-flex; align-items: center; min-height: 44px; margin-top: .15rem; padding: .6rem .85rem; border: 1px solid #244a79; border-radius: 8px; background: white; color: #14213d; font: 700 .95rem/1.5 Arial,sans-serif; cursor: pointer; }
+.course-journey .journey-foundation-complete:hover { background: #eef3f8; }
+:is(.course-journey, .learning-nav) :is(a,select):focus-visible, .course-journey .journey-foundation-complete:focus-visible { outline: 3px solid #a16a27; outline-offset: 3px; }
+@media(max-width:600px) { .course-journey { padding: 1rem; }.course-journey .course-journey-heading { flex-direction: column; align-items: flex-start; gap: 1rem; }.course-journey .journey-jump { grid-template-columns: 1fr; gap: .4rem; }nav.learning-nav .learning-help { margin-left: 0; width: 100%; }.course-journey .journey-foundation-complete { width: 100%; justify-content: center; } }
 @media print { .course-journey, nav.learning-nav { display: none; } }
 
 main section[id^="lesson-"][tabindex="-1"]:focus { outline: none; }
