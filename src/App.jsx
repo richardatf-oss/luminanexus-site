@@ -80,16 +80,55 @@ export default function App() {
             <p className="eyebrow">LuminaNexus Foundation · Ivrit HaOr</p>
             <h1>Every letter is <span>a beginning.</span></h1>
             <p className="hero-text">Learn Hebrew. Explore Jewish wisdom. Find a place to begin, and a study partner for the journey.</p>
-            <div className="hero-actions">
+            <nav className="hero-actions" aria-label="Featured study paths">
               <a className="button primary" href="#tracks">Start learning Hebrew</a>
-              
-            </div>
+              <a className="home-hero-link" href="/root-explorer.html">Study Hebrew roots</a>
+              <a className="home-hero-link" href="/231-gates.html">Explore the 231 Gates</a>
+            </nav>
             <p className="home-welcome">No student is late to Hebrew. Start by readiness, at any age.</p>
           </div>
           <figure className="home-hero-art">
             <img src="/images/ivrit-haor-hero.webp" alt="An open book becoming a luminous tree, with a welcoming doorway among its roots" fetchPriority="high" width="1024" height="1024" />
             <figcaption><span lang="he" dir="rtl">אוֹר</span><span>or · light</span></figcaption>
           </figure>
+        </section>
+
+        <section id="root-gates" className="section home-explorations" aria-labelledby="explorations-heading">
+          <div className="section-heading">
+            <p className="eyebrow">Two ways to study Hebrew connections</p>
+            <h2 id="explorations-heading">Follow a root. Explore a pairing.</h2>
+            <p className="section-intro">Start with words and their patterns, or look closely at how Hebrew letters meet in Sefer Yetzirah.</p>
+          </div>
+          <div className="home-exploration-grid">
+            <article className="home-exploration-card exploration-root">
+              <div className="exploration-art" aria-hidden="true">
+                <span className="exploration-art-label">A word family</span>
+                <strong className="exploration-root-display" lang="he" dir="rtl">כ־ת־ב</strong>
+                <span className="exploration-word-samples" lang="he" dir="rtl">כָּתַב · כּוֹתֵב · מִכְתָּב</span>
+              </div>
+              <div className="exploration-copy">
+                <p className="eyebrow">ROOT STUDY · 41 FAMILIES</p>
+                <h3>Hebrew Root Explorer</h3>
+                <p>Explore 145 curated word examples. Compare pointed Hebrew, transliteration, meaning, and verb patterns as consonants appear across a word family.</p>
+                <p className="exploration-note">A guided collection, not a complete dictionary or automatic root detector.</p>
+                <a className="button primary" href="/root-explorer.html">Open Root Study</a>
+              </div>
+            </article>
+            <article className="home-exploration-card exploration-gates">
+              <div className="exploration-art" aria-hidden="true">
+                <span className="exploration-art-label">Two letters · one pairing</span>
+                <span className="exploration-gate-pair" lang="he" dir="rtl">עֹנֶג <i>•</i> נֶגַע</span>
+                <span className="exploration-art-caption">A source example from Sefer Yetzirah 2:4</span>
+              </div>
+              <div className="exploration-copy">
+                <p className="eyebrow">22 LETTERS · 231 PAIRS</p>
+                <h3>The 231 Gates</h3>
+                <p>Explore each unordered pair through Sefer Yetzirah’s sound groups, Gra Version correspondences, and curated root-family examples where available.</p>
+                <p className="exploration-note">A letter pairing is not a separate dictionary meaning.</p>
+                <a className="button primary" href="/231-gates.html">Explore the Gates</a>
+              </div>
+            </article>
+          </div>
         </section>
 
         {learningPlace && <aside className="home-resume" aria-label="Continue learning">
@@ -101,7 +140,7 @@ export default function App() {
           <div className="section-heading"><p className="eyebrow">Your next step</p><h2 id="paths-heading">What brings you here?</h2></div>
           <div className="home-path-grid">
             <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">א</span><h3>Learn Hebrew</h3><p>Letters, sounds, words, and meaning. Three gentle tracks meet you where you are.</p><a href="#tracks">Choose a Hebrew track</a></article>
-            <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">ס</span><h3>Explore Jewish study</h3><p>Read a source, explore the 231 Gates, or follow the Noahide daily study path.</p><a href="/study.html">Find a study path</a></article>
+            <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">ס</span><h3>Jewish study</h3><p>Read a source, follow the weekly Noahide study, or browse guided learning resources.</p><a href="/study.html">Find a study path</a></article>
             <article className="home-path"><span className="home-path-mark" aria-hidden="true">✦</span><h3>Play &amp; Discover</h3><p>Explore Hebrew through adventures, letter patterns and interactive tools.</p><a href="/discover.html">Open the Discovery Center</a></article>
             <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">מ</span><h3>Teach a class</h3><p>A teacher guide, a first lesson, and practical tools to help every learner begin.</p><a href="/teacher-resources.html">Open teacher resources</a></article>
           </div>
