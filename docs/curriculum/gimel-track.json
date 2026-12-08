@@ -9,8 +9,8 @@
       "word": "אוֹר",
       "say": "or",
       "meaning": "light",
-      "focus": "See the letters, read the word from right to left, then explain its meaning.",
-      "cue": "Point to each letter in אוֹר. Read or first; look for light only after you have decoded it.",
+      "focus": "Read אוֹר from right to left and explain its meaning; begin with a Gimel letter warm-up in גָּדוֹל.",
+      "cue": "Point to each letter in אוֹר, read or, and explain its meaning after the Gimel warm-up.",
       "question": "What does אוֹר mean?",
       "choices": [
         "light",
@@ -217,8 +217,8 @@
       "word": "בֵּן",
       "say": "ben",
       "meaning": "son",
-      "focus": "Start at Bet and finish with final Nun, ן. The last form changes shape, not sound.",
-      "cue": "Find ן at the end and keep its n sound.",
+      "focus": "Start at Bet and finish with final Nun ן. Compare נ and ן: both are Nun and keep the n sound; ן appears at a word’s end.",
+      "cue": "Find נ and ן in the alphabet row. Point to ן at the end of בֵּן and keep its n sound.",
       "question": "Which word means son?",
       "choices": [
         "בֵּן",

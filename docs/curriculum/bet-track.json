@@ -1106,18 +1106,23 @@
     {
       "id": 13,
       "title": "Read a tree word with final Tsadi",
-      "goal": "Notice the final form Tsadi and close the word without adding a vowel.",
+      "goal": "Recognize Tsadi in its regular and final forms, then close the word without adding a vowel.",
       "new": [
         [
-          "ע ץ",
-          "Ayin is a Hebrew letter; follow your teacher's community sound. Tsadi changes to ץ at the end."
+          "צ ץ",
+          "Tsadi keeps its name and ts sound. Use צ in a word beginning or middle, and ץ at the end."
         ]
       ],
       "teach": [
-        "The two dots cue ay in our class. Read from Ayin toward the final Tsadi and close the word with ts.",
+        "The two dots cue ay in our class. Read from Ayin toward final Tsadi and close the word with ts.",
+        "צ and ץ are two forms of the same letter: צ appears at the beginning or middle of a word; ץ appears at the end.",
         "Read Hebrew from right to left. Notice each vowel mark before blending the word; use the picture to check meaning only after you have tried to decode."
       ],
       "model": [
+        [
+          "צ · ץ",
+          "Tsadi · final Tsadi"
+        ],
         [
           "עֵץ",
           "etz"
@@ -1136,7 +1141,8 @@
       "steps": [
         "Point to the rightmost letter first, then move left as you read.",
         "Say the word or phrase aloud: etz.",
-        "Tell the meaning in your own words, then check the picture."
+        "Tell the meaning in your own words, then check the picture.",
+        "Compare צ and ץ. Point to the form used at a word’s end."
       ],
       "questions": [
         {
@@ -1174,11 +1180,11 @@
           "עֵץ"
         ]
       ],
-      "check": "I can read עֵץ and explain that it means tree.",
+      "check": "I can compare צ and ץ, read עֵץ, and explain that it means tree.",
       "answers": [
         "Read עֵץ: etz.",
         "Circle עֵץ, meaning tree.",
-        "Copy עֵץ; mark ע ץ."
+        "Copy עֵץ; mark ע ץ, then match final ץ to regular צ."
       ],
       "alt": "A clear classroom illustration for tree, paired with the Hebrew word עֵץ.",
       "answerTargets": [
