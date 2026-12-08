@@ -10,6 +10,7 @@
     const key = 'luminanexus-learning-place-v1';
     const foundationKey = 'luminanexus-letter-vowel-foundation-reviewed-v1';
     const map = document.getElementById('lesson-map') || document.getElementById('lessons');
+    const supplementalGated = [...document.querySelectorAll('#contents, #gimel-static-fallback')];
     lessons.forEach(lesson => lesson.setAttribute('tabindex', '-1'));
     const titles = lessons.map(lesson => (lesson.querySelector('h2')?.textContent.trim() || lesson.id).slice(0,160));
     const bar = document.createElement('section');
@@ -62,7 +63,7 @@
       const blocked = !foundationReviewed;
       const focused = !blocked && !showAll && activeIndex >= 0;
       lessons.forEach((lesson,index) => lesson.classList.toggle('journey-inactive', blocked || (focused && index !== activeIndex)));
-      // Keep supporting exercises, teacher keys, readiness reviews and fallback content intact.
+      supplementalGated.forEach(section => section.classList.toggle('journey-inactive', blocked));
       if (map) {
         const mapSection = map.closest('section') || map;
         mapSection.classList.toggle('journey-inactive', blocked || (focused && !mapSection.contains(lessons[activeIndex])));
