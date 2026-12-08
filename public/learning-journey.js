@@ -10,12 +10,13 @@
     const key = 'luminanexus-learning-place-v1';
     const foundationKey = 'luminanexus-letter-vowel-foundation-reviewed-v1';
     const map = document.getElementById('lesson-map') || document.getElementById('lessons');
+    const supplementalGated = [...document.querySelectorAll('#contents, #gimel-static-fallback')];
     lessons.forEach(lesson => lesson.setAttribute('tabindex', '-1'));
     const titles = lessons.map(lesson => (lesson.querySelector('h2')?.textContent.trim() || lesson.id).slice(0,160));
     const bar = document.createElement('section');
     bar.className = 'course-journey';
     bar.setAttribute('aria-label', `${track} learning path`);
-    bar.innerHTML = '<div class="course-journey-heading"><div><p class="journey-eyebrow"></p><h2>Your next small step.</h2><p class="journey-place"></p></div><a class="journey-continue">Start lesson 1</a></div><aside class="journey-foundation" aria-label="Required Hebrew foundation"><p><strong>Before your first reading lesson:</strong> Study all 22 letters, five final forms, and common vowel signs in the shared foundation.</p><p><a class="journey-foundation-link" href="/letter-vowel-foundations.html">Open Hebrew Letters and Vowels</a></p><button class="journey-foundation-complete" type="button">I’ve studied the foundation — continue</button></aside><label class="journey-jump">Go to a lesson<span class="journey-select"><select aria-label="Go to a lesson"></select></span></label><p class="journey-storage">Your last opened lesson stays on this device. No account needed.</p>';
+    bar.innerHTML = '<div class="course-journey-heading"><div><p class="journey-eyebrow"></p><h2>Your next small step.</h2><p class="journey-place"></p></div><a class="journey-continue">Start lesson 1</a></div><aside class="journey-foundation" aria-label="Required Hebrew foundation"><p><strong>Before your first reading lesson:</strong> Study all 22 letters, five final forms, and all 13 common vowel signs, including Sheva and the three reduced Hataf vowels.</p><p><a class="journey-foundation-link" href="/letter-vowel-foundations.html">Open Hebrew Letters and Vowels</a></p><button class="journey-foundation-complete" type="button">I’ve studied the foundation — continue</button></aside><label class="journey-jump">Go to a lesson<span class="journey-select"><select aria-label="Go to a lesson"></select></span></label><p class="journey-storage">Your last opened lesson stays on this device. No account needed.</p>';
     bar.querySelector('.journey-eyebrow').textContent = `${track} Track · ${lessons.length} lessons`;
     const resume = bar.querySelector('.journey-continue');
     const place = bar.querySelector('.journey-place');
@@ -42,6 +43,7 @@
       foundationReviewed = true;
       try { localStorage.setItem(foundationKey, 'yes'); } catch {}
       foundationNotice.hidden = true;
+      renderView();
       if (lessons.some(lesson => `#${lesson.id}` === location.hash)) alignLesson();
     });
     showPlace(0);
@@ -58,15 +60,20 @@
     let showAll = false;
     let activeIndex = -1;
     function renderView() {
-      const focused = !showAll && activeIndex >= 0;
-      lessons.forEach((lesson,index) => lesson.classList.toggle('journey-inactive', focused && index !== activeIndex));
-      // Keep supporting exercises, teacher keys, readiness reviews and fallback content intact.
+      const blocked = !foundationReviewed;
+      const focused = !blocked && !showAll && activeIndex >= 0;
+      lessons.forEach((lesson,index) => lesson.classList.toggle('journey-inactive', blocked || (focused && index !== activeIndex)));
+      supplementalGated.forEach(section => section.classList.toggle('journey-inactive', blocked));
       if (map) {
         const mapSection = map.closest('section') || map;
-        mapSection.classList.toggle('journey-inactive', focused && !mapSection.contains(lessons[activeIndex]));
+        mapSection.classList.toggle('journey-inactive', blocked || (focused && !mapSection.contains(lessons[activeIndex])));
       }
       view.textContent = focused ? 'Show all lessons' : 'Focus on one lesson';
       view.setAttribute('aria-pressed', String(focused));
+      view.hidden = blocked;
+      jump.disabled = blocked;
+      jump.closest('.journey-jump').hidden = blocked;
+      resume.hidden = blocked;
     }
     view.addEventListener('click', () => {
       if (activeIndex < 0) {
