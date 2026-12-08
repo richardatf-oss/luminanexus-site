@@ -33,11 +33,13 @@ def add_to_docx(doc):
     from docx.shared import Pt
     doc.add_page_break()
     doc.add_heading("Start here: the Hebrew letter and vowel set", 0)
-    doc.add_paragraph("Complete this shared foundation before Lesson 1. Pronunciation cues are introductory; communities differ. Follow your teacher's model, especially for Aleph, Ayin, Chet, Qof, and Tav.")
+    doc.add_paragraph("Complete this shared foundation before Lesson 1: all 22 letters, five ending forms, and all 13 common vowel signs, including Sheva and the three reduced Hataf vowels. Pronunciation cues are introductory; communities differ. Follow your teacher's model, especially for Aleph, Ayin, Chet, Qof, and Tav.")
+    doc.add_paragraph("Read each alphabet row from right to left, then continue to the next row below.")
     table = doc.add_table(rows=11, cols=2)
     table.style = "Table Grid"
     for i, item in enumerate(FOUNDATION["letters"]):
-        cell = table.cell(i // 2, i % 2)
+        # Place the first letter in the right-hand cell and continue left.
+        cell = table.cell(i // 2, 1 - (i % 2))
         p = cell.paragraphs[0]
         p.paragraph_format.space_after = Pt(0)
         _docx_run(p, item[0] + "  ", 15, True)
@@ -79,9 +81,10 @@ def add_to_docx(doc):
 def add_to_reportlab(c, begin, end, tx, glyph, para):
     letters = FOUNDATION["letters"]
     begin("Start here: Hebrew letters", "Required prerequisite · study before Lesson 1")
-    tx(47, 124, "The 22 letters · Move from right to left; follow your teacher's pronunciation.", 9)
+    tx(47, 124, "The 22 letters · Read each row right to left, then continue below.", 9)
     for i, item in enumerate(letters):
-        col, row = divmod(i, 11)
+        row, col = divmod(i, 2)
+        col = 1 - col
         x, y = 54 + col * 265, 146 + row * 42
         glyph(item[0], y + 10, 21, x=x + 16, maxw=48)
         tx(x + 45, y + 2, item[1], 9, True)
