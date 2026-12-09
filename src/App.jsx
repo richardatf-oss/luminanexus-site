@@ -150,7 +150,7 @@ export default function App() {
           </div>
           <div className="home-lab-grid">
             <article className="home-path"><h3>Letters &amp; vowels</h3><p>Compare letter shapes, try vowel patterns, and match the five final forms.</p><a href="/letter-lab.html">Enter the Letter &amp; Vowel Laboratory</a></article>
-            <article className="home-path"><h3>Scripts through time</h3><p>Compare square Hebrew, Paleo-Hebrew, and Samaritan letterforms in the Historical Script Museum.</p><a href="/script-museum.html">Explore the script museum</a></article>
+            <article className="home-path"><h3>Scripts through time</h3><p>Compare four script traditions, follow a Hebrew word, and explore artifact cases in the Historical Script Museum.</p><a href="/script-museum.html">Explore the script museum</a></article>
             <article className="home-path"><h3>Numbers &amp; names</h3><p>Calculate letter values or explore the spelling and sounds of a name with Chavruta.</p><a href="/gematria.html">Try the gematria calculator</a></article>
           </div>
           <a className="home-text-link home-lab-more" href="/discover.html">Browse all discovery tools</a>
