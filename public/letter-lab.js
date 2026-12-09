@@ -20,7 +20,19 @@ function render(){
   byId('regular-letter').hidden=!sample.final;
   byId('regular-letter').textContent=sample.final?'Practice regular '+sample.final.name:'';
   for(const [letter,b] of letterButtons)b.setAttribute('aria-pressed',String(letter===selectedLetter));
-  for(const [id,b] of vowelButtons){b.disabled=!canUseVowel(selectedLetter,id);b.setAttribute('aria-pressed',String(!sample.final && id===selectedVowel));}
+  const chosenName=sample.final?sample.final.name:(letters.find(item=>item[0]===selectedLetter)?.[1] || selectedLetter);
+  const usesHataf='אהחע'.includes(selectedLetter);
+  byId('combination-status').textContent=sample.final
+    ? 'Final forms are used at word endings; vowel practice uses the regular form.'
+    : (!usesHataf
+      ? 'Hataf vowel combinations are not used with '+chosenName+'. Choose Aleph, Hei, Chet, or Ayin for these reduced vowels.'
+      : 'If a letter and vowel are not used together, the lab will identify that combination here.');
+  for(const [id,b] of vowelButtons){
+    const allowed=canUseVowel(selectedLetter,id);
+    b.disabled=!allowed;
+    b.title=allowed?'':'This vowel combination is not used with '+chosenName+'.';
+    b.setAttribute('aria-pressed',String(!sample.final && id===selectedVowel));
+  }
   const variantGroup=byId('letter-variants');
   const options=letterVariants(selectedLetter);variantGroup.hidden=!options.length;
   if(variantGroup.dataset.letter!==selectedLetter){
