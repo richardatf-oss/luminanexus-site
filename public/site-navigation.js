@@ -1,33 +1,32 @@
 // Shared by the React homepage and the standalone learning pages.
 const navigation = [
-  ["Learn Hebrew", [
+  { label: "Learn Hebrew", links: [
     ["Find your starting point", "/#find-your-doorway"],
     ["Aleph · First letters", "/aleph-track.html"],
     ["Bet · Build words", "/bet-track.html"],
     ["Gimel · Read with meaning", "/gimel-track.html"],
     ["About Ivrit HaOr", "/#ivrit-haor"],
-  ]],
-  ["Study", [
+  ]},
+  { label: "Study", links: [
     ["Explore study paths", "/study.html"],
     ["Guided Jewish study", "/jewish-study.html"],
     ["Source Library", "/sources.html"],
     ["The 231 Gates", "/231-gates.html"],
     ["Noahide Daily Parcha", "/noahide-parcha.html"],
-  ]],
-  ["Play & Discover", [
-    ["Discovery Center", "/discover.html"],
-    ["Lantern Bridge", "/bridge-of-letters.html"],
-    ["Three-adventure story trail", "/bridge-campaign.html"],
-  ]],
-  ["For Teachers", [
+  ]},
+  { label: "Play Game", href: "/bridge-campaign.html", className: "ln-game" },
+  { label: "Letter & Vowel Laboratory", href: "/letter-lab.html" },
+  { label: "Gematria calculator", href: "/gematria.html" },
+  { label: "Historical Script Museum", href: "/script-museum.html" },
+  { label: "For Teachers", links: [
     ["Teaching Center", "/teacher-resources.html"],
     ["Teacher Guide", "/teacher-guide.html"],
     ["For schools", "/about.html#schools"],
-  ]],
-  ["About", [
+  ]},
+  { label: "About", links: [
     ["The Foundation", "/about.html"],
     ["Support the work", "/about.html#support"],
-  ]],
+  ]},
 ];
 
 class LuminaNexusNavigation extends HTMLElement {
@@ -39,9 +38,10 @@ class LuminaNexusNavigation extends HTMLElement {
       <nav class="ln-nav" aria-label="Main navigation">
         <a class="ln-brand" href="/" aria-label="LuminaNexus home"><span class="ln-mark" aria-hidden="true">א</span><span>LuminaNexus</span></a>
         <div class="ln-actions"><a class="ln-chavruta" href="/#chavruta">Chavruta</a><button class="ln-toggle" type="button" aria-expanded="false" aria-controls="ln-links">Menu <span aria-hidden="true">☰</span></button></div>
-        <div class="ln-links" id="ln-links">${navigation.map(([label, links]) => `
-          <details class="ln-group"><summary>${label}<span class="ln-chevron" aria-hidden="true"></span></summary>
-            <div class="ln-dropdown">${links.map(([text, href]) => `<a href="${href}">${text}</a>`).join("")}</div>
+        <div class="ln-links" id="ln-links">${navigation.map(item => item.href
+          ? `<a class="ln-direct ${item.className || ""}" href="${item.href}">${item.label}</a>`
+          : `<details class="ln-group"><summary>${item.label}<span class="ln-chevron" aria-hidden="true"></span></summary>
+            <div class="ln-dropdown">${item.links.map(([text, href]) => `<a href="${href}">${text}</a>`).join("")}</div>
           </details>`).join("")}</div>
       </nav>`;
     this.controller = new AbortController();
@@ -98,7 +98,7 @@ class LuminaNexusNavigation extends HTMLElement {
       }
     }, { signal });
     const markCurrent = () => {
-      this.querySelectorAll(".ln-dropdown a").forEach(link => {
+      this.querySelectorAll(".ln-dropdown a, .ln-direct").forEach(link => {
         const url = new URL(link.href);
         const current = url.pathname === location.pathname && (url.hash ? url.hash === location.hash : true);
         if (current) link.setAttribute("aria-current", url.hash ? "location" : "page");
@@ -107,7 +107,7 @@ class LuminaNexusNavigation extends HTMLElement {
       groups.forEach(group => group.classList.toggle("ln-current", Boolean(group.querySelector("[aria-current]"))));
     };
     window.addEventListener("hashchange", markCurrent, { signal });
-    matchMedia("(min-width: 981px)").addEventListener("change", closeMenu, { signal });
+    matchMedia("(min-width: 1401px)").addEventListener("change", closeMenu, { signal });
     markCurrent();
   }
 
