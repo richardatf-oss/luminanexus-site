@@ -55,3 +55,12 @@ html { scroll-padding-top: 90px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
 @media print { .ln-navigation { display: none; } }
+
+.ln-navigation .ln-reader { position: fixed; right: 1rem; bottom: 1rem; margin: 0; border: 0; padding: 0; z-index: 32; }
+.ln-navigation .ln-reader > summary { min-height: 44px; padding: .6rem 1rem; border: 1px solid #bac8d5; border-radius: 999px; background: #fffaf0; box-shadow: 0 3px 16px #14213d20; color: #14213d; font: 700 .95rem/1.5 Arial,sans-serif; }
+.ln-navigation .ln-reader-panel { position: absolute; right: 0; bottom: calc(100% + .6rem); width: min(320px,calc(100vw - 2rem)); max-height: calc(100dvh - 170px); overflow-y: auto; padding: 1rem; border: 1px solid #bac8d5; border-radius: 12px; background: #fff; box-shadow: 0 8px 28px #14213d25; }
+.ln-navigation .ln-reader-panel p { margin: 0 0 .75rem; color: #14213d; font: .9rem/1.5 Arial,sans-serif; }
+.ln-navigation .ln-reader-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .7rem; }
+.ln-navigation .ln-reader-actions button { min-height: 44px; padding: .55rem .75rem; border: 1px solid #173d60; border-radius: 8px; color: #fff; background: #173d60; cursor: pointer; font: 600 .9rem/1.5 Arial,sans-serif; }
+.ln-navigation .ln-reader-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.ln-navigation .ln-reader-panel .ln-reader-note { color: #526075; font-size: .8rem; }
