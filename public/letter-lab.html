@@ -3,7 +3,7 @@
 .lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:.5rem;direction:rtl}.lab-grid button,.lab-controls button{font:inherit;min-height:48px;padding:.6rem;border:1px solid #9eacbb;background:#fff;color:#14213d;border-radius:8px;cursor:pointer}.lab-grid button{font-size:2rem}.lab-grid button[aria-pressed=true],.lab-controls button[aria-pressed=true]{background:#173d60;color:white}.lab-controls{display:flex;flex-wrap:wrap;gap:.5rem}.lab-display{font-size:clamp(4rem,15vw,8rem);line-height:1.5;text-align:center;min-height:1.5em}.lab-panel{padding:1.2rem;border:1px solid #c2cbd4;border-radius:12px;margin:1rem 0;background:#fff;color:#14213d}.lab-panel :focus-visible{outline:3px solid #a16a27;outline-offset:3px}.lab-note{max-width:65ch}
 </style></head><body class="landing-page"><luminanexus-navigation></luminanexus-navigation><main class="page-wrap" id="main-content" tabindex="-1"><header class="page-section"><p class="page-eyebrow">Ivrit HaOr · Discovery Laboratory</p><h1>Letters and vowels</h1><p class="page-lead">Choose a letter, notice its shape, and explore how vowel marks change a reading.</p><a href="/discover.html">Return to Discovery Center</a></header>
 <section class="lab-panel" aria-labelledby="letter-heading"><h2 id="letter-heading">1. Choose a letter</h2><p>Begin at the right and move left. The five final forms are below the alphabet.</p><div class="lab-grid" id="letters" role="group" aria-label="Twenty-two Hebrew letters"></div><h3>Final forms</h3><div class="lab-grid" id="finals" role="group" aria-label="Five final forms"></div><div class="lab-display" id="shape" lang="he" dir="rtl">א</div><p id="letter-description" role="status"></p></section>
-<section class="lab-panel" aria-labelledby="vowel-heading"><h2 id="vowel-heading">2. Explore vowels with Aleph</h2><p>Use the same consonant to compare the vowel sounds. Select a mark to see its position and read its modeled sound.</p><div id="vowels" class="lab-controls" role="group" aria-label="Vowel choices"></div><div class="lab-display" id="vowel-shape" lang="he" dir="rtl">אָ</div><p id="vowel-description" role="status"></p><p class="lab-note">These examples use a common modern Israeli-style classroom pronunciation. Other traditions differ. Cholam, shuruk and kubutz are not interchangeable spellings inside words. This is a visual practice tool, not a pronunciation recording.</p></section>
+<section class="lab-panel" aria-labelledby="vowel-heading"><h2 id="vowel-heading">2. Explore vowels with Aleph</h2><p>Use the same consonant to compare the vowel sounds. Select a mark to see its position and read its modeled sound.</p><div id="vowels" class="lab-controls" role="group" aria-label="Vowel choices"></div><div class="lab-display" id="vowel-shape" lang="he" dir="rtl">אָ</div><p id="vowel-description" role="status"></p><p id="vowel-usage-note" class="lab-note" role="status" aria-live="polite">A practice sound is not automatically a real Hebrew word.</p><p class="lab-note">These examples use a common modern Israeli-style classroom pronunciation. Other traditions differ. Cholam, shuruk and kubutz are not interchangeable spellings inside words. This is a visual practice tool, not a pronunciation recording.</p></section>
 <section class="lab-panel"><h2>3. Try a final-form match</h2><p id="quiz-question"></p><div class="lab-controls" id="answers" role="group" aria-label="Final form answers"></div><p id="feedback" role="status"></p><button id="next" class="page-button" type="button">Next letter</button></section><p><a href="/aleph-track.html#lessons">Practice with the full Aleph curriculum</a></p></main><footer class="page-footer"><a href="/">LuminaNexus home</a></footer><script>
 const letters=Array.from('אבגדהוזחטיכלמנסעפצקרשת');
 const names=['Aleph','Bet','Gimel','Dalet','Hei','Vav','Zayin','Chet','Tet','Yod','Kaf','Lamed','Mem','Nun','Samekh','Ayin','Peh','Tsadi','Qof','Resh','Shin','Tav'];
@@ -12,19 +12,27 @@ const vowels=[['Kamatz','ָ','ah (in this example)'],['Patach','ַ','ah'],['Chir
 const byId=id=>document.getElementById(id);
 function button(label,action,he=false){const b=document.createElement('button');b.type='button';b.textContent=label;if(he){b.lang='he';b.dir='rtl'}b.addEventListener('click',()=>action(b));return b;}
 function select(group,b){group.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
-let vowelLetter='א',vowelLetterName='Aleph',selectedVowel=0;
+let vowelLetter='א',vowelLetterName='Aleph',selectedVowel=0,vowelIsFinal=false;
 function updateVowelDisplay(){
   const [name,ending,sound]=vowels[selectedVowel];
   byId('vowel-heading').textContent='2. Explore vowels with '+vowelLetterName;
   byId('vowel-shape').textContent=vowelLetter+ending;
   byId('vowel-description').textContent=name+': '+sound;
+  let note='A practice sound is not automatically a real Hebrew word.';
+  if(vowelIsFinal){
+    note='Final '+vowelLetterName+' is used at the end of a word. Vowel examples use regular '+vowelLetterName+' ('+vowelLetter+'), not its final form.';
+  }else if(vowelLetter==='ו'&&(name==='Vav-cholam'||name==='Shuruk')){
+    note='This combination is not used as a single Vav-plus-vowel example: '+name+' is written with ו as the vowel letter. Try this vowel with another consonant.';
+  }
+  byId('vowel-usage-note').textContent=note;
 }
 function showLetter(b,letter,name,baseLetter=letter){
   [byId('letters'),byId('finals')].forEach(g=>select(g,b));
   byId('shape').textContent=letter;
   byId('letter-description').textContent=name;
   vowelLetter=baseLetter;
-  vowelLetterName=name.startsWith('Final ')?name.slice(6).split(' —')[0]:name;
+  vowelIsFinal=name.startsWith('Final ');
+  vowelLetterName=vowelIsFinal?name.slice(6).split(' —')[0]:name;
   updateVowelDisplay();
 }
 letters.forEach((l,i)=>{const b=button(l,b=>showLetter(b,l,names[i]),true);b.setAttribute('aria-label',names[i]);b.setAttribute('aria-pressed','false');byId('letters').append(b)});
