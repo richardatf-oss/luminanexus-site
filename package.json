@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "node --test",
     "check:links": "node scripts/check-links.mjs && node scripts/check-navigation.mjs",
-    "check": "pnpm run build && pnpm run check:links && pnpm run test"
+    "check:workbooks": "python3 scripts/check_workbooks.py && python3 scripts/check_workbooks.py dist/downloads",
+    "check": "pnpm run build && pnpm run check:links && pnpm run check:workbooks && pnpm run test"
   },
   "dependencies": {
     "react": "^18.3.1",

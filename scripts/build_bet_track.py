@@ -15,6 +15,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import ImageReader
 from letter_vowel_workbook import add_to_reportlab
+from workbook_integrity import validate_pdf
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/'docs/curriculum/bet-track.json').read_text())
 L=DATA['lessons'];TMP=ROOT/'tmp/bet-review';TMP.mkdir(parents=True,exist_ok=True)
@@ -118,7 +119,7 @@ html+='</section></main><footer>© 2026 LuminaNexus Foundation · Ivrit HaOr · 
 ''')
 # Printable, with explicit page breaks and shaped Hebrew examples.
 pdfmetrics.registerFont(TTFont('Frank',str(FONT)));pdfmetrics.registerFont(TTFont('FrankBold',str(BOLD)))
-P=ROOT/'public/downloads/Bet_Track_Printable.pdf';c=canvas.Canvas(str(P),pagesize=(612,792),pageCompression=1);c.setTitle('Bet Track Building and Reading Words');c.setAuthor('LuminaNexus Foundation');page=0
+P=ROOT/'public/downloads/Bet_Track_Printable.pdf';staging=TMP/'Bet_Track_Printable.pdf';c=canvas.Canvas(str(staging),pagesize=(612,792),pageCompression=1);c.setTitle('Bet Track Building and Reading Words');c.setAuthor('LuminaNexus Foundation');page=0
 
 def tx(x,y,t,size=12,bold=False):
  # ReportLab drawString does not shape Hebrew inside English sentences.
@@ -130,14 +131,14 @@ def tx(x,y,t,size=12,bold=False):
   c.drawImage(ImageReader(im),x+(box[0]-pad)/scale,792-y-(box[3]+pad)/scale,im.width/scale,im.height/scale,mask='auto')
  else:
   c.setFont('FrankBold' if bold else 'Frank',size);c.setFillColorRGB(0,0,0);c.drawString(x,792-y,t)
-def para(t,y,size=12,width=518):
+def para(t,y,size=12,width=518,x=47):
  words=t.split();line=''
  for w in words:
   candidate=(line+' '+w).strip()
   if pdfmetrics.stringWidth(candidate,'Frank',size)>width:
-   tx(47,y,line,size);y+=size*1.5;line=w
+   tx(x,y,line,size);y+=size*1.5;line=w
   else:line=candidate
- if line:tx(47,y,line,size);y+=size*1.5
+ if line:tx(x,y,line,size);y+=size*1.5
  return y
 
 def glyph(t,y,size=31,x=306,maxw=510):
@@ -169,7 +170,9 @@ for l in L:
  picture(n,110,145);y=para(l['goal'],280,13)
  tx(47,y+12,'Meet the sounds before reading',13,True);y+=38
  for g,t in l['new']:
-  glyph(g,y+4,25,x=110,maxw=110);tx(184,y+9,t,11);y+=39
+  glyph(g,y+4,25,x=110,maxw=110)
+  text_end=para(t,y+9,11,width=381,x=184)
+  y=max(y+39,text_end+7)
  y+=5
  for t in l['teach']:y=para(t,y,11)+5
  for g,t in l['model']:
@@ -204,8 +207,11 @@ for start in range(0,len(L),3):
   y+=6
  if y>738:raise ValueError(('Key overflow',y))
  end()
-c.save();print('Built',P,'pages',page)
+c.save()
 expected=1+2+2*len(L)+1+(len(L)+2)//3
 if page!=expected:raise ValueError((page,expected))
+validate_pdf(staging, expected_pages=expected)
+staging.replace(P)
+print('Built',P,'pages',page)
 
 
