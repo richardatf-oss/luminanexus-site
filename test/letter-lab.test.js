@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { letters, vowels, finals, makeSample, canUseVowel } from '../public/letter-lab-model.js';
+import { letters, vowels, finals, makeSample, canUseVowel, vowelAvailability } from '../public/letter-lab-model.js';
 
 
 test('vowel practice uses the selected consonant across all ordinary letters',()=>{
@@ -41,4 +41,17 @@ test('context-dependent marks and final forms have explicit practice boundaries'
   assert.equal(canUseVowel('ע','hataf-patach'),true);
   assert.throws(()=>makeSample('מ','hataf-patach'));
   assert.throws(()=>makeSample('X','patach'));
+});
+
+test('unavailable combinations give an actionable reason without declaring all Hebrew traditions invalid',()=>{
+  const reduced=vowelAvailability('מ','hataf-patach');
+  assert.equal(reduced.allowed,false);
+  assert.match(reduced.message,/Hataf Patach with Mem/);
+  assert.match(reduced.message,/Aleph, Hei, Chet, or Ayin/);
+  assert.match(reduced.message,/exceptions/);
+  assert.match(vowelAvailability('ם','patach').message,/Practice regular Mem/);
+  assert.equal(vowelAvailability('ח','hataf-patach').allowed,true);
+  assert.equal(makeSample('ח','patach').say,'kha');
+  assert.equal(vowelAvailability('X','hiriq').allowed,false);
+  assert.equal(vowelAvailability('מ','missing').allowed,false);
 });

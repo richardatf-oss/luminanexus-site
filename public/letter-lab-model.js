@@ -35,10 +35,17 @@ const variants = {
   'ש':[['primary','Shin (sh)','שׁ','sh'],['alternate','Sin (s)','שׂ','s']],
 };
 export const letterVariants = letter => variants[letter] || [];
-export function canUseVowel(letter, vowelId) {
+export function vowelAvailability(letter, vowelId) {
   const vowel = vowels.find(item=>item.id===vowelId);
-  return Boolean(vowel && letters.some(item=>item[0]===letter) && (!vowel.reduced || 'אהחע'.includes(letter)));
+  const entry = letters.find(item=>item[0]===letter);
+  const final = finals.find(item=>item.letter===letter);
+  if (!vowel) return {allowed:false,message:'Choose one of the vowel signs in this lab.'};
+  if (final) return {allowed:false,message:`Final ${final.name} is shown at the end of a word. Choose “Practice regular ${final.name}” to try vowels.`};
+  if (!entry) return {allowed:false,message:'Choose a Hebrew letter first.'};
+  if (vowel.reduced && !'אהחע'.includes(letter)) return {allowed:false,message:`${vowel.name} with ${entry[1]} is not used in this lab’s beginner exercises. Try Aleph, Hei, Chet, or Ayin. Complete words and reading traditions can include exceptions.`};
+  return {allowed:true,message:''};
 }
+export const canUseVowel = (letter,vowelId) => vowelAvailability(letter,vowelId).allowed;
 export function makeSample(letter, vowelId='qamatz', variant='primary') {
   const final = finals.find(item=>item.letter===letter);
   if(final) return {display:final.word,letterName:'Final '+final.name,say:final.say,canHear:true,final,

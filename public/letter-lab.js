@@ -1,9 +1,9 @@
-import { letters, finals, vowels, letterVariants, canUseVowel, makeSample } from './letter-lab-model.js';
+import { letters, finals, vowels, letterVariants, canUseVowel, vowelAvailability, makeSample } from './letter-lab-model.js';
 import { getSpeech } from './speech.js';
 
 const byId=id=>document.getElementById(id);
 const speech=getSpeech();
-let selectedLetter='א',selectedVowel='qamatz',selectedVariant='primary',quizIndex=0;
+let selectedLetter='א',selectedVowel='qamatz',selectedVariant='primary',quizIndex=0,combinationMessage='';
 const letterButtons=new Map(),vowelButtons=new Map();
 function button(text,action,hebrew=false){
   const element=document.createElement('button');element.type='button';element.textContent=text;
@@ -20,17 +20,13 @@ function render(){
   byId('regular-letter').hidden=!sample.final;
   byId('regular-letter').textContent=sample.final?'Practice regular '+sample.final.name:'';
   for(const [letter,b] of letterButtons)b.setAttribute('aria-pressed',String(letter===selectedLetter));
-  const chosenName=sample.final?sample.final.name:(letters.find(item=>item[0]===selectedLetter)?.[1] || selectedLetter);
-  const usesHataf='אהחע'.includes(selectedLetter);
-  byId('combination-status').textContent=sample.final
-    ? 'Final forms are used at word endings; vowel practice uses the regular form.'
-    : (!usesHataf
-      ? 'Hataf vowel combinations are not used with '+chosenName+'. Choose Aleph, Hei, Chet, or Ayin for these reduced vowels.'
-      : 'If a letter and vowel are not used together, the lab will identify that combination here.');
+  byId('combination-status').textContent=combinationMessage || (sample.final
+    ? 'Final forms are shown at word endings. Choose the regular letter to practice vowels.'
+    : 'A practice sound is not automatically a Hebrew word. You can select a shaded choice to learn why it is unavailable here.');
   for(const [id,b] of vowelButtons){
-    const allowed=canUseVowel(selectedLetter,id);
-    b.disabled=!allowed;
-    b.title=allowed?'':'This vowel combination is not used with '+chosenName+'.';
+    const availability=vowelAvailability(selectedLetter,id);
+    b.setAttribute('aria-disabled',String(!availability.allowed));
+    b.title=availability.message;
     b.setAttribute('aria-pressed',String(!sample.final && id===selectedVowel));
   }
   const variantGroup=byId('letter-variants');
@@ -38,7 +34,7 @@ function render(){
   if(variantGroup.dataset.letter!==selectedLetter){
     variantGroup.replaceChildren();variantGroup.dataset.letter=selectedLetter;
     for(const [id,label] of options){
-      const b=button(label,()=>{speech.stop('');selectedVariant=id;render();});
+      const b=button(label,()=>{speech.stop('');combinationMessage='';selectedVariant=id;render();});
       b.dataset.variant=id;variantGroup.append(b);
     }
   }
@@ -53,8 +49,11 @@ function updateSpeech(){
   byId('voice-availability').textContent=speech.supported?'AI-generated voice. Press Hear it to listen to your selected pattern.':'Audio playback is unavailable in this browser.';
 }
 function chooseLetter(letter){
-  speech.stop('');selectedLetter=letter;selectedVariant='primary';
-  if(!finals.some(item=>item.letter===letter) && !canUseVowel(letter,selectedVowel))selectedVowel='patach';
+  speech.stop('');combinationMessage='';selectedLetter=letter;selectedVariant='primary';
+  if(!finals.some(item=>item.letter===letter) && !canUseVowel(letter,selectedVowel)){
+    combinationMessage=vowelAvailability(letter,selectedVowel).message+' The pattern has changed to Patach.';
+    selectedVowel='patach';
+  }
   render();
 }
 for(const [letter,name] of letters){
@@ -64,7 +63,14 @@ for(const item of finals){
   const b=button(item.letter,()=>chooseLetter(item.letter),true);b.setAttribute('aria-label','Final '+item.name);letterButtons.set(item.letter,b);byId('finals').append(b);
 }
 for(const item of vowels){
-  const b=button(item.name,()=>{speech.stop('');selectedVowel=item.id;render();});b.setAttribute('aria-pressed','false');vowelButtons.set(item.id,b);byId('vowels').append(b);
+  const b=button(item.name,()=>{
+    speech.stop('');
+    const availability=vowelAvailability(selectedLetter,item.id);
+    combinationMessage=availability.allowed?'':availability.message+' The current example has been kept.';
+    if(availability.allowed)selectedVowel=item.id;
+    render();
+  });
+  b.setAttribute('aria-describedby','combination-status');b.setAttribute('aria-pressed','false');vowelButtons.set(item.id,b);byId('vowels').append(b);
 }
 byId('regular-letter').addEventListener('click',()=>chooseLetter(finals.find(item=>item.letter===selectedLetter).normal));
 byId('hear-pattern').addEventListener('click',()=>{
