@@ -14,7 +14,7 @@ export function readingSegments(main) {
 export function mountPageReader(host) {
   const speech=getSpeech();
   const panel=document.createElement('details');panel.className='ln-reader';panel.dataset.speechIgnore='';
-  panel.innerHTML='<summary>Listen</summary><div class="ln-reader-panel"><p><strong>Listen to this page</strong></p><p>Use your device’s voices to read visible lesson text. Hebrew needs a Hebrew voice.</p><div class="ln-reader-actions"><button type="button" data-read>Read this page</button><button type="button" data-stop disabled>Stop</button></div><p class="ln-reader-status" role="status" aria-live="polite"></p><p class="ln-reader-note">Speech is a practice aid. Follow your teacher for Hebrew pronunciation.</p></div>';
+  panel.innerHTML='<summary>Listen</summary><div class="ln-reader-panel"><p><strong>Listen to this page</strong></p><p>Read visible lesson text with an AI-generated voice.</p><div class="ln-reader-actions"><button type="button" data-read>Read this page</button><button type="button" data-stop disabled>Stop</button></div><p class="ln-reader-status" role="status" aria-live="polite"></p><p class="ln-reader-note">Speech is a practice aid. Follow your teacher for Hebrew pronunciation.</p></div>';
   host.append(panel);
   const start=panel.querySelector('[data-read]'),stop=panel.querySelector('[data-stop]'),status=panel.querySelector('[role=status]');
   start.disabled=!speech.supported;
@@ -26,7 +26,7 @@ export function mountPageReader(host) {
   stop.addEventListener('click',()=>speech.stop());
   const unsubscribe=speech.subscribe(state=>{
     stop.disabled=!state.speaking;
-    status.textContent=state.status || (!state.supported?'This browser does not provide speech playback.':'Press Read this page to begin.');
+    status.textContent=state.status || (!state.supported?'Audio playback is unavailable in this browser.':'Press Read this page to begin.');
   });
   return ()=>{unsubscribe();panel.remove();};
 }

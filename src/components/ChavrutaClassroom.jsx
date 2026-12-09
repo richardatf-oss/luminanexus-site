@@ -37,6 +37,18 @@ function ChavrutaClassroom() {
   const [mode, setMode] = useState("hebrew-classroom");
   const [answer, setAnswer] = useState("");
   const inFlight = useRef(false);
+  const speech = useRef(null);
+  const [voiceState, setVoiceState] = useState({supported:false,speaking:false,status:''});
+  useEffect(() => {
+    let active=true,unsubscribe;
+    const speechModule='/speech.js';
+    import(/* @vite-ignore */ speechModule).then(({getSpeech})=>{
+      if(!active)return;
+      speech.current=getSpeech();unsubscribe=speech.current.subscribe(setVoiceState);
+    }).catch(()=>setVoiceState({supported:false,speaking:false,status:'Audio playback is unavailable.'}));
+    return ()=>{active=false;unsubscribe?.();speech.current?.stop('');};
+  }, []);
+  useEffect(()=>{speech.current?.stop('');},[answer]);
   const [profileStatus, setProfileStatus] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -310,6 +322,12 @@ function ChavrutaClassroom() {
             <div className="answer-box" role="region" aria-label="Chavruta answer" aria-live="polite">
               <h4>Chavruta says:</h4>
               <p>{answer}</p>
+              <div className="button-row" data-speech-ignore="">
+                <button type="button" className="button secondary" disabled={!voiceState.supported} onClick={()=>speech.current?.speak([{text:answer.replace(/[*#_`]/g,'')}])}>Hear response</button>
+                <button type="button" className="button secondary" disabled={!voiceState.speaking} onClick={()=>speech.current?.stop()}>Stop voice</button>
+              </div>
+              <p className="note" data-speech-ignore="">AI-generated voice. Hebrew pronunciation is a practice aid; follow your teacher.</p>
+              <p role="status" data-speech-ignore="">{voiceState.status}</p>
             </div>
           )}
         </article>

@@ -38,7 +38,7 @@ function updateSpeech(){
   const sample=makeSample(selectedLetter,selectedVowel,selectedVariant);
   byId('hear-pattern').disabled=!sample.canHear || !speech.hasVoice('he');
   byId('read-instructions').disabled=!speech.hasVoice('en');
-  byId('voice-availability').textContent=!speech.supported?'This browser does not provide speech playback.':speech.hasVoice('he')?'Hebrew playback uses a voice provided by this device.':'No Hebrew voice is available on this device. You can still explore every displayed pattern.';
+  byId('voice-availability').textContent=speech.supported?'AI-generated voice. Press Hear it to listen to your selected pattern.':'Audio playback is unavailable in this browser.';
 }
 function chooseLetter(letter){
   speech.stop('');selectedLetter=letter;selectedVariant='primary';
@@ -57,9 +57,9 @@ for(const item of vowels){
 byId('regular-letter').addEventListener('click',()=>chooseLetter(finals.find(item=>item.letter===selectedLetter).normal));
 byId('hear-pattern').addEventListener('click',()=>{
   const sample=makeSample(selectedLetter,selectedVowel,selectedVariant);
-  if(sample.canHear)speech.speak([{text:sample.display,lang:'he'}],{rate:Number(byId('playback-speed').value)});
+  if(sample.canHear)speech.speak([{kind:'pattern',letter:selectedLetter,vowel:selectedVowel,variant:selectedVariant}],{rate:Number(byId('playback-speed').value)});
 });
-byId('read-instructions').addEventListener('click',()=>speech.speak([{lang:'en',text:'Choose a Hebrew letter first. Then select a vowel below it. The large pattern combines your chosen letter and vowel. Read from right to left. Use Hear it for a device voice model, and follow your teacher for pronunciation. Final forms are shown in example words.'}]));
+byId('read-instructions').addEventListener('click',()=>speech.speak([{lang:'en',text:'Choose a Hebrew letter first. Then select a vowel below it. The large pattern combines your chosen letter and vowel. Read from right to left. Use Hear it for an AI voice model, and follow your teacher for pronunciation. Final forms are shown in example words.'}]));
 byId('stop-speech').addEventListener('click',()=>speech.stop());
 speech.subscribe(state=>{byId('speech-status').textContent=state.status;byId('stop-speech').disabled=!state.speaking;updateSpeech();});
 function quiz(){

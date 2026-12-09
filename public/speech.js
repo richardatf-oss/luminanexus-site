@@ -1,69 +1,81 @@
-// One speech queue for the page reader and individual learning controls.
-export function chooseVoice(voices, language) {
-  const lang=language.toLowerCase().split('-')[0];
-  const matches=voices.filter(voice=>{
-    const prefix=voice.lang.toLowerCase().replace('_','-').split('-')[0];
-    return prefix===lang || (lang==='he' && prefix==='iw');
-  });
-  return matches.find(voice=>voice.localService) || matches.find(voice=>voice.default) || matches[0] || null;
-}
+// Shared AI audio queue: no dependency on voices installed on the learner's device.
 export function splitSpeechText(text) {
-  return (String(text).match(/[\u0590-\u05ff]+(?:[ \t]+[\u0590-\u05ff]+)*|[^\u0590-\u05ff]+/gu)||[])
-    .map(part=>({text:part.trim(),lang:/[\u0590-\u05ff]/u.test(part)?'he':'en'}))
-    .filter(part=>/[A-Za-z\u0590-\u05ff0-9]/u.test(part.text));
+  return [{text:String(text).replace(/[*#_`]/g,'').trim()}].filter(part=>part.text);
 }
-export function createSpeechController(synthesis, Utterance) {
-  const supported=Boolean(synthesis && Utterance);
-  const listeners=new Set();
-  let token=0, speaking=false, status='', activeUtterance=null;
-  const voices=()=>supported?synthesis.getVoices():[];
-  function notify(){for(const listener of listeners)listener({supported,speaking,status,voices:voices()});}
+export function speechChunks(segments) {
+  return segments.flatMap(segment=>{
+    if(segment.kind==='pattern')return [segment];
+    const text=String(segment.text||'').trim();
+    const chunks=[];let remaining=text;
+    while(remaining){
+      let end=Math.min(450,remaining.length);
+      if(end<remaining.length){const space=remaining.lastIndexOf(' ',end);if(space>200)end=space;}
+      chunks.push({kind:'text',text:remaining.slice(0,end)});remaining=remaining.slice(end).trimStart();
+    }
+    return chunks;
+  });
+}
+export function createAISpeechController({fetchAudio,player,createURL,revokeURL}) {
+  const supported=Boolean(fetchAudio && player && createURL && revokeURL);
+  const listeners=new Set(),cache=new Map();
+  let generation=0, speaking=false,status='',aborter=null,url=null,queue=[],rate=1;
+  const notify=()=>{for(const listener of listeners)listener({supported,speaking,status});};
+  function clearPlayer(){
+    if(!player)return;
+    player.onended=null;player.onerror=null;player.onplaying=null;player.pause();player.removeAttribute('src');player.load?.();player.hidden=true;
+    if(url){revokeURL(url);url=null;}
+  }
   function stop(message='Stopped.'){
-    token++;speaking=false;activeUtterance=null;
-    if(supported)synthesis.cancel();
-    status=message;notify();
+    generation++;aborter?.abort();aborter=null;queue=[];speaking=false;clearPlayer();status=message;notify();
   }
-  function speak(segments,{rate=.85}={}) {
-    stop('');
-    if(!supported){status='This browser does not provide speech playback.';notify();return false;}
-    const requested=segments.filter(segment=>segment.text?.trim());
-    const available=voices();
-    const missing=new Set();
-    const queue=[];
-    for(const segment of requested){
-      const voice=chooseVoice(available,segment.lang);
-      if(!voice){missing.add(segment.lang);continue;}
-      // Short utterances avoid browser limits on long pages.
-      for(const text of segment.text.match(/.{1,180}(?:\s|$)|\S{1,180}/gu)||[])queue.push({text:text.trim(),voice,lang:segment.lang});
-    }
-    if(!queue.length){status=missing.has('he')?'No Hebrew voice is available on this device. Visual practice still works.':'No matching voice is available yet. Try again after voices load.';notify();return false;}
-    const current=token;
-    const skipped=missing.has('he')?' Hebrew text needs a Hebrew voice on this device.':'';
-    speaking=true;status='Reading aloud.'+skipped;notify();
-    function next(){
-      if(current!==token)return;
-      const part=queue.shift();
-      if(!part){speaking=false;activeUtterance=null;status='Finished.'+skipped;notify();return;}
-      const utterance=new Utterance(part.text);activeUtterance=utterance;
-      utterance.voice=part.voice;utterance.lang=part.voice.lang;
-      utterance.rate=Math.min(1.2,Math.max(.5,rate));
-      utterance.onend=next;
-      utterance.onerror=event=>{
-        if(current!==token)return;
-        stop(event.error==='not-allowed'?'Press a Listen button to allow playback.':'Playback is unavailable. Try another device voice or read with your teacher.');
-      };
-      try{synthesis.speak(utterance);}catch{stop('Playback is unavailable on this device.');}
-    }
-    next();return true;
+  async function next(current){
+    if(current!==generation)return;
+    const part=queue.shift();
+    if(!part){speaking=false;clearPlayer();status='Finished.';notify();return;}
+    const key=JSON.stringify(part);
+    status='Preparing AI voice…';notify();
+    try{
+      let blob=cache.get(key);
+      if(!blob){
+        aborter=new AbortController();
+        const response=await fetchAudio('/.netlify/functions/speech',{method:'POST',headers:{'Content-Type':'application/json'},body:key,signal:aborter.signal});
+        if(current!==generation)return;
+        if(!response.ok){let data;try{data=await response.json();}catch{}throw new Error(data?.error || (response.status===429?'AI voice is busy. Wait a minute and try again.':'AI voice is unavailable. Please try again.'));}
+        if(!response.headers.get('content-type')?.includes('audio/'))throw new Error('AI voice returned no playable audio. Please try again.');
+        blob=await response.blob();
+        if(current!==generation)return;
+        if(!blob.size || blob.size>4000000)throw new Error('AI voice returned no playable audio. Please try again.');
+        if(cache.size>=24)cache.delete(cache.keys().next().value);
+        cache.set(key,blob);
+      }
+      if(current!==generation)return;
+      clearPlayer();url=createURL(blob);player.src=url;player.playbackRate=rate;player.preservesPitch=true;player.hidden=false;
+      player.onended=()=>{if(current===generation)next(current);};
+      player.onerror=()=>{if(current===generation)stop('Audio could not play. Please try again.');};
+      player.onplaying=()=>{if(current===generation){status='Playing AI voice.';notify();}};
+      status='Playing AI voice.';notify();
+      try{await player.play();}catch(error){
+        if(current!==generation)return;
+        if(error.name==='NotAllowedError'){status='Audio is ready. Press Play in the audio player.';notify();}
+        else stop('Audio could not play. Please try again.');
+      }
+    }catch(error){if(current===generation)stop(error.message || 'AI voice is temporarily unavailable.');}
   }
-  synthesis?.addEventListener?.('voiceschanged',notify);
-  return {supported,voices,hasVoice:language=>Boolean(chooseVoice(voices(),language)),speak,stop,
-    subscribe(listener){listeners.add(listener);listener({supported,speaking,status,voices:voices()});return()=>listeners.delete(listener);}};
+  return {supported,hasVoice:()=>supported,stop,
+    speak(segments,options={}){
+      stop('');if(!supported){status='Audio playback is unavailable in this browser.';notify();return false;}
+      queue=speechChunks(segments);if(!queue.length)return false;
+      rate=Math.max(.6,Math.min(1.2,options.rate ?? 1));speaking=true;next(generation);return true;
+    },
+    subscribe(listener){listeners.add(listener);listener({supported,speaking,status});return()=>listeners.delete(listener);}
+  };
 }
 let shared;
 export function getSpeech(){
   if(!shared){
-    shared=createSpeechController(globalThis.speechSynthesis,globalThis.SpeechSynthesisUtterance);
+    const player=typeof document!=='undefined'?document.createElement('audio'):null;
+    if(player){player.controls=true;player.hidden=true;player.className='ln-audio-playback';player.dataset.speechIgnore='';player.setAttribute('aria-label','AI voice playback');document.body.append(player);}
+    shared=createAISpeechController({fetchAudio:globalThis.fetch?.bind(globalThis),player,createURL:globalThis.URL?.createObjectURL?.bind(URL),revokeURL:globalThis.URL?.revokeObjectURL?.bind(URL)});
     globalThis.addEventListener?.('pagehide',()=>shared.stop(''));
   }
   return shared;

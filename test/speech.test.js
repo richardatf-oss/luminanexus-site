@@ -1,0 +1,93 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import speech, {speechInput, config} from '../netlify/functions/speech.js';
+import {createAISpeechController, speechChunks, splitSpeechText} from '../public/speech.js';
+const request = body => new Request('https://example.com/.netlify/functions/speech',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://example.com'},body:JSON.stringify(body)});
+
+test('AI speech validates canonical patterns, context boundaries, and text limits',()=>{
+  assert.deepEqual(speechInput({kind:'pattern',letter:'מ',vowel:'hiriq'}),{text:'מִ',hint:'mi',pattern:true});
+  assert.equal(speechInput({kind:'pattern',letter:'ב',vowel:'patach',variant:'alternate'}).hint,'va');
+  assert.equal(speechInput({kind:'pattern',letter:'ם',vowel:'patach'}).text,'יָם');
+  for(const body of [{kind:'pattern',letter:'X',vowel:'patach'},{kind:'pattern',letter:'מ',vowel:'sheva'},{kind:'pattern',letter:'מ',vowel:'hataf-patach'},{kind:'pattern',letter:'מ',vowel:'patach',variant:'inject'},{kind:'text',text:'x'.repeat(601)},[],{}])assert.throws(()=>speechInput(body));
+  assert.equal(config.rateLimit.windowLimit,30);
+});
+test('speech endpoint rejects bad methods, foreign origins, oversized and malformed input before upstream calls',async()=>{
+  assert.equal((await speech(new Request('https://example.com'))).status,405);
+  assert.equal((await speech(new Request('https://example.com',{method:'POST',headers:{Origin:'https://other.com'}}))).status,403);
+  assert.equal((await speech(new Request('https://example.com',{method:'POST'}))).status,415);
+  assert.equal((await speech(request({kind:'text',text:'x'.repeat(4000)}))).status,413);
+  assert.equal((await speech(request({}))).status,400);
+});
+test('audio uses the existing server key, returns playable bytes, caches canonical clips, and keeps upstream failures private',async()=>{
+  const oldFetch=globalThis.fetch,oldKey=process.env.OPENAI_API_KEY;
+  delete process.env.OPENAI_API_KEY;
+  assert.equal((await speech(request({kind:'text',text:'Hello'}))).status,503);
+  process.env.OPENAI_API_KEY='test-secret';let calls=0;
+  const bytes=Buffer.from('ID3'+'a'.repeat(100));
+  try{
+    globalThis.fetch=async(url,options)=>{
+      calls++;assert.equal(url,'https://api.openai.com/v1/chat/completions');
+      assert.equal(options.headers.Authorization,'Bearer test-secret');
+      const body=JSON.parse(options.body);assert.equal(body.model,'gpt-audio-1.5');assert.equal(body.store,false);
+      assert.deepEqual(body.audio,{voice:'marin',format:'mp3'});assert.match(body.messages[0].content,/single syllable/);
+      return Response.json({choices:[{message:{audio:{data:bytes.toString('base64')}}}]});
+    };
+    for(let i=0;i<2;i++){
+      const response=await speech(request({kind:'pattern',letter:'ר',vowel:'segol'}));
+      assert.equal(response.status,200);assert.equal(response.headers.get('content-type'),'audio/mpeg');
+      assert.deepEqual(Buffer.from(await response.arrayBuffer()),bytes);
+    }
+    assert.equal(calls,1);
+    globalThis.fetch=async()=>Response.json({error:'test-secret'}, {status:401});
+    const failed=await speech(request({kind:'text',text:'Read this.'}));
+    assert.equal(failed.status,502);assert.doesNotMatch(await failed.text(),/test-secret/);
+    globalThis.fetch=async()=>Response.json({}, {status:429});
+    assert.equal((await speech(request({kind:'text',text:'Read this.'}))).status,429);
+    globalThis.fetch=async()=>Response.json({choices:[]});
+    assert.equal((await speech(request({kind:'text',text:'Read this.'}))).status,502);
+  }finally{globalThis.fetch=oldFetch;if(oldKey===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=oldKey;}
+});
+function harness(fetchAudio=async()=>({ok:true,headers:new Headers({'Content-Type':'audio/mpeg'}),blob:async()=>new Blob(['audio'])})){
+  const revoked=[],requests=[];
+  const player={hidden:true,pause(){},removeAttribute(){delete this.src;},load(){},play(){return Promise.resolve();}};
+  const controller=createAISpeechController({fetchAudio:(...args)=>{requests.push(args);return fetchAudio(...args);},player,createURL:()=>`blob:${requests.length}`,revokeURL:url=>revoked.push(url)});
+  let state;controller.subscribe(next=>state=next);
+  return {controller,player,requests,revoked,get state(){return state;}};
+}
+const tick=()=>new Promise(resolve=>setImmediate(resolve));
+test('AI playback works without installed voices and reuses completed clips',async()=>{
+  const h=harness();assert.equal(h.controller.hasVoice('he'),true);
+  h.controller.speak([{kind:'pattern',letter:'מ',vowel:'patach',variant:'primary'}],{rate:.7});await tick();
+  assert.equal(h.player.playbackRate,.7);assert.equal(h.player.hidden,false);assert.equal(h.state.speaking,true);
+  assert.equal(JSON.parse(h.requests[0][1].body).letter,'מ');
+  h.player.onended();assert.equal(h.state.status,'Finished.');
+  h.controller.speak([{kind:'pattern',letter:'מ',vowel:'patach',variant:'primary'}]);await tick();
+  assert.equal(h.requests.length,1);h.controller.stop();assert.equal(h.player.hidden,true);assert.ok(h.revoked.length);
+});
+test('stopping pending audio aborts the request and never revives stale playback',async()=>{
+  let resolve;const h=harness(()=>new Promise(r=>resolve=r));
+  h.controller.speak([{text:'Old selection'}]);const signal=h.requests[0][1].signal;
+  h.controller.stop();assert.equal(signal.aborted,true);
+  resolve(new Response(new Blob(['audio']),{headers:{'Content-Type':'audio/mpeg'}}));await tick();
+  assert.equal(h.player.src,undefined);assert.equal(h.state.speaking,false);
+});
+test('autoplay restrictions leave a working native Play control and Stop',async()=>{
+  const h=harness();h.player.play=async()=>{throw Object.assign(new Error(),{name:'NotAllowedError'});};
+  h.controller.speak([{text:'Read this'}]);await tick();
+  assert.match(h.state.status,/Press Play/);assert.equal(h.player.hidden,false);
+  h.player.onplaying();assert.equal(h.state.status,'Playing AI voice.');h.controller.stop();
+});
+test('failed and non-audio requests are reported and not cached',async()=>{
+  const h=harness(async()=>Response.json({error:'AI voice is busy.'},{status:429}));
+  h.controller.speak([{text:'Hello'}]);await tick();assert.equal(h.state.speaking,false);assert.match(h.state.status,/busy/);
+  h.controller.speak([{text:'Hello'}]);await tick();assert.equal(h.requests.length,2);
+  const bad=harness(async()=>new Response('<html>fallback</html>'));
+  bad.controller.speak([{text:'Hello'}]);await tick();assert.match(bad.state.status,/no playable audio/);
+});
+test('long mixed-language text is retained in bounded chunks',()=>{
+  const text=('Read מַ slowly. ').repeat(100).trim();
+  const chunks=speechChunks(splitSpeechText(text));
+  assert.ok(chunks.length>1);assert.ok(chunks.every(x=>x.text.length<=450));
+  assert.equal(chunks.map(x=>x.text).join('').replace(/\s/g,''),text.replace(/\s/g,''));
+  assert.equal(splitSpeechText('**Hebrew** מַ')[0].text,'Hebrew מַ');
+});

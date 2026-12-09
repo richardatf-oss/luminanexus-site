@@ -64,3 +64,7 @@ html { scroll-padding-top: 90px; }
 .ln-navigation .ln-reader-actions button { min-height: 44px; padding: .55rem .75rem; border: 1px solid #173d60; border-radius: 8px; color: #fff; background: #173d60; cursor: pointer; font: 600 .9rem/1.5 Arial,sans-serif; }
 .ln-navigation .ln-reader-actions button:disabled { opacity: .5; cursor: not-allowed; }
 .ln-navigation .ln-reader-panel .ln-reader-note { color: #526075; font-size: .8rem; }
+
+.ln-audio-playback { position: fixed; bottom: 1rem; left: 1rem; width: min(360px,calc(100vw - 135px)); z-index: 40; box-shadow: 0 3px 16px #14213d20; border-radius: 28px; }
+.ln-audio-playback[hidden] { display: none !important; }
+@media print { .ln-audio-playback { display: none; } }
