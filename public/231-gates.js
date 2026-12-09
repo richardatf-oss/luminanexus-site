@@ -162,7 +162,7 @@ import { families } from './root-explorer-data.js';
         mysticQuestion.textContent = "In the root " + Array.from(sampleRoot.root).join("־") + ", where do both selected letters appear? How does a real root differ from an assigned meaning for the gate?";
       }
     } else {
-      gateRootNote.textContent = "No root in LuminaNexus’s current collection of 30 teaching families contains both letters. That describes this introductory collection, not the Hebrew language as a whole.";
+      gateRootNote.textContent = "No root in LuminaNexus’s current collection of ${families.length} teaching families contains both letters. That describes this introductory collection, not the Hebrew language as a whole.";
       const more = document.createElement("li"); more.className = "source"; more.textContent = "Choose a Hebrew word source or ask a qualified teacher to find a real root containing both letters."; gateRootMatches.append(more);
       gateMysticism.textContent = "The source gives " + first[1] + " and " + second[1] + " their own associations; it does not assign this pair one fixed translation. Keep source associations, actual word meanings, and your own reflection in separate steps.";
       mysticQuestion.textContent = "Which articulation place is easier to notice for " + first[1] + " and which for " + second[1] + "? What changes when you reverse their order?";
