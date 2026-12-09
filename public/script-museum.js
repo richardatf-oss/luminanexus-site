@@ -3,12 +3,23 @@ import {getSpeech} from './speech.js';
 
 const get=id=>document.getElementById(id),picker=get('picker'),speech=getSpeech();
 let word=words[0];
+let sacredFontReady=false,selectedIndex=0;
+let activeSpeechContext='word';
+const spokenLetterNames={
+  'א':'אָלֶף','ב':'בֵּית','ג':'גִּימֶל','ד':'דָּלֶת','ה':'הֵא','ו':'וָו',
+  'ז':'זַיִן','ח':'חֵית','ט':'טֵית','י':'יוֹד','כ':'כָּף','ל':'לָמֶד',
+  'מ':'מֵם','נ':'נוּן','ס':'סָמֶךְ','ע':'עַיִן','פ':'פֵּא','צ':'צָדִי',
+  'ק':'קוֹף','ר':'רֵישׁ','ש':'שִׁין','ת':'תָּו'
+};
 function show(index){
+  selectedIndex=index;
   const entry=letters[index];
   for(const script of scripts){
+    const specimen=get(script.id),code=get(script.id+'-code');
+    if(script.id==='sacred'&&!sacredFontReady){specimen.textContent='';code.textContent='';continue;}
     const glyph=spellInScript(entry.letter,script.id);
-    get(script.id).textContent=glyph;
-    get(script.id+'-code').textContent='U+'+glyph.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
+    specimen.textContent=glyph;
+    code.textContent='U+'+glyph.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
   }
   get('letter-name').textContent=entry.name;
   Array.from(picker.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
@@ -16,7 +27,7 @@ function show(index){
 letters.forEach((entry,index)=>{
   const button=document.createElement('button');button.type='button';button.lang='he';button.dir='rtl';
   button.textContent=entry.letter;button.setAttribute('aria-label',entry.name);
-  button.addEventListener('click',()=>show(index));picker.append(button);
+  button.addEventListener('click',()=>{speech.stop('');show(index);});picker.append(button);
 });
 show(0);
 for(const entry of words){
@@ -24,7 +35,10 @@ for(const entry of words){
   get('museum-word').append(option);
 }
 function renderWord(){
-  for(const script of scripts)get('word-'+script.id).textContent=spellInScript(word.pointed,script.id,{showVowels:get('show-vowels').checked});
+  for(const script of scripts){
+    if(script.id==='sacred'&&!sacredFontReady)continue;
+    get('word-'+script.id).textContent=spellInScript(word.pointed,script.id,{showVowels:get('show-vowels').checked});
+  }
   get('word-summary').textContent=`${word.say} · ${word.meaning}. ${consonants(word.pointed).length} consonant letters, read from right to left.`;
   get('word-notice').textContent=word.notice;
   get('word-letters').replaceChildren();
@@ -38,12 +52,49 @@ function renderWord(){
     get('word-letters').append(button);
   }
 }
-get('museum-word').addEventListener('change',()=>{speech.stop('');word=words.find(entry=>entry.id===get('museum-word').value);renderWord();});
+get('museum-word').addEventListener('change',()=>{activeSpeechContext='word';speech.stop('');word=words.find(entry=>entry.id===get('museum-word').value);renderWord();});
 get('show-vowels').addEventListener('change',renderWord);
-get('hear-word').addEventListener('click',()=>speech.speak([{text:word.pointed,lang:'he'}]));
+get('hear-word').addEventListener('click',()=>{activeSpeechContext='word';get('letter-voice-status').textContent='';speech.speak([{text:word.pointed,lang:'he'}]);});
+get('hear-letter').addEventListener('click',()=>{
+  activeSpeechContext='letter';get('word-voice-status').textContent='';
+  const selected=letters[selectedIndex],base=regularLetter(selected.letter);
+  speech.speak([{text:spokenLetterNames[base],lang:'he'}]);
+});
 get('stop-word').addEventListener('click',()=>speech.stop());
-speech.subscribe(state=>{get('hear-word').disabled=!state.supported;get('stop-word').disabled=!state.speaking;get('word-voice-status').textContent=state.status;});
+get('stop-letter').addEventListener('click',()=>speech.stop());
+speech.subscribe(state=>{
+  get('hear-word').disabled=!state.supported;get('hear-letter').disabled=!state.supported;
+  get('stop-word').disabled=!state.speaking;get('stop-letter').disabled=!state.speaking;
+  get(activeSpeechContext==='letter'?'letter-voice-status':'word-voice-status').textContent=state.status;
+});
 renderWord();
+
+const sacredCard=get('sacred').closest('article'),quickSacredCard=get('quick-sacred-card');
+const sacredFontLoad=document.fonts?.load
+  ?document.fonts.load('4rem "Shlomo Stam"','אבגדהוזחטיכלמנסעפצקרשת')
+  :Promise.reject(new Error('Font Loading API unavailable'));
+sacredFontLoad.then(loaded=>{
+  sacredFontReady=loaded.some(face=>face.family.replaceAll('"','')==='Shlomo Stam'&&face.status==='loaded');
+  if(sacredFontReady){
+    sacredCard.hidden=false;
+    quickSacredCard.hidden=false;
+    get('word-sacred-card').hidden=false;
+    get('font-note').textContent='Shlomo Stam loaded. Choose any letter to compare the modern, sacred scribal, and historical digital forms.';
+  }else{
+    sacredCard.hidden=true;
+    quickSacredCard.hidden=true;
+    get('word-sacred-card').hidden=true;
+    get('font-note').textContent='The Shlomo Stam font could not be loaded, so its specimens are withheld. Modern and historical columns remain available.';
+  }
+  show(selectedIndex);
+  renderWord();
+}).catch(()=>{
+  sacredFontReady=false;
+  sacredCard.hidden=true;
+  quickSacredCard.hidden=true;
+  get('word-sacred-card').hidden=true;
+  get('font-note').textContent='The Shlomo Stam font could not be loaded, so its specimens are withheld. Modern and historical columns remain available.';
+});
 
 const artifactCards=[...document.querySelectorAll('[data-artifact]')];
 document.querySelectorAll('[data-material-filter]').forEach(button=>button.addEventListener('click',()=>{

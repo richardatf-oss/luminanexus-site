@@ -1,8 +1,12 @@
-import {letters as alphabet} from './letter-lab-model.js';
+import {letters as alphabet,finals as alphabetFinals} from './letter-lab-model.js';
 
-export const letters=alphabet.map(([letter,name])=>({letter,name}));
+export const letters=[
+  ...alphabet.map(([letter,name])=>({letter,name})),
+  ...alphabetFinals.map(({letter,name})=>({letter,name:'Final '+name})),
+];
 export const scripts=[
-  {id:'modern',name:'Square Hebrew',className:'',start:null},
+  {id:'modern',name:'Modern square Hebrew',className:'',start:null},
+  {id:'sacred',name:'Sacred scribal · Shlomo Stam',className:'sacred',start:null},
   {id:'ancient',name:'Phoenician block',className:'ancient',start:0x10900},
   {id:'aramaic',name:'Imperial Aramaic',className:'aramaic',start:0x10840},
   {id:'samaritan',name:'Samaritan',className:'samaritan',start:0x800},
@@ -21,7 +25,7 @@ export function spellInScript(text,scriptId,{showVowels=false}={}){
   if(!script)throw new Error('Unknown script');
   const plain=consonants(text);
   if(!plain || !Array.from(plain).every(char=>char===' ' || letters.some(item=>item.letter===(finalForms[char]||char))))throw new Error('Use Hebrew consonants and spaces.');
-  if(scriptId==='modern')return showVowels?String(text).normalize('NFC'):plain;
+  if(scriptId==='modern'||scriptId==='sacred')return showVowels?String(text).normalize('NFC'):plain;
   return Array.from(plain,char=>{
     if(char===' ')return char;
     const index=letters.findIndex(item=>item.letter===(finalForms[char]||char));
