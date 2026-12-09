@@ -497,11 +497,12 @@
     {
       "id": 13,
       "title": "Read a tree word with final Tsadi",
-      "goal": "Notice the final form Tsadi and close the word without adding a vowel.",
+      "goal": "Recognize Tsadi in its regular and final forms, then close the word without adding a vowel.",
       "practice": [
         "Point to the rightmost letter first, then move left as you read.",
         "Say the word or phrase aloud: etz.",
-        "Tell the meaning in your own words, then check the picture."
+        "Tell the meaning in your own words, then check the picture.",
+        "Compare צ and ץ. Point to the form used at a word’s end."
       ],
       "href": "/bet-track.html#lesson-13"
     },
@@ -719,9 +720,9 @@
     {
       "id": 1,
       "title": "Reading with Meaning",
-      "goal": "See the letters, read the word from right to left, then explain its meaning.",
+      "goal": "Read אוֹר from right to left and explain its meaning; begin with a Gimel letter warm-up in גָּדוֹל.",
       "practice": [
-        "Point to each letter in אוֹר. Read or first; look for light only after you have decoded it."
+        "Point to each letter in אוֹר, read or, and explain its meaning after the Gimel warm-up."
       ],
       "href": "/gimel-track.html#lesson-1"
     },
@@ -836,9 +837,9 @@
     {
       "id": 14,
       "title": "Read Son",
-      "goal": "Start at Bet and finish with final Nun, ן. The last form changes shape, not sound.",
+      "goal": "Start at Bet and finish with final Nun ן. Compare נ and ן: both are Nun and keep the n sound; ן appears at a word’s end.",
       "practice": [
-        "Find ן at the end and keep its n sound."
+        "Find נ and ן in the alphabet row. Point to ן at the end of בֵּן and keep its n sound."
       ],
       "href": "/gimel-track.html#lesson-14"
     },

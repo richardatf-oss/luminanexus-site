@@ -2166,14 +2166,14 @@
       ],
       "questions": [
         {
-          "prompt": "Which option names both places?",
+          "prompt": "Which pair names house and garden?",
           "options": [
-            "בַּיִת",
-            "גַּן",
-            "Both"
+            "בַּיִת · גַּן",
+            "בַּיִת · יוֹם",
+            "עֵץ · יוֹם"
           ],
-          "answer": 2,
-          "why": "בַּיִת means house and גַּן means garden. Both places are named."
+          "answer": 0,
+          "why": "בַּיִת means house and גַּן means garden."
         },
         {
           "prompt": "Which word means garden?",
@@ -2192,8 +2192,8 @@
           "בַּיִת · גַּן"
         ],
         [
-          "Circle the word or phrase for the meaning",
-          "בַּיִת   גַּן   Both"
+          "Circle the matching pair",
+          "בַּיִת · גַּן   /   בַּיִת · יוֹם   /   עֵץ · יוֹם"
         ],
         [
           "Copy the Hebrew and mark the focus letter or vowel",
@@ -2203,7 +2203,7 @@
       "check": "I can read בַּיִת · גַּן and explain that it means house · garden.",
       "answers": [
         "Read בַּיִת · גַּן: bayit · gan.",
-        "Circle בַּיִת · גַּן, meaning house · garden.",
+        "Circle בַּיִת · גַּן. בַּיִת means house and גַּן means garden.",
         "Copy בַּיִת · גַּן; mark ב י ת ג ן."
       ],
       "alt": "A clear classroom illustration for house · garden, paired with the Hebrew word בַּיִת · גַּן.",
@@ -2251,14 +2251,14 @@
       ],
       "questions": [
         {
-          "prompt": "Which option gives both opposites?",
+          "prompt": "Which pair gives big, then small?",
           "options": [
-            "גָּדוֹל",
-            "קָטָן",
-            "Both"
+            "קָטָן · גָּדוֹל",
+            "גָּדוֹל · קָטָן",
+            "טוֹב · גָּדוֹל"
           ],
-          "answer": 2,
-          "why": "גָּדוֹל means big and קָטָן means small. The two words are opposites."
+          "answer": 1,
+          "why": "גָּדוֹל means big and קָטָן means small."
         },
         {
           "prompt": "Which word means small?",
@@ -2277,8 +2277,8 @@
           "גָּדוֹל · קָטָן"
         ],
         [
-          "Circle the word or phrase for the meaning",
-          "גָּדוֹל   קָטָן   Both"
+          "Circle the matching pair",
+          "קָטָן · גָּדוֹל   /   גָּדוֹל · קָטָן   /   טוֹב · גָּדוֹל"
         ],
         [
           "Copy the Hebrew and mark the focus letter or vowel",
@@ -2288,7 +2288,7 @@
       "check": "I can read גָּדוֹל · קָטָן and explain that it means big · small.",
       "answers": [
         "Read גָּדוֹל · קָטָן: gadol · katan.",
-        "Circle גָּדוֹל · קָטָן, meaning big · small.",
+        "Circle גָּדוֹל · קָטָן. גָּדוֹל means big and קָטָן means small.",
         "Copy גָּדוֹל · קָטָן; mark ג ד ו ל ק ט ן."
       ],
       "alt": "A clear classroom illustration for big · small, paired with the Hebrew word גָּדוֹל · קָטָן.",
@@ -2676,14 +2676,14 @@
       ],
       "questions": [
         {
-          "prompt": "Which option includes all four family words?",
+          "prompt": "Which line includes all four family words?",
           "options": [
-            "בֵּן",
-            "בַּת",
-            "Both"
+            "בֵּן · בַּת",
+            "אַבָּא · אִמָּא",
+            "אַבָּא · אִמָּא · בֵּן · בַּת"
           ],
           "answer": 2,
-          "why": "The set includes father, mother, son, and daughter."
+          "why": "The full line names father, mother, son, and daughter."
         },
         {
           "prompt": "Which word means son?",
@@ -2702,8 +2702,8 @@
           "אַבָּא · אִמָּא · בֵּן · בַּת"
         ],
         [
-          "Circle the word or phrase for the meaning",
-          "בֵּן   בַּת   Both"
+          "Circle the line with all four family words",
+          "בֵּן · בַּת   /   אַבָּא · אִמָּא   /   אַבָּא · אִמָּא · בֵּן · בַּת"
         ],
         [
           "Copy the Hebrew and mark the focus letter or vowel",
@@ -2713,7 +2713,7 @@
       "check": "I can read אַבָּא · אִמָּא · בֵּן · בַּת and explain that it means father · mother · son · daughter.",
       "answers": [
         "Read אַבָּא · אִמָּא · בֵּן · בַּת: abba · imma · ben · bat.",
-        "Circle אַבָּא · אִמָּא · בֵּן · בַּת, meaning father · mother · son · daughter.",
+        "Circle אַבָּא · אִמָּא · בֵּן · בַּת. The full line names father, mother, son, and daughter.",
         "Copy אַבָּא · אִמָּא · בֵּן · בַּת; mark א ב ת ן."
       ],
       "alt": "A clear classroom illustration for father · mother · son · daughter, paired with the Hebrew word אַבָּא · אִמָּא · בֵּן · בַּת.",
@@ -2787,8 +2787,8 @@
           "מָה זֶה? זֶה דָּג. דָּג קָטָן."
         ],
         [
-          "Circle the word or phrase for the meaning",
-          "מָה זֶה? זֶה דָּג.   זֶה סֵפֶר.   טוֹב דָּג."
+          "Circle the question and its fish answer",
+          "מָה זֶה? זֶה דָּג.   /   זֶה סֵפֶר.   /   טוֹב דָּג."
         ],
         [
           "Copy the Hebrew and mark the focus letter or vowel",
@@ -2798,13 +2798,13 @@
       "check": "I can read מָה זֶה? זֶה דָּג. דָּג קָטָן. and explain: What is this? This is a fish. A small fish.",
       "answers": [
         "Read מָה זֶה? זֶה דָּג. דָּג קָטָן.: mah zeh? zeh dag. dag katan.",
-        "Circle the line that matches the meaning: What is this? This is a fish. A small fish.",
+        "Circle מָה זֶה? זֶה דָּג. It asks what this is and answers: this is a fish.",
         "Copy the passage and mark the focus letter or vowel."
       ],
       "alt": "A clear classroom illustration of a small fish, paired with the Hebrew passage מָה זֶה? זֶה דָּג. דָּג קָטָן.",
       "answerTargets": [
         "מָה זֶה? זֶה דָּג. דָּג קָטָן.",
-        "מָה זֶה? זֶה דָּג. דָּג קָטָן.",
+        "מָה זֶה? זֶה דָּג.",
         "מָה זֶה? זֶה דָּג. דָּג קָטָן."
       ],
       "icon": "fishsmall"

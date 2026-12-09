@@ -16,6 +16,7 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches, Pt, RGBColor
 from letter_vowel_workbook import add_to_docx
+from workbook_integrity import validate_pdf
 
 ROOT = Path(__file__).resolve().parents[1]
 CURRICULUM = ROOT / "docs" / "curriculum"
@@ -103,6 +104,14 @@ def make_gimel_runtime(data):
         "The online track is expanded to 32 lessons. The linked printable PDF is an earlier edition and will need a matching expansion.",
         "The online lessons and printable workbook follow the same 32-lesson sequence.",
     )
+    # Keep the non-JavaScript first-lesson check aligned with runtime and print.
+    choices = ''.join(f'<li>{hebrew(choice)}</li>' for choice in first['choices'])
+    text = re.sub(
+        r'(<h3>Meaning Check</h3>)[\s\S]*?(<h3>Say It Clearly</h3>)',
+        lambda match: f'{match[1]}\n<p>{hebrew(first["question"])}</p><p>Circle one:</p><ul>{choices}</ul>\n{match[2]}',
+        text,
+        count=1,
+    )
     page.write_text(text)
 
 
@@ -172,8 +181,8 @@ def make_workbook(data):
     doc.add_paragraph("Use one lesson at a time. A learner may repeat a lesson or split it across sessions.")
 
     for lesson in data["lessons"]:
-        doc.add_page_break()
-        doc.add_heading(f"Lesson {lesson['id']}: {lesson['title']}", 0)
+        heading = doc.add_heading(f"Lesson {lesson['id']}: {lesson['title']}", 0)
+        heading.paragraph_format.page_break_before = True
         doc.add_heading("Focus", 2)
         add_sample(doc, lesson.get("word", lesson["focus"]), size=28 if re.search(r"[\u0590-\u05ff]", lesson.get("word", lesson["focus"])) else 12, centered=True)
         doc.add_heading("Goal", 2)
@@ -190,23 +199,33 @@ def make_workbook(data):
             add_sample(doc, example, size=20 if re.search(r"[\u0590-\u05ff]", example) else 12, centered=True)
         doc.add_heading("Practice", 2)
         tasks = lesson.get("practice", [lesson.get("cue", "Read the word, write it, then explain what it means."), "Read the word again and show the meaning."])
-        for task in tasks:
-            add_sample(doc, task, style="List Number")
+        for number, task in enumerate(tasks, 1):
+            add_sample(doc, f"{number}. {task}")
             doc.add_paragraph("________________________________________________________________________")
+        doc.add_heading("Try it yourself", 2)
+        add_sample(doc, lesson["question"])
+        choices = lesson.get("options", lesson.get("choices", []))
+        table = doc.add_table(rows=1, cols=len(choices))
+        for cell, choice in zip(table.rows[0].cells, choices):
+            p = cell.paragraphs[0]
+            # Reuse the shaped, isolated Hebrew runs without an empty cell line.
+            choice_p = add_sample(doc, f"○ {choice}")
+            p._element.getparent().replace(p._element, choice_p._element)
+            choice_p.paragraph_format.space_after = Pt(2)
         doc.add_heading("Check your learning", 2)
         add_sample(doc, lesson.get("check", lesson.get("focus", "")))
         doc.add_paragraph("□ Not yet     □ With help     □ By myself")
-        if lesson.get("teacher_note"):
-            add_sample(doc, f"Teacher note: {lesson['teacher_note']}")
-
-    doc.add_page_break()
-    doc.add_heading("Teacher answer key", 0)
+    heading = doc.add_heading("Teacher answer key", 0)
+    heading.paragraph_format.page_break_before = True
     for lesson in data["lessons"]:
         doc.add_heading(f"Lesson {lesson['id']}: {lesson['title']}", 2)
         choices = lesson.get("options", lesson.get("choices", []))
-        add_sample(doc, f"Question: {lesson['question']}")
-        add_sample(doc, f"Answer: {choices[lesson['answer']]}")
-        add_sample(doc, lesson.get("feedback", f"{lesson.get('word', '')} means {lesson.get('meaning', '')}."))
+        add_sample(doc, f"Question: {lesson['question']}").paragraph_format.keep_with_next = True
+        add_sample(doc, f"Answer: {choices[lesson['answer']]}").paragraph_format.keep_with_next = True
+        p = add_sample(doc, lesson.get("feedback", f"{lesson.get('word', '')} means {lesson.get('meaning', '')}."))
+        if lesson.get("teacher_note"):
+            p.paragraph_format.keep_with_next = True
+            add_sample(doc, f"Teacher note: {lesson['teacher_note']}")
 
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -257,7 +276,10 @@ def build(track):
     pdf = DOWNLOADS / f"{track}_Track_Curriculum.pdf"
     target = DOWNLOADS / f"{track}_Track_Printable.pdf"
     if pdf.exists():
+        validate_pdf(pdf, minimum_pages=len(data["lessons"]) + 2)
         pdf.replace(target)
+    else:
+        raise RuntimeError(f"PDF conversion did not produce {pdf}; the old download was not replaced")
     print(f"Built {track}: {len(data['lessons'])} lessons; {target}")
 
 

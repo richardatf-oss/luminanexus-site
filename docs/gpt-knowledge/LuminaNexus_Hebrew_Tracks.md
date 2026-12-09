@@ -213,8 +213,8 @@ Every beginning deserves a clear next step.
 
 ## Current Website Track Status
 
-- **Aleph Track:** The live workbook page introduces the first Aleph lessons and vowel foundations. The teacher guide's 36-week sequence is a longer-term curriculum map; the current printable covers its opening two workbook lessons.
-- **Bet Track:** The online course and printable workbook share a 32-lesson sequence. Each lesson has a teaching page, a practice page, visual support, and teacher answers. The printable is 77 pages: one opening page, 64 lesson pages, a readiness review, and 11 teacher-key pages.
+- **Aleph Track:** The online course and current printable cover the active 36-lesson sequence, with the shared letter-and-vowel foundation before Lesson 1. Student checks and teacher answers come from the same curriculum records.
+- **Bet Track:** The online course and printable workbook share a 32-lesson sequence. Each lesson has a teaching page, a practice page, visual support, and teacher answers. The printable is 79 pages: one opening page, two shared-foundation pages, 64 lesson pages, a readiness review, and 11 teacher-key pages.
 - **Gimel Track:** The online course and linked printable share a 32-lesson reading sequence. Lessons include interactive checks online and a matching practice workbook for print.
 
 When advising teachers, distinguish the current lesson materials from longer-term curriculum maps. Check that a printable edition follows the same sequence as the online course before recommending it.
