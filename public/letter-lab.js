@@ -21,9 +21,16 @@ function render(){
   byId('regular-letter').textContent=sample.final?'Practice regular '+sample.final.name:'';
   for(const [letter,b] of letterButtons)b.setAttribute('aria-pressed',String(letter===selectedLetter));
   for(const [id,b] of vowelButtons){b.disabled=!canUseVowel(selectedLetter,id);b.setAttribute('aria-pressed',String(!sample.final && id===selectedVowel));}
-  const variantGroup=byId('letter-variants');variantGroup.replaceChildren();
+  const variantGroup=byId('letter-variants');
   const options=letterVariants(selectedLetter);variantGroup.hidden=!options.length;
-  for(const [id,label] of options){const b=button(label,()=>{speech.stop('');selectedVariant=id;render();});b.setAttribute('aria-pressed',String(id===selectedVariant));variantGroup.append(b);}
+  if(variantGroup.dataset.letter!==selectedLetter){
+    variantGroup.replaceChildren();variantGroup.dataset.letter=selectedLetter;
+    for(const [id,label] of options){
+      const b=button(label,()=>{speech.stop('');selectedVariant=id;render();});
+      b.dataset.variant=id;variantGroup.append(b);
+    }
+  }
+  variantGroup.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.variant===selectedVariant)));
   byId('hear-pattern').textContent=sample.final?'Hear the example word':'Hear it';
   updateSpeech();
 }
