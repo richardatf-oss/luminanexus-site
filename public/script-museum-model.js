@@ -6,7 +6,7 @@ export const letters=[
 ];
 export const scripts=[
   {id:'modern',name:'Modern square Hebrew',className:'',start:null},
-  {id:'sacred',name:'Sacred scribal · Shlomo Stam',className:'sacred',start:null},
+  {id:'sacred',name:'Ktav Ashurit · Shlomo Stam',className:'sacred',start:null},
   {id:'ancient',name:'Phoenician block',className:'ancient',start:0x10900},
   {id:'aramaic',name:'Imperial Aramaic',className:'aramaic',start:0x10840},
   {id:'samaritan',name:'Samaritan',className:'samaritan',start:0x800},

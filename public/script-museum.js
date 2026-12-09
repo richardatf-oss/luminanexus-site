@@ -70,21 +70,26 @@ speech.subscribe(state=>{
 renderWord();
 
 const sacredCard=get('sacred').closest('article'),quickSacredCard=get('quick-sacred-card');
+const taginPreviews=[...document.querySelectorAll('.tagin-preview')];
 const sacredFontLoad=document.fonts?.load
-  ?document.fonts.load('4rem "Shlomo Stam"','אבגדהוזחטיכלמנסעפצקרשת')
+  ?document.fonts.load('4rem "Shlomo Stam"','אבגדהוזחטיכלמנסעפצקרשתךםןףץ')
   :Promise.reject(new Error('Font Loading API unavailable'));
 sacredFontLoad.then(loaded=>{
   sacredFontReady=loaded.some(face=>face.family.replaceAll('"','')==='Shlomo Stam'&&face.status==='loaded');
   if(sacredFontReady){
     sacredCard.hidden=false;
     quickSacredCard.hidden=false;
+    taginPreviews.forEach(specimen=>specimen.hidden=false);
     get('word-sacred-card').hidden=false;
-    get('font-note').textContent='Shlomo Stam loaded. Choose any letter to compare the modern, sacred scribal, and historical digital forms.';
+    get('font-note').textContent='Shlomo Stam loaded. Choose any letter to compare the modern, Ktav Ashurit, and historical digital forms.';
+    get('tagin-font-note').textContent='Ktav Ashurit letterforms are shown in the Shlomo Stam font. The font renders the base letters; its glyphs do not add the separate tagin crowns.';
   }else{
     sacredCard.hidden=true;
     quickSacredCard.hidden=true;
+    taginPreviews.forEach(specimen=>specimen.hidden=true);
     get('word-sacred-card').hidden=true;
     get('font-note').textContent='The Shlomo Stam font could not be loaded, so its specimens are withheld. Modern and historical columns remain available.';
+    get('tagin-font-note').textContent='The Ktav Ashurit font could not be loaded, so the scribal display examples are withheld. The recognition exercise remains available in the browser’s Hebrew font.';
   }
   show(selectedIndex);
   renderWord();
@@ -92,8 +97,10 @@ sacredFontLoad.then(loaded=>{
   sacredFontReady=false;
   sacredCard.hidden=true;
   quickSacredCard.hidden=true;
+  taginPreviews.forEach(specimen=>specimen.hidden=true);
   get('word-sacred-card').hidden=true;
   get('font-note').textContent='The Shlomo Stam font could not be loaded, so its specimens are withheld. Modern and historical columns remain available.';
+  get('tagin-font-note').textContent='The Ktav Ashurit font could not be loaded, so the scribal display examples are withheld. The recognition exercise remains available in the browser’s Hebrew font.';
 });
 
 const artifactCards=[...document.querySelectorAll('[data-artifact]')];
