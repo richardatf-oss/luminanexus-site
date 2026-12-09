@@ -25,7 +25,8 @@ function render(){
     : 'A practice sound is not automatically a Hebrew word. You can select a shaded choice to learn why it is unavailable here.');
   for(const [id,b] of vowelButtons){
     const availability=vowelAvailability(selectedLetter,id);
-    b.setAttribute('aria-disabled',String(!availability.allowed));
+    b.dataset.unavailable=String(!availability.allowed);
+    b.setAttribute('aria-label',b.textContent+(availability.allowed?'':' — why unavailable?'));
     b.title=availability.message;
     b.setAttribute('aria-pressed',String(!sample.final && id===selectedVowel));
   }
