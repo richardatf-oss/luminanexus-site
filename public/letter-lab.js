@@ -1,0 +1,90 @@
+import { letters, finals, vowels, letterVariants, canUseVowel, vowelAvailability, makeSample } from './letter-lab-model.js';
+import { getSpeech } from './speech.js';
+
+const byId=id=>document.getElementById(id);
+const speech=getSpeech();
+let selectedLetter='א',selectedVowel='qamatz',selectedVariant='primary',quizIndex=0,combinationMessage='';
+const letterButtons=new Map(),vowelButtons=new Map();
+function button(text,action,hebrew=false){
+  const element=document.createElement('button');element.type='button';element.textContent=text;
+  if(hebrew){element.lang='he';element.dir='rtl';}
+  element.addEventListener('click',()=>action(element));return element;
+}
+function render(){
+  const sample=makeSample(selectedLetter,selectedVowel,selectedVariant);
+  byId('shape').textContent=selectedLetter;
+  byId('letter-description').textContent=sample.letterName;
+  byId('vowel-heading').textContent=sample.final?'2. See the final form in a word':'2. Explore vowels with '+sample.letterName;
+  byId('vowel-shape').textContent=sample.display;
+  byId('vowel-description').textContent=(sample.final?'Example: ':sample.vowel.name+': ')+sample.say+'. '+sample.note;
+  byId('regular-letter').hidden=!sample.final;
+  byId('regular-letter').textContent=sample.final?'Practice regular '+sample.final.name:'';
+  for(const [letter,b] of letterButtons)b.setAttribute('aria-pressed',String(letter===selectedLetter));
+  byId('combination-status').textContent=combinationMessage || (sample.final
+    ? 'Final forms are shown at word endings. Choose the regular letter to practice vowels.'
+    : 'A practice sound is not automatically a Hebrew word. You can select a shaded choice to learn why it is unavailable here.');
+  for(const [id,b] of vowelButtons){
+    const availability=vowelAvailability(selectedLetter,id);
+    b.dataset.unavailable=String(!availability.allowed);
+    b.setAttribute('aria-label',b.textContent+(availability.allowed?'':' — why unavailable?'));
+    b.title=availability.message;
+    b.setAttribute('aria-pressed',String(!sample.final && id===selectedVowel));
+  }
+  const variantGroup=byId('letter-variants');
+  const options=letterVariants(selectedLetter);variantGroup.hidden=!options.length;
+  if(variantGroup.dataset.letter!==selectedLetter){
+    variantGroup.replaceChildren();variantGroup.dataset.letter=selectedLetter;
+    for(const [id,label] of options){
+      const b=button(label,()=>{speech.stop('');combinationMessage='';selectedVariant=id;render();});
+      b.dataset.variant=id;variantGroup.append(b);
+    }
+  }
+  variantGroup.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.variant===selectedVariant)));
+  byId('hear-pattern').textContent=sample.final?'Hear the example word':'Hear it';
+  updateSpeech();
+}
+function updateSpeech(){
+  const sample=makeSample(selectedLetter,selectedVowel,selectedVariant);
+  byId('hear-pattern').disabled=!sample.canHear || !speech.hasVoice('he');
+  byId('read-instructions').disabled=!speech.hasVoice('en');
+  byId('voice-availability').textContent=speech.supported?'AI-generated voice. Press Hear it to listen to your selected pattern.':'Audio playback is unavailable in this browser.';
+}
+function chooseLetter(letter){
+  speech.stop('');combinationMessage='';selectedLetter=letter;selectedVariant='primary';
+  if(!finals.some(item=>item.letter===letter) && !canUseVowel(letter,selectedVowel)){
+    combinationMessage=vowelAvailability(letter,selectedVowel).message+' The pattern has changed to Patach.';
+    selectedVowel='patach';
+  }
+  render();
+}
+for(const [letter,name] of letters){
+  const b=button(letter,()=>chooseLetter(letter),true);b.setAttribute('aria-label',name);letterButtons.set(letter,b);byId('letters').append(b);
+}
+for(const item of finals){
+  const b=button(item.letter,()=>chooseLetter(item.letter),true);b.setAttribute('aria-label','Final '+item.name);letterButtons.set(item.letter,b);byId('finals').append(b);
+}
+for(const item of vowels){
+  const b=button(item.name,()=>{
+    speech.stop('');
+    const availability=vowelAvailability(selectedLetter,item.id);
+    combinationMessage=availability.allowed?'':availability.message+' The current example has been kept.';
+    if(availability.allowed)selectedVowel=item.id;
+    render();
+  });
+  b.setAttribute('aria-describedby','combination-status');b.setAttribute('aria-pressed','false');vowelButtons.set(item.id,b);byId('vowels').append(b);
+}
+byId('regular-letter').addEventListener('click',()=>chooseLetter(finals.find(item=>item.letter===selectedLetter).normal));
+byId('hear-pattern').addEventListener('click',()=>{
+  const sample=makeSample(selectedLetter,selectedVowel,selectedVariant);
+  if(sample.canHear)speech.speak([{kind:'pattern',letter:selectedLetter,vowel:selectedVowel,variant:selectedVariant}],{rate:Number(byId('playback-speed').value)});
+});
+byId('read-instructions').addEventListener('click',()=>speech.speak([{lang:'en',text:'Choose a Hebrew letter first. Then select a vowel below it. The large pattern combines your chosen letter and vowel. Read from right to left. Use Hear it for an AI voice model, and follow your teacher for pronunciation. Final forms are shown in example words.'}]));
+byId('stop-speech').addEventListener('click',()=>speech.stop());
+speech.subscribe(state=>{byId('speech-status').textContent=state.status;byId('stop-speech').disabled=!state.speaking;updateSpeech();});
+function quiz(){
+  const item=finals[quizIndex];byId('quiz-question').textContent=`Which is the final form of ${item.name} (${item.normal})?`;
+  byId('answers').replaceChildren();byId('feedback').textContent='';
+  for(const choice of finals){const b=button(choice.letter,()=>{byId('feedback').textContent=choice.letter===item.letter?`Correct! Final ${item.name} is ${item.letter}.`:'Try again. Look carefully at the letter shapes.';},true);b.setAttribute('aria-label','Choice '+choice.letter);byId('answers').append(b);}
+}
+byId('next').addEventListener('click',()=>{quizIndex=(quizIndex+1)%finals.length;quiz();});
+render();quiz();

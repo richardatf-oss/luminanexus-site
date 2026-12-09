@@ -46,6 +46,9 @@ class LuminaNexusNavigation extends HTMLElement {
       </nav>`;
     this.controller = new AbortController();
     const { signal } = this.controller;
+    import('/page-reader.js').then(({mountPageReader})=>{
+      if(!signal.aborted)this.removePageReader=mountPageReader(this);
+    }).catch(()=>{/* Navigation and lessons stay usable without speech support. */});
     const toggle = this.querySelector(".ln-toggle");
     const groups = [...this.querySelectorAll("details")];
     const closeGroups = () => groups.forEach(group => { group.open = false; });
@@ -112,6 +115,7 @@ class LuminaNexusNavigation extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this.removePageReader?.();
     this.controller?.abort();
     this.controller = null;
   }
