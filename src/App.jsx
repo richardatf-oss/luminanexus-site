@@ -131,6 +131,31 @@ export default function App() {
           </div>
         </section>
 
+        <section id="game" className="section home-game" aria-labelledby="game-heading">
+          <div className="home-game-copy">
+            <p className="eyebrow">The game · Three Hebrew adventures</p>
+            <h2 id="game-heading">Blaze and the Bridge of Letters</h2>
+            <p className="section-intro">Join Elijah and Blaze on a story trail. Find letter clusters, build a word from right to left, and use its meaning to help the story move forward.</p>
+            <p>Practice light, peace, and home across three connected adventures. Help and replay are always available.</p>
+            <a className="button primary" href="/bridge-campaign.html">Play the game</a>
+          </div>
+          <img src="/images/bridge-of-letters/restored-bridge.webp" alt="Elijah and Blaze beside a lantern-lit bridge in a woodland adventure" loading="lazy" width="960" height="640" />
+        </section>
+
+        <section id="hebrew-discovery-laboratory" className="section home-laboratory" aria-labelledby="laboratory-heading">
+          <div className="section-heading">
+            <p className="eyebrow">Explore at your own pace</p>
+            <h2 id="laboratory-heading">Hebrew Discovery Laboratory</h2>
+            <p className="section-intro">Look closely at letters, experiment with vowel patterns, and compare the ways Hebrew has been written through time.</p>
+          </div>
+          <div className="home-lab-grid">
+            <article className="home-path"><h3>Letters &amp; vowels</h3><p>Compare letter shapes, try vowel patterns, and match the five final forms.</p><a href="/letter-lab.html">Enter the Letter &amp; Vowel Laboratory</a></article>
+            <article className="home-path"><h3>Scripts through time</h3><p>Compare square Hebrew, Paleo-Hebrew, and Samaritan letterforms in the Historical Script Museum.</p><a href="/script-museum.html">Explore the script museum</a></article>
+            <article className="home-path"><h3>Numbers &amp; names</h3><p>Calculate letter values or explore the spelling and sounds of a name with Chavruta.</p><a href="/discover.html#gematria">Try the gematria calculator</a></article>
+          </div>
+          <a className="home-text-link home-lab-more" href="/discover.html">Browse all discovery tools</a>
+        </section>
+
         {learningPlace && <aside className="home-resume" aria-label="Continue learning">
           <div><span className="eyebrow">Welcome back</span><p><strong>{learningPlace.track} · Lesson {learningPlace.lesson}</strong> — {learningPlace.title}</p><small>Your last opened lesson on this device.</small></div>
           <div className="home-resume-actions"><a className="button primary" href={learningPlace.href}>Continue learning</a><button className="text-button" type="button" onClick={() => { try { localStorage.removeItem("luminanexus-learning-place-v1"); } catch {} setLearningPlace(null); }}>Clear saved place</button></div>
@@ -141,7 +166,6 @@ export default function App() {
           <div className="home-path-grid">
             <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">א</span><h3>Learn Hebrew</h3><p>Letters, sounds, words, and meaning. Three gentle tracks meet you where you are.</p><a href="#tracks">Choose a Hebrew track</a></article>
             <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">ס</span><h3>Jewish study</h3><p>Read a source, follow the weekly Noahide study, or browse guided learning resources.</p><a href="/study.html">Find a study path</a></article>
-            <article className="home-path"><span className="home-path-mark" aria-hidden="true">✦</span><h3>Play &amp; Discover</h3><p>Explore Hebrew through adventures, letter patterns and interactive tools.</p><a href="/discover.html">Open the Discovery Center</a></article>
             <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">מ</span><h3>Teach a class</h3><p>A teacher guide, a first lesson, and practical tools to help every learner begin.</p><a href="/teacher-resources.html">Open teacher resources</a></article>
           </div>
         </section>
