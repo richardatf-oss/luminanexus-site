@@ -3,13 +3,19 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {letters,scripts,words,consonants,spellInScript,regularLetter,trails} from '../public/script-museum-model.js';
 
-test('all 22 alphabet positions map to the correct historical Unicode characters without reversal',()=>{
-  assert.equal(letters.length,22);assert.equal(scripts.length,4);
+test('all 27 selectable forms cover the 22 historical positions and five final forms',()=>{
+  assert.equal(letters.length,27);assert.equal(scripts.length,5);
+  const regular=letters.filter(item=>!item.name.startsWith('Final '));
+  const finals=letters.filter(item=>item.name.startsWith('Final '));
+  assert.equal(regular.length,22);assert.equal(finals.length,5);
   for(const script of scripts.filter(item=>item.start)){
-    const mapped=spellInScript(letters.map(item=>item.letter).join(''),script.id);
+    const mapped=spellInScript(regular.map(item=>item.letter).join(''),script.id);
     assert.equal(Array.from(mapped).length,22);
     assert.deepEqual(Array.from(mapped,char=>char.codePointAt(0)),Array.from({length:22},(_,i)=>script.start+i));
+    for(const item of finals)assert.equal(spellInScript(item.letter,script.id),spellInScript(regularLetter(item.letter),script.id));
   }
+  assert.equal(spellInScript('ךםןףץ','modern'),'ךםןףץ');
+  assert.equal(spellInScript('ךםןףץ','sacred'),'ךםןףץ');
   assert.equal(spellInScript('אב','ancient'),'𐤀𐤁');
 });
 test('vowel marks stay in modern Hebrew only; final forms map to ordinary historical alphabet positions',()=>{
