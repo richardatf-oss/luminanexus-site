@@ -38,6 +38,10 @@ test('museum page includes labeled examples, the Ktav Ashurit proof, and timelin
   for(const sample of ['𐎀','𐢁','משנה','שלום','Sinai 345 Proto-Sinaitic inscription'])assert.ok(extended.includes(sample),`extended script example is missing: ${sample}`);
   for(const style of ['id="rashi"','id="hebrew-cursive"','id="word-rashi"','id="word-hebrew-cursive"'])assert.ok(html.includes(style),`missing interactive type-style specimen: ${style}`);
   assert.ok(html.includes('Rashi and cursive are type styles for Hebrew characters, not separate ancient scripts.'),'type styles are distinguished from historical scripts');
+  for(const section of ['compare','word-desk']){
+    const content=html.split(`id="${section}"`)[1]?.split('</section>')[0];
+    assert.ok(content?.includes('Hebrew forms and type styles')&&content.includes('Related historical script correspondences'),`${section} separates Hebrew type styles from historical scripts`);
+  }
   for(const asset of ['NotoSansUgaritic-Regular.ttf','NotoSansNabataean-Regular.ttf','NotoRashiHebrew-Regular.ttf','GveretLevin-Regular.ttf','GveretLevin-OFL.txt'])assert.ok(existsSync(new URL(`../public/fonts/${asset}`,import.meta.url)),`missing specimen font asset: ${asset}`);
 });
 test('vowel marks stay in modern Hebrew only; final forms map to ordinary historical alphabet positions',()=>{
