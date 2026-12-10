@@ -35,3 +35,12 @@ All 77 tests pass. New tests cover all 22 codepoint correspondences in each hist
 The latest full check passes: production build, internal destinations, workbook integrity, and 78 tests. GitHub Quality run #218 passed for commit `c4b83a3`.
 
 Browser and mobile visual checks, plus qualified scribal review of tradition-specific specimens, remain open. Auto-publishing is disabled; these commits have not deployed the site.
+
+## Extended script specimens — 2026-12-10
+
+- Added local Noto Sans Ugaritic and Nabataean glyph examples with Unicode labels and writing directions, plus Noto Rashi Hebrew and modern cursive samples in Gveret Levin.
+- Added Noto font files under the existing Noto OFL license. Gveret Levin’s font, OFL license, and author credits are included with the site assets.
+- Proto-Sinaitic remains linked to the Mnamon research page’s documented Sinai 345 inscription because there is no standardized Unicode block for those signs; the page does not invent a digital glyph.
+- Verified the local font character ranges include U+10380 (Ugaritic Alpa), U+10881 (Nabataean Aleph), Hebrew letters in Noto Rashi, and Hebrew letters in Gveret Levin.
+
+The full local check passes, including 78 tests. Browser/mobile visual checks and qualified review of STaM specimens remain open; auto-publishing remains disabled.

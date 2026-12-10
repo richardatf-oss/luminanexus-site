@@ -32,6 +32,10 @@ test('museum page includes labeled examples, the Ktav Ashurit proof, and timelin
   const timeline=html.split('<section class="page-section" id="timeline"')[1]?.split('<section class="page-section" id="tagin"')[0];
   assert.ok(timeline,'script timeline section exists');
   for(const glyph of ['𐤀','𐡀','ࠀ','בְּרֵאשִׁית'])assert.ok(timeline.includes(glyph),`timeline specimen is missing: ${glyph}`);
+  const extended=html.split('<section class="page-section" id="extended-scripts"')[1]?.split('</section>')[0];
+  assert.ok(extended,'extended script examples section exists');
+  for(const sample of ['𐎀','𐢁','משנה','שלום','Sinai 345 Proto-Sinaitic inscription'])assert.ok(extended.includes(sample),`extended script example is missing: ${sample}`);
+  for(const asset of ['NotoSansUgaritic-Regular.ttf','NotoSansNabataean-Regular.ttf','NotoRashiHebrew-Regular.ttf','GveretLevin-Regular.ttf','GveretLevin-OFL.txt'])assert.ok(existsSync(new URL(`../public/fonts/${asset}`,import.meta.url)),`missing specimen font asset: ${asset}`);
 });
 test('vowel marks stay in modern Hebrew only; final forms map to ordinary historical alphabet positions',()=>{
   assert.equal(consonants('שָׁלוֹם'),'שלום');
