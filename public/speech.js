@@ -28,6 +28,14 @@ export function createAISpeechController({fetchAudio,player,createURL,revokeURL}
   function stop(message='Stopped.'){
     generation++;aborter?.abort();aborter=null;queue=[];speaking=false;clearPlayer();status=message;notify();
   }
+  async function resume(){
+    if(!supported||!url||!player.src)return false;
+    try{await player.play();return true;}
+    catch(error){
+      if(error.name==='NotAllowedError'){status='Audio is ready. Tap Play audio or use the audio controls.';notify();return false;}
+      stop('Audio could not play. Please try again.');return false;
+    }
+  }
   async function next(current){
     if(current!==generation)return;
     const part=queue.shift();
@@ -56,12 +64,13 @@ export function createAISpeechController({fetchAudio,player,createURL,revokeURL}
       status='Playing AI voice.';notify();
       try{await player.play();}catch(error){
         if(current!==generation)return;
-        if(error.name==='NotAllowedError'){status='Audio is ready. Press Play in the audio player.';notify();}
+        if(error.name==='NotAllowedError'){status='Audio is ready. Tap Play audio or use the audio controls.';notify();}
         else stop('Audio could not play. Please try again.');
       }
     }catch(error){if(current===generation)stop(error.message || 'AI voice is temporarily unavailable.');}
   }
-  return {supported,hasVoice:()=>supported,stop,
+  return {supported,hasVoice:()=>supported,stop,resume,
+    mountPlayer(container){if(player&&container?.appendChild)container.appendChild(player);},
     speak(segments,options={}){
       stop('');if(!supported){status='Audio playback is unavailable in this browser.';notify();return false;}
       queue=speechChunks(segments);if(!queue.length)return false;

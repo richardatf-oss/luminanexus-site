@@ -3,6 +3,7 @@ import { getSpeech } from './speech.js';
 
 const byId=id=>document.getElementById(id);
 const speech=getSpeech();
+speech.mountPlayer(byId('lab-audio'));
 let selectedLetter='א',selectedVowel='qamatz',selectedVariant='primary',quizIndex=0,combinationMessage='';
 const letterButtons=new Map(),vowelButtons=new Map();
 function button(text,action,hebrew=false){
@@ -78,9 +79,10 @@ byId('hear-pattern').addEventListener('click',()=>{
   const sample=makeSample(selectedLetter,selectedVowel,selectedVariant);
   if(sample.canHear)speech.speak([{kind:'pattern',letter:selectedLetter,vowel:selectedVowel,variant:selectedVariant}],{rate:Number(byId('playback-speed').value)});
 });
+byId('play-ready-audio').addEventListener('click',()=>speech.resume());
 byId('read-instructions').addEventListener('click',()=>speech.speak([{lang:'en',text:'Choose a Hebrew letter first. Then select a vowel below it. The large pattern combines your chosen letter and vowel. Read from right to left. Use Hear it for an AI voice model, and follow your teacher for pronunciation. Final forms are shown in example words.'}]));
 byId('stop-speech').addEventListener('click',()=>speech.stop());
-speech.subscribe(state=>{byId('speech-status').textContent=state.status;byId('stop-speech').disabled=!state.speaking;updateSpeech();});
+speech.subscribe(state=>{byId('speech-status').textContent=state.status;byId('stop-speech').disabled=!state.speaking;byId('play-ready-audio').hidden=!state.status.startsWith('Audio is ready.');updateSpeech();});
 function quiz(){
   const item=finals[quizIndex];byId('quiz-question').textContent=`Which is the final form of ${item.name} (${item.normal})?`;
   byId('answers').replaceChildren();byId('feedback').textContent='';

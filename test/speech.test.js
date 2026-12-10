@@ -74,8 +74,27 @@ test('stopping pending audio aborts the request and never revives stale playback
 test('autoplay restrictions leave a working native Play control and Stop',async()=>{
   const h=harness();h.player.play=async()=>{throw Object.assign(new Error(),{name:'NotAllowedError'});};
   h.controller.speak([{text:'Read this'}]);await tick();
-  assert.match(h.state.status,/Press Play/);assert.equal(h.player.hidden,false);
+  assert.match(h.state.status,/Tap Play audio/);assert.equal(h.player.hidden,false);
   h.player.onplaying();assert.equal(h.state.status,'Playing AI voice.');h.controller.stop();
+});
+test('a direct Play audio tap resumes a cached clip when autoplay is blocked',async()=>{
+  const h=harness();let attempts=0;
+  h.player.play=async()=>{
+    attempts++;
+    if(attempts===1)throw Object.assign(new Error(),{name:'NotAllowedError'});
+    h.player.onplaying?.();
+  };
+  h.controller.speak([{text:'Read this'}]);await tick();
+  assert.match(h.state.status,/Audio is ready/);
+  assert.equal(h.player.hidden,false);
+  assert.equal(await h.controller.resume(),true);
+  assert.equal(attempts,2);assert.equal(h.state.status,'Playing AI voice.');
+  h.controller.stop();
+});
+test('the Letter and Vowel lab mounts its audio controls beside the playback buttons',()=>{
+  const h=harness(),host={appendChild(element){this.element=element;}};
+  h.controller.mountPlayer(host);
+  assert.equal(host.element,h.player);
 });
 test('failed and non-audio requests are reported and not cached',async()=>{
   const h=harness(async()=>Response.json({error:'AI voice is busy.'},{status:429}));
