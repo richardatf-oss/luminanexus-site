@@ -22,3 +22,16 @@ Built from the latest main branch db0fec8, including the gate root-count fix (#5
 ## Validation
 
 All 77 tests pass. New tests cover all 22 codepoint correspondences in each historical script, logical RTL order, vowel stripping, final forms, rejected input, curated words, and actual trail anchor targets. All 22 Imperial Aramaic font glyphs are present. Production build, internal navigation, and workbook integrity pass. Browser validation is recorded in the PR.
+
+## Follow-up — 2026-12-10
+
+- The page now shows five labeled examples in its quick look and interactive comparison: modern square Hebrew, Ktav Ashurit in Shlomo Stam, Phoenician-block encoding, Imperial Aramaic, and Samaritan. Timeline cards add related digital glyphs beside the historical explanations; these are not artifact facsimiles.
+- The supplied Ktav Ashurit proof image displays all seven three-tagin letters. The crown-recognition exercise remains hidden until the Shlomo Stam font loads, so it cannot silently fall back to modern Hebrew.
+- The selector covers all 27 Hebrew letter forms: 22 regular positions and five final forms. Tests check the historical Unicode mappings and final-form correspondence.
+- Beit Yosef, Ari, and Vellish notes compare the ḥet forms described in the 2025 open-access palaeographic study. Its drawn comparison is labeled as a drawing, and the dating of the modern humped form is described as debated: https://brill.com/view/journals/rrj/28/2/article-p127_1.pdf
+
+### Current validation and remaining review
+
+The latest full check passes: production build, internal destinations, workbook integrity, and 78 tests. GitHub Quality run #218 passed for commit `c4b83a3`.
+
+Browser and mobile visual checks, plus qualified scribal review of tradition-specific specimens, remain open. Auto-publishing is disabled; these commits have not deployed the site.
