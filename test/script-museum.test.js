@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {letters,scripts,words,consonants,spellInScript,regularLetter,trails} from '../public/script-museum-model.js';
 
 test('all 27 selectable forms cover the 22 historical positions and five final forms',()=>{
@@ -17,6 +17,18 @@ test('all 27 selectable forms cover the 22 historical positions and five final f
   assert.equal(spellInScript('ךםןףץ','modern'),'ךםןףץ');
   assert.equal(spellInScript('ךםןףץ','sacred'),'ךםןףץ');
   assert.equal(spellInScript('אב','ancient'),'𐤀𐤁');
+});
+test('museum page includes labeled examples, the Ktav Ashurit proof, and timeline specimens',()=>{
+  const html=readFileSync(new URL('../public/script-museum.html',import.meta.url),'utf8');
+  const examples=html.split('<section class="page-section" id="script-examples"')[1]?.split('</section>')[0];
+  assert.ok(examples,'quick-look script examples section exists');
+  for(const label of ['Modern square Hebrew','Ktav Ashurit · Shlomo Stam','Phoenician','Imperial Aramaic','Samaritan'])assert.ok(examples.includes(label),`missing quick-look example: ${label}`);
+  assert.ok(examples.includes('𐤀')&&examples.includes('𐡀')&&examples.includes('ࠀ'),'quick look includes historical Unicode glyphs');
+  assert.ok(html.includes('Seven Hebrew Ktav Ashurit letters, each with three tagin'),'crowned specimen has an accessible Ktav Ashurit description');
+  assert.ok(existsSync(new URL('../public/images/tagin-ktav-ashurit-proof.png',import.meta.url)),'crowned proof image is present');
+  const timeline=html.split('<section class="page-section" id="timeline"')[1]?.split('<section class="page-section" id="tagin"')[0];
+  assert.ok(timeline,'script timeline section exists');
+  for(const glyph of ['𐤀','𐡀','ࠀ','בְּרֵאשִׁית'])assert.ok(timeline.includes(glyph),`timeline specimen is missing: ${glyph}`);
 });
 test('vowel marks stay in modern Hebrew only; final forms map to ordinary historical alphabet positions',()=>{
   assert.equal(consonants('שָׁלוֹם'),'שלום');
