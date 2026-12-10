@@ -26,6 +26,9 @@ test('museum page includes labeled examples, the Ktav Ashurit proof, and timelin
   assert.ok(examples.includes('𐤀')&&examples.includes('𐡀')&&examples.includes('ࠀ'),'quick look includes historical Unicode glyphs');
   assert.ok(html.includes('Seven Hebrew Ktav Ashurit letters, each with three tagin'),'crowned specimen has an accessible Ktav Ashurit description');
   assert.ok(existsSync(new URL('../public/images/tagin-ktav-ashurit-proof.png',import.meta.url)),'crowned proof image is present');
+  assert.ok(html.includes('<details id="tagin-practice" hidden>'),'crown-recognition exercise stays hidden until the scribal font loads');
+  const museumScript=readFileSync(new URL('../public/script-museum.js',import.meta.url),'utf8');
+  assert.ok(museumScript.includes('taginPractice.hidden=false')&&museumScript.includes('taginPractice.hidden=true'),'crown-recognition exercise follows the font-load result');
   const timeline=html.split('<section class="page-section" id="timeline"')[1]?.split('<section class="page-section" id="tagin"')[0];
   assert.ok(timeline,'script timeline section exists');
   for(const glyph of ['𐤀','𐡀','ࠀ','בְּרֵאשִׁית'])assert.ok(timeline.includes(glyph),`timeline specimen is missing: ${glyph}`);

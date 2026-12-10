@@ -69,7 +69,7 @@ speech.subscribe(state=>{
 });
 renderWord();
 
-const sacredCard=get('sacred').closest('article'),quickSacredCard=get('quick-sacred-card');
+const sacredCard=get('sacred').closest('article'),quickSacredCard=get('quick-sacred-card'),taginPractice=get('tagin-practice');
 const sacredFontLoad=document.fonts?.load
   ?document.fonts.load('4rem "Shlomo Stam"','אבגדהוזחטיכלמנסעפצקרשתךםןףץ')
   :Promise.reject(new Error('Font Loading API unavailable'));
@@ -78,12 +78,14 @@ sacredFontLoad.then(loaded=>{
   if(sacredFontReady){
     sacredCard.hidden=false;
     quickSacredCard.hidden=false;
+    taginPractice.hidden=false;
     get('word-sacred-card').hidden=false;
     get('font-note').textContent='Shlomo Stam loaded. Choose any letter to compare the modern, Ktav Ashurit, and historical digital forms.';
     get('tagin-font-note').textContent='The comparison panel uses the Shlomo Stam Ktav Ashurit font. The crowned forms above are shown in the supplied proof image.';
   }else{
     sacredCard.hidden=true;
     quickSacredCard.hidden=true;
+    taginPractice.hidden=true;
     get('word-sacred-card').hidden=true;
     get('font-note').textContent='The Shlomo Stam font could not be loaded, so its specimens are withheld. Modern and historical columns remain available.';
     get('tagin-font-note').textContent='The Shlomo Stam font could not be loaded, so Ktav Ashurit type specimens in the comparison panel are withheld. The supplied crowned-letter proof remains visible above.';
@@ -94,6 +96,7 @@ sacredFontLoad.then(loaded=>{
   sacredFontReady=false;
   sacredCard.hidden=true;
   quickSacredCard.hidden=true;
+  taginPractice.hidden=true;
   get('word-sacred-card').hidden=true;
   get('font-note').textContent='The Shlomo Stam font could not be loaded, so its specimens are withheld. Modern and historical columns remain available.';
   get('tagin-font-note').textContent='The Shlomo Stam font could not be loaded, so Ktav Ashurit type specimens in the comparison panel are withheld. The supplied crowned-letter proof remains visible above.';
