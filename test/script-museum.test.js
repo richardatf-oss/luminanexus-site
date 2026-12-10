@@ -4,7 +4,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {letters,scripts,words,consonants,spellInScript,regularLetter,trails} from '../public/script-museum-model.js';
 
 test('all 27 selectable forms cover the 22 historical positions and five final forms',()=>{
-  assert.equal(letters.length,27);assert.equal(scripts.length,5);
+  assert.equal(letters.length,27);assert.equal(scripts.length,7);
   const regular=letters.filter(item=>!item.name.startsWith('Final '));
   const finals=letters.filter(item=>item.name.startsWith('Final '));
   assert.equal(regular.length,22);assert.equal(finals.length,5);
@@ -16,6 +16,7 @@ test('all 27 selectable forms cover the 22 historical positions and five final f
   }
   assert.equal(spellInScript('ךםןףץ','modern'),'ךםןףץ');
   assert.equal(spellInScript('ךםןףץ','sacred'),'ךםןףץ');
+  for(const style of ['rashi','hebrew-cursive'])assert.equal(spellInScript('ךםןףץ',style),'ךםןףץ');
   assert.equal(spellInScript('אב','ancient'),'𐤀𐤁');
 });
 test('museum page includes labeled examples, the Ktav Ashurit proof, and timeline specimens',()=>{
@@ -35,6 +36,8 @@ test('museum page includes labeled examples, the Ktav Ashurit proof, and timelin
   const extended=html.split('<section class="page-section" id="extended-scripts"')[1]?.split('</section>')[0];
   assert.ok(extended,'extended script examples section exists');
   for(const sample of ['𐎀','𐢁','משנה','שלום','Sinai 345 Proto-Sinaitic inscription'])assert.ok(extended.includes(sample),`extended script example is missing: ${sample}`);
+  for(const style of ['id="rashi"','id="hebrew-cursive"','id="word-rashi"','id="word-hebrew-cursive"'])assert.ok(html.includes(style),`missing interactive type-style specimen: ${style}`);
+  assert.ok(html.includes('Rashi and cursive are type styles for Hebrew characters, not separate ancient scripts.'),'type styles are distinguished from historical scripts');
   for(const asset of ['NotoSansUgaritic-Regular.ttf','NotoSansNabataean-Regular.ttf','NotoRashiHebrew-Regular.ttf','GveretLevin-Regular.ttf','GveretLevin-OFL.txt'])assert.ok(existsSync(new URL(`../public/fonts/${asset}`,import.meta.url)),`missing specimen font asset: ${asset}`);
 });
 test('vowel marks stay in modern Hebrew only; final forms map to ordinary historical alphabet positions',()=>{

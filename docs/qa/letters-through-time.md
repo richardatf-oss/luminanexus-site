@@ -4,7 +4,7 @@ Built from the latest main branch db0fec8, including the gate root-count fix (#5
 
 ## Additions
 
-- Four-script letter comparison: square Hebrew, Phoenician-block representations, Imperial Aramaic, Samaritan.
+- Selectable letter comparison: modern square Hebrew, Ktav Ashurit, Rashi print, handwriting type, and Phoenician, Imperial Aramaic, and Samaritan digital forms.
 - Five curated modern Hebrew words with pointed/unpointed views, corresponding historical characters, final-form handling, letter inspection, and AI modern-Hebrew playback.
 - Explicit distinction between character substitution, language translation, artifact facsimiles, and historical pronunciation.
 - Six artifact cases with material filters; new cases include Lachish Letter II, Dead Sea Scroll script examples, and a Damascus Codex page.
@@ -39,8 +39,9 @@ Browser and mobile visual checks, plus qualified scribal review of tradition-spe
 ## Extended script specimens — 2026-12-10
 
 - Added local Noto Sans Ugaritic and Nabataean glyph examples with Unicode labels and writing directions, plus Noto Rashi Hebrew and modern cursive samples in Gveret Levin.
+- Extended the 27-form letter selector and word desk to show Rashi print and handwriting type alongside modern square Hebrew, Ktav Ashurit, and three related historical script columns. The page labels Rashi and cursive as Hebrew type styles, not separate ancient scripts.
 - Added Noto font files under the existing Noto OFL license. Gveret Levin’s font, OFL license, and author credits are included with the site assets.
 - Proto-Sinaitic remains linked to the Mnamon research page’s documented Sinai 345 inscription because there is no standardized Unicode block for those signs; the page does not invent a digital glyph.
 - Verified the local font character ranges include U+10380 (Ugaritic Alpa), U+10881 (Nabataean Aleph), Hebrew letters in Noto Rashi, and Hebrew letters in Gveret Levin.
 
-The full local check passes, including 78 tests. Browser/mobile visual checks and qualified review of STaM specimens remain open; auto-publishing remains disabled.
+The full local check passes, including 78 tests. Browser/mobile visual checks and qualified review of STaM specimens remain open; auto-publishing remains disabled. The connected browser can inspect the currently published museum, but cannot reach this workspace’s local preview, so it does not verify the latest pushed source.

@@ -7,6 +7,8 @@ export const letters=[
 export const scripts=[
   {id:'modern',name:'Modern square Hebrew',className:'',start:null},
   {id:'sacred',name:'Ktav Ashurit · Shlomo Stam',className:'sacred',start:null},
+  {id:'rashi',name:'Rashi Hebrew print',className:'rashi',start:null},
+  {id:'hebrew-cursive',name:'Modern Hebrew handwriting type',className:'hebrew-cursive',start:null},
   {id:'ancient',name:'Phoenician block',className:'ancient',start:0x10900},
   {id:'aramaic',name:'Imperial Aramaic',className:'aramaic',start:0x10840},
   {id:'samaritan',name:'Samaritan',className:'samaritan',start:0x800},
@@ -25,7 +27,7 @@ export function spellInScript(text,scriptId,{showVowels=false}={}){
   if(!script)throw new Error('Unknown script');
   const plain=consonants(text);
   if(!plain || !Array.from(plain).every(char=>char===' ' || letters.some(item=>item.letter===(finalForms[char]||char))))throw new Error('Use Hebrew consonants and spaces.');
-  if(scriptId==='modern'||scriptId==='sacred')return showVowels?String(text).normalize('NFC'):plain;
+  if(['modern','sacred','rashi','hebrew-cursive'].includes(scriptId))return showVowels?String(text).normalize('NFC'):plain;
   return Array.from(plain,char=>{
     if(char===' ')return char;
     const index=letters.findIndex(item=>item.letter===(finalForms[char]||char));
