@@ -16,6 +16,11 @@ const takeChoices = (items, target, count = 4) => shuffle([
 
 const alphabet = letters.map(([letter, name]) => ({ letter, name }));
 const endings = finals.map(item => ({ ...item, label: `Final ${item.name}` }));
+const readingWords = [
+  { id: 'light', word: 'אוֹר', reading: 'Or', meaning: 'Light' },
+  { id: 'peace', word: 'שָׁלוֹם', reading: 'Shalom', meaning: 'Peace or hello' },
+  { id: 'house', word: 'בַּיִת', reading: 'Bayit', meaning: 'House' },
+];
 
 function glyph(parent, text, label) {
   const span = document.createElement('span');
@@ -33,7 +38,8 @@ function choiceButton(container, { value, label, sample }, onChoose) {
   button.className = 'aleph-game-choice';
   button.dataset.value = value;
   button.setAttribute('aria-label', label);
-  glyph(button, sample, label);
+  if (sample) glyph(button, sample, label);
+  else button.textContent = label;
   button.addEventListener('click', () => onChoose(button));
   container.append(button);
 }
@@ -150,4 +156,24 @@ makeGame({
   goodMessage(_, target) { return `Yes. ${target.letter} pairs with ${target.normal} in this shape family.`; },
   retryMessage(choice, target) { return `${choice.label} is a different letter. Find the regular partner of ${target.letter}.`; },
   doneMessage(score, total) { return `You matched all five final forms. Score: ${score} of ${total}.`; },
+});
+
+makeGame({
+  ids: { prompt: 'word-reader-prompt', choices: 'word-reader-choices', status: 'word-reader-status', progress: 'word-reader-progress', next: 'word-reader-next' },
+  nextLabel: 'Next word',
+  allItems: readingWords,
+  newDeck: () => shuffle(readingWords),
+  makeQuestion(node, target) {
+    node.append('Read this word from right to left: ');
+    glyph(node, target.word, target.reading);
+    node.append(' Which meaning fits?');
+  },
+  makeChoices(target, render) {
+    const options = takeChoices(readingWords, target, readingWords.length);
+    render(options.map(item => ({ value: item.id, label: item.meaning })));
+  },
+  isCorrect(choice, target) { return choice.value === target.id; },
+  goodMessage(_, target) { return `Correct. ${target.word} (${target.reading}) means ${target.meaning.toLowerCase()}.`; },
+  retryMessage(choice, target) { return `${choice.label} does not fit this word. Read ${target.word} from the right, then try again.`; },
+  doneMessage(score, total) { return `Word round complete! You matched ${score} of ${total} meanings.`; },
 });
