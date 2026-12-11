@@ -293,6 +293,25 @@ function ChavrutaClassroom() {
               </p>
             )}
 
+            {mode === "track-placement" && (
+              <p className="context-note">
+                Placement is a gentle conversation, not a test. Chavruta asks
+                one small reading question at a time and gives a provisional
+                suggestion based on what the learner demonstrates.
+                <span className="hero-actions">
+                  <button className="button secondary" type="button" disabled={loading} onClick={() => usePrompt("Help me find a comfortable Hebrew starting point. Ask one brief question at a time and wait for my response before continuing. Do not score or rush me.")}>Begin a gentle placement check</button>
+                </span>
+              </p>
+            )}
+
+            {mode === "teacher-planning" && (
+              <p className="context-note">
+                Get a classroom-ready plan with a clear goal, teacher model,
+                guided practice, a student turn, and a quick check. Mention the
+                grade band, track, time, and skill you are teaching.
+              </p>
+            )}
+
             {isJudaismMode && (
               <div className="context-note">
                 <p>Choose a starting topic, or write your own question. Name a tradition or community if you want that perspective.</p><p><a href="/jewish-study.html">Read the guided topic introductions and try a study task</a></p>
@@ -319,9 +338,15 @@ function ChavrutaClassroom() {
 
             {mode === "source-library" && (
               <p className="context-note">
-                Explore Jewish texts and commentaries. Chavruta will distinguish
-                a known source from a suggested place to look it up; use Sefaria
-                to verify the text itself.
+                Explore Jewish texts and commentaries. When you name a Genesis,
+                Exodus, Leviticus, Numbers, or Deuteronomy verse, Chavruta fetches
+                that exact range from Sefaria. This verifies the biblical text,
+                not a commentary; commentary citations are identified as checked
+                or suggested for you to look up. Automatic verse lookup currently
+                covers the Torah; other text references are not fetched here.
+                <span className="hero-actions">
+                  <button className="button secondary" type="button" disabled={loading} onClick={() => usePrompt("Study Genesis 1:1–5. Summarize only this range, quote one Hebrew phrase exactly, and separate the text from interpretation.")}>Try a source-based Torah study</button>
+                </span>
               </p>
             )}
 
