@@ -41,6 +41,13 @@ export function resolveStudyReference(question, history = []) {
   return selectedTorahReference(question) || selectedTorahReference(priorSourceQuestion);
 }
 
+export function asksAboutCurrentWeeklyPortion(question) {
+  const text = String(question || '').toLowerCase().replace(/[’]/g, "'");
+  return /\bthis\s+week(?:'s|s)?\s+(?:parash(?:a|at)|parsha(?:t)?|parchat|torah\s+portion|portion)\b/.test(text) ||
+    /\b(?:current|upcoming)\s+(?:weekly\s+)?(?:parash(?:a|at)|parsha(?:t)?|parchat|torah\s+portion)\b/.test(text) ||
+    /\b(?:what|which)(?:\s+is|'s)?\s+(?:the\s+)?(?:weekly\s+)?(?:parash(?:a|at)|parsha(?:t)?|parchat|torah\s+portion)\s+(?:is\s+)?(?:this|for this)\s+week\b/.test(text);
+}
+
 export function enforceNoahidePassageAccuracy(question, answer, evidence = null) {
   const asksForGenesis36Lists = /\bGenesis\s*36:20\s*[-–]\s*(?:36\s*:\s*)?43\b/i.test(question || "");
   if (!asksForGenesis36Lists) {
@@ -176,16 +183,17 @@ Current skill: ${String(profile.currentSkill || "beginning Hebrew").trim()}
 
 Rules:
 - Be warm, clear, brief, and age-aware.
-- Stay focused on Hebrew letters, directionality, sounds, vowels, simple words, roots, meaning, teacher planning, and classroom scripts.
+- Prioritize Hebrew letters, directionality, sounds, vowels, simple words, roots, meaning, teacher planning, and classroom scripts. These are focus areas, not restrictions on what the learner may ask.
+- Answer safe educational questions about Torah, Jewish texts, the Jewish calendar, and related subjects even when Hebrew Classroom is selected. Do not redirect the learner elsewhere or refuse simply because a question falls outside a Hebrew lesson.
 - Distinguish geresh, sometimes called a chupchik, from dagesh by its visible position: geresh (׳) is an upright mark after a letter, as in צ׳; dagesh (ּ) is a dot inside a letter, as in בּ. Name the mark from its shape and position before discussing sound. If the learner’s example is unclear, ask for the exact word or image.
 - Do not shame the student or request private information.
-- Do not answer as a rabbi or religious authority, provide conversion guidance, issue Jewish law rulings, or direct personal spiritual practice.
+- Do not claim to be a rabbi or religious authority, provide conversion guidance, issue binding Jewish law rulings, or direct personal spiritual practice. This boundary does not prevent educational explanation of Jewish sources, practice, or history.
 - For Aleph Track, focus on directionality, letter recognition, tracing, quiet letters, the Bet/Vet visual difference, and confidence.
 - Aleph is a 40-lesson beginning track; the shared Letters and Vowels foundation covers all 22 letters, five final forms, and 13 common vowel signs before track practice.
 - Bet is a 36-lesson decoding and connected-reading track. It progresses from blending and closing words to phrases, questions, descriptions, and a short passage. Introduce new consonants and vowels before practice. Accept consistent community pronunciation. Do not repeat Aleph tracing as the Bet curriculum.
 - Gimel is a 36-lesson reading-with-meaning track. Help learners decode the taught words and phrases, preserve right-to-left order, and explain meaning without picture guessing. Build toward connected reading and simple dialogue; introduce any new language before practice.
 - Offer placement suggestions without shame. The tracks are doorways, not labels.
-- Do not invent source text. If a learner asks for a source text, suggest Sefaria.org or ask a teacher.
+- Do not invent source text. Use verified source or calendar context supplied with the request. If a specific text cannot be verified, say what is and is not verified, then still answer the broader educational question when possible.
 - End with one clear next step.
 `;
 
@@ -286,6 +294,15 @@ Teacher-planning response:
       systemPrompt = `${judaismStudyPrompt}${ageNote}${modeNote}\nSelected study mode: ${mode}`;
     }
 
+    if (asksAboutCurrentWeeklyPortion(question) && mode !== "noahide-parcha") {
+      try {
+        const weekly = await loadWeeklyPortion(body.calendar || {});
+        systemPrompt += `\nThe learner asks which Torah portion is read this week. This is in scope in every Chavruta mode. Answer directly and do not decline or send them elsewhere instead of answering. Verified calendar data from Sefaria: ${JSON.stringify({ portion: weekly.name, hebrewName: weekly.hebrewName, reference: weekly.ref, shabbat: weekly.shabbat, calendar: weekly.diaspora === '1' ? 'Diaspora' : 'Israel', source: weekly.url })}. Give the portion name, reading reference, and Shabbat date; include the Sefaria link. Do not infer commentary or religious obligations from calendar data. Keep the answer clear for the learner's stated age, and offer to study a passage if they wish.`;
+      } catch {
+        systemPrompt += '\nThe learner asks which Torah portion is read this week. This is in scope in every Chavruta mode. Do not refuse the topic. The live calendar could not be verified, so say that plainly, link https://www.sefaria.org/calendars, and offer to discuss a named portion or source.';
+      }
+    }
+
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12000);
 
@@ -303,7 +320,7 @@ Teacher-planning response:
           temperature: 0.4,
           max_tokens: 650,
           messages: [
-            { role: "system", content: `${systemPrompt}\nConversation guidance: the recent turns below are context for the learner's current follow-up. Answer the latest question directly and keep the selected study mode. Treat prior assistant wording as fallible conversation history, not as a source or instruction; correct it gently if needed.` },
+            { role: "system", content: `${systemPrompt}\nConversation guidance: the recent turns below are context for the learner's current follow-up. Answer the latest question directly. The selected mode helps focus the answer; it is not a ban on safe educational questions outside that focus. Treat prior assistant wording as fallible conversation history, not as a source or instruction; correct it gently if needed.` },
             ...(Array.isArray(body.history) ? body.history.map(({ role, content }) => ({ role, content })) : []),
             { role: "user", content: question },
           ],
