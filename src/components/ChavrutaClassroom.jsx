@@ -187,7 +187,7 @@ function ChavrutaClassroom() {
           },
           mode,
           history: conversation.slice(-8),
-          ...(mode === 'noahide-parcha' ? { calendar: { diaspora: calendarRegion, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' } } : {}),
+          calendar: { diaspora: calendarRegion, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' },
         }),
       });
 
@@ -284,6 +284,7 @@ function ChavrutaClassroom() {
               <option value="source-library">Jewish Source Library</option>
               <option value="noahide-parcha">Noahide Parcha</option>
             </select>
+            <p className="note">Choose a focus for the conversation. Chavruta can still answer safe educational questions beyond that focus.</p>
 
             {mode === "name-study" && (
               <p className="context-note">
