@@ -13,6 +13,26 @@ const INITIAL = Object.freeze({
   hintLevel: 0, earnedBadge: false, message: ""
 });
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function shuffled(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+function choicesWithCorrectAnswer(items, correctIndex, previousPosition = null) {
+  let ordered = shuffled(items);
+  let correctPosition = ordered.findIndex(item => item.index === correctIndex);
+  if (ordered.length > 1 && correctPosition === previousPosition) {
+    const swapPosition = (correctPosition + 1) % ordered.length;
+    [ordered[correctPosition], ordered[swapPosition]] = [ordered[swapPosition], ordered[correctPosition]];
+    correctPosition = swapPosition;
+  }
+  return { ordered, correctPosition };
+}
+let findOrderKey = null, findOrder = [], currentFindCorrectPosition = null, previousFindCorrectPosition = null;
+let meaningOrderKey = null, meaningOrder = [];
 const targetFor = state => TARGET_ORDER[state.findIndex] || null;
 
 export function createInitialState(saved) {
@@ -161,21 +181,36 @@ if (root) {
       const target = stoneById(TARGET_ORDER[state.findIndex]);
       const names = { aleph: "Aleph", cholam: "Vav with Cholam, the dot above", resh: "Resh" };
       const clues = state.hintLevel >= 2 ? state.message : "";
-      const tiles = STONES.map(stone => {
+      if (findOrderKey !== state.findIndex) {
+        previousFindCorrectPosition = currentFindCorrectPosition;
+        const options = STONES.map((stone, index) => ({ stone, index }));
+        const shuffledOptions = choicesWithCorrectAnswer(options, STONES.findIndex(stone => stone.id === target.id), previousFindCorrectPosition);
+        findOrder = shuffledOptions.ordered.map(option => option.stone);
+        currentFindCorrectPosition = shuffledOptions.correctPosition;
+        findOrderKey = state.findIndex;
+      }
+      const tiles = findOrder.map(stone => {
         const found = state.collected.includes(stone.id);
         const highlighted = state.message.startsWith("The named stone is highlighted") && stone.id === target.id;
-        return '<button type="button" class="stone-button' + (found ? " is-found" : "") + (highlighted ? " is-highlighted" : "") + '" data-action="chooseStone" data-id="' + stone.id + '" ' + (found ? "disabled" : "") + ' aria-label="' + escapeText(stone.name + (found ? ", collected" : "")) + '">' + he(stone.glyph, "stone-glyph") + '<span>' + (found ? "Collected" : escapeText(stone.name)) + '</span></button>';
+        return '<button type="button" class="stone-button' + (found ? " is-found" : "") + (highlighted ? " is-highlighted" : "") + '" data-action="chooseStone" data-id="' + stone.id + '" ' + (found ? "disabled" : "") + ' aria-label="' + escapeText(stone.name + (found ? ", collected" : "")) + '">' + he(stone.glyph, "stone-glyph") + (found ? '<span>Collected</span>' : '') + '</button>';
       }).join("");
       stageMarkup = panel("Find " + names[target.id], '<p class="task-copy">Choose the stone named below. Look carefully at its shape and marks.</p><p class="target-prompt">' + escapeText(names[target.id]) + (target.id === "cholam" ? " — the dot above Vav" : "") + '</p><div class="progress-dots" aria-label="Letters collected: ' + state.collected.length + ' of 3">' + TARGET_ORDER.map(id => '<span class="' + (state.collected.includes(id) ? "is-complete" : "") + '">' + (state.collected.includes(id) ? "✓" : "•") + '</span>').join("") + '</div><div class="stone-grid" aria-label="Six letter stones">' + tiles + '</div><div class="game-actions"><button type="button" class="secondary-button" data-action="help">Help me</button><button type="button" class="quiet-button" data-action="showTarget">Show me</button></div><p class="live-message">' + escapeText(clues || state.message) + '</p>');
     } else if (state.stage === "build") {
       const slotButtons = TARGET_ORDER.map((id, index) => '<div class="word-slot"><span class="slot-number" aria-hidden="true">' + (index + 1) + '</span><span class="slot-glyph">' + (state.placed[index] ? he(stoneById(state.placed[index]).glyph, "slot-hebrew") : '<span aria-hidden="true">·</span>') + '</span></div>').join("");
-      const available = state.collected.filter(id => !state.placed.includes(id)).map(id => {
+      const trayKey = state.placed.length;
+      if (buildOrderKey !== trayKey) { buildOrder = shuffled(state.collected.filter(id => !state.placed.includes(id))); buildOrderKey = trayKey; }
+      const availableIds = buildOrder;
+      const available = availableIds.map(id => {
         const stone = stoneById(id);
-        return '<button type="button" class="tray-button" data-action="placeStone" data-id="' + id + '" aria-label="Place ' + escapeText(stone.name) + '">' + he(stone.glyph, "tray-glyph") + '<span>' + escapeText(stone.name) + '</span></button>';
+        return '<button type="button" class="tray-button" data-action="placeStone" data-id="' + id + '" aria-label="Place ' + escapeText(stone.name) + '">' + he(stone.glyph, "tray-glyph") + '</button>';
       }).join("");
       stageMarkup = panel("Build the word", '<p>Place the stones in reading order. Start at the right edge. The dot stays with Vav.</p><div class="word-builder" dir="rtl" lang="he" aria-label="Word slots, first slot on the right">' + slotButtons + '</div><div class="letter-tray" aria-label="Collected stones">' + available + '</div><div class="game-actions"><button type="button" data-action="checkWord">Check the word</button><button type="button" class="secondary-button" data-action="undo">Undo</button><button type="button" class="secondary-button" data-action="resetWord">Start word again</button><button type="button" class="quiet-button" data-action="help">Help me</button></div><p class="live-message">' + escapeText(state.message) + '</p>');
     } else if (state.stage === "read") {
-      stageMarkup = panel("Read and connect", '<p>Look at the word. Read from the right edge, then choose what it means.</p><div class="meaning-card">' + he("אוֹר", "game-word") + '</div><div class="meaning-options" role="group" aria-label="Choose the English meaning">' + MEANINGS.map(meaning => '<button type="button" data-action="chooseMeaning" data-meaning="' + meaning + '">' + meaning + '</button>').join("") + '</div><div class="game-actions"><button type="button" class="quiet-button" data-action="help">Help me</button></div><p class="live-message">' + escapeText(state.message) + '</p>');
+      if (meaningOrderKey !== "read") {
+        meaningOrder = shuffled(MEANINGS);
+        meaningOrderKey = "read";
+      }
+      stageMarkup = panel("Read and connect", '<p>Look at the Hebrew word. Read from the right edge, then choose its meaning.</p><div class="meaning-card">' + he("אוֹר", "game-word") + '</div><div class="meaning-options" role="group" aria-label="Choose the English meaning">' + meaningOrder.map(meaning => '<button type="button" data-action="chooseMeaning" data-meaning="' + meaning + '">' + meaning + '</button>').join("") + '</div><div class="game-actions"><button type="button" class="quiet-button" data-action="help">Help me</button></div><p class="live-message">' + escapeText(state.message) + '</p>');
     } else {
       stageMarkup = panel("The lantern is shining", '<p>' + he("אוֹר", "game-word") + ' means <strong>light</strong>. Elijah and Blaze can cross the restored bridge together.</p><div class="reward-card"><span class="reward-icon" aria-hidden="true">✦</span><div><strong>Lantern Keeper</strong><span>Badge earned · Story complete</span></div></div><div class="game-actions"><button type="button" data-action="replay">Play again</button><a class="secondary-button" href="/aleph-track.html#lesson-31">Return to Aleph lesson 31</a></div>');
     }
