@@ -17,11 +17,15 @@ const takeChoices = (items, target, count = 4) => shuffle([
 const alphabet = letters.map(([letter, name]) => ({ letter, name }));
 const endings = finals.map(item => ({ ...item, label: `Final ${item.name}` }));
 const readingWords = [
+  { id: 'daughter', word: 'בַּת', reading: 'Bat', meaning: 'Daughter' },
+  { id: 'came', word: 'בָּא', reading: 'Ba', meaning: 'Came' },
   { id: 'light', word: 'אוֹר', reading: 'Or', meaning: 'Light' },
   { id: 'peace', word: 'שָׁלוֹם', reading: 'Shalom', meaning: 'Peace or hello' },
   { id: 'house', word: 'בַּיִת', reading: 'Bayit', meaning: 'House' },
 ];
 const buildWords = [
+  { id: 'daughter', word: 'בַּת', reading: 'Bat', meaning: 'daughter', pieces: [{ id: 'bet-patach', glyph: 'בַּ', label: 'Bet with Patach' }, { id: 'tav', glyph: 'ת', label: 'Tav' }] },
+  { id: 'came', word: 'בָּא', reading: 'Ba', meaning: 'came', pieces: [{ id: 'bet-qamatz', glyph: 'בָּ', label: 'Bet with Qamatz' }, { id: 'aleph', glyph: 'א', label: 'Aleph' }] },
   { id: 'light', word: 'אוֹר', reading: 'Or', meaning: 'light', pieces: [{ id: 'aleph', glyph: 'א', label: 'Aleph' }, { id: 'vav-cholam', glyph: 'וֹ', label: 'Vav with Cholam' }, { id: 'resh', glyph: 'ר', label: 'Resh' }] },
   { id: 'peace', word: 'שָׁלוֹם', reading: 'Shalom', meaning: 'peace or hello', pieces: [{ id: 'shin-qamatz', glyph: 'שָׁ', label: 'Shin with Qamatz' }, { id: 'lamed', glyph: 'ל', label: 'Lamed' }, { id: 'vav-cholam', glyph: 'וֹ', label: 'Vav with Cholam' }, { id: 'final-mem', glyph: 'ם', label: 'Final Mem' }] },
   { id: 'house', word: 'בַּיִת', reading: 'Bayit', meaning: 'house', pieces: [{ id: 'bet-patach', glyph: 'בַּ', label: 'Bet with Patach' }, { id: 'yod', glyph: 'י', label: 'Yod' }, { id: 'tav', glyph: 'ת', label: 'Tav' }] },
