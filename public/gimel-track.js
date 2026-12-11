@@ -7,6 +7,90 @@
   intro.className = "gimel-progress card";
   intro.innerHTML = '<p class="eyebrow">A 32 lesson journey</p><h2>Read, Understand, Share</h2><p>Work through the lessons at a comfortable pace. Each one teaches a word or phrase, then gives you a short check. Your progress stays in this browser.</p><div class="gimel-progress-line"><strong id="gimel-progress-label">0 of 32 checks complete</strong><button type="button" id="gimel-reset">Reset progress</button></div><progress id="gimel-progress-bar" max="32" value="0" aria-label="Gimel Track progress"></progress>';
   if (firstCard) firstCard.insertAdjacentElement("afterend", intro);
+
+  const review = document.createElement("section");
+  review.className = "gimel-review card";
+  review.id = "gimel-review";
+  review.setAttribute("aria-labelledby", "gimel-review-title");
+  review.innerHTML = '<p class="eyebrow">Play and practice</p><h2 id="gimel-review-title">Gimel Review Relay</h2><p>Try five untimed questions drawn from the 32 lessons. Read the Hebrew first; a wrong answer gives you another try without taking points away.</p><p class="gimel-review-prompt" id="gimel-review-prompt"></p><p class="gimel-review-word hebrew" id="gimel-review-word" lang="he" dir="rtl"></p><div class="gimel-review-choices" id="gimel-review-choices" role="group" aria-labelledby="gimel-review-prompt"></div><p class="gimel-review-status" id="gimel-review-status" role="status" aria-live="polite"></p><p class="gimel-review-progress" id="gimel-review-progress"></p><button class="gimel-review-next" id="gimel-review-next" type="button" hidden>Next question</button>';
+  intro.insertAdjacentElement("afterend", review);
+
+  const reviewItems = [firstLessonData, ...lessons];
+  const reviewPrompt = review.querySelector("#gimel-review-prompt");
+  const reviewWord = review.querySelector("#gimel-review-word");
+  const reviewChoices = review.querySelector("#gimel-review-choices");
+  const reviewStatus = review.querySelector("#gimel-review-status");
+  const reviewProgress = review.querySelector("#gimel-review-progress");
+  const reviewNext = review.querySelector("#gimel-review-next");
+  let reviewDeck = [];
+  let reviewIndex = 0;
+  let reviewScore = 0;
+
+  function shuffleReview(items) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function showReviewQuestion() {
+    const item = reviewDeck[reviewIndex];
+    reviewPrompt.textContent = item.question;
+    reviewWord.textContent = item.word;
+    reviewChoices.replaceChildren();
+    reviewStatus.textContent = "Read the word, then choose an answer.";
+    reviewStatus.removeAttribute("data-result");
+    reviewProgress.textContent = `Question ${reviewIndex + 1} of ${reviewDeck.length} · ${reviewScore} correct`;
+    reviewNext.hidden = true;
+    reviewNext.textContent = reviewIndex + 1 === reviewDeck.length ? "Play again" : "Next question";
+
+    shuffleReview(item.choices.map((text, answerIndex) => ({ text, answerIndex }))).forEach(choice => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gimel-review-choice";
+      button.textContent = choice.text;
+      if (/[\u0590-\u05ff]/u.test(choice.text)) {
+        button.lang = "he";
+        button.dir = "rtl";
+      }
+      button.addEventListener("click", () => {
+        if (reviewNext.hidden === false) return;
+        if (choice.answerIndex !== item.answer) {
+          reviewStatus.textContent = `Try again. Read ${item.word} from right to left, then choose its meaning.`;
+          reviewStatus.dataset.result = "try";
+          return;
+        }
+        reviewScore++;
+        reviewChoices.querySelectorAll("button").forEach(option => { option.disabled = true; });
+        button.setAttribute("aria-pressed", "true");
+        reviewProgress.textContent = `Question ${reviewIndex + 1} of ${reviewDeck.length} · ${reviewScore} correct`;
+        reviewStatus.textContent = reviewIndex + 1 === reviewDeck.length
+          ? `Review complete. You answered ${reviewScore} of ${reviewDeck.length} correctly.`
+          : `Correct. ${item.word} means ${item.meaning}.`;
+        reviewStatus.dataset.result = "correct";
+        reviewNext.hidden = false;
+        reviewNext.focus();
+      });
+      reviewChoices.append(button);
+    });
+  }
+
+  function startReview() {
+    reviewDeck = shuffleReview(reviewItems).slice(0, 5);
+    reviewIndex = 0;
+    reviewScore = 0;
+    showReviewQuestion();
+  }
+
+  reviewNext.addEventListener("click", () => {
+    if (reviewNext.hidden) return;
+    if (reviewIndex + 1 === reviewDeck.length) startReview();
+    else { reviewIndex++; showReviewQuestion(); }
+  });
+  startReview();
+
   const section = document.querySelector("#lessons");
   if (section) {
     section.querySelector("h2").textContent = "The 32 Lesson Reading Path";
