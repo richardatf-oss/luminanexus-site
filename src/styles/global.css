@@ -876,6 +876,44 @@ textarea:focus-visible {
   color: var(--navy);
 }
 
+.chavruta-turns {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chavruta-turn {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.chavruta-turn--user {
+  background: #f1f5fb;
+}
+
+.chavruta-turn strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--navy);
+  font-family: Arial, sans-serif;
+}
+
+.chavruta-turn p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chavruta-conversation .button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
 .chavruta-panel .button,
 .feature-card .button {
   margin-top: 1rem;

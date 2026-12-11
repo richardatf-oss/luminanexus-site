@@ -36,6 +36,7 @@ function ChavrutaClassroom() {
   const [question, setQuestion] = useState("");
   const [mode, setMode] = useState("hebrew-classroom");
   const [answer, setAnswer] = useState("");
+  const [conversation, setConversation] = useState([]);
   const inFlight = useRef(false);
   const speech = useRef(null);
   const [voiceState, setVoiceState] = useState({supported:false,speaking:false,status:''});
@@ -91,8 +92,18 @@ function ChavrutaClassroom() {
         setProfileStatus(`${detail.track} Track selected for this session. Save your profile to remember it on this device.`);
       }
       if (typeof detail.currentSkill === "string") setProfile(current => ({ ...current, currentSkill: detail.currentSkill.slice(0, 200) }));
-      if (detail.lessonHref) setLessonContext(detail);
-      if (MODES.has(detail.mode)) setMode(detail.mode);
+      if (detail.lessonHref) {
+        setLessonContext(detail);
+        setConversation([]);
+        setAnswer("");
+        setQuestion("");
+      }
+      if (MODES.has(detail.mode)) {
+        setMode(detail.mode);
+        setConversation([]);
+        setAnswer("");
+        setQuestion("");
+      }
       if (typeof detail.question === "string") setQuestion(detail.question.slice(0, 1200));
     }
 
@@ -140,6 +151,7 @@ function ChavrutaClassroom() {
       setProfileStatus("Profile reset for this session. This browser could not remove the saved copy.");
     }
     setProfile(defaultProfile);
+    setConversation([]);
     setAnswer("");
     setError("");
   }
@@ -174,6 +186,7 @@ function ChavrutaClassroom() {
             currentSkill: activeProfile.currentSkill,
           },
           mode,
+          history: conversation.slice(-8),
           ...(mode === 'noahide-parcha' ? { calendar: { diaspora: calendarRegion, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' } } : {}),
         }),
       });
@@ -190,6 +203,11 @@ function ChavrutaClassroom() {
       const answerText = data.answer || data.response;
       if (!answerText) throw new Error("Chavruta answered, but no answer text came back.");
       setAnswer(answerText);
+      setConversation(current => [...current,
+        { role: "user", content: trimmedQuestion },
+        { role: "assistant", content: answerText },
+      ].slice(-8));
+      setQuestion("");
     } catch (err) {
       setError(err.message || "Chavruta could not answer.");
     } finally {
@@ -207,8 +225,17 @@ function ChavrutaClassroom() {
 
   function usePrompt(prompt) {
     setQuestion(prompt);
-    setError("");
+    setConversation([]);
     setAnswer("");
+    setError("");
+  }
+
+  function startNewStudy() {
+    setConversation([]);
+    setAnswer("");
+    setQuestion("");
+    setError("");
+    speech.current?.stop();
   }
 
   const isJudaismMode = mode === "judaism-study";
@@ -242,7 +269,13 @@ function ChavrutaClassroom() {
           <h3>Ask Chavruta</h3>
           <form className="form-stack" onSubmit={askChavruta} aria-busy={loading}>
             <label htmlFor="chavruta-mode">Study area</label>
-            <select id="chavruta-mode" value={mode} onChange={event => setMode(event.target.value)}>
+            <select id="chavruta-mode" value={mode} disabled={loading} onChange={event => {
+              setMode(event.target.value);
+              setConversation([]);
+              setAnswer("");
+              setQuestion("");
+              setError("");
+            }}>
               <option value="hebrew-classroom">Hebrew learning</option>
               <option value="judaism-study">Judaism & Jewish life</option>
               <option value="name-study">Explore a Hebrew name</option>
@@ -267,7 +300,7 @@ function ChavrutaClassroom() {
                   <summary>Browse sample questions by topic</summary>
                   <div className="hero-actions">
                     {JUDAISM_PROMPTS.map(({ label, question: prompt }) => (
-                      <button key={label} className="button secondary" type="button" onClick={() => usePrompt(prompt)}>
+              <button key={label} className="button secondary" type="button" disabled={loading} onClick={() => usePrompt(prompt)}>
                         {label}
                       </button>
                     ))}
@@ -292,39 +325,48 @@ function ChavrutaClassroom() {
               </p>
             )}
 
-            <label htmlFor="chavruta-question">Question</label>
+            <label htmlFor="chavruta-question">{conversation.length ? "Follow-up question" : "Question"}</label>
             <textarea
               id="chavruta-question"
               maxLength={1200}
               value={question}
+              disabled={loading}
               onChange={event => setQuestion(event.target.value)}
               onKeyDown={handleQuestionKeyDown}
               placeholder={isJudaismMode
-                ? "Ask about any area of Judaism or Jewish life..."
+                ? conversation.length ? "Continue this study, or name a new question..." : "Ask about any area of Judaism or Jewish life..."
                 : mode === "name-study"
-                  ? "Enter a first name or nickname and tell Chavruta how you pronounce it..."
+                  ? conversation.length ? "Ask a follow-up about the name or its spelling..." : "Enter a first name or nickname and tell Chavruta how you pronounce it..."
                   : mode === "noahide-parcha"
-                    ? "Help me study this week’s parsha from a Noahide perspective..."
-                    : "Ask a Hebrew learning question..."}
+                    ? conversation.length ? "Ask a follow-up about this passage..." : "Help me study this week’s parsha from a Noahide perspective..."
+                    : conversation.length ? "Ask a follow-up about this lesson or word..." : "Ask a Hebrew learning question..."}
               rows={6}
             />
 
             <p className="note">Press Enter to ask. Press Shift + Enter for a new line.</p>
-            <p className="note">Your question and any learning preferences are sent to our answer service and OpenAI when you ask. Please leave out private personal information.</p>
+            <p className="note">Your question, the last four exchanges in this open study, and any learning preferences are sent to our answer service and OpenAI when you ask. The conversation is kept only in this page session, not saved on this device. Please leave out private personal information.</p>
             <button className="button primary" type="submit" disabled={loading}>
-              {loading ? "Asking..." : "Ask Chavruta"}
+              {loading ? "Asking..." : conversation.length ? "Continue with Chavruta" : "Ask Chavruta"}
             </button>
           </form>
 
           <p role="status">{loading ? "Chavruta is preparing your answer…" : ""}</p>
           {error && <p className="error" role="alert">{error}</p>}
-          {answer && (
-            <div className="answer-box" role="region" aria-label="Chavruta answer" aria-live="polite">
-              <h4>Chavruta says:</h4>
-              <p>{answer}</p>
+          {conversation.length > 0 && (
+            <div className="answer-box chavruta-conversation" role="log" aria-label="Chavruta study conversation" aria-live="polite" aria-relevant="additions">
+              <h4>Your study conversation</h4>
+              <ol className="chavruta-turns">
+                {conversation.map((turn, index) => (
+                  <li key={`${index}-${turn.role}`} className={`chavruta-turn chavruta-turn--${turn.role}`}>
+                    <strong>{turn.role === "user" ? "You asked" : "Chavruta"}</strong>
+                    <p>{turn.content}</p>
+                  </li>
+                ))}
+              </ol>
               <div className="button-row" data-speech-ignore="">
-                <button type="button" className="button secondary" disabled={!voiceState.supported} onClick={()=>speech.current?.speak([{text:answer.replace(/[*#_`]/g,'')}])}>Hear response</button>
+                <button type="button" className="button secondary" disabled={!answer || !voiceState.supported} onClick={()=>speech.current?.speak([{text:answer.replace(/[*#_`]/g,'')}])}>Hear latest response</button>
                 <button type="button" className="button secondary" disabled={!voiceState.speaking} onClick={()=>speech.current?.stop()}>Stop voice</button>
+                <button type="button" className="button secondary" disabled={loading} onClick={startNewStudy}>Start a new study</button>
               </div>
               <p className="note" data-speech-ignore="">AI-generated voice. Hebrew pronunciation is a practice aid; follow your teacher.</p>
               <p role="status" data-speech-ignore="">{voiceState.status}</p>
