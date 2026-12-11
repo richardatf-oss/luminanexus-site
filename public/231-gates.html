@@ -6,6 +6,7 @@
   <meta name="description" content="Explore the 231 distinct two-letter gates described in Sefer Yetzirah, chapter 2, with a careful interactive Hebrew-letter study tool." />
   <title>The 231 Gates | LuminaNexus Foundation</title>
   <link rel="stylesheet" href="/styles/hebrew.css" />
+  <link rel="stylesheet" href="/styles/hebrew-keyboard.css" />
   <style>
     :root{--ink:#14213d;--muted:#52616b;--blue:#1f5fbf;--gold:#d9a441;--cream:#fff8e8;--soft:#f5f8ff;--line:#dfe7f5;--green:#315c4b}
     *{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:linear-gradient(180deg,#fffdf6,#f3f7ff);line-height:1.68}
@@ -21,6 +22,7 @@
 
 <link rel="stylesheet" href="/styles/site-navigation.css">
 <script src="/site-navigation.js" defer></script>
+<script src="/hebrew-keyboard.js" defer></script>
 </head>
 <body>
 <luminanexus-navigation></luminanexus-navigation>
@@ -50,10 +52,10 @@
     <section class="explorer" aria-label="Interactive letter-pair explorer">
       <div class="card">
         <h2>Choose a gate</h2>
-        <p>There are 231 pairings below. Search by a letter name or Hebrew character, choose any pair, or ask for a random one.</p>
+        <p>There are 231 pairings below. Search by a letter name or Hebrew character, choose any pair, or ask for a random one. Focus the search to open the on-screen Hebrew keyboard.</p>
         <div class="tools">
           <label for="gate-search" class="visually-hidden">Search gates by Hebrew letter or name</label>
-          <input id="gate-search" type="search" placeholder="Search Aleph, Bet, א, ב…" autocomplete="off" />
+<input id="gate-search" type="search" placeholder="Search Aleph, Bet, א, ב…" autocomplete="off" data-hebrew-keyboard />
           <button id="random-gate" type="button">Choose a random gate</button>
           <button id="show-saved" type="button" aria-pressed="false">Show saved gates</button>
         </div>
