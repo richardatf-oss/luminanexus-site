@@ -1,0 +1,92 @@
+.hebrew-keyboard-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: .5rem 0 .75rem;
+  padding: .65rem .9rem;
+  border: 1px solid #aeb8c5;
+  border-radius: 9px;
+  background: #eef3f8;
+  color: #14213d;
+  font: 700 1rem/1.3 Arial, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hebrew-keyboard-trigger:focus-visible,
+.hebrew-key:focus-visible,
+.hebrew-keyboard__close:focus-visible {
+  outline: 3px solid #c18a28;
+  outline-offset: 2px;
+}
+
+.hebrew-keyboard[hidden] { display: none; }
+.hebrew-keyboard {
+  position: fixed;
+  z-index: 5000;
+  inset: auto 0 0;
+  max-height: min(68vh, 430px);
+  overflow: auto;
+  padding: .7rem max(.75rem, env(safe-area-inset-right)) calc(.75rem + env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left));
+  border-top: 3px solid #d1aa43;
+  background: #fbfaf6;
+  box-shadow: 0 -8px 30px rgb(20 33 61 / 22%);
+  color: #14213d;
+  font-family: Arial, sans-serif;
+}
+
+.hebrew-keyboard__heading {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: 1040px;
+  margin: 0 auto .55rem;
+}
+.hebrew-keyboard__heading strong { font-size: 1rem; }
+.hebrew-keyboard__heading span { color: #48566a; font-size: .9rem; }
+.hebrew-keyboard__close {
+  min-width: 72px;
+  min-height: 44px;
+  margin-inline-start: auto;
+  border: 1px solid #8b99a8;
+  border-radius: 8px;
+  background: white;
+  color: #14213d;
+  font: 700 .95rem Arial, sans-serif;
+  cursor: pointer;
+}
+.hebrew-keyboard__rows { display: grid; gap: .35rem; max-width: 1040px; margin: 0 auto; }
+.hebrew-keyboard__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem;
+  direction: rtl;
+}
+.hebrew-key {
+  flex: 1 1 44px;
+  min-width: 44px;
+  min-height: 48px;
+  padding: .25rem;
+  border: 1px solid #aeb8c5;
+  border-radius: 8px;
+  background: white;
+  color: #14213d;
+  font: 2rem/1.2 "Frank Ruhl Libre", "Times New Roman", serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.hebrew-key--mark { flex-basis: 52px; font-size: 1.8rem; }
+.hebrew-key--action { flex: 1 1 90px; font: 700 .95rem/1.2 Arial, sans-serif; }
+.hebrew-key:hover, .hebrew-keyboard__close:hover, .hebrew-keyboard-trigger:hover { background: #e8eef5; }
+
+@media (max-width: 480px) {
+  .hebrew-keyboard { padding-inline: .45rem; }
+  .hebrew-keyboard__rows { gap: .25rem; }
+  .hebrew-keyboard__row { gap: .25rem; }
+  .hebrew-key { flex-basis: 38px; min-width: 38px; min-height: 46px; }
+  .hebrew-key--mark { flex-basis: 44px; }
+  .hebrew-key--action { flex-basis: 70px; }
+}
