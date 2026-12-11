@@ -21,7 +21,9 @@
 
 <link rel="stylesheet" href="/styles/site-navigation.css">
 <link rel="stylesheet" href="/styles/section-expansion.css">
+<link rel="stylesheet" href="/styles/hebrew-keyboard.css">
 <script src="/site-navigation.js" defer></script>
+<script src="/hebrew-keyboard.js" defer></script>
 </head>
   <body>
 <luminanexus-navigation></luminanexus-navigation>
@@ -48,7 +50,7 @@
       <section id="guided-cards" aria-labelledby="guided-heading">
         <h2 id="guided-heading">Guided Study Cards</h2>
         <form class="library-filter" id="library-filter" role="search">
-          <label for="library-search">Search cards<input id="library-search" type="search" placeholder="Try light, blessing, Hebrew…" autocomplete="off" /></label>
+          <label for="library-search">Search cards<input id="library-search" type="search" placeholder="Try light, blessing, Hebrew…" autocomplete="off" data-hebrew-keyboard /></label>
           <label for="library-category">Topic<select id="library-category"><option value="all">All topics</option><option value="hebrew">Hebrew learning</option><option value="scripture">Biblical texts</option><option value="weekly">Weekly study</option><option value="culture">Jewish context</option><option value="mystical">Mystical text study</option><option value="study">Learning pathways</option></select></label>
           <label for="library-level">Readiness<select id="library-level"><option value="all">All levels</option><option value="beginning">Beginning</option><option value="building">Building</option><option value="confident">Confident reader</option><option value="teacher">Teacher prep</option></select></label>
           <label for="library-progress-filter">Progress<select id="library-progress-filter"><option value="all">All cards</option><option value="unexplored">Not explored</option><option value="explored">Explored</option></select></label>
