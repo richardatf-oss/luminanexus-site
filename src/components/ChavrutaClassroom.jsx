@@ -353,6 +353,7 @@ function ChavrutaClassroom() {
             <label htmlFor="chavruta-question">{conversation.length ? "Follow-up question" : "Question"}</label>
             <textarea
               id="chavruta-question"
+              data-hebrew-keyboard
               maxLength={1200}
               value={question}
               disabled={loading}
@@ -366,8 +367,10 @@ function ChavrutaClassroom() {
                     ? conversation.length ? "Ask a follow-up about this passage..." : "Help me study this week’s parsha from a Noahide perspective..."
                     : conversation.length ? "Ask a follow-up about this lesson or word..." : "Ask a Hebrew learning question..."}
               rows={6}
+              aria-describedby="chavruta-keyboard-help"
             />
 
+            <p className="note" id="chavruta-keyboard-help">The Hebrew keyboard opens when you focus this box. Use it to enter Hebrew letters and vowel marks, or keep using your device keyboard and paste.</p>
             <p className="note">Press Enter to ask. Press Shift + Enter for a new line.</p>
             <p className="note">Your question, the last four exchanges in this open study, and any learning preferences are sent to our answer service and OpenAI when you ask. The conversation is kept only in this page session, not saved on this device. Please leave out private personal information.</p>
             <button className="button primary" type="submit" disabled={loading}>
