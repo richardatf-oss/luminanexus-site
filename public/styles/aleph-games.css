@@ -5,6 +5,8 @@
 .aleph-game h3{margin:.3rem 0 .4rem}
 .aleph-game>p{margin:.4rem 0}
 .aleph-game-prompt{min-height:3.5rem;padding:.65rem .8rem;border-radius:10px;background:#f3f6fa;font-weight:700}
+.aleph-word-build-preview{display:flex;align-items:center;justify-content:center;gap:.15rem;min-height:4.2rem;margin:.5rem 0;padding:.4rem;border:1px dashed #b7c3d0;border-radius:10px;background:#fbfcfe;text-align:center;direction:rtl;unicode-bidi:isolate}
+.aleph-word-build-preview .aleph-game-hebrew{font-size:2.6rem}
 .aleph-game-hebrew{display:inline-block;margin-inline:.35rem;font:700 2.2rem/1.25 "Frank Ruhl Libre",serif;direction:rtl;unicode-bidi:isolate}
 .aleph-game-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.6rem 0}
 .aleph-game-choice,.aleph-game-next{min-height:64px;padding:.65rem;border:2px solid #9eacbb;border-radius:12px;background:#fff;color:#17243c;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
