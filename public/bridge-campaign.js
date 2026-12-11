@@ -7,6 +7,28 @@ const params = new URLSearchParams(location.search);
 const selectedId = params.get("adventure");
 const adventure = ADVENTURES[selectedId] || null;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function shuffled(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+function choicesWithCorrectAnswer(items, correctIndex, previousPosition = null) {
+  let ordered = shuffled(items);
+  let correctPosition = ordered.findIndex(item => item.index === correctIndex);
+  if (ordered.length > 1 && correctPosition === previousPosition) {
+    const swapPosition = (correctPosition + 1) % ordered.length;
+    [ordered[correctPosition], ordered[swapPosition]] = [ordered[swapPosition], ordered[correctPosition]];
+    correctPosition = swapPosition;
+  }
+  return { ordered, correctPosition };
+}
+let findOrderKey = null, findOrder = [], currentFindCorrectPosition = null, previousFindCorrectPosition = null;
+let buildOrderKey = null, buildOrder = [];
+let meaningOrderKey = null, meaningOrder = [];
+let storyOrderKey = null, storyOrder = [];
 const he = (value, className = "") => '<bdi lang="he" dir="rtl"' + (className ? ' class="' + className + '"' : "") + ">" + value + "</bdi>";
 const escapeText = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
@@ -85,19 +107,33 @@ function renderAdventure() {
     const target = adventure.clusters[targetIndex()];
     const candidateGlyphs = [...new Set([...adventure.clusters, ...STONE_POOL.map(item => item.glyph)])];
     const pool = candidateGlyphs.map(glyph => ({ glyph, name: STONE_POOL.find(item => item.glyph === glyph)?.name || glyph })).slice(0, 12);
-    const tiles = pool.map(item => {
+    const roundKey = adventure.id + ":" + targetIndex();
+    if (findOrderKey !== roundKey) {
+      previousFindCorrectPosition = currentFindCorrectPosition;
+      const options = pool.map((item, index) => ({ item, index }));
+      const correctIndex = pool.findIndex(item => item.glyph === target);
+      const shuffledOptions = choicesWithCorrectAnswer(options, correctIndex, previousFindCorrectPosition);
+      findOrder = shuffledOptions.ordered.map(option => option.item);
+      currentFindCorrectPosition = shuffledOptions.correctPosition;
+      findOrderKey = roundKey;
+    }
+    const tiles = findOrder.map(item => {
       const found = state.found.includes(item.glyph);
-      return '<button class="stone-button' + (found ? ' is-found' : '') + (state.highlight === item.glyph ? ' is-highlighted' : '') + '" data-action="choose" data-id="' + escapeText(item.glyph) + '" ' + (found ? 'disabled' : '') + ' aria-label="' + escapeText(item.name) + '">' + he(item.glyph, "stone-glyph") + '<span>' + escapeText(item.name) + '</span></button>';
+      return '<button class="stone-button' + (found ? ' is-found' : '') + (state.highlight === item.glyph ? ' is-highlighted' : '') + '" data-action="choose" data-id="' + escapeText(item.glyph) + '" ' + (found ? 'disabled' : '') + ' aria-label="' + escapeText(item.name) + '">' + he(item.glyph, "stone-glyph") + (found ? '<span>Collected</span>' : '') + '</button>';
     }).join("");
     content = panel("Find " + escapeText(targetName()), '<p>Choose the named letter cluster. Keep any vowel mark or dot attached to its letter.</p><p class="target-prompt">' + escapeText(targetName()) + '</p><div class="progress-dots" aria-label="Clusters found: ' + state.found.length + ' of ' + adventure.clusters.length + '">' + adventure.clusters.map((id, index) => '<span class="' + (index < state.found.length ? 'is-complete' : '') + '">' + (index < state.found.length ? '✓' : '•') + '</span>').join("") + '</div><div class="stone-grid" aria-label="Letter cluster choices">' + tiles + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><button class="quiet-button" data-action="show">Show me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(state.message) + '</p>');
   } else if (state.stage === "build") {
     const slots = adventure.clusters.map((id, i) => '<div class="word-slot"><span class="slot-number" aria-hidden="true">' + (i + 1) + '</span><span class="slot-glyph">' + (state.placed[i] ? he(state.placed[i], "slot-hebrew") : '<span aria-hidden="true">·</span>') + '</span></div>').join("");
-    const tray = state.found.filter(id => !state.placed.includes(id)).map(id => '<button class="tray-button" data-action="place" data-id="' + escapeText(id) + '" aria-label="Place ' + escapeText(STONE_POOL.find(item => item.glyph === id)?.name || id) + '">' + he(id, "tray-glyph") + '<span>' + escapeText(STONE_POOL.find(item => item.glyph === id)?.name || id) + '</span></button>').join("");
+    const trayKey = adventure.id + ":" + state.placed.length;
+    if (buildOrderKey !== trayKey) { buildOrder = shuffled(state.found.filter(id => !state.placed.includes(id))); buildOrderKey = trayKey; }
+    const tray = buildOrder.map(id => '<button class="tray-button" data-action="place" data-id="' + escapeText(id) + '" aria-label="Place ' + escapeText(STONE_POOL.find(item => item.glyph === id)?.name || id) + '">' + he(id, "tray-glyph") + '</button>').join("");
     content = panel("Build the word", '<p>Place every cluster in reading order. The first cluster belongs on the right.</p><div class="word-builder" dir="rtl" lang="he" aria-label="Word slots, first slot on the right">' + slots + '</div><div class="letter-tray" aria-label="Found clusters">' + tray + '</div><div class="game-actions"><button data-action="check">Check the word</button><button class="secondary-button" data-action="undo">Undo</button><button class="secondary-button" data-action="reset">Start word again</button><button class="quiet-button" data-action="help">Help me</button></div><p class="live-message">' + escapeText(state.message) + '</p>');
   } else if (state.stage === "read") {
-    content = panel("Read, then choose", '<p class="dialogue"><strong>Blaze:</strong> ' + escapeText(adventure.context) + '</p><div class="meaning-card">' + he(adventure.word, "game-word") + '</div><div class="meaning-options" role="group" aria-label="Choose the meaning">' + adventure.choices.map((choice, i) => '<button data-action="chooseMeaning" data-index="' + i + '">' + escapeText(choice) + '</button>').join("") + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(state.message) + '</p>');
+    if (meaningOrderKey !== adventure.id) { meaningOrder = choicesWithCorrectAnswer(adventure.choices.map((choice, index) => ({ choice, index })), adventure.answer).ordered; meaningOrderKey = adventure.id; }
+    content = panel("Read, then choose", '<p class="dialogue"><strong>Blaze:</strong> ' + escapeText(adventure.context) + '</p><div class="meaning-card">' + he(adventure.word, "game-word") + '</div><div class="meaning-options" role="group" aria-label="Choose the meaning">' + meaningOrder.map(option => '<button data-action="chooseMeaning" data-index="' + option.index + '">' + escapeText(option.choice) + '</button>').join("") + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(state.message) + '</p>');
   } else if (state.stage === "story") {
-    content = panel("Use the word in the story", '<p class="dialogue"><strong>Elijah:</strong> ' + escapeText(adventure.storyPrompt) + '</p><div class="meaning-card">' + he(adventure.word, "game-word") + '<span>' + escapeText(adventure.gloss) + '</span></div><div class="meaning-options" role="group" aria-label="Choose what happens next">' + adventure.storyChoices.map((choice, i) => '<button data-action="chooseStoryAction" data-index="' + i + '">' + escapeText(choice) + '</button>').join("") + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(state.message) + '</p>');
+    if (storyOrderKey !== adventure.id) { storyOrder = choicesWithCorrectAnswer(adventure.storyChoices.map((choice, index) => ({ choice, index })), adventure.storyAnswer).ordered; storyOrderKey = adventure.id; }
+    content = panel("Use the word in the story", '<p class="dialogue"><strong>Elijah:</strong> ' + escapeText(adventure.storyPrompt) + '</p><div class="meaning-card">' + he(adventure.word, "game-word") + '<span>' + escapeText(adventure.gloss) + '</span></div><div class="meaning-options" role="group" aria-label="Choose what happens next">' + storyOrder.map(option => '<button data-action="chooseStoryAction" data-index="' + option.index + '">' + escapeText(option.choice) + '</button>').join("") + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(state.message) + '</p>');
   } else {
     content = panel("Adventure complete", '<p class="dialogue"><strong>Elijah:</strong> ' + escapeText(adventure.reveal) + '</p><div class="hebrew-card">' + he(adventure.word, "game-word") + '<span lang="en">' + escapeText(adventure.gloss) + '</span></div><div class="reward-card"><span class="reward-icon" aria-hidden="true">✦</span><div><strong>' + adventure.badge + '</strong><span>Story stop complete · Lesson ' + adventure.lesson + '</span></div></div><div class="game-actions"><a href="/bridge-campaign.html">Back to story map</a><button class="secondary-button" data-action="replay">Play again</button><a class="secondary-button" href="' + adventure.returnLink + '">Return to lesson ' + adventure.lesson + '</a></div>');
   }
