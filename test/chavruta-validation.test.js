@@ -44,6 +44,57 @@ test('the answer request includes recent turns before the new follow-up',async t
   {role:'user',content:'Show another example.'},
  ]);
 });
+test('Source Library fetches the cited Torah text and labels that evidence narrowly',async t=>{
+ const previousKey=process.env.OPENAI_API_KEY;
+ const previousFetch=globalThis.fetch;
+ process.env.OPENAI_API_KEY='test-key';
+ let sent;
+ let fetchedSource=false;
+ globalThis.fetch=async (url,options)=>{
+  if(url.includes('/api/v3/texts/')){
+   fetchedSource=true;
+   return {ok:true,json:async()=>({ref:'Genesis 1:1',versions:[
+    {language:'he',text:['בְּרֵאשִׁית']},{language:'en',text:['In the beginning']},
+   ]})};
+  }
+  sent=JSON.parse(options.body);
+  return {ok:true,status:200,json:async()=>({choices:[{message:{content:'**Hebrew word (optional):** בְּרֵאשִׁית'}}]})};
+ };
+ t.after(()=>{
+  if(previousKey===undefined) delete process.env.OPENAI_API_KEY;
+  else process.env.OPENAI_API_KEY=previousKey;
+  globalThis.fetch=previousFetch;
+ });
+ const result=await handler({httpMethod:'POST',body:JSON.stringify({mode:'source-library',question:'Study Genesis 1:1 and explain the opening phrase.'})});
+ assert.equal(result.statusCode,200);
+ assert.equal(fetchedSource,true);
+ assert.match(sent.messages[0].content,/Selected Torah passage text fetched from Sefaria/);
+ assert.match(sent.messages[0].content,/This verifies the biblical passage text only, not a commentary/);
+ assert.match(JSON.parse(result.body).answer,/בְּרֵאשִׁית/);
+});
+test('placement and teacher-planning modes give distinct, useful guidance',async t=>{
+ const previousKey=process.env.OPENAI_API_KEY;
+ const previousFetch=globalThis.fetch;
+ process.env.OPENAI_API_KEY='test-key';
+ const prompts=[];
+ globalThis.fetch=async (_url,options)=>{
+  prompts.push(JSON.parse(options.body).messages[0].content);
+  return {ok:true,status:200,json:async()=>({choices:[{message:{content:'One practical next step.'}}]})};
+ };
+ t.after(()=>{
+  if(previousKey===undefined) delete process.env.OPENAI_API_KEY;
+  else process.env.OPENAI_API_KEY=previousKey;
+  globalThis.fetch=previousFetch;
+ });
+ for(const mode of ['track-placement','teacher-planning']) {
+  const result=await handler({httpMethod:'POST',body:JSON.stringify({mode,question:'Help me get started.'})});
+  assert.equal(result.statusCode,200);
+ }
+ assert.match(prompts[0],/Ask one brief, concrete demonstration at a time/);
+ assert.match(prompts[0],/provisional recommendation/);
+ assert.match(prompts[1],/learning goal, time and materials, teacher model/);
+ assert.match(prompts[1],/observable and non-shaming/);
+});
 test('malformed JSON is a client error before any upstream call',async()=>{
  const result=await handler({httpMethod:'POST',body:'{'});assert.equal(result.statusCode,400);
 });
