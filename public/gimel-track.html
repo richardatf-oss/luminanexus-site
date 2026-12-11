@@ -145,6 +145,76 @@
         box-shadow: 0 16px 40px rgba(31, 95, 191, 0.08);
       }
 
+      .gimel-review-prompt {
+        padding: 0.85rem 1rem;
+        border-radius: 14px;
+        background: var(--soft);
+        font-weight: 700;
+      }
+
+      .gimel-review-word {
+        min-height: 3rem;
+        text-align: center;
+      }
+
+      .gimel-review-choices {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+        gap: 0.75rem;
+        margin: 0.8rem 0;
+      }
+
+      .gimel-review-choice,
+      .gimel-review-next {
+        min-height: 64px;
+        padding: 0.75rem 1rem;
+        border: 2px solid #a8b7cf;
+        border-radius: 14px;
+        background: #ffffff;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      .gimel-review-choice:hover,
+      .gimel-review-next:hover {
+        border-color: var(--blue);
+        background: #f2f7ff;
+      }
+
+      .gimel-review-choice:disabled {
+        opacity: 1;
+        background: #edf8ef;
+        border-color: var(--green);
+      }
+
+      .gimel-review-next {
+        color: #ffffff;
+        background: var(--blue);
+      }
+
+      .gimel-review-choice:focus-visible,
+      .gimel-review-next:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      .gimel-review-status,
+      .gimel-review-progress {
+        min-height: 1.5rem;
+        color: var(--muted);
+      }
+
+      .gimel-review-status[data-result="try"] {
+        color: #805500;
+      }
+
+      .gimel-review-status[data-result="correct"] {
+        color: #286238;
+      }
+
       .principle {
         background: var(--cream);
         border-left: 8px solid var(--gold);
@@ -272,7 +342,9 @@
     <nav aria-label="Gimel Track navigation">
       <a href="/downloads/Gimel_Track_Printable.pdf">Download Printable PDF</a>
       <a class="secondary" href="#lessons">Lessons</a>
-    <a href="/letter-vowel-foundations.html">All letters and vowels</a></nav>
+      <a class="secondary" href="#gimel-review">Quick review game</a>
+      <a href="/letter-vowel-foundations.html">All letters and vowels</a>
+    </nav>
 
     <main id="main-content" tabindex="-1"><section class="curriculum-foundations" aria-labelledby="foundation-title"><h2 id="foundation-title">Start here: the full Hebrew letter and vowel set</h2><p>Before the reading lessons, complete the shared Hebrew Letters and Vowels lesson: all 22 letters, five ending forms, and all 13 common vowel signs, including Sheva and the three reduced Hataf vowels. This required foundation is part of Gimel as well as Aleph and Bet.</p><p><a href="/letter-vowel-foundations.html">Open the Hebrew Letters and Vowels lesson</a></p></section>
       <section class="card">
@@ -304,6 +376,7 @@
         <div class="toc">
           <a href="#track-purpose">Track Purpose</a>
           <a href="#lesson-1">Lesson 1 — Reading with Meaning</a>
+          <a href="#gimel-review">Gimel Review Relay</a>
           <a href="#practice-1">Practice Page — See, Read, Mean</a>
           <a href="#gimel-static-fallback">All 32 lessons (text-only path)</a>
           <a href="#coming-next">Continue the Journey</a>
