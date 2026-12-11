@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 
-test('all 100 canonical lessons have valid answers and no ambiguous arrow strings', () => {
+test('all canonical lessons have valid answers and no ambiguous arrow strings', () => {
   let count=0;
   for(const name of ['aleph','bet','gimel']) {
     const data=JSON.parse(readFileSync(`docs/curriculum/${name}-track.json`,'utf8'));
@@ -16,7 +16,7 @@ test('all 100 canonical lessons have valid answers and no ambiguous arrow string
       count++;
     });
   }
-  assert.equal(count,100);
+  assert.equal(count,112);
 });
 test('English examples are not labeled as Hebrew in generated pages',()=> {
   for(const file of readdirSync('public').filter(file=>file.endsWith('.html'))) {

@@ -84,7 +84,7 @@ def make_page(data):
 
 def make_gimel_runtime(data):
     template = (ROOT / "scripts" / "templates" / "gimel-track-runtime.js").read_text()
-    # Lesson one remains in the static page; this file renders lessons 2–32.
+    # Lesson one remains in the static page; the runtime renders the rest.
     records = [{key: value for key, value in lesson.items() if key != "id"} for lesson in data["lessons"][1:]]
     first = {key: value for key, value in data["lessons"][0].items() if key != "id"}
     runtime = template.replace("__LESSONS_JSON__", json.dumps(records, ensure_ascii=False))
@@ -92,17 +92,23 @@ def make_gimel_runtime(data):
     (PUBLIC / "gimel-track.js").write_text(runtime)
     page = PUBLIC / "gimel-track.html"
     text = page.read_text().replace(
-        "The linked PDF is an earlier edition. Use the online lessons for the expanded 32-lesson sequence.",
+        "The online Gimel Track now contains a complete 32-lesson reading sequence with lesson checks and saved progress.",
+        f"The online Gimel Track now contains a complete {len(data['lessons'])}-lesson reading sequence with lesson checks and saved progress.",
+    ).replace(
         "The printable workbook follows the same 32-lesson sequence as the online course.",
+        f"The printable workbook follows the same {len(data['lessons'])}-lesson sequence as the online course.",
+    ).replace(
+        "All 32 lessons (text-only path)",
+        f"All {len(data['lessons'])} lessons (text-only path)",
     )
     text = text.replace("אור", first["word"])
     text = text.replace(
         "This Gimel Track page will continue to grow as the workbook expands.\n          Upcoming lessons may include more simple Hebrew words, word families,\n          roots, short phrases, careful reading from right to left, and meaning\n          connections.",
-        "The full 32-lesson Gimel reading sequence is available online and in\n          the matching printable workbook. It builds from decoding familiar\n          words to phrases, dialogue, and connected meaning.",
+        f"The full {len(data['lessons'])}-lesson Gimel reading sequence is available online and in\n          the matching printable workbook. It builds from decoding familiar\n          words to phrases, dialogue, and connected meaning.",
     )
     text = text.replace(
-        "The online track is expanded to 32 lessons. The linked printable PDF is an earlier edition and will need a matching expansion.",
-        "The online lessons and printable workbook follow the same 32-lesson sequence.",
+        f"The online track is expanded to {len(data['lessons'])} lessons. The linked printable PDF is an earlier edition and will need a matching expansion.",
+        f"The online lessons and printable workbook follow the same {len(data['lessons'])}-lesson sequence.",
     )
     # Keep the non-JavaScript first-lesson check aligned with runtime and print.
     choices = ''.join(f'<li>{hebrew(choice)}</li>' for choice in first['choices'])
@@ -267,8 +273,6 @@ def build(track):
     if track == "Aleph":
         make_page(data)
     else:
-        if len(data["lessons"]) != 32:
-            raise ValueError("Gimel must contain 32 lessons")
         make_gimel_runtime(data)
     docx = make_workbook(data)
     DOWNLOADS.mkdir(parents=True, exist_ok=True)

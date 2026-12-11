@@ -20,7 +20,7 @@ const source = await readFile(scriptPath, "utf8");
 const dataMatch = source.match(/const lessons = (\[[\s\S]*?\]);\s*const firstLessonData/);
 if (!dataMatch) throw new Error("Could not find the Gimel lesson data array.");
 const lessons = JSON.parse(dataMatch[1]);
-if (lessons.length !== 31) throw new Error(`Expected 31 lessons after lesson 1; found ${lessons.length}.`);
+if (lessons.length < 1) throw new Error(`Expected lessons after lesson 1; found ${lessons.length}.`);
 
 const lessonCards = lessons.map((lesson, index) => {
   const number = index + 2;
@@ -43,7 +43,7 @@ const lessonCards = lessons.map((lesson, index) => {
 const fallback = `${startMarker}
       <section id="gimel-static-fallback" class="card" aria-labelledby="gimel-fallback-heading">
         <h2 id="gimel-fallback-heading">Gimel Lessons · Text-Only Path</h2>
-        <p>Interactive checks need JavaScript, but the complete 32-lesson sequence is still available here. Lesson 1 appears above; open a lesson below to read the word, practice cue, choices, and self-check answer. Your progress will not be saved in this mode.</p>
+        <p>Interactive checks need JavaScript, but the complete ${lessons.length + 1}-lesson sequence is still available here. Lesson 1 appears above; open a lesson below to read the word, practice cue, choices, and self-check answer. Your progress will not be saved in this mode.</p>
         <p><a class="button" href="/downloads/Gimel_Track_Printable.pdf">Download the printable workbook</a></p>
         <ol class="gimel-fallback-list">${lessonCards}
         </ol>

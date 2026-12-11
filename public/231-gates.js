@@ -266,6 +266,89 @@ import { families } from './root-explorer-data.js';
     persist();
   });
 
+  const gamePrompt = document.querySelector("#gate-game-prompt");
+  const gameChoices = document.querySelector("#gate-game-choices");
+  const gameStatus = document.querySelector("#gate-game-status");
+  const gameProgress = document.querySelector("#gate-game-progress");
+  const gameStart = document.querySelector("#gate-game-start");
+  let gameDeck = [];
+  let gameIndex = 0;
+  let gameScore = 0;
+  let gameAnswered = false;
+  let previousCorrectSlot = -1;
+
+  function shuffle(items) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function showGameQuestion() {
+    const target = gameDeck[gameIndex];
+    const distractors = shuffle(gates.filter(gate => gate.id !== target.id)).slice(0, 3);
+    const options = shuffle([target, ...distractors]);
+    let correctSlot = options.findIndex(gate => gate.id === target.id);
+    if (correctSlot === previousCorrectSlot) {
+      const alternate = (correctSlot + 1) % options.length;
+      [options[correctSlot], options[alternate]] = [options[alternate], options[correctSlot]];
+      correctSlot = alternate;
+    }
+    previousCorrectSlot = correctSlot;
+    gameAnswered = false;
+    gamePrompt.textContent = `Which Hebrew pair matches ${names(target)}?`;
+    gameChoices.replaceChildren();
+    options.forEach(option => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.lang = "he";
+      button.dir = "rtl";
+      button.textContent = label(option);
+      button.setAttribute("aria-label", `${names(option)} in Hebrew`);
+      button.addEventListener("click", () => {
+        if (gameAnswered) return;
+        if (option.id !== target.id) {
+          gameStatus.textContent = "Try again. Read both letter names, then compare the pair from right to left.";
+          return;
+        }
+        gameAnswered = true;
+        gameStart.disabled = false;
+        gameScore += 1;
+        gameChoices.querySelectorAll("button").forEach(choice => { choice.disabled = true; });
+        button.setAttribute("aria-pressed", "true");
+        gameStatus.textContent = `Correct. ${label(target)} is ${names(target)}.`;
+        gameProgress.textContent = `Question ${gameIndex + 1} of ${gameDeck.length} · ${gameScore} correct`;
+        if (gameIndex + 1 === gameDeck.length) {
+          gameStatus.textContent += ` Round complete: ${gameScore} of ${gameDeck.length}.`;
+          gameStart.textContent = "Play another round";
+        } else {
+          gameStart.textContent = "Next question";
+        }
+      });
+      gameChoices.append(button);
+    });
+    gameStatus.textContent = "Read each letter name, then select the matching Hebrew pair.";
+    gameProgress.textContent = `Question ${gameIndex + 1} of ${gameDeck.length} · ${gameScore} correct`;
+    gameStart.textContent = "Answer the question";
+    gameStart.disabled = true;
+  }
+
+  gameStart.addEventListener("click", () => {
+    if (gameDeck.length && gameAnswered && gameIndex + 1 < gameDeck.length) {
+      gameIndex += 1;
+      showGameQuestion();
+      return;
+    }
+    gameDeck = shuffle(gates).slice(0, 5);
+    gameIndex = 0;
+    gameScore = 0;
+    previousCorrectSlot = -1;
+    gameStart.disabled = false;
+    showGameQuestion();
+  });
+
   summarizeCoverage();
   renderGrid();
   renderSaved();

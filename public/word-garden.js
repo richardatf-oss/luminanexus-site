@@ -16,6 +16,7 @@
   let questionIndex = 0;
   let blooms = 0;
   let answered = false;
+  let previousCorrectPosition = -1;
 
   function shuffle(items) {
     const copy = [...items];
@@ -47,10 +48,18 @@
     const distractors = [...distractorsByMeaning.values()];
     const selected = shuffle(distractors).slice(0, 2);
     if (selected.length < 2) throw new Error('This lesson range needs more vocabulary to make a round.');
-    return shuffle([
+    const options = shuffle([
       {meaning: card.meaning, correct: true},
       ...selected.map((item) => ({meaning: item.meaning, correct: false})),
     ]);
+    let correctPosition = options.findIndex((option) => option.correct);
+    if (options.length > 1 && correctPosition === previousCorrectPosition) {
+      const alternate = (correctPosition + 1) % options.length;
+      [options[correctPosition], options[alternate]] = [options[alternate], options[correctPosition]];
+      correctPosition = alternate;
+    }
+    previousCorrectPosition = correctPosition;
+    return options;
   }
 
   function updateProgress() {
@@ -131,6 +140,7 @@
     deck = shuffle(activeStage.cards).slice(0, roundLength);
     questionIndex = 0;
     blooms = 0;
+    previousCorrectPosition = -1;
     setup.hidden = true;
     resultsPanel.hidden = true;
     roundPanel.hidden = false;

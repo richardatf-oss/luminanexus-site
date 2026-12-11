@@ -32,8 +32,27 @@
     route.prepend(link);
   }
 
+  let previousCorrectPosition = -1;
   forms.forEach((form, index) => {
     form.dataset.practiceIndex = String(index);
+    const fieldset = form.querySelector("fieldset");
+    if (fieldset) {
+      const labels = Array.from(fieldset.querySelectorAll(":scope > label"));
+      const answerValue = String(form.dataset.answer);
+      const correct = labels.find(label => label.querySelector("input")?.value === answerValue);
+      for (let i = labels.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [labels[i], labels[j]] = [labels[j], labels[i]];
+      }
+      let correctPosition = labels.indexOf(correct);
+      if (correct && labels.length > 1 && correctPosition === previousCorrectPosition) {
+        const swapPosition = (correctPosition + 1) % labels.length;
+        [labels[correctPosition], labels[swapPosition]] = [labels[swapPosition], labels[correctPosition]];
+        correctPosition = swapPosition;
+      }
+      labels.forEach(label => fieldset.append(label));
+      if (correct) previousCorrectPosition = correctPosition;
+    }
     const feedback = form.querySelector(".practice-feedback");
     form.addEventListener("submit", event => {
       event.preventDefault();

@@ -2,7 +2,7 @@ import {readFileSync, writeFileSync} from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const curriculum = JSON.parse(readFileSync(new URL('docs/curriculum/bet-track.json', root), 'utf8'));
-const checkpoints = [6, 12, 18, 24, 32];
+const checkpoints = [6, 12, 18, 24, 30, 36];
 
 const stages = checkpoints.map((throughLesson) => {
   const cards = curriculum.lessons

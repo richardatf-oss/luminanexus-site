@@ -1,15 +1,109 @@
 (() => {
   const lessons = __LESSONS_JSON__;
   const firstLessonData = __FIRST_LESSON_JSON__;
+  const totalLessons = lessons.length + 1;
   const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
   const firstCard = document.querySelector("main > section.card");
   const intro = document.createElement("section");
   intro.className = "gimel-progress card";
-  intro.innerHTML = '<p class="eyebrow">A 32 lesson journey</p><h2>Read, Understand, Share</h2><p>Work through the lessons at a comfortable pace. Each one teaches a word or phrase, then gives you a short check. Your progress stays in this browser.</p><div class="gimel-progress-line"><strong id="gimel-progress-label">0 of 32 checks complete</strong><button type="button" id="gimel-reset">Reset progress</button></div><progress id="gimel-progress-bar" max="32" value="0" aria-label="Gimel Track progress"></progress>';
+  intro.innerHTML = `<p class="eyebrow">A ${totalLessons} lesson journey</p><h2>Read, Understand, Share</h2><p>Work through the lessons at a comfortable pace. Each one teaches a word or phrase, then gives you a short check. Your progress stays in this browser.</p><div class="gimel-progress-line"><strong id="gimel-progress-label">0 of ${totalLessons} checks complete</strong><button type="button" id="gimel-reset">Reset progress</button></div><progress id="gimel-progress-bar" max="${totalLessons}" value="0" aria-label="Gimel Track progress"></progress>`;
   if (firstCard) firstCard.insertAdjacentElement("afterend", intro);
+  const review = document.createElement("section");
+  review.className = "gimel-review card";
+  review.id = "gimel-review";
+  review.setAttribute("aria-labelledby", "gimel-review-title");
+  review.innerHTML = '<p class="eyebrow">Play and practice</p><h2 id="gimel-review-title">Gimel Review Relay</h2><p>Goal: read five words or phrases and match each to its meaning. Complete all five at your pace; retry freely without losing points.</p><p class="gimel-review-prompt" id="gimel-review-prompt"></p><p class="gimel-review-word hebrew" id="gimel-review-word" lang="he" dir="rtl"></p><div class="gimel-review-choices" id="gimel-review-choices" role="group" aria-labelledby="gimel-review-prompt"></div><p class="gimel-review-status" id="gimel-review-status" role="status" aria-live="polite"></p><p class="gimel-review-progress" id="gimel-review-progress"></p><button class="gimel-review-next" id="gimel-review-next" type="button" hidden>Next question</button>';
+  intro.insertAdjacentElement("afterend", review);
+
+  const reviewItems = [firstLessonData, ...lessons];
+  const reviewPrompt = review.querySelector("#gimel-review-prompt");
+  const reviewWord = review.querySelector("#gimel-review-word");
+  const reviewChoices = review.querySelector("#gimel-review-choices");
+  const reviewStatus = review.querySelector("#gimel-review-status");
+  const reviewProgress = review.querySelector("#gimel-review-progress");
+  const reviewNext = review.querySelector("#gimel-review-next");
+  let reviewDeck = [];
+  let reviewIndex = 0;
+  let reviewScore = 0;
+  let previousReviewCorrectPosition = -1;
+
+  function shuffleReview(items) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function showReviewQuestion() {
+    const item = reviewDeck[reviewIndex];
+    reviewPrompt.textContent = item.question;
+    reviewWord.textContent = item.word;
+    reviewChoices.replaceChildren();
+    reviewStatus.textContent = "Read the word, then choose an answer.";
+    reviewStatus.removeAttribute("data-result");
+    reviewProgress.textContent = `Question ${reviewIndex + 1} of ${reviewDeck.length} · ${reviewScore} correct`;
+    reviewNext.hidden = true;
+    reviewNext.textContent = reviewIndex + 1 === reviewDeck.length ? "Play again" : "Next question";
+
+    const answerChoices = shuffleReview(item.choices.map((text, answerIndex) => ({ text, answerIndex })));
+    let correctPosition = answerChoices.findIndex(choice => choice.answerIndex === item.answer);
+    if (answerChoices.length > 1 && correctPosition === previousReviewCorrectPosition) {
+      const alternate = (correctPosition + 1) % answerChoices.length;
+      [answerChoices[correctPosition], answerChoices[alternate]] = [answerChoices[alternate], answerChoices[correctPosition]];
+      correctPosition = alternate;
+    }
+    previousReviewCorrectPosition = correctPosition;
+    answerChoices.forEach(choice => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gimel-review-choice";
+      button.textContent = choice.text;
+      if (/[\u0590-\u05ff]/u.test(choice.text)) {
+        button.lang = "he";
+        button.dir = "rtl";
+      }
+      button.addEventListener("click", () => {
+        if (reviewNext.hidden === false) return;
+        if (choice.answerIndex !== item.answer) {
+          reviewStatus.textContent = `Try again. Read ${item.word} from right to left, then choose its meaning.`;
+          reviewStatus.dataset.result = "try";
+          return;
+        }
+        reviewScore++;
+        reviewChoices.querySelectorAll("button").forEach(option => { option.disabled = true; });
+        button.setAttribute("aria-pressed", "true");
+        reviewProgress.textContent = `Question ${reviewIndex + 1} of ${reviewDeck.length} · ${reviewScore} correct`;
+        reviewStatus.textContent = reviewIndex + 1 === reviewDeck.length
+          ? `Review complete. You answered ${reviewScore} of ${reviewDeck.length} correctly.`
+          : `Correct. ${item.word} means ${item.meaning}.`;
+        reviewStatus.dataset.result = "correct";
+        reviewNext.hidden = false;
+        reviewNext.focus();
+      });
+      reviewChoices.append(button);
+    });
+  }
+
+  function startReview() {
+    reviewDeck = shuffleReview(reviewItems).slice(0, 5);
+    reviewIndex = 0;
+    reviewScore = 0;
+    previousReviewCorrectPosition = -1;
+    showReviewQuestion();
+  }
+
+  reviewNext.addEventListener("click", () => {
+    if (reviewNext.hidden) return;
+    if (reviewIndex + 1 === reviewDeck.length) startReview();
+    else { reviewIndex++; showReviewQuestion(); }
+  });
+  startReview();
+
   const section = document.querySelector("#lessons");
   if (section) {
-    section.querySelector("h2").textContent = "The 32 Lesson Reading Path";
+    section.querySelector("h2").textContent = `The ${totalLessons} Lesson Reading Path`;
     const map = document.createElement("nav");
     map.id = "lesson-map";
     map.className = "gimel-lesson-map";
@@ -17,7 +111,7 @@
     const mapIntro = document.createElement("p");
     mapIntro.textContent = "Each stop builds reading confidence: decode first, connect the word to its meaning, then use it in speech.";
     section.append(mapIntro,map);
-    for (let n=1;n<=32;n++) {
+    for (let n=1;n<=totalLessons;n++) {
       const a=document.createElement("a");
       a.href="#lesson-"+n;
       a.textContent=String(n).padStart(2,"0")+" · "+(n===1?"Reading with Meaning":lessons[n-2].title);
@@ -32,7 +126,23 @@
   practice.dataset.retry="Look at the word again and read it from right to left. Then choose its meaning.";
   const firstFieldset=document.createElement("fieldset");
   const firstLegend=document.createElement("legend");firstLegend.textContent=firstLessonData.question;firstFieldset.append(firstLegend);
-  firstLessonData.choices.forEach((choice,choiceIndex)=>{const label=document.createElement("label");const input=document.createElement("input");input.type="radio";input.name="gimel-lesson-1";input.value=String(choiceIndex);const span=document.createElement("span");span.textContent=choice;label.append(input,span);firstFieldset.append(label);});
+  let previousCorrectPosition = -1;
+  function randomizedChoices(item) {
+    const options = item.choices.map((text, originalIndex) => ({ text, originalIndex }));
+    for (let i = options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [options[i], options[j]] = [options[j], options[i]];
+    }
+    let correctPosition = options.findIndex(option => option.originalIndex === item.answer);
+    if (options.length > 1 && correctPosition === previousCorrectPosition) {
+      const alternate = (correctPosition + 1) % options.length;
+      [options[correctPosition], options[alternate]] = [options[alternate], options[correctPosition]];
+      correctPosition = alternate;
+    }
+    previousCorrectPosition = correctPosition;
+    return options;
+  }
+  randomizedChoices(firstLessonData).forEach(({text: choice, originalIndex: choiceIndex})=>{const label=document.createElement("label");const input=document.createElement("input");input.type="radio";input.name="gimel-lesson-1";input.value=String(choiceIndex);const span=document.createElement("span");span.textContent=choice;label.append(input,span);firstFieldset.append(label);});
   practice.append(firstFieldset);
   const firstButton=document.createElement("button");firstButton.type="submit";firstButton.textContent="Check my answer";practice.append(firstButton);
   practice.insertAdjacentHTML("beforeend",'<p class="practice-feedback" role="status" aria-live="polite"></p><details><summary>Teacher answer</summary><p></p></details>');
@@ -48,7 +158,7 @@
     const card=document.createElement("section");
     card.id="lesson-"+number;
     card.className="lesson-card";
-    card.innerHTML='<p class="lesson-meta">Gimel Track · Lesson '+number+' of 32</p><h2>'+escapeHTML(item.title)+'</h2><p><strong>Goal:</strong> '+escapeHTML(item.focus)+'</p><h3>Look, read, find meaning</h3><p class="gimel-word" lang="he" dir="rtl">'+escapeHTML(item.word)+'</p><p><strong>Read it:</strong> '+escapeHTML(item.say)+' · <strong>Meaning:</strong> '+escapeHTML(item.meaning)+'.</p><p class="note">'+escapeHTML(item.cue)+'</p>';
+    card.innerHTML='<p class="lesson-meta">Gimel Track · Lesson '+number+' of '+totalLessons+'</p><h2>'+escapeHTML(item.title)+'</h2><p><strong>Goal:</strong> '+escapeHTML(item.focus)+'</p><h3>Look, read, find meaning</h3><p class="gimel-word" lang="he" dir="rtl">'+escapeHTML(item.word)+'</p><p><strong>Read it:</strong> '+escapeHTML(item.say)+' · <strong>Meaning:</strong> '+escapeHTML(item.meaning)+'.</p><p class="note">'+escapeHTML(item.cue)+'</p>';
     const form=document.createElement("form");
     form.className="practice-check";
     form.dataset.answer=String(item.answer);
@@ -58,7 +168,7 @@
     const legend=document.createElement("legend");
     legend.textContent=item.question;
     fieldset.append(legend);
-    item.choices.forEach((choice,choiceIndex) => {
+    randomizedChoices(item).forEach(({text: choice, originalIndex: choiceIndex}) => {
       const label=document.createElement("label");
       const input=document.createElement("input");
       input.type="radio";
@@ -86,7 +196,7 @@
     card.append(form);
     const actions=document.createElement("div");
     actions.className="lesson-actions";
-    if(number<32) actions.innerHTML='<a href="#lesson-'+(number+1)+'">Next: Lesson '+(number+1)+'</a>';
+    if(number<totalLessons) actions.innerHTML='<a href="#lesson-'+(number+1)+'">Next: Lesson '+(number+1)+'</a>';
     else actions.innerHTML='<a href="#gimel-finish">Finish the Gimel Track</a>';
     card.append(actions);
     host.append(card);
@@ -97,10 +207,10 @@
     closing.id="gimel-finish";
     const tocLink=document.querySelector('.toc a[href="#coming-next"]');
     if(tocLink){tocLink.href="#gimel-finish";tocLink.textContent="Track Finish & Readiness";}
-    closing.innerHTML='<h2>Ready to Read with Meaning?</h2><p>Choose a short word you know, read it from right to left, and explain its meaning without using a picture clue. Then read the final phrase aloud: <span class="hebrew" lang="he" dir="rtl">יֵשׁ לִי סֵפֶר</span>.</p><p>Gimel Track is a beginning in fluent, meaningful reading. A student can repeat lessons, read with a teacher or study partner, and return to the matching printable workbook for pencil practice.</p><p class="principle">See the letters. Read the word. Find the meaning. Share it.</p><p><a class="button" href="/downloads/Gimel_Track_Printable.pdf">Download the 32-lesson printable edition</a><a class="button secondary" href="/">Return to LuminaNexus.org</a></p>';
+    closing.innerHTML='<h2>Ready to Read with Meaning?</h2><p>Choose a short word you know, read it from right to left, and explain its meaning without using a picture clue. Then read the final phrase aloud: <span class="hebrew" lang="he" dir="rtl">יֵשׁ לִי סֵפֶר</span>.</p><p>Gimel Track is a beginning in fluent, meaningful reading. A student can repeat lessons, read with a teacher or study partner, and return to the matching printable workbook for pencil practice.</p><p class="principle">See the letters. Read the word. Find the meaning. Share it.</p><p><a class="button" href="/downloads/Gimel_Track_Printable.pdf">Download the ${totalLessons}-lesson printable edition</a><a class="button secondary" href="/">Return to LuminaNexus.org</a></p>';
   }
   const key="ivrit-haor-gimel-progress-v1";
-  let completed=Array(32).fill(false);
+  let completed=Array(totalLessons).fill(false);
   try {
     const old=JSON.parse(localStorage.getItem(key)||"[]");
     if(Array.isArray(old)) completed=completed.map((_,i)=>old[i]===true);
@@ -111,7 +221,7 @@
     const count=completed.filter(Boolean).length;
     const label=document.querySelector("#gimel-progress-label");
     const bar=document.querySelector("#gimel-progress-bar");
-    if(label) label.textContent=count+" of 32 checks complete";
+    if(label) label.textContent=count+" of "+totalLessons+" checks complete";
     if(bar) bar.value=count;
   }
   forms.forEach((form,index)=>{
@@ -129,7 +239,7 @@
   });
   const reset=document.querySelector("#gimel-reset");
   if(reset) reset.addEventListener("click",()=>{
-    completed=Array(32).fill(false);
+    completed=Array(totalLessons).fill(false);
     forms.forEach(form=>{
       form.querySelectorAll("input").forEach(input=>input.checked=false);
       const feedback=form.querySelector(".practice-feedback");

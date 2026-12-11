@@ -2808,6 +2808,331 @@
         "מָה זֶה? זֶה דָּג. דָּג קָטָן."
       ],
       "icon": "fishsmall"
+    },
+    {
+      "id": 33,
+      "title": "Read a Description: A Big House",
+      "goal": "Read a noun and a describing word, then explain the phrase.",
+      "new": [
+        [
+          "Review",
+          "Use familiar words and vowels from earlier lessons."
+        ]
+      ],
+      "teach": [
+        "Read הַבַּיִת from right to left, then read גָּדוֹל.",
+        "In this beginner phrase, the describing word follows the noun."
+      ],
+      "model": [
+        [
+          "הַבַּיִת גָּדוֹל",
+          "ha-bayit gadol"
+        ],
+        [
+          "The house is big.",
+          "Meaning"
+        ]
+      ],
+      "words": [
+        [
+          "הַבַּיִת גָּדוֹל",
+          "The house is big."
+        ]
+      ],
+      "steps": [
+        "Point to each word in reading order.",
+        "Read the phrase aloud, then tell what is big."
+      ],
+      "questions": [
+        {
+          "prompt": "Which phrase means “The house is big”?",
+          "options": [
+            "הַבַּיִת גָּדוֹל",
+            "הַבַּיִת קָטָן",
+            "זֶה סֵפֶר"
+          ],
+          "answer": 0,
+          "why": "הַבַּיִת גָּדוֹל means the house is big."
+        },
+        {
+          "prompt": "Which word means “big”?",
+          "options": [
+            "גָּדוֹל",
+            "קָטָן",
+            "סֵפֶר"
+          ],
+          "answer": 0,
+          "why": "גָּדוֹל means big; it follows the noun in this phrase."
+        }
+      ],
+      "tasks": [
+        [
+          "Read the phrase before checking the picture",
+          "הַבַּיִת גָּדוֹל"
+        ],
+        [
+          "Circle the answer that matches the words",
+          "הַבַּיִת גָּדוֹל"
+        ],
+        [
+          "Copy the Hebrew phrase",
+          "הַבַּיִת גָּדוֹל"
+        ]
+      ],
+      "check": "I can read הַבַּיִת גָּדוֹל and explain the phrase.",
+      "answers": [
+        "Read the phrase and identify the house as big.",
+        "גָּדוֹל means big.",
+        "Copy the phrase and mark a letter or vowel."
+      ],
+      "alt": "A simple house beside a large arrow, with the phrase הַבַּיִת גָּדוֹל.",
+      "answerTargets": [
+        "הַבַּיִת גָּדוֹל",
+        "הַבַּיִת גָּדוֹל",
+        "הַבַּיִת גָּדוֹל"
+      ],
+      "icon": "house"
+    },
+    {
+      "id": 34,
+      "title": "Compare Big and Small in a Sentence",
+      "goal": "Use familiar describing words to understand two short Hebrew sentences.",
+      "new": [
+        [
+          "Review",
+          "קָטָן means small; גָּדוֹל means big."
+        ]
+      ],
+      "teach": [
+        "Notice the repeated house word in both sentences.",
+        "The ending punctuation marks the end of each thought."
+      ],
+      "model": [
+        [
+          "הַבַּיִת גָּדוֹל. הַבַּיִת קָטָן.",
+          "The house is big. The house is small."
+        ]
+      ],
+      "words": [
+        [
+          "הַבַּיִת גָּדוֹל. הַבַּיִת קָטָן.",
+          "The house is big. The house is small."
+        ]
+      ],
+      "steps": [
+        "Read both sentences and notice the repeated word.",
+        "Point to גָּדוֹל in the first sentence and קָטָן in the second."
+      ],
+      "questions": [
+        {
+          "prompt": "Which word means “small”?",
+          "options": [
+            "קָטָן",
+            "גָּדוֹל",
+            "בַּיִת"
+          ],
+          "answer": 0,
+          "why": "קָטָן means small."
+        },
+        {
+          "prompt": "What changes between the two sentences?",
+          "options": [
+            "The describing word",
+            "The reading direction",
+            "The word for house"
+          ],
+          "answer": 0,
+          "why": "The describing word changes from big to small; the house word stays the same."
+        }
+      ],
+      "tasks": [
+        [
+          "Read the phrase before checking the picture",
+          "הַבַּיִת גָּדוֹל. הַבַּיִת קָטָן."
+        ],
+        [
+          "Circle the answer that matches the words",
+          "קָטָן"
+        ],
+        [
+          "Copy the Hebrew phrase",
+          "הַבַּיִת גָּדוֹל. הַבַּיִת קָטָן."
+        ]
+      ],
+      "check": "I can read both sentences and explain which says big and which says small.",
+      "answers": [
+        "קָטָן means small.",
+        "Only the describing word changes.",
+        "Copy the phrase and mark a letter or vowel."
+      ],
+      "alt": "Two houses of different sizes beside the matching words גָּדוֹל and קָטָן.",
+      "answerTargets": [
+        "הַבַּיִת גָּדוֹל. הַבַּיִת קָטָן.",
+        "קָטָן",
+        "הַבַּיִת גָּדוֹל. הַבַּיִת קָטָן."
+      ],
+      "icon": "house"
+    },
+    {
+      "id": 35,
+      "title": "Read a Question and Answer",
+      "goal": "Read a familiar question and respond with a phrase.",
+      "new": [
+        [
+          "Review",
+          "מָה זֶה? means What is this? זֶה סֵפֶר means This is a book."
+        ]
+      ],
+      "teach": [
+        "Pause at the question mark and let the voice sound like a question.",
+        "Read the answer after the pause; use the punctuation as a cue, not a substitute for decoding."
+      ],
+      "model": [
+        [
+          "מָה זֶה? זֶה סֵפֶר.",
+          "What is this? This is a book."
+        ]
+      ],
+      "words": [
+        [
+          "מָה זֶה? זֶה סֵפֶר.",
+          "What is this? This is a book."
+        ]
+      ],
+      "steps": [
+        "Read the question first, then the answer.",
+        "Point to a book and say both parts."
+      ],
+      "questions": [
+        {
+          "prompt": "Which words ask “What is this?”",
+          "options": [
+            "מָה זֶה?",
+            "זֶה סֵפֶר",
+            "סֵפֶר קָטָן"
+          ],
+          "answer": 0,
+          "why": "מָה זֶה? is the question “What is this?”"
+        },
+        {
+          "prompt": "What is the answer in the example?",
+          "options": [
+            "This is a book.",
+            "This is a fish.",
+            "The book is big."
+          ],
+          "answer": 0,
+          "why": "זֶה סֵפֶר means this is a book."
+        }
+      ],
+      "tasks": [
+        [
+          "Read the phrase before checking the picture",
+          "מָה זֶה? זֶה סֵפֶר."
+        ],
+        [
+          "Circle the answer that matches the words",
+          "מָה זֶה?"
+        ],
+        [
+          "Copy the Hebrew phrase",
+          "מָה זֶה? זֶה סֵפֶר."
+        ]
+      ],
+      "check": "I can read the question, pause, and give the matching answer.",
+      "answers": [
+        "מָה זֶה? asks what this is.",
+        "זֶה סֵפֶר means this is a book.",
+        "Copy the phrase and mark a letter or vowel."
+      ],
+      "alt": "A student points to a book while reading מָה זֶה? זֶה סֵפֶר.",
+      "answerTargets": [
+        "מָה זֶה? זֶה סֵפֶר.",
+        "מָה זֶה?",
+        "מָה זֶה? זֶה סֵפֶר."
+      ],
+      "icon": "book"
+    },
+    {
+      "id": 36,
+      "title": "Bet Track Connected Reading",
+      "goal": "Read linked, familiar sentences and explain what each one tells you.",
+      "new": [
+        [
+          "Review",
+          "This lesson combines familiar words; it does not introduce a new vowel pattern."
+        ]
+      ],
+      "teach": [
+        "Read the question and answer, then continue to the description.",
+        "Keep the words in order and explain the meaning without picture hints."
+      ],
+      "model": [
+        [
+          "מָה זֶה? זֶה דָּג. דָּג קָטָן.",
+          "What is this? This is a fish. A small fish."
+        ]
+      ],
+      "words": [
+        [
+          "מָה זֶה? זֶה דָּג. דָּג קָטָן.",
+          "What is this? This is a fish. A small fish."
+        ]
+      ],
+      "steps": [
+        "Read the passage aloud from right to left.",
+        "Circle the question, then underline the answer and describing word.",
+        "Explain the whole passage in your own words."
+      ],
+      "questions": [
+        {
+          "prompt": "What is the fish like?",
+          "options": [
+            "Small",
+            "Big",
+            "A book"
+          ],
+          "answer": 0,
+          "why": "דָּג קָטָן means a small fish."
+        },
+        {
+          "prompt": "Which sentence asks a question?",
+          "options": [
+            "מָה זֶה?",
+            "זֶה דָּג.",
+            "דָּג קָטָן."
+          ],
+          "answer": 0,
+          "why": "מָה זֶה? means what is this? and has the question mark."
+        }
+      ],
+      "tasks": [
+        [
+          "Read the phrase before checking the picture",
+          "מָה זֶה? זֶה דָּג. דָּג קָטָן."
+        ],
+        [
+          "Circle the answer that matches the words",
+          "Small"
+        ],
+        [
+          "Copy the Hebrew phrase",
+          "מָה זֶה? זֶה דָּג. דָּג קָטָן."
+        ]
+      ],
+      "check": "I can read the short passage and tell what is asked and answered.",
+      "answers": [
+        "The fish is small.",
+        "מָה זֶה? is the question.",
+        "Copy the phrase and mark a letter or vowel."
+      ],
+      "alt": "A small fish next to the passage מָה זֶה? זֶה דָּג. דָּג קָטָן.",
+      "answerTargets": [
+        "מָה זֶה? זֶה דָּג. דָּג קָטָן.",
+        "Small",
+        "מָה זֶה? זֶה דָּג. דָּג קָטָן."
+      ],
+      "icon": "fish"
     }
   ]
 }

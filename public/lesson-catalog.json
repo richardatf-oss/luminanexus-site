@@ -359,6 +359,46 @@
         "Tell a teacher one thing you learned and one thing you want to practice next."
       ],
       "href": "/aleph-track.html#lesson-36"
+    },
+    {
+      "id": 37,
+      "title": "Hear the Vowel, Then Read the Whole Word",
+      "goal": "Notice the vowel mark before blending familiar letters into a word.",
+      "practice": [
+        "Point to the vowel mark in each word before saying it.",
+        "Read each word from right to left, then tell its meaning."
+      ],
+      "href": "/aleph-track.html#lesson-37"
+    },
+    {
+      "id": 38,
+      "title": "Read a Short Greeting",
+      "goal": "Read a familiar word as a whole and connect it to a simple speaking moment.",
+      "practice": [
+        "Read שָׁלוֹם without looking at a picture.",
+        "Greet a partner, then point to a light or picture and read זֶה אוֹר."
+      ],
+      "href": "/aleph-track.html#lesson-38"
+    },
+    {
+      "id": 39,
+      "title": "Read a Two-Word Phrase",
+      "goal": "Read two familiar words in sequence and preserve the space between them.",
+      "practice": [
+        "Point to the rightmost word first and continue left.",
+        "Read the phrase, then match it to a house picture."
+      ],
+      "href": "/aleph-track.html#lesson-39"
+    },
+    {
+      "id": 40,
+      "title": "Aleph Reading Trail",
+      "goal": "Choose a familiar word, decode it before using a picture, and tell what it means.",
+      "practice": [
+        "Cover the meanings and pictures; read two chosen words.",
+        "Uncover the meanings and explain how you checked your reading."
+      ],
+      "href": "/aleph-track.html#lesson-40"
     }
   ],
   "Bet": [
@@ -714,6 +754,47 @@
         "Tell the meaning in your own words, then check the picture."
       ],
       "href": "/bet-track.html#lesson-32"
+    },
+    {
+      "id": 33,
+      "title": "Read a Description: A Big House",
+      "goal": "Read a noun and a describing word, then explain the phrase.",
+      "practice": [
+        "Point to each word in reading order.",
+        "Read the phrase aloud, then tell what is big."
+      ],
+      "href": "/bet-track.html#lesson-33"
+    },
+    {
+      "id": 34,
+      "title": "Compare Big and Small in a Sentence",
+      "goal": "Use familiar describing words to understand two short Hebrew sentences.",
+      "practice": [
+        "Read both sentences and notice the repeated word.",
+        "Point to גָּדוֹל in the first sentence and קָטָן in the second."
+      ],
+      "href": "/bet-track.html#lesson-34"
+    },
+    {
+      "id": 35,
+      "title": "Read a Question and Answer",
+      "goal": "Read a familiar question and respond with a phrase.",
+      "practice": [
+        "Read the question first, then the answer.",
+        "Point to a book and say both parts."
+      ],
+      "href": "/bet-track.html#lesson-35"
+    },
+    {
+      "id": 36,
+      "title": "Bet Track Connected Reading",
+      "goal": "Read linked, familiar sentences and explain what each one tells you.",
+      "practice": [
+        "Read the passage aloud from right to left.",
+        "Circle the question, then underline the answer and describing word.",
+        "Explain the whole passage in your own words."
+      ],
+      "href": "/bet-track.html#lesson-36"
     }
   ],
   "Gimel": [
@@ -1004,6 +1085,42 @@
         "Hold a book and say the phrase. Then trade roles with a partner."
       ],
       "href": "/gimel-track.html#lesson-32"
+    },
+    {
+      "id": 33,
+      "title": "Read a Question, Answer, and Description",
+      "goal": "Read the question first, pause, then connect the answer to the description.",
+      "practice": [
+        "Point to each word from right to left. After reading, explain which words tell the fish is small."
+      ],
+      "href": "/gimel-track.html#lesson-33"
+    },
+    {
+      "id": 34,
+      "title": "Compare Two Familiar Sentences",
+      "goal": "Read each noun with its describing word and keep the two ideas separate.",
+      "practice": [
+        "Read the first sentence, pause at the period, then read the second. Name the opposite describing words."
+      ],
+      "href": "/gimel-track.html#lesson-34"
+    },
+    {
+      "id": 35,
+      "title": "Read Without a Picture Hint",
+      "goal": "Use the Hebrew letters and vowels to read a familiar phrase before checking its meaning.",
+      "practice": [
+        "Cover the translation. Read the three parts, then uncover it and explain how you knew."
+      ],
+      "href": "/gimel-track.html#lesson-35"
+    },
+    {
+      "id": 36,
+      "title": "Gimel Reading Trail",
+      "goal": "Read a short connected passage with expression, then explain each sentence in order.",
+      "practice": [
+        "Pause at the period and question mark. Read each Hebrew word before looking at the English meaning."
+      ],
+      "href": "/gimel-track.html#lesson-36"
     }
   ]
 }

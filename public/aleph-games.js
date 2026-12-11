@@ -64,6 +64,7 @@ function makeGame({ ids, total, nextLabel, allItems, newDeck, makeQuestion, make
   let index = 0;
   let score = 0;
   let locked = false;
+  let previousCorrectPosition = -1;
 
   function showRound() {
     const target = deck[index];
@@ -76,7 +77,16 @@ function makeGame({ ids, total, nextLabel, allItems, newDeck, makeQuestion, make
     progress.textContent = `Round ${index + 1} of ${deck.length} · found ${score}`;
     next.hidden = true;
     next.textContent = index + 1 === deck.length ? 'Play again' : nextLabel;
-    makeChoices(target, options => options.forEach(item => choiceButton(choices, item, button => {
+    makeChoices(target, options => {
+      const ordered = [...options];
+      let correctPosition = ordered.findIndex(item => isCorrect(item, target));
+      if (ordered.length > 1 && correctPosition === previousCorrectPosition) {
+        const alternate = (correctPosition + 1) % ordered.length;
+        [ordered[correctPosition], ordered[alternate]] = [ordered[alternate], ordered[correctPosition]];
+        correctPosition = alternate;
+      }
+      previousCorrectPosition = correctPosition;
+      ordered.forEach(item => choiceButton(choices, item, button => {
       if (locked) return;
       if (!isCorrect(item, target)) {
         status.textContent = retryMessage(item, target);
@@ -93,13 +103,15 @@ function makeGame({ ids, total, nextLabel, allItems, newDeck, makeQuestion, make
       next.hidden = false;
       next.textContent = index + 1 === deck.length ? 'Play again' : nextLabel;
       next.focus();
-    })));
+      }));
+    });
   }
 
   function start() {
     deck = newDeck ? newDeck() : shuffle(allItems);
     index = 0;
     score = 0;
+    previousCorrectPosition = -1;
     showRound();
   }
 

@@ -1012,6 +1012,126 @@
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
       "feedback": "Correct. Reflect on growth and choose a comfortable next learning step."
+    },
+    {
+      "id": 37,
+      "title": "Hear the Vowel, Then Read the Whole Word",
+      "focus": "בַּת · בָּא · בֶּן",
+      "goal": "Notice the vowel mark before blending familiar letters into a word.",
+      "teach": [
+        "Review the Stick Vowels, Pea Vowel, and Three Eggs before reading.",
+        "Keep the focus on the marks already introduced; do not guess from a picture."
+      ],
+      "examples": [
+        "בַּת · daughter",
+        "בָּא · came",
+        "בֶּן · son"
+      ],
+      "practice": [
+        "Point to the vowel mark in each word before saying it.",
+        "Read each word from right to left, then tell its meaning."
+      ],
+      "check": "Identify a vowel mark and read one of the familiar words without a picture clue.",
+      "question": "Which word means “son”?",
+      "options": [
+        "בָּא",
+        "בֶּן",
+        "בַּת"
+      ],
+      "answer": 1,
+      "teacher_note": "Accept the community pronunciation taught in class. Keep decoding separate from picture guessing.",
+      "feedback": "Correct. בֶּן means son; its Three Eggs cue was introduced earlier."
+    },
+    {
+      "id": 38,
+      "title": "Read a Short Greeting",
+      "focus": "שָׁלוֹם · בַּת · אוֹר",
+      "goal": "Read a familiar word as a whole and connect it to a simple speaking moment.",
+      "teach": [
+        "Review Shin, Lamed, Vav-Cholam, and final Mem before reading שָׁלוֹם.",
+        "Introduce זֶה as a familiar two-letter word meaning “this,” then read זֶה אוֹר as “This is light.”",
+        "Explain that שָׁלוֹם can mean peace and is also used as a greeting."
+      ],
+      "examples": [
+        "שָׁלוֹם · peace / hello",
+        "מָה זֶה? · What is this?",
+        "זֶה אוֹר · This is light"
+      ],
+      "practice": [
+        "Read שָׁלוֹם without looking at a picture.",
+        "Greet a partner, then point to a light or picture and read זֶה אוֹר."
+      ],
+      "check": "Read שָׁלוֹם and explain one meaning or use.",
+      "question": "Which Hebrew word can be used as a greeting?",
+      "options": [
+        "אוֹר",
+        "שָׁלוֹם",
+        "בַּת"
+      ],
+      "answer": 1,
+      "teacher_note": "Translate זֶה as ‘this’ in this simple classroom phrase; avoid overexplaining grammar at this level.",
+      "feedback": "Yes. שָׁלוֹם means peace and is also used as hello."
+    },
+    {
+      "id": 39,
+      "title": "Read a Two-Word Phrase",
+      "focus": "זֶה בַּיִת · This is a house",
+      "goal": "Read two familiar words in sequence and preserve the space between them.",
+      "teach": [
+        "Introduce זֶה as “this” and point out the space between the two words.",
+        "Read the first word זֶה, then pause briefly before בַּיִת.",
+        "Use the picture only after the student attempts both words."
+      ],
+      "examples": [
+        "זֶה · this",
+        "בַּיִת · house",
+        "זֶה בַּיִת · this is a house"
+      ],
+      "practice": [
+        "Point to the rightmost word first and continue left.",
+        "Read the phrase, then match it to a house picture."
+      ],
+      "check": "Read זֶה בַּיִת as two words and explain the phrase.",
+      "question": "What does זֶה בַּיִת mean?",
+      "options": [
+        "This is a house.",
+        "This is light.",
+        "Hello."
+      ],
+      "answer": 0,
+      "teacher_note": "Hebrew reads right to left across the phrase; the first word appears on the right.",
+      "feedback": "Correct. זֶה בַּיִת means this is a house."
+    },
+    {
+      "id": 40,
+      "title": "Aleph Reading Trail",
+      "focus": "בַּת · בֶּן · אוֹר · שָׁלוֹם · בַּיִת",
+      "goal": "Choose a familiar word, decode it before using a picture, and tell what it means.",
+      "teach": [
+        "Review each word's letter and vowel cues before beginning.",
+        "Let the student choose the order; independence and careful looking matter more than speed."
+      ],
+      "examples": [
+        "בַּת · daughter",
+        "בֶּן · son",
+        "אוֹר · light",
+        "שָׁלוֹם · peace / hello",
+        "בַּיִת · house"
+      ],
+      "practice": [
+        "Cover the meanings and pictures; read two chosen words.",
+        "Uncover the meanings and explain how you checked your reading."
+      ],
+      "check": "Decode two familiar words before revealing their meanings.",
+      "question": "What should you do first when reading a familiar Hebrew word?",
+      "options": [
+        "Look for a picture answer",
+        "Read the letters and vowel marks",
+        "Choose the longest word"
+      ],
+      "answer": 1,
+      "teacher_note": "This is a confidence check, not a speed test. Prompt the learner to name the letters and taught vowel marks.",
+      "feedback": "Yes. Start with the letters and vowel marks, then check the meaning."
     }
   ]
 }
