@@ -21,6 +21,12 @@ const readingWords = [
   { id: 'peace', word: 'שָׁלוֹם', reading: 'Shalom', meaning: 'Peace or hello' },
   { id: 'house', word: 'בַּיִת', reading: 'Bayit', meaning: 'House' },
 ];
+const buildWords = [
+  { id: 'light', word: 'אוֹר', reading: 'Or', meaning: 'light', pieces: [{ id: 'aleph', glyph: 'א', label: 'Aleph' }, { id: 'vav-cholam', glyph: 'וֹ', label: 'Vav with Cholam' }, { id: 'resh', glyph: 'ר', label: 'Resh' }] },
+  { id: 'peace', word: 'שָׁלוֹם', reading: 'Shalom', meaning: 'peace or hello', pieces: [{ id: 'shin-qamatz', glyph: 'שָׁ', label: 'Shin with Qamatz' }, { id: 'lamed', glyph: 'ל', label: 'Lamed' }, { id: 'vav-cholam', glyph: 'וֹ', label: 'Vav with Cholam' }, { id: 'final-mem', glyph: 'ם', label: 'Final Mem' }] },
+  { id: 'house', word: 'בַּיִת', reading: 'Bayit', meaning: 'house', pieces: [{ id: 'bet-patach', glyph: 'בַּ', label: 'Bet with Patach' }, { id: 'yod', glyph: 'י', label: 'Yod' }, { id: 'tav', glyph: 'ת', label: 'Tav' }] },
+];
+const buildPieceCatalog = [...new Map(buildWords.flatMap(item => item.pieces).map(item => [item.id, item])).values()];
 
 function glyph(parent, text, label) {
   const span = document.createElement('span');
@@ -177,3 +183,76 @@ makeGame({
   retryMessage(choice, target) { return `${choice.label} does not fit this word. Read ${target.word} from the right, then try again.`; },
   doneMessage(score, total) { return `Word round complete! You matched ${score} of ${total} meanings.`; },
 });
+
+function makeWordBuilder() {
+  const prompt = byId('word-build-prompt');
+  const choices = byId('word-build-choices');
+  const preview = byId('word-build-preview');
+  const status = byId('word-build-status');
+  const progress = byId('word-build-progress');
+  const next = byId('word-build-next');
+  let deck = [];
+  let index = 0;
+  let step = 0;
+  let score = 0;
+
+  function showRound() {
+    const target = deck[index];
+    step = 0;
+    prompt.textContent = `Build the word for “${target.meaning}.” Start at the right and tap each piece in reading order.`;
+    choices.replaceChildren();
+    preview.replaceChildren();
+    status.textContent = 'Start with the letter on the right.';
+    status.removeAttribute('data-result');
+    progress.textContent = `Word ${index + 1} of ${deck.length} · ${score} built`;
+    next.hidden = true;
+    next.textContent = index + 1 === deck.length ? 'Play again' : 'Next word';
+
+    const needed = new Set(target.pieces.map(item => item.id));
+    const distractors = shuffle(buildPieceCatalog.filter(item => !needed.has(item.id)))
+      .slice(0, Math.max(0, 5 - target.pieces.length));
+    const options = shuffle([...target.pieces, ...distractors]);
+    options.forEach(item => choiceButton(choices, { value: item.id, label: item.label, sample: item.glyph }, button => {
+      if (step >= target.pieces.length) return;
+      if (item.id !== target.pieces[step]?.id) {
+        status.textContent = `Look again. The next piece from the right is ${target.pieces[step].label}.`;
+        status.dataset.result = 'try';
+        return;
+      }
+      button.disabled = true;
+      button.setAttribute('aria-pressed', 'true');
+      glyph(preview, item.glyph, item.label);
+      step++;
+      progress.textContent = `Word ${index + 1} of ${deck.length} · ${score + (step === target.pieces.length ? 1 : 0)} built`;
+      status.dataset.result = 'correct';
+      if (step === target.pieces.length) {
+        score++;
+        choices.querySelectorAll('button').forEach(choice => { choice.disabled = true; });
+        status.textContent = `You built ${target.word} (${target.reading}), meaning ${target.meaning}.`;
+        progress.textContent = `Word ${index + 1} of ${deck.length} · ${score} built`;
+        next.hidden = false;
+        next.focus();
+      } else {
+        status.textContent = `Good. Continue with ${target.pieces[step].label}.`;
+        choices.querySelector(`[data-value="${target.pieces[step].id}"]`)?.focus();
+      }
+    }));
+  }
+
+  function start() {
+    deck = shuffle(buildWords);
+    index = 0;
+    score = 0;
+    showRound();
+  }
+
+  next.addEventListener('click', () => {
+    if (step < deck[index].pieces.length) return;
+    if (index + 1 >= deck.length) start();
+    else { index++; showRound(); }
+  });
+
+  start();
+}
+
+makeWordBuilder();
