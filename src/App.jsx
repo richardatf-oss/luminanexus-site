@@ -84,6 +84,7 @@ export default function App() {
               <a className="button primary" href="#tracks">Start learning Hebrew</a>
               <a className="home-hero-link" href="/root-explorer.html">Study Hebrew roots</a>
               <a className="home-hero-link" href="/231-gates.html">Explore the 231 Gates</a>
+              <a className="home-hero-link" href="/torah-engine.html">Enter the Torah Engine</a>
             </nav>
             <p className="home-welcome">No student is late to Hebrew. Start by readiness, at any age.</p>
           </div>

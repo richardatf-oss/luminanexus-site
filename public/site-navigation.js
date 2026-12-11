@@ -11,6 +11,7 @@ const navigation = [
     ["Explore study paths", "/study.html"],
     ["Guided Jewish study", "/jewish-study.html"],
     ["Source Library", "/sources.html"],
+    ["Torah Engine", "/torah-engine.html"],
     ["The 231 Gates", "/231-gates.html"],
     ["Noahide Daily Parcha", "/noahide-parcha.html"],
   ]},
