@@ -10,10 +10,9 @@ const MARKS = [
   ['ּ', 'Dagesh'], ['ׁ', 'Shin dot'], ['ׂ', 'Sin dot'],
 ];
 
-const fields = [...document.querySelectorAll('input[lang="he"], textarea[lang="he"], [data-hebrew-keyboard]')]
-  .filter(field => !['button', 'checkbox', 'radio', 'submit', 'reset'].includes(field.type));
+const FIELD_SELECTOR = 'input[lang="he"], textarea[lang="he"], [data-hebrew-keyboard]';
+const wiredFields = new WeakSet();
 
-if (fields.length) {
   const panel = document.createElement('section');
   panel.className = 'hebrew-keyboard';
   panel.id = 'hebrew-keyboard-panel';
@@ -155,7 +154,9 @@ if (fields.length) {
     }
   });
 
-  for (const field of fields) {
+  function wireField(field) {
+    if (wiredFields.has(field) || ['button', 'checkbox', 'radio', 'submit', 'reset'].includes(field.type)) return;
+    wiredFields.add(field);
     if (field.hasAttribute('data-hebrew-keyboard-only')) field.setAttribute('inputmode', 'none');
     const trigger = document.createElement('button');
     trigger.type = 'button';
@@ -177,4 +178,15 @@ if (fields.length) {
       if (event.key === 'Escape' && !panel.hidden) hide();
     });
   }
-}
+
+  function scanFields(root) {
+    if (root instanceof Element && root.matches(FIELD_SELECTOR)) wireField(root);
+    root.querySelectorAll?.(FIELD_SELECTOR).forEach(wireField);
+  }
+
+  scanFields(document);
+  new MutationObserver(records => {
+    for (const record of records) record.addedNodes.forEach(node => {
+      if (node instanceof Element) scanFields(node);
+    });
+  }).observe(document.body, { childList: true, subtree: true });
