@@ -1,0 +1,23 @@
+.aleph-games{margin:1.5rem 0;padding:1.25rem;border:1px solid #d7dce3;border-radius:18px;background:linear-gradient(135deg,#fffaf0,#f4f8fc)}
+.aleph-games>p:not(.eyebrow){max-width:76ch}
+.aleph-game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1rem;margin-top:1rem}
+.aleph-game{display:flex;flex-direction:column;padding:1rem;border:1px solid #cbd3dd;border-top:4px solid #d2a63b;border-radius:14px;background:#fff}
+.aleph-game h3{margin:.3rem 0 .4rem}
+.aleph-game>p{margin:.4rem 0}
+.aleph-game-prompt{min-height:3.5rem;padding:.65rem .8rem;border-radius:10px;background:#f3f6fa;font-weight:700}
+.aleph-game-hebrew{display:inline-block;margin-inline:.35rem;font:700 2.2rem/1.25 "Frank Ruhl Libre",serif;direction:rtl;unicode-bidi:isolate}
+.aleph-game-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.6rem 0}
+.aleph-game-choice,.aleph-game-next{min-height:64px;padding:.65rem;border:2px solid #9eacbb;border-radius:12px;background:#fff;color:#17243c;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+.aleph-game-choice:hover,.aleph-game-next:hover{border-color:#1c4266;background:#f1f6fb}
+.aleph-game-choice[aria-pressed=true]{border-color:#1c6e48;background:#ecf7f0}
+.aleph-game-choice:disabled{cursor:default;opacity:1}
+.aleph-game-choice .aleph-game-hebrew{font-size:2.5rem}
+.aleph-game-choice .aleph-game-name{display:block;margin-top:.2rem;font-size:.82rem;font-weight:500}
+.aleph-game-status{min-height:3em;padding:.45rem .6rem;border-radius:8px;background:#f7f8fa}
+.aleph-game-status[data-result=correct]{background:#eaf6ee;color:#185b39}
+.aleph-game-status[data-result=try]{background:#fff5dc;color:#624514}
+.aleph-game-progress{margin-top:auto!important;color:#526075;font-size:.9rem}
+.aleph-game-next{min-height:48px;border-color:#173d60;color:white;background:#173d60}
+.aleph-game-next:hover{color:#14213d;background:#f2c14e;border-color:#d6aa44}
+.aleph-game button:focus-visible{outline:3px solid #a16a27;outline-offset:3px}
+@media(max-width:600px){.aleph-games{padding:1rem}.aleph-game{padding:.9rem}.aleph-game-choices{gap:.5rem}}
