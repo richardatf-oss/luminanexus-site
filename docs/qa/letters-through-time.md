@@ -45,3 +45,17 @@ Browser and mobile visual checks, plus qualified scribal review of tradition-spe
 - Verified the local font character ranges include U+10380 (Ugaritic Alpa), U+10881 (Nabataean Aleph), Hebrew letters in Noto Rashi, and Hebrew letters in Gveret Levin.
 
 The full local check passes, including 78 tests. Browser/mobile visual checks and qualified review of STaM specimens remain open; auto-publishing remains disabled. The connected browser can inspect the currently published museum, but cannot reach this workspace’s local preview, so it does not verify the latest pushed source.
+
+## Follow-up — 2026-12-11
+
+- The pushed source now groups Hebrew type styles (modern square, Ktav Ashurit, Rashi print, and modern cursive) separately from the historical Phoenician-block, Imperial Aramaic, and Samaritan correspondences.
+- The museum includes labeled examples for Ugaritic and Nabataean; Proto-Sinaitic is represented by a sourced inscription link because there is no standardized Unicode block for its signs.
+- The latest Letter & Vowel Lab change adds a tap-triggered audio retry and an inline native player for browsers that block scripted playback. GitHub Quality run #223 passed for commit `3dbc0d5`.
+- Live-page review confirms the public museum has the Aleph quick-look examples, but its interactive comparison desk is still the older layout. The public Letter & Vowel Lab also needs a post-release check to confirm the new retry/player is present.
+
+### Still open
+
+- Test the audio retry on the large touchscreen that previously had playback trouble; desktop browser inspection cannot establish behavior on that hardware.
+- Check the updated museum comparison at mobile and tablet widths after the matching source is published.
+- Obtain qualified review before labeling any specimen Beit Yosef, Ari, or Vellish.
+- Do not mark the newer comparison or audio retry as production-verified until a deployment is explicitly authorized and then checked live. No deployment was performed for this follow-up.
