@@ -4,7 +4,22 @@ import { getSpeech } from './speech.js';
 const byId=id=>document.getElementById(id);
 const speech=getSpeech();
 speech.mountPlayer(byId('lab-audio'));
-let selectedLetter='א',selectedVowel='qamatz',selectedVariant='primary',quizIndex=0,combinationMessage='';
+const requested=new URLSearchParams(location.search);
+const initial=requested.get('letter')?.trim().toLowerCase();
+const initialLetter=letters.find(([glyph,name])=>glyph===initial || name.toLowerCase()===initial)?.[0]
+  ?? finals.find(item=>item.letter===initial)?.letter ?? 'א';
+let selectedLetter=initialLetter,selectedVowel='qamatz',selectedVariant='primary',combinationMessage='';
+if(canUseVowel(selectedLetter,requested.get('vowel')))selectedVowel=requested.get('vowel');
+if(letterVariants(selectedLetter).some(([id])=>id===requested.get('variant')))selectedVariant=requested.get('variant');
+function rememberPattern(){
+  const url=new URL(location.href);
+  url.searchParams.set('letter',selectedLetter);
+  if(finals.some(item=>item.letter===selectedLetter))url.searchParams.delete('vowel');
+  else url.searchParams.set('vowel',selectedVowel);
+  url.searchParams.delete('variant');
+  if(selectedVariant!=='primary')url.searchParams.set('variant',selectedVariant);
+  if(url.href!==location.href)history.replaceState(history.state,'',url);
+}
 const letterButtons=new Map(),vowelButtons=new Map();
 function button(text,action,hebrew=false){
   const element=document.createElement('button');element.type='button';element.textContent=text;
@@ -42,6 +57,7 @@ function render(){
   }
   variantGroup.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.variant===selectedVariant)));
   byId('hear-pattern').textContent=sample.final?'Hear the example word':'Hear it';
+  rememberPattern();
   updateSpeech();
 }
 function updateSpeech(){
@@ -74,7 +90,10 @@ for(const item of vowels){
   });
   b.setAttribute('aria-describedby','combination-status');b.setAttribute('aria-pressed','false');vowelButtons.set(item.id,b);byId('vowels').append(b);
 }
-byId('regular-letter').addEventListener('click',()=>chooseLetter(finals.find(item=>item.letter===selectedLetter).normal));
+byId('regular-letter').addEventListener('click',()=>{
+  chooseLetter(finals.find(item=>item.letter===selectedLetter).normal);
+  letterButtons.get(selectedLetter).focus();
+});
 byId('hear-pattern').addEventListener('click',()=>{
   const sample=makeSample(selectedLetter,selectedVowel,selectedVariant);
   if(sample.canHear)speech.speak([{kind:'pattern',letter:selectedLetter,vowel:selectedVowel,variant:selectedVariant}],{rate:Number(byId('playback-speed').value)});
@@ -83,10 +102,43 @@ byId('play-ready-audio').addEventListener('click',()=>speech.resume());
 byId('read-instructions').addEventListener('click',()=>speech.speak([{lang:'en',text:'Choose a Hebrew letter first. Then select a vowel below it. The large pattern combines your chosen letter and vowel. Read from right to left. Use Hear it for an AI voice model, and follow your teacher for pronunciation. Final forms are shown in example words.'}]));
 byId('stop-speech').addEventListener('click',()=>speech.stop());
 speech.subscribe(state=>{byId('speech-status').textContent=state.status;byId('stop-speech').disabled=!state.speaking;byId('play-ready-audio').hidden=!state.status.startsWith('Audio is ready.');updateSpeech();});
-function quiz(){
-  const item=finals[quizIndex];byId('quiz-question').textContent=`Which is the final form of ${item.name} (${item.normal})?`;
-  byId('answers').replaceChildren();byId('feedback').textContent='';
-  for(const choice of finals){const b=button(choice.letter,()=>{byId('feedback').textContent=choice.letter===item.letter?`Correct! Final ${item.name} is ${item.letter}.`:'Try again. Look carefully at the letter shapes.';},true);b.setAttribute('aria-label','Choice '+choice.letter);byId('answers').append(b);}
+function shuffled(items){
+  const result=[...items];
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
 }
-byId('next').addEventListener('click',()=>{quizIndex=(quizIndex+1)%finals.length;quiz();});
-render();quiz();
+let remaining=[],previous=null,lastSlot=-1;
+function quiz(){
+  if(!remaining.length){
+    remaining=shuffled(finals);
+    if(remaining.at(-1)===previous)remaining.reverse();
+  }
+  const item=remaining.pop();
+  previous=item;
+  const choices=shuffled(finals);
+  if(choices.indexOf(item)===lastSlot){
+    const other=(lastSlot+1+Math.floor(Math.random()*(choices.length-1)))%choices.length;
+    [choices[lastSlot],choices[other]]=[choices[other],choices[lastSlot]];
+  }
+  lastSlot=choices.indexOf(item);
+  byId('quiz-question').textContent=`Which is the final form of ${item.name} (${item.normal})?`;
+  byId('answers').replaceChildren();
+  byId('feedback').textContent='';
+  for(const choice of choices){
+    const b=button(choice.letter,()=>{
+      byId('feedback').textContent=choice===item
+        ? `Correct! Final ${item.name} ends the word ${item.word} (${item.meaning}).`
+        : `That is final ${choice.name}. Try the ending form of ${item.name}.`;
+    },true);
+    byId('answers').append(b);
+  }
+}
+byId('next').addEventListener('click',()=>{
+  quiz();
+  byId('quiz-question').focus();
+});
+render();
+quiz();
