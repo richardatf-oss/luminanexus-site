@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A source-aware research workspace for Hebrew Tanakh indexing, letter patterns, gematria, roots, and collaborative study.">
+  <title>Torah Engine | LuminaNexus</title>
+  <link rel="stylesheet" href="/styles/hebrew.css">
+  <link rel="stylesheet" href="/styles/site-pages.css">
+  <link rel="stylesheet" href="/styles/site-navigation.css">
+  <link rel="stylesheet" href="/styles/hebrew-keyboard.css">
+  <link rel="stylesheet" href="/styles/torah-engine.css">
+  <script src="/site-navigation.js" defer></script>
+  <script src="/hebrew-keyboard.js" defer></script>
+  <script type="module" src="/torah-engine.js"></script>
+</head>
+<body class="landing-page">
+  <luminanexus-navigation></luminanexus-navigation>
+  <main class="page-wrap" id="main-content" tabindex="-1">
+    <header class="page-section te-hero">
+      <p class="page-eyebrow">LuminaNexus · Text research</p>
+      <h1>Torah Engine</h1>
+      <p class="page-lead">Search the Hebrew Tanakh with every result tied to a verse reference and the text edition that supplied it. Explore patterns as questions to investigate, not conclusions to assume.</p>
+      <div class="te-notice" role="note"><strong>Research note:</strong> letter patterns and number matches are exploratory. They do not establish authorship, intention, or statistical significance by themselves.</div>
+      <nav class="te-tabs" aria-label="Torah Engine tools">
+        <a href="#index">Text index</a><a href="#gates">231 Gates</a><a href="#els">ELS experiments</a><a href="#gematria">Gematria</a><a href="#roots">Roots</a><a href="#archive">Discovery archive</a>
+      </nav>
+    </header>
+
+    <section id="index" class="page-section te-section" aria-labelledby="index-title">
+      <div class="te-section-head"><div><p class="page-eyebrow">01 · Source corpus</p><h2 id="index-title">Build a searchable Hebrew index</h2><p>Choose the Five Books or the full 24-book Tanakh. The index is built in your browser from Sefaria text data and stored on this device.</p></div><span id="index-status" class="te-status" role="status">No index loaded</span></div>
+      <div class="te-controls te-index-controls">
+        <label>Scope<select id="scope"><option value="torah">Torah · 5 books</option><option value="tanakh">Full Tanakh · 24 books</option></select></label>
+        <label>Hebrew edition<select id="edition"><option value="hebrew">Primary Hebrew edition (Sefaria)</option><option value="source">Original-language source text</option><option value="custom">Specific version title…</option></select></label>
+        <label id="custom-edition-wrap" hidden>Version title<input id="custom-edition" type="text" maxlength="160" placeholder="Exact Sefaria version title"></label>
+        <button class="te-primary" id="build-index" type="button">Build / update index</button>
+        <button class="te-button" id="stop-index" type="button" disabled>Pause after current chapter</button>
+      </div>
+      <div class="te-progress-wrap"><progress id="index-progress" max="1" value="0" aria-label="Indexing progress"></progress><span id="progress-label">Ready when you are</span></div>
+      <div class="te-index-search te-panel">
+        <div class="te-panel-head"><h3>Search indexed text</h3><span id="coverage-label"></span></div>
+        <form id="text-search-form" class="te-search-row"><label class="sr-only" for="text-query">Search Hebrew words, phrases, or a word value</label><input id="text-query" lang="he" dir="auto" data-hebrew-keyboard-only autocomplete="off" placeholder="Type or paste Hebrew text, or a gematria value"><button class="te-primary" type="submit">Search</button></form>
+        <div class="te-results" id="text-results" aria-live="polite"><p class="te-muted">Build an index, then search for a word or phrase. You can also open a direct reference such as Genesis 1:1.</p></div>
+      </div>
+      <details class="te-method"><summary>How the index works and what “complete” means</summary><p>The app requests each chapter in the selected scope and records the returned version title, source URL, language, and source reference. It marks coverage complete only after every chapter request succeeds. Network or version errors remain visible as gaps; they are never silently filled with another edition. Your browser stores the index locally. Indexing all 24 books requires many requests and may take several minutes.</p></details>
+    </section>
+
+    <section id="gates" class="page-section te-section" aria-labelledby="gates-title">
+      <div class="te-section-head"><div><p class="page-eyebrow">02 · Letter adjacency</p><h2 id="gates-title">231 Gates frequency wheel</h2><p>Choose a pair to compare its two directions. Counts are adjacent consonant pairs in the indexed Hebrew text; vowels and cantillation are omitted.</p></div><span id="gate-index-label" class="te-status">Waiting for index</span></div>
+      <div class="te-grid-two"><div class="te-panel"><div class="te-panel-head"><h3>Interactive wheel</h3><label class="te-compact">Color by<select id="gate-color-mode"><option value="count">Frequency</option><option value="direction">Direction balance</option></select></label></div><div id="gate-wheel" class="te-wheel" aria-label="Interactive 231 Gates letter wheel"></div><div id="gate-detail" class="te-gate-detail" aria-live="polite">Select a gate to see its directional counts.</div></div>
+      <div class="te-panel"><div class="te-panel-head"><h3>Letter-pair heat map</h3><span class="te-muted">Rows → columns · hover or focus a cell</span></div><div class="te-heat-scroll"><div id="gate-heatmap" class="te-heatmap" role="grid" aria-label="Hebrew adjacent-letter frequency matrix"></div></div><div class="te-legend"><span>lower count</span><span class="te-gradient"></span><span>higher count</span></div></div></div>
+    </section>
+
+    <section id="els" class="page-section te-section" aria-labelledby="els-title">
+      <div class="te-section-head"><div><p class="page-eyebrow">03 · Sequence search</p><h2 id="els-title">Equidistant letter sequence experiments</h2><p>Search a phrase at different letter skips inside each verse. Direction can be forward, backward, or both.</p></div></div>
+      <div class="te-panel"><form id="els-form" class="te-controls te-analysis-controls"><label>Hebrew phrase<input id="els-phrase" lang="he" dir="rtl" data-hebrew-keyboard-only required maxlength="40" placeholder="e.g. תּוֹרָה"></label><label>Maximum skip<input id="els-max-skip" type="number" min="2" max="20000" value="500"></label><label>Direction<select id="els-direction"><option value="both">Both</option><option value="forward">Forward only</option><option value="backward">Backward only</option></select></label><button class="te-primary" type="submit">Run experiment</button></form><div id="els-results" class="te-results" aria-live="polite"><p class="te-muted">A corpus index is required. Every result will show its skip, exact citation, edition, and corrected p-value under an explicit letter-frequency null model.</p></div></div>
+      <details class="te-method"><summary>Statistical method and limits</summary><p>For each tested skip, the app estimates the expected number of matches from the indexed corpus’s observed Hebrew-letter frequencies, uses a Poisson upper-tail approximation, then applies a Bonferroni correction across all tested skips. This is a simple null model: letters are treated as independent, although Hebrew text is not independent. The corrected value is a screening statistic, not proof of a code or a substitute for a pre-registered study. Changing the phrase, scope, direction, skip range, or edition creates additional researcher degrees of freedom.</p></details>
+    </section>
+
+    <section id="gematria" class="page-section te-section" aria-labelledby="gematria-title">
+      <div class="te-section-head"><div><p class="page-eyebrow">04 · Numerical search</p><h2 id="gematria-title">Gematria across words and verses</h2><p>Search standard Hebrew letter values in individual tokens or complete verses. Final letters use their ordinary letter values.</p></div></div>
+      <div class="te-panel"><form id="gematria-form" class="te-controls te-analysis-controls"><label>Target value<input id="gematria-value" type="number" min="1" max="1000000" required placeholder="e.g. 26"></label><label>Match<select id="gematria-mode"><option value="both">Words and whole verses</option><option value="word">Words only</option><option value="verse">Whole verses only</option></select></label><label>Maximum results<input id="gematria-limit" type="number" min="10" max="500" value="100"></label><button class="te-primary" type="submit">Search gematria</button></form><div id="gematria-results" class="te-results" aria-live="polite"><p class="te-muted">The result list includes exact citations and edition metadata. Exact numerical matches are descriptive, not significance tests.</p></div></div>
+    </section>
+
+    <section id="roots" class="page-section te-section" aria-labelledby="roots-title">
+      <div class="te-section-head"><div><p class="page-eyebrow">05 · Morphology</p><h2 id="roots-title">Grammatical root identification</h2><p>Check a word against the curated root families and the indexed corpus. Unlisted forms receive clearly marked consonant-and-affix suggestions, not a definitive parsing.</p></div></div>
+      <div class="te-panel"><form id="root-form" class="te-search-row"><label class="sr-only" for="root-word">Hebrew word to analyze</label><input id="root-word" lang="he" dir="rtl" data-hebrew-keyboard-only required maxlength="80" placeholder="Enter a pointed or unpointed Hebrew word"><button class="te-primary" type="submit">Analyze word</button></form><div id="root-results" class="te-results" aria-live="polite"><p class="te-muted">Root proposals are tentative. Prefixes, suffixes, weak roots, spelling variants, and homographs require grammatical context.</p></div></div>
+    </section>
+
+    <section id="chavruta" class="page-section te-section" aria-labelledby="chavruta-title">
+      <div class="te-section-head"><div><p class="page-eyebrow">06 · Study companion</p><h2 id="chavruta-title">Bring a finding to Chavruta</h2><p>Turn a cited result into a source-first study question. Chavruta should help examine evidence and alternative explanations, not certify a pattern.</p></div></div>
+      <div class="te-panel te-chavruta-panel"><label for="chavruta-note">Research question or selected result</label><textarea id="chavruta-note" rows="3" maxlength="1200" placeholder="Choose a result above or write a question with its verse citation."></textarea><div class="te-actions"><button id="copy-chavruta" class="te-button" type="button">Copy study prompt</button><a id="send-chavruta" class="te-primary te-link-button" href="/#chavruta">Send to Chavruta</a><span id="copy-status" class="te-muted" role="status"></span></div></div>
+    </section>
+
+    <section id="archive" class="page-section te-section" aria-labelledby="archive-title">
+      <div class="te-section-head"><div><p class="page-eyebrow">07 · Persistent research log</p><h2 id="archive-title">Discovery archive</h2><p>Save questions and results with their scope, edition, method, and citation. Entries stay in this browser and can be exported as JSON.</p></div><div class="te-actions"><button id="export-archive" class="te-button" type="button">Export JSON</button><label class="te-button te-file-label" for="import-archive">Import JSON</label><input id="import-archive" type="file" accept="application/json,.json" hidden></div></div>
+      <div class="te-panel"><div class="te-archive-tools"><label>Filter archive<input id="archive-filter" type="search" placeholder="Search notes, references, methods"></label><span id="archive-count" class="te-status">0 saved findings</span></div><div id="archive-list" class="te-results" aria-live="polite"><p class="te-muted">Saved findings will appear here.</p></div></div>
+    </section>
+
+    <footer class="page-section te-footer"><p>Text service: <a href="https://www.sefaria.org/">Sefaria</a>. Each indexed verse carries the source version metadata returned by the text service. Confirm version, spelling, and citation against the source edition before quoting or publishing.</p></footer>
+  </main>
+</body>
+</html>
