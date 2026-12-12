@@ -12,6 +12,7 @@ const navigation = [
     ["Guided Jewish study", "/jewish-study.html"],
     ["Source Library", "/sources.html"],
     ["The 231 Gates", "/231-gates.html"],
+    ["Torah Engine", "/torah-engine.html"],
     ["Noahide Daily Parcha", "/noahide-parcha.html"],
   ]},
   { label: "Play Game", href: "/bridge-campaign.html", className: "ln-game" },
