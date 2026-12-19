@@ -1,9 +1,9 @@
 import { MAM_EXPECTED_COUNTS, MAM_NATIVE_ABSENT, MAM_PIN } from './torah-corpus-mam-manifest.js';
 // Torah Engine corpus contract v3. Pure helpers; no DOM or network dependencies.
-export const CORPUS_SCHEMA = "te-corpus-v3";
+export const CORPUS_SCHEMA = "te-corpus-v4";
 export const MAM_TITLE = "Miqra according to the Masorah";
 export const MAM_VERSION = "hebrew|" + MAM_TITLE;
-export const NORMALIZATION = "NFKD per grapheme; Hebrew base letters only; final forms folded; accents/vowels/punctuation omitted; no ketiv/qere substitution";
+export const NORMALIZATION = "NFKD per grapheme; Hebrew base letters only; final forms folded; accents/vowels/punctuation omitted; no ketiv/qere substitution; provider spacing entities decoded, explicit parashah markers omitted";
 const FINALS = { ך:"כ", ם:"מ", ן:"נ", ף:"פ", ץ:"צ" };
 const LETTER = /^[א-ת]$/u;
 export function exactVersion(version) {
@@ -74,12 +74,21 @@ export async function contentHash(value) {
   const hash=await crypto.subtle.digest("SHA-256",bytes);
   return [...new Uint8Array(hash)].map(n=>n.toString(16).padStart(2,"0")).join("");
 }
+// Only decode explicitly observed spacing entities. Retain the exact provider
+// string separately for hashing and audit. Parashah markers are editorial,
+// not letters of the verse; reject other entities or tagged markup.
+export function decodeProviderText(raw,ref){
+  const decoded=raw.replaceAll("&thinsp;","\u2009").replaceAll("&nbsp;","\u00a0").replace(/\{[פס]\}/gu,"");
+  if(/<[^>]*>|&(?:[#a-zA-Z0-9]+);|[{}]/u.test(decoded))throw Error("Unexpected markup in text_only verse: "+ref);
+  return decoded;
+}
 export function validateChapter(payload,{book,chapter,version,expected,dataset,retrievedAt,requestUrl,shapeUrl}) {
   const title=exactVersion(version),ref=book.name+" "+chapter;
   if(!Number.isSafeInteger(expected)||expected<=0)throw Error("Missing expected verse count: "+ref);
+  const exactChapterPart=parts=>Array.isArray(parts)&&parts.length===1&&(parts[0]===chapter||parts[0]===String(chapter));
   if(payload?.indexTitle!==book.name || payload?.ref!==ref ||
-     !Array.isArray(payload.sections)||payload.sections.length!==1||payload.sections[0]!==chapter||
-     !Array.isArray(payload.toSections)||payload.toSections.length!==1||payload.toSections[0]!==chapter)
+     !exactChapterPart(payload.sections)||!exactChapterPart(payload.toSections)||
+     (payload.sectionRef!==undefined&&payload.sectionRef!==ref)||payload.isSpanning===true)
     throw Error("Returned reference does not identify the requested whole chapter: "+ref);
   if(payload.warnings?.length)throw Error("Provider reported version or text warning: "+ref);
   if(!Array.isArray(payload.versions)||payload.versions.length!==1)throw Error("Expected exactly one source version: "+ref);
@@ -94,15 +103,15 @@ export function validateChapter(payload,{book,chapter,version,expected,dataset,r
   const verses=[],missingSegments=[],declaredAbsent=[];
   v.text.forEach((raw,i)=>{
     const verse=i+1,verseRef=ref+":"+verse;
-    const letters=typeof raw==="string"?normalizeWithOffsets(raw).letters:"";
+    const display=typeof raw==="string"?decodeProviderText(raw,verseRef):"";
+    const letters=normalizeWithOffsets(display).letters;
     const known=title===MAM_TITLE&&MAM_NATIVE_ABSENT.includes(verseRef);
     if(known){
       if(letters || ![null,"","—"].includes(raw))throw Error("Live verse differs from pinned native-absent slot: "+verseRef);
       declaredAbsent.push(verse);return;
     }
     if(!letters){missingSegments.push(verse);return;}
-    if(/<[^>]*>|&(?:[#a-zA-Z0-9]+);/u.test(raw))throw Error("Unexpected markup in text_only verse: "+verseRef);
-    verses.push({id:dataset+"|"+book.name+"|"+chapter+"|"+verse,dataset,book:book.name,chapter,verse,ref:verseRef,text:raw,letters,source:{...source,ref:verseRef,url:editionCitation(verseRef,title)}});
+    verses.push({id:dataset+"|"+book.name+"|"+chapter+"|"+verse,dataset,book:book.name,chapter,verse,ref:verseRef,text:display,rawText:raw,letters,source:{...source,ref:verseRef,url:editionCitation(verseRef,title)}});
   });
   return {verses,missingSegments,declaredAbsent,meta:{...source,pinnedStructureCommit:title===MAM_TITLE?MAM_PIN:null},expected,rawSlots:v.text.slice()};
 }

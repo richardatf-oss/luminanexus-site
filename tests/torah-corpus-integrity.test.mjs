@@ -46,3 +46,15 @@ test('known Joshua placeholders preserve numbering and reject contradictory live
  const r=validateChapter(f,c);assert.deepEqual(r.declaredAbsent,[36,37]);assert.equal(r.verses.find(v=>v.verse===38).ref,'Joshua 21:38');assert.equal(r.missingSegments.length,0);
  f.versions[0].text[35]='אב';assert.throws(()=>validateChapter(f,c),/native-absent/);
 });
+
+test('live Sefaria v3 chapter coordinates are canonical strings',()=>{
+ const f=fixture();f.sections=['1'];f.toSections=['1'];f.sectionRef='Genesis 1';f.isSpanning=false;
+ assert.equal(validateChapter(f,ctx).verses.length,3);
+ for(const bad of [{sections:['01']},{toSections:['2']},{sections:['1','1']},{sectionRef:'Genesis 1:1'},{isSpanning:true}])assert.throws(()=>validateChapter({...f,...bad},ctx));
+});
+test('live MAM spacing entities and parashah markers preserve raw audit text but do not contaminate verse letters',()=>{
+ const f=fixture();const raw='אָב&thinsp;׀&thinsp;בֵּן׃&nbsp;{פ}';f.versions[0].text[0]=raw;
+ const r=validateChapter(f,ctx);assert.equal(r.verses[0].rawText,raw);assert.equal(r.rawSlots[0],raw);
+ assert.equal(r.verses[0].letters,'אבבנ');assert.equal(r.verses[0].text,'אָב\u2009׀\u2009בֵּן׃\u00a0');
+ for(const bad of ['אב&unknown;','אב{ק}','<b>אב</b>']){f.versions[0].text[0]=bad;assert.throws(()=>validateChapter(f,ctx));}
+});
