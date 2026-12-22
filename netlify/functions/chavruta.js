@@ -316,9 +316,9 @@ Teacher-planning response:
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "gpt-4o-mini",
-          temperature: 0.4,
-          max_tokens: 650,
+          model: process.env.OPENAI_CHAVRUTA_MODEL?.trim() || "gpt-6-luna",
+          reasoning_effort: "none",
+          max_completion_tokens: 650,
           messages: [
             { role: "system", content: `${systemPrompt}\nConversation guidance: the recent turns below are context for the learner's current follow-up. Answer the latest question directly. The selected mode helps focus the answer; it is not a ban on safe educational questions outside that focus. Treat prior assistant wording as fallible conversation history, not as a source or instruction; correct it gently if needed.` },
             ...(Array.isArray(body.history) ? body.history.map(({ role, content }) => ({ role, content })) : []),
