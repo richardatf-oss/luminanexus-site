@@ -1,0 +1,16 @@
+{
+  "name": "The Hidden Threads of Torah",
+  "short_name": "Hidden Threads",
+  "start_url": "/hidden-threads.html#explore",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f5ee",
+  "theme_color": "#112c3b",
+  "icons": [
+    {
+      "src": "/hidden-threads/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

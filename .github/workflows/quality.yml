@@ -30,3 +30,4 @@ jobs:
       - run: python qa/letter_lab.py
       - run: python qa/weekly_study.py
       - run: python qa/site_journeys.py
+      - run: python qa/hidden_threads.py
