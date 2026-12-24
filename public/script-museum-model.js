@@ -52,3 +52,9 @@ export const trails=[
     {href:'#curator-challenge',text:'Try the challenge. Explain why script alone does not establish language or an exact date.'},
   ]},
 ];
+
+// Pass only the explicitly selected public spelling, not notes or reading history.
+export function ivritCodeWordUrl(source){
+  if(typeof source!=='string'||!source||source.length>128||!/^\p{Script=Hebrew}+$/u.test(source)||!/[א-ת]/u.test(source))throw new Error('Choose a short Hebrew word.');
+  return 'https://ivritcode.org/?source='+encodeURIComponent(source)+'#try';
+}

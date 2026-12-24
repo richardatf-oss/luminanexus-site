@@ -1,4 +1,6 @@
 'use strict';
+import { EVIDENCE_KIND_DESCRIPTIONS as kindInfo, LABS } from './study-data.js';
+import { catalogProvenance, createDiscoveryStudyCard, createWordLabStudyCard, studyCardDownload } from './source-study-card.js';
 const $=id=>document.getElementById(id);
 const THEMES=['The Letters That Speak','The Music of the Vowels','Words That Traveled','Stories Across Civilizations','The Beautiful Coincidence'];
 const SYMBOLS=['א','ֵ','קָנֶה','𐤀','שׁ'];
@@ -6,6 +8,7 @@ const KINDS=['Historical','Traditional','Documentary','Hypothesis','Coincidence'
 const STORE='hidden-threads-notebook-v1';
 let records=[],index=new Map(),activeGem=null,theme='',kind='',savedOnly=false,labIndex=0,labChoice=0,quizIndex=0,quizScore=0,quizAnswered=false,quizSelected=null;
 let notebook={saved:[],read:[],notes:{}};
+let catalogSource=null;
 function validId(id){return typeof id==='string'&&/^\d{2,}$/.test(id)}
 function cleanNotebook(value){const ok=Array.isArray(value?.saved)&&Array.isArray(value?.read)&&value.notes&&typeof value.notes==='object'&&!Array.isArray(value.notes);if(!ok)throw Error('Not a Hidden Threads notebook.');return {saved:[...new Set(value.saved.filter(validId))].slice(0,300),read:[...new Set(value.read.filter(validId))].slice(0,300),notes:Object.fromEntries(Object.entries(value.notes).filter(([k,v])=>validId(k)&&typeof v==='string').slice(0,300).map(([k,v])=>[k,v.slice(0,4000)]))}}
 try{const stored=JSON.parse(localStorage.getItem(STORE)||'null');if(stored)notebook=cleanNotebook(stored)}catch{}
@@ -42,7 +45,29 @@ function drawCards(){
  $('result-count').textContent=result.length+' of '+records.length+' discoveries';
  $('cards').replaceChildren(...(result.length?result.map(createCard):[el('div',{class:'empty',text:'No matching discoveries. Try a different word or clear the filters.'})]));
 }
-const kindInfo={Historical:'A documented linguistic relationship or transmission, sometimes with the exact route uncertain. See the full evidence and caveats.',Traditional:'A recognized Jewish interpretation or traditional wordplay; this is not necessarily the plain meaning or a historical etymology.',Documentary:'A verified text, manuscript, ancient translation, or inscription provides a tangible witness. Historical motive and direction can remain uncertain.',Hypothesis:'An interesting scholarly or exploratory proposal, not a proven conclusion.',Coincidence:'A beautiful poetic or phonetic connection without evidence of shared historical ancestry.'};
+
+function sourceCardControls(makeCard,isCurrent){
+ const status=el('p',{class:'source-export-status',role:'status'});
+ function offer(format){
+  if(!isCurrent())return;
+  let url;
+  try{
+    const file=studyCardDownload(makeCard(),format);
+    url=URL.createObjectURL(new Blob([file.text],{type:file.mime}));
+    const a=el('a',{href:url,download:file.filename});document.body.append(a);a.click();a.remove();
+    status.textContent='Prepared '+file.filename+'.';
+  }catch(error){status.textContent='Could not prepare study card: '+error.message}
+  finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ }
+ return el('details',{class:'source-study-card'},[
+  el('summary',{text:'Download a source study card'}),
+  el('p',{text:'Keep the exact displayed wording or selected Word Lab reading, Hebrew-only comparison tokens, curated source references and evidence classification. Generated locally; no personal reflections, bookmark history or new source queries.'}),
+  el('div',{class:'source-export-actions'},[
+   el('button',{type:'button',class:'button secondary',text:'Download JSON',onClick:()=>offer('json')}),
+   el('button',{type:'button',class:'button secondary',text:'Download text',onClick:()=>offer('text')})
+  ]),status
+ ]);
+}
 function reader(gem){
  activeGem=gem.id;const root=$('article');root.replaceChildren();
  const read=el('button',{class:'button mark-read',type:'button','aria-pressed':notebook.read.includes(gem.id),text:notebook.read.includes(gem.id)?'Explored ✓':'Mark as explored'});
@@ -52,6 +77,7 @@ function reader(gem){
  body.append(el('div',{class:'type-note'},[el('strong',{text:gem.kind+' · '}),document.createTextNode(kindInfo[gem.kind])]));
  if(gem.id==='26'){const caption=el('figcaption',{},[document.createTextNode('Actual Aleppo Codex manuscript crop, Judges 18:30, folio 33 verso (public domain). '),hyperlink('Source and attribution','https://commons.wikimedia.org/wiki/File:Raised_Nun_in_Judges_18.30.jpg',true)]);body.append(el('figure',{class:'manuscript'},[el('img',{src:'/hidden-threads/raised-nun.jpg',alt:'Aleppo Codex manuscript with a small suspended nun above the writing line',width:323,height:169}),caption]))}
  for(const block of gem.blocks){const p=el('p');md(p,block.body);body.append(el('h3',{text:block.heading}),p)}
+ body.append(sourceCardControls(()=>createDiscoveryStudyCard(gem,catalogSource),()=>activeGem===gem.id&&location.hash==='#gem-'+gem.id));
  const prompt = 'Explore this Hidden Threads of Torah discovery with me: '+gem.title+' ('+gem.verse+'). Distinguish the text, established evidence, traditional interpretation, and any speculative or poetic connections. Do not assert a historical relationship without evidence.';
  body.append(el('section',{class:'chapter-chavruta'},[el('h3',{text:'Continue the study with Chavruta'}),el('p',{text:'Open a source-based study question. Review it before asking.'}),el('a',{class:'button dark',href:'/?chavrutaMode=source-library&chavrutaQuestion='+encodeURIComponent(prompt)+'#chavruta',text:'Prepare a question for Chavruta'})]));
  root.append(body);
@@ -62,20 +88,14 @@ function reader(gem){
  const related=gem.related.map(id=>index.get(id)).filter(Boolean).slice(0,6);
  if(related.length)root.append(el('section',{class:'related'},[el('h2',{text:'Follow a connected thread'}),el('p',{text:'Connections to explore, not a claim that all share an etymology.'}),el('div',{class:'related-list'},related.map(g=>hyperlink(g.title,'#gem-'+g.id)))]));
 }
-const LABS=[
- {label:'Name / there',id:'03',title:'Same letters, different vowels',base:'שם',options:[{he:'שֵׁם',name:'Shem · name',actual:'Attested Hebrew word',note:'Tzere gives the meaning name. Deuteronomy 12:5 places His Name there.'},{he:'שָׁם',name:'Sham · there',actual:'Attested Hebrew word',note:'Qamatz gives the meaning there. The consonants remain identical. A known rabbinic wordplay offers a spiritual echo, not an established shared etymology.'}]},
- {label:'Fire / ash',id:'02',title:'What if we change just the vowel?',base:'אש',options:[{he:'אֵשׁ',name:'Esh · fire',actual:'Attested Hebrew word',note:'The biblical word for fire. The burning bush in Exodus 3:2 burns without being consumed.'},{he:'אַשׁ',name:'Ash · imagined reading',actual:'Experimental revocalization',note:'Changing the vowel evokes English ash, a residue of fire. The English word comes through Germanic, and אֵפֶר is a Hebrew word for ash.'}]},
- {label:'Reeds / end',id:'08',title:'A tiny shift between two words',base:'סוף',options:[{he:'סוּף',name:'Suf · reeds',actual:'Attested Hebrew word',note:'Shuruk sits inside the vav. Moses is hidden in the reeds.'},{he:'סוֹף',name:'Sof · end',actual:'Attested Hebrew word',note:'Cholam is above the vav: end or conclusion. The literary meditation about endings becoming beginnings is symbolic, not a historical derivation.'}]},
- {label:'Fire in the covenant',id:'06',title:'A visible pattern in the first word',base:'בראשית',options:[{he:'בראשית',name:'Bereshit · first word',actual:'Consonantal biblical form',note:'Read the six letters from right to left: בר | אש | ית. This is a typographic division, not the word’s grammatical structure.'},{he:'ברית',name:'Brit · covenant',actual:'Extracted outside letters',note:'Remove the middle אש and the remaining consonants spell ברית, covenant. Tikkunei Zohar 18b attests the traditional association.'}]},
- {label:'The suspended nun',id:'26',title:'A letter suspended above the line',base:'מנשה',options:[{he:'מנשה',name:'Manasseh',actual:'Masoretic consonants',note:'Judges 18:30 has a suspended nun. The surviving Aleppo Codex is direct manuscript evidence.'},{he:'משה',name:'Moses',actual:'Reading without suspended nun',note:'Remove the nun and Moses remains; Exodus 2:22 names Gershom as Moses’ son. Greek witnesses preserve both names. The origin and motive are uncertain.'}]},
- {label:'Ram: resh / dalet',id:'25',title:'Two letters, two ancient readings',base:'אחר / אחד',options:[{he:'אַחַר',name:'Achar · behind',actual:'Masoretic reading',note:'Genesis 22:13 reads a ram behind (or after) in the Masoretic tradition.'},{he:'אֶחָד',name:'Echad · one',actual:'Variant reading',note:'Other textual witnesses read one ram. The visual similarity of resh and dalet makes copying confusion plausible, but does not settle which reading came first.'}]}
-];
+
 function drawLab(){
  $('lab-options').replaceChildren(...LABS.map((x,i)=>el('button',{type:'button','aria-pressed':i===labIndex,text:x.label,onClick:()=>{labIndex=i;labChoice=0;drawLab()}})));
  const x=LABS[labIndex],sel=x.options[labChoice];
  const options=el('div',{class:'change'},x.options.map((o,i)=>el('button',{class:'lab-toggle',type:'button','aria-pressed':i===labChoice,onClick:()=>{labChoice=i;drawLab()}},[el('span',{lang:'he',dir:'rtl',text:o.he}),el('strong',{text:o.name})])));
  const detail=el('div',{class:'lab-result','aria-live':'polite'},[el('strong',{text:sel.actual}),el('span',{class:'big',lang:'he',dir:'rtl',text:sel.he}),el('p',{text:sel.note}),hyperlink('Read the complete discovery with sources','#gem-'+x.id)]);
- const children=[el('p',{class:'eyebrow',text:'Choose a reading'}),el('h2',{text:x.title}),el('p',{text:'Base form: '+x.base}),options,detail];
+ const chosen=labChoice;
+ const children=[el('p',{class:'eyebrow',text:'Choose a reading'}),el('h2',{text:x.title}),el('p',{text:'Base form: '+x.base}),options,detail,sourceCardControls(()=>createWordLabStudyCard(index.get(x.id),x,chosen,catalogSource),()=>location.hash==='#lab'&&LABS[labIndex]===x&&labChoice===chosen)];
  if(x.id==='26')children.push(el('figure',{class:'manuscript'},[el('img',{src:'/hidden-threads/raised-nun.jpg',alt:'Photograph of the suspended nun in the Aleppo Codex'}),el('figcaption',{},[hyperlink('Actual manuscript crop (public domain)','https://commons.wikimedia.org/wiki/File:Raised_Nun_in_Judges_18.30.jpg',true)])]));
  $('lab-panel').replaceChildren(...children)
 }
@@ -115,7 +135,9 @@ function route(){
 async function init(){
  try{
   const resp=await fetch('/hidden-threads/gems.json',{cache:'no-cache'});if(!resp.ok)throw Error('The discoveries could not be loaded.');
-  records=await resp.json();if(!Array.isArray(records)||!records.every(g=>validId(g.id)&&g.title&&Array.isArray(g.blocks)))throw Error('Discovery collection is invalid.');
+  const bytes=await resp.arrayBuffer();
+  catalogSource=await catalogProvenance(bytes);
+  records=JSON.parse(new TextDecoder().decode(bytes));if(!Array.isArray(records)||!records.every(g=>validId(g.id)&&g.title&&Array.isArray(g.blocks)))throw Error('Discovery collection is invalid.');
   index=new Map(records.map(g=>[g.id,g]));$('loading').hidden=true;
   for(const x of THEMES)$('theme-filter').append(el('option',{value:x,text:x}));
   for(const x of KINDS)$('kind-filter').append(el('option',{value:x,text:x}));

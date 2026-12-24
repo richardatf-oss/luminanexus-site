@@ -8,11 +8,12 @@ const functionSource=readFileSync('netlify/functions/chavruta.js','utf8');
 const classroomSource=readFileSync('src/components/ChavrutaClassroom.jsx','utf8');
 
 test('the Noahide Chavruta submit handler blocks duplicate in-flight requests',()=>{
-  const guard=classroomSource.indexOf('if (inFlight.current) return;');
-  const lock=classroomSource.indexOf('inFlight.current = true;',guard);
-  const unlock=classroomSource.indexOf('inFlight.current = false;',lock);
-  assert.ok(guard>=0 && lock>guard && unlock>lock,'the request lock should wrap the async submission');
-  assert.match(classroomSource,/finally\s*\{\s*inFlight\.current = false;/);
+  const start=classroomSource.indexOf('const request = requestSlot.current.begin();');
+  const guard=classroomSource.indexOf('if (!request) return;',start);
+  const awaitAnswer=classroomSource.indexOf('await fetchStudyAnswer(',guard);
+  const owns=classroomSource.indexOf('if (!requestSlot.current.owns(request)) return;',awaitAnswer);
+  const finish=classroomSource.indexOf('if (requestSlot.current.finish(request)) setLoading(false);',owns);
+  assert.ok(start>=0 && guard>start && awaitAnswer>guard && owns>awaitAnswer && finish>owns,'only the owned request can set an answer or clear the loading state');
   assert.match(classroomSource,/type="submit" disabled=\{loading\}/);
 });
 
@@ -22,7 +23,7 @@ test('the response handler returns the guarded answer',()=>{
 
 test('the global Chavruta header link receives the active Noahide study context',()=>{
   assert.match(source,/function chavrutaLink\(reference = ''\)/);
-  assert.match(source,/new URLSearchParams\(\{chavrutaMode:'noahide-parcha', chavrutaQuestion:question\}\)/);
+  assert.match(source,/new URLSearchParams\(\{chavrutaMode:'noahide-parcha', chavrutaQuestion:question, chavrutaRegion:region.value\}\)/);
   assert.match(source,/a\[href\*="chavrutaMode=noahide-parcha"\], \.ln-navigation \.ln-chavruta/);
   assert.match(source,/updateStudyLinks\(\);/);
 });

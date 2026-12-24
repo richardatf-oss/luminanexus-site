@@ -132,3 +132,39 @@ test('a stale Play audio rejection cannot stop a newer selection', async()=>{
   assert.equal(h.state.status,'Playing AI voice.');
   h.controller.stop();
 });
+
+test('retired clip callbacks and rejected play cannot interrupt a later queue segment',async()=>{
+  const pending=[];
+  const h=harness(()=>new Promise(resolve=>pending.push(resolve)));
+  let rejectFirst;
+  h.player.play=()=>new Promise((_,reject)=>{rejectFirst=reject;});
+  const speechPart={ok:true,headers:new Headers({'Content-Type':'audio/mpeg'}),blob:async()=>new Blob(['audio'])};
+  h.controller.speak([{text:'First segment'},{text:'Second segment'},{text:'Third segment'}]);
+  pending.shift()(speechPart);await tick();
+  const oldEnd=h.player.onended,oldError=h.player.onerror,oldPlaying=h.player.onplaying;
+  oldEnd();assert.equal(h.player.hidden,true);
+  assert.match(h.state.status,/Preparing/);
+  oldEnd();oldError();oldPlaying();
+  assert.equal(h.requests.length,2);assert.match(h.state.status,/Preparing/);
+  rejectFirst(new Error('First clip interrupted'));await tick();
+  assert.equal(h.state.speaking,true);
+  h.player.play=()=>Promise.resolve();
+  pending.shift()(speechPart);await tick();
+  assert.equal(h.state.status,'Playing AI voice.');
+  oldEnd();oldError();assert.equal(h.requests.length,2);assert.equal(h.state.speaking,true);
+  h.player.onended();pending.shift()(speechPart);await tick();
+  h.player.onended();assert.equal(h.state.status,'Finished.');assert.equal(h.requests.length,3);
+});
+
+test('a stale native play rejection after Chet-to-Lamed switch cannot reset the new selection',async()=>{
+  const h=harness();let rejectChet,attempts=0;
+  h.player.play=()=>++attempts===1?new Promise((_,reject)=>{rejectChet=reject;}):Promise.resolve();
+  h.controller.speak([{kind:'pattern',letter:'ח',vowel:'patach'}]);await tick();
+  const retiredPlaying=h.player.onplaying;
+  h.controller.speak([{kind:'pattern',letter:'ל',vowel:'patach'}]);await tick();
+  const source=h.player.src;
+  rejectChet(new Error('Chet clip replaced'));retiredPlaying();await tick();
+  assert.equal(h.player.src,source);assert.equal(h.state.speaking,true);
+  assert.equal(JSON.parse(h.requests[1][1].body).letter,'ל');
+  h.controller.stop();
+});

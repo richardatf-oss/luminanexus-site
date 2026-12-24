@@ -50,7 +50,7 @@ const wiredFields = new WeakSet();
     field.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
-  function insertText(value) {
+  function insertText(value, keepKeyFocus = false) {
     if (!activeField?.isConnected || activeField.disabled || activeField.readOnly) return;
     const field = activeField;
     const start = Number.isInteger(field.selectionStart) ? field.selectionStart : field.value.length;
@@ -86,7 +86,7 @@ const wiredFields = new WeakSet();
       const next = current.slice(0, start) + value + current.slice(end);
       if (field.maxLength < 0 || next.length <= field.maxLength) updateValue(field, next, start + value.length);
     }
-    field.focus({ preventScroll: true });
+    if (!keepKeyFocus) field.focus({ preventScroll: true });
   }
 
   function makeKey(label, value, kind = 'letter') {
@@ -100,7 +100,7 @@ const wiredFields = new WeakSet();
       key.dir = 'rtl';
     }
     key.addEventListener('pointerdown', event => event.preventDefault());
-    key.addEventListener('click', () => insertText(value));
+    key.addEventListener('click', event => insertText(value, event.detail === 0 && document.activeElement === key));
     return key;
   }
 
@@ -143,7 +143,7 @@ const wiredFields = new WeakSet();
     activeTrigger = trigger;
     panel.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
-    field.setAttribute('aria-keyshortcuts', 'Escape');
+    field.setAttribute('aria-keyshortcuts', 'ArrowDown Escape');
     requestAnimationFrame(() => {
       if (panel.hidden || activeField !== field) return;
       const panelTop = panel.getBoundingClientRect().top;
@@ -193,6 +193,12 @@ const wiredFields = new WeakSet();
     field.addEventListener('focus', () => { if (!restoringFocus) show(field, trigger); });
     field.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !panel.hidden) hide();
+      // A physical keyboard can enter the key panel without traversing
+      // all intervening page controls. Escape returns to the text field.
+      if (event.key === 'ArrowDown' && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && field instanceof HTMLInputElement && activeField === field && !panel.hidden) {
+        event.preventDefault();
+        keyRows.querySelector('button')?.focus();
+      }
     });
   }
 

@@ -332,3 +332,15 @@ test('refresh and outage recovery preserve a user-selected section on the same d
   assert.equal(ui.get('weekly-reading-day').value,readings[4]);
   assert.match(new URL(ui.links[0].href,'https://example.test').searchParams.get('chavrutaQuestion'),/Genesis 37:5/);
 });
+
+
+test('Noahide link explicitly carries the chosen calendar even when saving region fails', async () => {
+  const ui = page({ storageFails: true });
+  await settle();
+  ui.get('calendar-region').value = '0';
+  await ui.get('calendar-region').fire('change');
+  await settle();
+  const query = new URL(ui.links[0].href,'https://example.test').searchParams;
+  assert.equal(query.get('chavrutaRegion'),'0');
+  assert.match(query.get('chavrutaQuestion'), /Selected calendar: Sefaria Israel/);
+});

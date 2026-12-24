@@ -1,4 +1,7 @@
 import { families } from './root-explorer-data.js';
+import { renderGateComparison } from './gate-comparison.js';
+import { readGateLink, gateAtlasHref, gateAuditHref } from './gate-links.js';
+import { createGateEvidenceCard, gateEvidenceDownload } from './gate-evidence-card.js';
 
 (() => {
   // Letter classes and correspondences follow one Gra Version of Sefer Yetzirah.
@@ -27,6 +30,7 @@ import { families } from './root-explorer-data.js';
     ["ש", "Shin", "teeth", "Mother", "fire", "hot · head"],
     ["ת", "Tav", "tongue", "Double", "grace ↔ ugliness", "Jupiter · Shabbat · mouth"],
   ];
+  const nameByLetter = Object.fromEntries(letters.map(([letter,name])=>[letter,name]));
   const gates = [];
   for (let left = 0; left < letters.length; left += 1) {
     for (let right = left + 1; right < letters.length; right += 1) {
@@ -53,7 +57,18 @@ import { families } from './root-explorer-data.js';
   const savedEmpty = document.querySelector("#saved-empty");
   const savedKey = "luminanexus-231-gates-v1";
   let saved = new Set();
-  let selected = 1;
+  const initialLink = readGateLink(window.location.search);
+  let selected = initialLink.status === "valid" ? initialLink.identity.atlasNumber : 1;
+  const linkedStatus = document.querySelector("#gate-link-status");
+  const permanentLink = document.querySelector("#gate-permalink");
+  const copyLink = document.querySelector("#copy-gate-link");
+  const exportDirection = document.querySelector("#gate-evidence-direction");
+  const exportStatus = document.querySelector("#gate-evidence-status");
+  let exportPairId = null;
+  const linkFallback = document.querySelector("#gate-link-fallback");
+  if (initialLink.status === "invalid") linkedStatus.textContent = "This gate link is unavailable. Choose a pair below; no linked pair was loaded.";
+  if (initialLink.status === "valid") linkedStatus.textContent = "Linked gate selected.";
+
   let savedOnly = false;
   try {
     const parsed = JSON.parse(localStorage.getItem(savedKey) || "[]");
@@ -167,6 +182,28 @@ import { families } from './root-explorer-data.js';
       gateMysticism.textContent = "The source gives " + first[1] + " and " + second[1] + " their own associations; it does not assign this pair one fixed translation. Keep source associations, actual word meanings, and your own reflection in separate steps.";
       mysticQuestion.textContent = "Which articulation place is easier to notice for " + first[1] + " and which for " + second[1] + "? What changes when you reverse their order?";
     }
+    renderGateComparison(document.querySelector("#gate-comparison-result"), first[0], second[0], nameByLetter);
+    // Keep the explicitly chosen direction when the same gate is re-rendered
+    // (e.g. saving it); reset to canonical forward for a different gate.
+    if(exportPairId!==gate.id){
+      exportPairId=gate.id;
+      exportDirection.replaceChildren();
+      for(const [value,from,to] of [["forward",first[1],second[1]],["reverse",second[1],first[1]]]){
+        const option=document.createElement("option");
+        option.value=value;
+        option.textContent=`${from} → ${to}`;
+        exportDirection.append(option);
+      }
+      exportDirection.value="forward";
+      exportStatus.textContent="";
+    }
+
+    permanentLink.href=gateAtlasHref(first[0],second[0]);
+    permanentLink.setAttribute("aria-label", `Permanent link to Gate ${gate.id}, ${first[1]} and ${second[1]}`);
+    document.querySelector("#gate-audit-qere").href=gateAuditHref(first[0],second[0],"Torah-qere");
+    document.querySelector("#gate-audit-ketiv").href=gateAuditHref(first[0],second[0],"Torah-ketiv");
+    if(!linkFallback.hidden)linkFallback.value=permanentLink.href;
+
     saveButton.setAttribute("aria-pressed", String(saved.has(gate.id)));
     saveButton.textContent = saved.has(gate.id) ? "Remove saved gate" : "Save this gate";
     grid.querySelectorAll(".gate-item").forEach(button => {
@@ -235,6 +272,8 @@ import { families } from './root-explorer-data.js';
 
   function selectGate(id) {
     selected = id;
+    linkedStatus.textContent="";
+    linkFallback.hidden=true;
     renderSelected();
   }
 
@@ -246,6 +285,45 @@ import { families } from './root-explorer-data.js';
     throw new Error(`Gate audit failed: ${letters.length} letters, ${gates.length} pairs, ${uniquePairIndexes.size} unique pairs`);
   }
 
+  function downloadGateEvidence(format){
+    // Read the live selected gate and the current direction at the moment of
+    // the explicit click; do not export a stale card or personal saved notes.
+    const gate=gates[selected-1];
+    let url;
+    try{
+      if(exportPairId!==gate.id)throw new Error("Select the gate again before downloading.");
+      const card=createGateEvidenceCard(letters[gate.left][0],letters[gate.right][0],exportDirection.value);
+      const file=gateEvidenceDownload(card,format);
+      url=URL.createObjectURL(new Blob([file.text],{type:file.mime}));
+      const anchor=document.createElement("a");
+      anchor.href=url;anchor.download=file.filename;
+      document.body.append(anchor);anchor.click();anchor.remove();
+      exportStatus.textContent=`Prepared ${file.filename}; both directions are included.`;
+    }catch(error){
+      exportStatus.textContent=`Could not prepare the study card: ${error.message}`;
+    }finally{
+      if(url)setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+  }
+  exportDirection.addEventListener("change",()=>{exportStatus.textContent="";});
+  document.querySelector("#download-gate-json").addEventListener("click",()=>downloadGateEvidence("json"));
+  document.querySelector("#download-gate-text").addEventListener("click",()=>downloadGateEvidence("text"));
+
+  copyLink.addEventListener("click", async () => {
+    const href=permanentLink.href;
+    try{
+      await navigator.clipboard.writeText(href);
+      if(permanentLink.href===href)linkedStatus.textContent="Link to the selected gate copied.";
+    }catch{
+      if(permanentLink.href!==href)return;
+      linkFallback.value=href;
+      linkFallback.hidden=false;
+      linkFallback.focus();
+      linkFallback.select();
+      linkedStatus.textContent="Clipboard unavailable. Select and copy this permanent link.";
+    }
+  });
+  if(initialLink.status==="valid"&&window.location.hash==="#gate-comparison")document.querySelector("#gate-comparison").open=true;
   search.addEventListener("input", renderGrid);
   document.querySelector("#random-gate").addEventListener("click", () => {
     const candidates = visibleGates();

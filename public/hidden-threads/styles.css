@@ -15,3 +15,12 @@ main{max-width:1240px;padding:1.25rem;margin:auto;min-height:70vh}.narrow{max-wi
 .lumina-integrated .topbar{position:static}
 .lumina-integrated #main-content{scroll-margin-top:90px}
 .lumina-integrated .chapter-chavruta{margin-top:1.15rem;border-top:1px solid var(--line);padding-top:1rem}
+
+/* Optional study-card export: independent of the personal notebook. */
+.source-study-card{margin:1rem 0;border:1px solid var(--line);border-radius:10px;background:#f7faf7;padding:.85rem 1rem;min-width:0}
+.source-study-card summary{cursor:pointer;font-weight:700;color:var(--navy);line-height:1.5}
+.source-study-card summary:focus-visible{outline:3px solid #ae771b;outline-offset:4px}
+.source-study-card p{font-size:.92rem;line-height:1.6;overflow-wrap:anywhere}
+.source-study-card .source-export-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:.55rem 0}
+.source-study-card .source-export-actions button{min-height:44px}
+.source-export-status:empty{display:none}
