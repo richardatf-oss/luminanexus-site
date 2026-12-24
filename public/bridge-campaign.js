@@ -40,7 +40,7 @@ function loadCampaign() {
   } catch (_) { /* use a fresh local save */ }
   try {
     const lantern = JSON.parse(localStorage.getItem("luminanexus.bridge-of-letters.v1") || "null");
-    if (lantern && lantern.stage === "complete") data.done.or = true;
+    if (lantern?.version === 1 && lantern.earnedBadge === true) data.done.or = true;
     else if (lantern && lantern.stage && lantern.stage !== "intro" && !data.done.or) data.runs.or = { stage: lantern.stage };
   } catch (_) { /* the story map remains available without a legacy save */ }
   return data;
@@ -63,7 +63,7 @@ function targetIndex() { return state.found.length; }
 function clusterHint(glyph) {
   const clues = {
     "א": "Look for Aleph’s diagonal stroke and two arms.", "וֹ": "The Cholam dot sits above Vav and stays attached to it.",
-    "ר": "Look for Resh’s rounded upper corner.", "שָׁ": "Shin has its dot on the right side; the Patach is beneath it.",
+    "ר": "Look for Resh’s rounded upper corner.", "שָׁ": "Shin has its dot on the right side; the Qamatz is beneath it.",
     "ל": "Lamed is the tall letter with a stroke above the usual letter height.", "ם": "Final Mem is the closed form used at the end of this word.",
     "בַּ": "Bet has a dot inside; Patach sits beneath the letter.", "יִ": "Yod is small, with Chirik beneath it.", "ת": "Look for Tav’s distinctive crossbar and corners."
   };
@@ -124,10 +124,10 @@ function renderAdventure() {
     content = panel("Find " + escapeText(targetName()), '<p>Choose the named letter cluster. Keep any vowel mark or dot attached to its letter.</p><p class="target-prompt">' + escapeText(targetName()) + '</p><div class="progress-dots" aria-label="Clusters found: ' + state.found.length + ' of ' + adventure.clusters.length + '">' + adventure.clusters.map((id, index) => '<span class="' + (index < state.found.length ? 'is-complete' : '') + '">' + (index < state.found.length ? '✓' : '•') + '</span>').join("") + '</div><div class="stone-grid" aria-label="Letter cluster choices">' + tiles + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><button class="quiet-button" data-action="show">Show me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(state.message) + '</p>');
   } else if (state.stage === "build") {
     const slots = adventure.clusters.map((id, i) => '<div class="word-slot"><span class="slot-number" aria-hidden="true">' + (i + 1) + '</span><span class="slot-glyph">' + (state.placed[i] ? he(state.placed[i], "slot-hebrew") : '<span aria-hidden="true">·</span>') + '</span></div>').join("");
-    const trayKey = adventure.id + ":" + state.placed.length;
+    const trayKey = adventure.id + ":" + state.placed.join(",");
     if (buildOrderKey !== trayKey) { buildOrder = shuffled(state.found.filter(id => !state.placed.includes(id))); buildOrderKey = trayKey; }
     const tray = buildOrder.map(id => '<button class="tray-button" data-action="place" data-id="' + escapeText(id) + '" aria-label="Place ' + escapeText(STONE_POOL.find(item => item.glyph === id)?.name || id) + '">' + he(id, "tray-glyph") + '</button>').join("");
-    content = panel("Build the word", '<p>Place every cluster in reading order. The first cluster belongs on the right.</p><div class="word-builder" dir="rtl" lang="he" aria-label="Word slots, first slot on the right">' + slots + '</div><div class="letter-tray" aria-label="Found clusters">' + tray + '</div><div class="game-actions"><button data-action="check">Check the word</button><button class="secondary-button" data-action="undo">Undo</button><button class="secondary-button" data-action="reset">Start word again</button><button class="quiet-button" data-action="help">Help me</button></div><p class="live-message">' + escapeText(state.message) + '</p>');
+    content = panel("Build the word", '<p>Place every cluster in reading order. The first cluster belongs on the right.</p><div class="word-builder" style="--word-slots:' + adventure.clusters.length + '" dir="rtl" lang="he" aria-label="Word slots, first slot on the right">' + slots + '</div><div class="letter-tray" aria-label="Found clusters">' + tray + '</div><div class="game-actions"><button data-action="check">Check the word</button><button class="secondary-button" data-action="undo">Undo</button><button class="secondary-button" data-action="reset">Start word again</button><button class="quiet-button" data-action="help">Help me</button></div><p class="live-message">' + escapeText(state.message) + '</p>');
   } else if (state.stage === "read") {
     if (meaningOrderKey !== adventure.id) { meaningOrder = choicesWithCorrectAnswer(adventure.choices.map((choice, index) => ({ choice, index })), adventure.answer).ordered; meaningOrderKey = adventure.id; }
     content = panel("Read, then choose", '<p class="dialogue"><strong>Blaze:</strong> ' + escapeText(adventure.context) + '</p><div class="meaning-card">' + he(adventure.word, "game-word") + '</div><div class="meaning-options" role="group" aria-label="Choose the meaning">' + meaningOrder.map(option => '<button data-action="chooseMeaning" data-index="' + option.index + '">' + escapeText(option.choice) + '</button>').join("") + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(state.message) + '</p>');
@@ -139,7 +139,7 @@ function renderAdventure() {
   }
   const progress = state.stage === "intro" ? 0 : state.stage === "find" ? 1 : state.stage === "build" ? 2 : state.stage === "read" ? 3 : state.stage === "story" ? 4 : adventure.storyChoices ? 5 : 4;
   const progressTotal = adventure.storyChoices ? 5 : 4;
-  root.innerHTML = '<p class="game-return"><a href="/bridge-campaign.html">← Story map</a></p><div class="game-progress"><span>Adventure progress</span><strong>' + progress + ' / ' + progressTotal + '</strong></div>' + sceneMarkup() + content + (storageAvailable ? '' : '<p class="storage-notice" role="status">This browser cannot save progress. You can still finish while this page stays open.</p>');
+  root.innerHTML = '<p class="game-return"><a href="/bridge-campaign.html">← Story map</a></p><h1 class="campaign-heading">' + escapeText(adventure.title) + '</h1><div class="game-progress"><span>Adventure progress</span><strong>' + progress + ' / ' + progressTotal + '</strong></div>' + sceneMarkup() + content + (storageAvailable ? '' : '<p class="storage-notice" role="status">This browser cannot save progress. You can still finish while this page stays open.</p>');
   if (announcement) announcement.textContent = state.message;
 }
 function render() { root.innerHTML = adventure ? '' : mapMarkup(); if (adventure) renderAdventure(); }
@@ -151,8 +151,9 @@ root.addEventListener("click", event => {
   if (action === "chooseMeaning" || action === "chooseStoryAction") transition({ type: action, index: Number(button.dataset.index) });
   else if (action === "choose" || action === "place") transition({ type: action, id: button.dataset.id });
   else transition({ type: action });
-  render();
   const changed = oldStage !== state.stage;
+  if (changed) { findOrderKey = null; buildOrderKey = null; meaningOrderKey = null; storyOrderKey = null; }
+  render();
   const focus = changed ? root.querySelector("#stage-title") : root.querySelector('[data-action="' + action + '"]');
   focus?.focus({ preventScroll: true });
 });

@@ -1,27 +1,38 @@
 // Shared by the React homepage and the standalone learning pages.
 const navigation = [
   { label: "Learn Hebrew", links: [
+    ["Choose a track", "/#tracks"],
     ["Find your starting point", "/#find-your-doorway"],
+    ["Letters & vowel foundations", "/letter-vowel-foundations.html"],
     ["Aleph · First letters", "/aleph-track.html"],
     ["Bet · Build words", "/bet-track.html"],
     ["Gimel · Read with meaning", "/gimel-track.html"],
-    ["About Ivrit HaOr", "/#ivrit-haor"],
   ]},
   { label: "Study", links: [
+    ["This week’s Torah", "/noahide-parcha.html"],
     ["Explore study paths", "/study.html"],
     ["Guided Jewish study", "/jewish-study.html"],
     ["Source Library", "/sources.html"],
+  ]},
+  { label: "Discover", links: [
+    ["All discovery tools", "/discover.html"],
+    ["Letter & Vowel Laboratory", "/letter-lab.html"],
+    ["Hebrew Root Explorer", "/root-explorer.html"],
+    ["Historical Script Museum", "/script-museum.html"],
     ["The 231 Gates", "/231-gates.html"],
     ["Torah Engine", "/torah-engine.html"],
-    ["Noahide Daily Parcha", "/noahide-parcha.html"],
+    ["Gematria calculator", "/gematria.html"],
   ]},
-  { label: "Play Game", href: "/bridge-campaign.html", className: "ln-game" },
-  { label: "Letter & Vowel Laboratory", href: "/letter-lab.html" },
-  { label: "Gematria calculator", href: "/gematria.html" },
-  { label: "Historical Script Museum", href: "/script-museum.html" },
+  { label: "Play", links: [
+    ["Blaze · Three adventures", "/bridge-campaign.html"],
+    ["Lantern Bridge", "/bridge-of-letters.html"],
+    ["Word Garden", "/word-garden.html"],
+  ]},
   { label: "For Teachers", links: [
     ["Teaching Center", "/teacher-resources.html"],
     ["Teacher Guide", "/teacher-guide.html"],
+    ["Placement Quick-Check", "/placement-quick-check.html"],
+    ["Week 1 Packet", "/week-1-teaching-packet.html"],
     ["For schools", "/about.html#schools"],
   ]},
   { label: "About", links: [
@@ -37,7 +48,7 @@ class LuminaNexusNavigation extends HTMLElement {
     this.innerHTML = `
       <a class="ln-skip" href="#main-content">Skip to content</a>
       <nav class="ln-nav" aria-label="Main navigation">
-        <a class="ln-brand" href="/" aria-label="LuminaNexus home"><span class="ln-mark" aria-hidden="true">א</span><span>LuminaNexus</span></a>
+        <a class="ln-brand" href="/"><span class="ln-mark" lang="he" aria-hidden="true">א</span> <span>LuminaNexus</span></a>
         <div class="ln-actions"><a class="ln-chavruta" href="/#chavruta">Chavruta</a><button class="ln-toggle" type="button" aria-expanded="false" aria-controls="ln-links">Menu <span aria-hidden="true">☰</span></button></div>
         <div class="ln-links" id="ln-links">${navigation.map(item => item.href
           ? `<a class="ln-direct ${item.className || ""}" href="${item.href}">${item.label}</a>`
@@ -111,7 +122,7 @@ class LuminaNexusNavigation extends HTMLElement {
       groups.forEach(group => group.classList.toggle("ln-current", Boolean(group.querySelector("[aria-current]"))));
     };
     window.addEventListener("hashchange", markCurrent, { signal });
-    matchMedia("(min-width: 1401px)").addEventListener("change", closeMenu, { signal });
+    matchMedia("(min-width: 1081px)").addEventListener("change", closeMenu, { signal });
     markCurrent();
   }
 

@@ -26,10 +26,13 @@
   let calendarSequence = 0;
   let calendarController = null;
   let calendarLoadInFlight = false;
-  let lastCalendarDateCheck = '';
+  let lastCalendarAttemptDate = '';
+  let lastCalendarAttemptTime = 0;
+  const calendarRetryDelay = 5 * 60 * 1000;
   let passageSequence = 0;
   let passageController = null;
   let weekly = null;
+  const preferredSections = new Map();
   let selectedReference = '';
   let loadedLocalDate = '';
   let calendarVerified = false;
@@ -69,60 +72,70 @@
     }).join('\n\n').trim();
   }
 
-  function collectVersePairs(hebrew, english) {
-    const pairs = [];
-    function visit(he, en, path = []) {
-      const heArray = Array.isArray(he);
-      const enArray = Array.isArray(en);
-      if (heArray || enArray) {
-        const heCount = heArray ? he.length : (typeof he === 'string' ? 1 : 0);
-        const enCount = enArray ? en.length : (typeof en === 'string' ? 1 : 0);
-        const count = Math.max(heCount, enCount);
-        for (let index = 0; index < count; index++) {
-          visit(heArray ? he[index] : index === 0 ? he : undefined,
-            enArray ? en[index] : index === 0 ? en : undefined, [...path, index]);
-        }
-        return;
-      }
-      const heText = typeof he === 'string' ? plainText(he) : '';
-      const enText = typeof en === 'string' ? plainText(en) : '';
-      if (heText || enText) pairs.push({ path, he: heText, en: enText });
-    }
-    visit(hebrew, english);
-    return pairs;
+  function passageCoordinates(reference) {
+    const match = String(reference).match(/^(Genesis|Exodus|Leviticus|Numbers|Deuteronomy) (\d+):(\d+)(?:-(?:(\d+):)?(\d+))?$/);
+    if (!match) throw Error('Invalid Torah passage');
+    const [, book, chapter, verse, lastChapter, lastVerse] = match;
+    const start = [Number(chapter), Number(verse)];
+    const end = [Number(lastChapter || chapter), Number(lastVerse || verse)];
+    if (start.some(n => !Number.isSafeInteger(n) || n < 1) || end.some(n => !Number.isSafeInteger(n) || n < 1) ||
+        end[0] < start[0] || (end[0] === start[0] && end[1] < start[1])) throw Error('Invalid Torah passage');
+    return { book, start, end };
   }
 
-  function verseLabel(pair, index, data, reference) {
-    const sections = Array.isArray(data.sections) ? data.sections : [];
-    const toSections = Array.isArray(data.toSections) ? data.toSections : [];
-    if (sections.length >= 2) {
-      const startChapter = Number(sections.at(-2));
-      const startVerse = Number(sections.at(-1));
-      const endChapter = Number(toSections.at(-2) ?? startChapter);
-      if (Number.isFinite(startChapter) && Number.isFinite(startVerse)) {
-        if (startChapter === endChapter) return `${startChapter}:${startVerse + index}`;
-        if (pair.path.length >= 2) {
-          const chapterOffset = pair.path[0];
-          const verseOffset = pair.path.at(-1);
-          return `${startChapter + chapterOffset}:${chapterOffset === 0 ? startVerse + verseOffset : verseOffset + 1}`;
-        }
-      }
+  function collectVersePairs(data, reference) {
+    const requested = passageCoordinates(reference);
+    const returned = passageCoordinates(data.ref);
+    const equal = (a, b) => Array.isArray(a) && a.length === 2 && a.every((n,i) => Number(n) === b[i]);
+    if (returned.book !== requested.book || !equal(returned.start, requested.start) || !equal(returned.end, requested.end) ||
+        !equal(data.sections, requested.start) || !equal(data.toSections, requested.end)) throw Error('Source returned a different passage');
+    const [firstChapter, firstVerse] = requested.start;
+    const [lastChapter, lastVerse] = requested.end;
+    const rows = [];
+    const empty = value => value == null || value === '' || (Array.isArray(value) && value.length === 0);
+    function verses(value, count) {
+      if (empty(value)) return [];
+      const items = typeof value === 'string' && count === 1 ? [value] : value;
+      if (!Array.isArray(items) || (count !== undefined && items.length !== count) ||
+          items.some(item => item != null && typeof item !== 'string')) throw Error('Unexpected verse structure');
+      return items;
     }
-    const match = String(reference).match(/(?:^|\s)(\d+):(\d+)/);
-    return match ? `${match[1]}:${Number(match[2]) + index}` : String(index + 1);
+    function appendChapter(hebrew, english, chapter, start, expectedCount) {
+      const he = verses(hebrew, expectedCount), en = verses(english, expectedCount);
+      const count = expectedCount ?? Math.max(he.length, en.length);
+      if (!count || (he.length && he.length !== count) || (en.length && en.length !== count)) throw Error('Incomplete verse coordinates');
+      for (let i = 0; i < count; i++) rows.push({
+        label: `${chapter}:${start + i}`,
+        he: typeof he[i] === 'string' ? plainText(he[i]) : '',
+        en: typeof en[i] === 'string' ? plainText(en[i]) : ''
+      });
+    }
+    if (firstChapter === lastChapter) appendChapter(data.he, data.en, firstChapter, firstVerse, lastVerse - firstVerse + 1);
+    else {
+      const count = lastChapter - firstChapter + 1;
+      const chapters = value => {
+        if (empty(value)) return [];
+        if (!Array.isArray(value) || value.length !== count) throw Error('Unexpected chapter structure');
+        return value;
+      };
+      const he = chapters(data.he), en = chapters(data.en);
+      for (let i = 0; i < count; i++) appendChapter(he[i], en[i], firstChapter + i,
+        i === 0 ? firstVerse : 1, i === count - 1 ? lastVerse : undefined);
+    }
+    if (!rows.some(pair => pair.he || pair.en)) throw Error('No verse text returned');
+    return rows;
   }
 
   function renderWeeklyVerses(data, reference) {
-    const pairs = collectVersePairs(data.he, data.en);
-    if (!pairs.length) throw Error('No verse text returned');
+    const pairs = collectVersePairs(data, reference);
     const fragment = document.createDocumentFragment();
-    pairs.forEach((pair, index) => {
+    pairs.forEach(pair => {
       const row = document.createElement('article');
       row.className = 'weekly-verse-pair';
       row.setAttribute('role', 'listitem');
       const number = document.createElement('h3');
       number.className = 'weekly-verse-number';
-      number.textContent = `Verse ${verseLabel(pair, index, data, reference)}`;
+      number.textContent = `Verse ${pair.label}`;
       row.append(number);
       for (const [kind, label, value, lang, dir, fallback] of [
         ['hebrew', 'Hebrew source', pair.he, 'he', 'rtl', 'Hebrew text is unavailable for this verse.'],
@@ -206,7 +219,10 @@
     document.querySelector('#weekly-overview').textContent = plainText(data.description) || 'Read the source passage in its surrounding context.';
     readingDay.replaceChildren();
     data.readings.forEach((ref,index) => { const option = document.createElement('option'); option.value = ref; option.textContent = `${data.readings.length === 7 ? `Section ${index+1}` : 'Weekly reading'} · ${ref}`; readingDay.append(option); });
-    readingDay.selectedIndex = Math.min(data.studyDay-1, data.readings.length-1);
+    const preferred = preferredSections.get(data.diaspora);
+    const index = preferred && preferred.date === data.date && preferred.shabbat === data.shabbat &&
+      preferred.portion === data.ref ? data.readings.indexOf(preferred.reference) : -1;
+    readingDay.selectedIndex = index >= 0 ? index : Math.min(data.studyDay-1, data.readings.length-1);
     weeklyPanel.hidden = false;
     readWeeklyPassage();
   }
@@ -335,6 +351,8 @@
     calendarController?.abort();
     const controller = new AbortController(); calendarController = controller;
     calendarLoadInFlight = true;
+    lastCalendarAttemptDate = localDate();
+    lastCalendarAttemptTime = new Date().getTime();
     refreshCalendarButton.disabled = true;
     calendarVerified = false;
     updateStudyLinks();
@@ -372,7 +390,7 @@
       updateStudyLinks();
       current.textContent = "Current portion: choose it from the calendar below";
       textLink.href = 'https://www.sefaria.org/calendars'; textLink.textContent = 'Open the Sefaria weekly calendar';
-      status.textContent = "The current reading could not be verified. Use Refresh this week’s reading to retry, or open Sefaria’s calendar and enter its portion below; your journal is still available.";
+      status.textContent = "The current reading could not be verified. Use Refresh this week’s reading to retry, or open Sefaria’s calendar and enter its portion below. Any open journal stays assigned to its displayed portion and date.";
     } finally {
       window.clearTimeout(timeout);
       if (request === calendarSequence) {
@@ -433,7 +451,12 @@
     manualInput.value = "";
     loadCalendar();
   });
-  readingDay.addEventListener('change', readWeeklyPassage);
+  readingDay.addEventListener('change', () => {
+    if (weekly) preferredSections.set(weekly.diaspora, {
+      date: weekly.date, shabbat: weekly.shabbat, portion: weekly.ref, reference: readingDay.value
+    });
+    readWeeklyPassage();
+  });
   retryPassageButton.addEventListener('click', readWeeklyPassage);
   refreshCalendarButton.addEventListener('click', () => {
     manualInput.dataset.manual = 'false'; manualInput.value = ''; loadCalendar();
@@ -443,15 +466,17 @@
     journalReference.value = selectedReference; renderJournalSource(); saveJournal();
     document.querySelector('#reflection-journal-section').scrollIntoView({block:'start'}); journalReference.focus({preventScroll:true});
   });
-  function refreshIfLocalDateChanged() {
+  function refreshIfLocalDateChanged(reconnected = false) {
     const today = localDate();
     if (document.hidden || manualInput.dataset.manual === 'true' || calendarLoadInFlight ||
-        loadedLocalDate === today || lastCalendarDateCheck === today) return;
-    lastCalendarDateCheck = today;
+        (calendarVerified && loadedLocalDate === today)) return;
+    if (lastCalendarAttemptDate === today && reconnected !== true &&
+        new Date().getTime() - lastCalendarAttemptTime < calendarRetryDelay) return;
     loadCalendar();
   }
-  document.addEventListener('visibilitychange', refreshIfLocalDateChanged);
-  window.addEventListener('focus', refreshIfLocalDateChanged);
+  document.addEventListener('visibilitychange', () => refreshIfLocalDateChanged());
+  window.addEventListener('focus', () => refreshIfLocalDateChanged());
+  window.addEventListener('online', () => refreshIfLocalDateChanged(true));
   window.addEventListener('pagehide', () => {
     window.clearTimeout(journalTimer);
     if (journalKey) saveJournal();

@@ -21,6 +21,10 @@ test('source-based follow-ups keep the last cited passage unless the student nam
  assert.equal(resolveStudyReference('What do verses 31-39 list?',history),'Genesis 36:20-43');
  assert.equal(resolveStudyReference('Now study Exodus 3:1-6.',history),'Exodus 3:1-6');
  assert.equal(resolveStudyReference('What is the next step?',[]),'');
+ const later=[...history,{role:'user',content:'What does that mean?'},{role:'assistant',content:'It describes the three lists.'}];
+ assert.equal(resolveStudyReference('Explain the last one.',later),'Genesis 36:20-43');
+ assert.equal(resolveStudyReference('New topic: how do I read Hebrew?',later),'');
+ assert.equal(resolveStudyReference('Study Isaiah 27:1.',later),'Isaiah 27:1');
 });
 test('the answer request includes recent turns before the new follow-up',async t=>{
  const previousKey=process.env.OPENAI_API_KEY;
@@ -39,6 +43,7 @@ test('the answer request includes recent turns before the new follow-up',async t
  const history=[{role:'user',content:'What does בָּא mean?'},{role:'assistant',content:'It means came.'}];
  const result=await handler({httpMethod:'POST',body:JSON.stringify({question:'Show another example.',history})});
  assert.equal(result.statusCode,200);
+ assert.equal(sent.store,false);
  assert.deepEqual(sent.messages.slice(1),[
   ...history,
   {role:'user',content:'Show another example.'},
@@ -68,7 +73,7 @@ test('Source Library fetches the cited Torah text and labels that evidence narro
  const result=await handler({httpMethod:'POST',body:JSON.stringify({mode:'source-library',question:'Study Genesis 1:1 and explain the opening phrase.'})});
  assert.equal(result.statusCode,200);
  assert.equal(fetchedSource,true);
- assert.match(sent.messages[0].content,/Selected Torah passage text fetched from Sefaria/);
+ assert.match(sent.messages[0].content,/Selected Tanakh passage text fetched from Sefaria/);
  assert.match(sent.messages[0].content,/This verifies the biblical passage text only, not a commentary/);
  assert.match(JSON.parse(result.body).answer,/בְּרֵאשִׁית/);
 });

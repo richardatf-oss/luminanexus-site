@@ -1,9 +1,19 @@
-const TORAH_REFERENCE = /\b(Genesis|Exodus|Leviticus|Numbers|Deuteronomy)\s+(\d+):(\d+)(?:\s*[-–—]\s*(?:(\d+):)?(\d+))?\b/i;
+import { BOOKS } from "../../../public/torah-corpus-integrity.js";
+
+const canonicalBooks = new Map(BOOKS.map(({name}) => [name.toLowerCase(), name]));
+for (const name of [...canonicalBooks.values()]) {
+  if (/^I{1,2} /.test(name)) {
+    canonicalBooks.set(name.replace(/^II /, '2 ').replace(/^I /, '1 ').toLowerCase(), name);
+  }
+}
+canonicalBooks.set('psalm', 'Psalms');
+const bookPattern = [...canonicalBooks.keys()].sort((a,b)=>b.length-a.length).join('|');
+const TANAKH_REFERENCE = new RegExp(`\\b(${bookPattern})\\s+(\\d+):(\\d+)(?:\\s*[-–—]\\s*(?:(\\d+):)?(\\d+))?\\b`, 'i');
 
 export function selectedTorahReference(question) {
-  const match = String(question || '').match(TORAH_REFERENCE);
+  const match = String(question || '').match(TANAKH_REFERENCE);
   if (!match) return '';
-  const book = match[1][0].toUpperCase() + match[1].slice(1).toLowerCase();
+  const book = canonicalBooks.get(match[1].toLowerCase());
   const end = match[5] ? `-${match[4] && match[4] !== match[2] ? `${match[4]}:` : ''}${match[5]}` : '';
   return `${book} ${match[2]}:${match[3]}${end}`;
 }

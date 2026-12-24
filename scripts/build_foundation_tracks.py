@@ -91,16 +91,13 @@ def make_gimel_runtime(data):
     runtime = runtime.replace("__FIRST_LESSON_JSON__", json.dumps(first, ensure_ascii=False))
     (PUBLIC / "gimel-track.js").write_text(runtime)
     page = PUBLIC / "gimel-track.html"
-    text = page.read_text().replace(
-        "The online Gimel Track now contains a complete 32-lesson reading sequence with lesson checks and saved progress.",
-        f"The online Gimel Track now contains a complete {len(data['lessons'])}-lesson reading sequence with lesson checks and saved progress.",
-    ).replace(
-        "The printable workbook follows the same 32-lesson sequence as the online course.",
-        f"The printable workbook follows the same {len(data['lessons'])}-lesson sequence as the online course.",
-    ).replace(
-        "All 32 lessons (text-only path)",
-        f"All {len(data['lessons'])} lessons (text-only path)",
-    )
+    text = page.read_text()
+    for pattern, replacement in [
+        (r"The online Gimel Track now contains a complete \d+-lesson reading sequence", f"The online Gimel Track now contains a complete {len(data['lessons'])}-lesson reading sequence"),
+        (r"The printable workbook follows the same \d+-lesson sequence", f"The printable workbook follows the same {len(data['lessons'])}-lesson sequence"),
+        (r"All \d+ lessons \(text-only path\)", f"All {len(data['lessons'])} lessons (text-only path)"),
+    ]:
+        text = re.sub(pattern, replacement, text)
     text = text.replace("אור", first["word"])
     text = text.replace(
         "This Gimel Track page will continue to grow as the workbook expands.\n          Upcoming lessons may include more simple Hebrew words, word families,\n          roots, short phrases, careful reading from right to left, and meaning\n          connections.",

@@ -29,3 +29,5 @@
 @media (max-width: 760px) { .trail-cards { grid-template-columns: 1fr; } .trail-map { padding: 1rem; border-radius: 16px; } .trail-card { display: grid; grid-template-columns: minmax(8rem,34%) 1fr; } .trail-art { height: 100%; min-height: 100%; aspect-ratio: auto; } .trail-card-body { padding: .85rem; } }
 @media (max-width: 520px) { .campaign-scene { border-radius: 12px; } .trail-card { display: flex; } .trail-art { width: 100%; aspect-ratio: 3 / 2; } .trail-progress { align-items: stretch; flex-direction: column; gap: .75rem; } .trail-meter { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .trail-meter span { transition: none; } }
+
+.campaign-heading{font-size:clamp(1.75rem,4vw,2.6rem);line-height:1.15;margin:.5rem 0 1rem;color:#17284c}

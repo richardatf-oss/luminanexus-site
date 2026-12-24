@@ -13,7 +13,7 @@ export const ADVENTURES = Object.freeze({
   shalom: {
     id: "shalom", lesson: 32, title: "The Neighbors at the Gate", place: "Neighbor Gate",
     word: "שָׁלוֹם", gloss: "hello or peace", clusters: ["שָׁ", "ל", "וֹ", "ם"],
-    prompt: "Find Shin with its right-side dot", targets: ["Shin with Patach", "Lamed", "Vav with Cholam", "Final Mem"],
+    prompt: "Find Shin with its right-side dot", targets: ["Shin with Qamatz", "Lamed", "Vav with Cholam", "Final Mem"],
     intro: "The garden gate is closed for the evening. The neighbors are waiting on the other side. Read the word, then help Elijah welcome them.",
     scene: "gate", sceneLabel: "A closed garden gate at twilight.", sceneAfterLabel: "Elijah greets two neighbors as Blaze repairs the open garden gate.",
     sceneImages: { before: "/images/bridge-campaign/gate-before.webp", after: "/images/bridge-campaign/gate-after.webp" },
@@ -42,7 +42,7 @@ export const STONE_POOL = Object.freeze([
   { glyph: "א", name: "Aleph" }, { glyph: "ע", name: "Ayin" },
   { glyph: "וֹ", name: "Vav with Cholam" }, { glyph: "וּ", name: "Vav with Shuruk" },
   { glyph: "ר", name: "Resh" }, { glyph: "ד", name: "Dalet" },
-  { glyph: "שָׁ", name: "Shin with Patach" }, { glyph: "שָׂ", name: "Sin with Patach" },
+  { glyph: "שָׁ", name: "Shin with Qamatz" }, { glyph: "שָׂ", name: "Sin with Qamatz" },
   { glyph: "ל", name: "Lamed" }, { glyph: "י", name: "Yod" },
   { glyph: "ם", name: "Final Mem" }, { glyph: "מ", name: "Mem" },
   { glyph: "בַּ", name: "Bet with Patach" }, { glyph: "בָּ", name: "Bet with Qamatz" },

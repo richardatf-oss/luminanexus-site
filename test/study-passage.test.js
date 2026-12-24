@@ -14,6 +14,9 @@ const source = {
 test('a selected Torah range is normalized without expanding its boundaries', () => {
   assert.equal(selectedTorahReference('Help me study Genesis 37:1–37:11.'), 'Genesis 37:1-11');
   assert.equal(selectedTorahReference('Read Exodus 33:12-34:26'), 'Exodus 33:12-34:26');
+  assert.equal(selectedTorahReference('Compare Isaiah 27:1.'), 'Isaiah 27:1');
+  assert.equal(selectedTorahReference('Read 2 Samuel 1:3–5'), 'II Samuel 1:3-5');
+  assert.equal(selectedTorahReference('Read Psalm 23:1'), 'Psalms 23:1');
   assert.equal(selectedTorahReference('This week’s portion'), '');
   assert.equal(selectedTorahReference('https://example.test'), '');
 });

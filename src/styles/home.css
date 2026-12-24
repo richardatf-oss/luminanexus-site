@@ -145,3 +145,56 @@
   .exploration-art { min-height: 190px; }
   .exploration-copy { padding: 1.25rem; }
 }
+
+/* The front door: a compact, welcoming study hall with clear primary journeys. */
+.home-page .home-hero {
+  position: relative;
+  max-width: 1260px;
+  margin: 1.3rem auto 0;
+  padding: clamp(1.5rem,4vw,3.8rem);
+  grid-template-columns: minmax(0,1.17fr) minmax(0,.83fr);
+  gap: clamp(1rem,4vw,3.5rem);
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 82% 10%,#314d60 0%,#192e46 37%,#102437 80%);
+  color: #edf1f4;
+}
+.home-hero h1 { color: #fffaf0; font-size: clamp(2.65rem,5.2vw,4.65rem); line-height: 1.05; margin-bottom: 1.1rem; max-width: 640px; }
+.home-hero h1 span { color: #f1ca7b; }
+.home-hero .eyebrow { color: #f1ca7b; }
+.home-hero .hero-text { color: #e0e7ec; max-width: 540px; font-size: clamp(1.05rem,1.7vw,1.23rem); }
+.home-hero .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; max-width: 540px; }
+.home-hero .button.primary { background: #f2ca75; color: #14213d; border: 1px solid #f2ca75; }
+.home-hero .button.hero-study { background: transparent; color: #fffaf0; border: 1px solid #c2d1de; }
+.home-hero .home-hero-link { color: #f2d491; padding-inline: .2rem; }
+.home-hero .home-hero-link:hover { background: #32465d; }
+.home-hero :is(a,button):focus-visible { outline-color: #f9de99; }
+.home-welcome { color: #cbd8df; max-width: 100%; margin: 1rem 0 0; font-size: .85rem; }
+.home-hero-art img { height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 48% 48% 18px 18px; border: 1px solid #eac88355; }
+.home-hero-art figcaption { bottom: .9rem; padding: .35rem .95rem; border-radius: 11px; }
+.home-page .home-paths { padding-top: 2.2rem; padding-bottom: 1.7rem; }
+.home-paths .home-path { border-radius: 14px; border-top: 3px solid #52799a; box-shadow: 0 7px 22px #14213d09; }
+.home-paths .home-path:nth-child(2) { border-top-color: #a17b37; }
+.home-paths .home-path:nth-child(3) { border-top-color: #3d776c; }
+.home-page .home-resume { margin-top: 1.2rem; }
+.home-page .home-learning { padding-top: 2.6rem; }
+.home-lab-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.home-page .home-explorations { padding-top: 2.6rem; }
+@media (max-width: 1300px) { .home-page .home-hero { margin-inline: 1.25rem; } }
+@media (max-width: 780px) { .home-page .home-hero { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); margin-inline: 1rem; } .home-hero h1 { font-size: clamp(2.5rem,6vw,3.8rem); } .home-path-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .home-paths .home-path { padding: 1rem; } }
+@media (max-width: 600px) {
+  .home-page .home-hero { grid-template-columns: minmax(0,1fr); margin: .8rem .75rem 0; padding: 1.35rem; border-radius: 20px; }
+  .home-hero h1 { font-size: clamp(2.55rem,10vw,3.6rem); }
+  .home-hero .eyebrow { font-size: .75rem; letter-spacing: .075em; }
+  .home-hero .hero-actions .button { width: 100%; text-align: center; }
+  .home-hero-art { max-width: 340px; }
+  .home-hero-art img { aspect-ratio: 1.6; object-position: center 46%; border-radius: 14px; }
+  .home-hero-art figcaption { bottom: .5rem; font-size: .8rem; padding: .25rem .7rem; }
+  .home-hero-art figcaption [lang=he] { font-size: 1.7rem; }
+  .home-path-grid,.home-lab-grid { grid-template-columns: 1fr; }
+  .home-page .home-paths { padding-top: 1.8rem; }
+  .home-paths .home-path { padding: 1.2rem; }
+}
+/* A returning learner can resume without scrolling past the hero. */
+.home-page main > .home-resume:first-child { max-width: 1260px; margin-top: 1.25rem; margin-bottom: .8rem; }
+.home-page main > .home-resume:first-child + .home-hero { margin-top: .65rem; }
+@media(max-width:600px){.home-page main > .home-resume:first-child{margin-inline:.75rem;gap:.65rem;padding:1rem}.home-page main > .home-resume:first-child .home-resume-actions{flex-direction:row;flex-wrap:wrap;justify-content:space-between}}
