@@ -21,6 +21,7 @@ const navigation = [
     ["Historical Script Museum", "/script-museum.html"],
     ["The 231 Gates", "/231-gates.html"],
     ["Torah Engine", "/torah-engine.html"],
+    ["Hidden Threads of Torah", "/hidden-threads.html"],
     ["Gematria calculator", "/gematria.html"],
   ]},
   { label: "Play", links: [

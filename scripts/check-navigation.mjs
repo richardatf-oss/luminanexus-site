@@ -10,6 +10,9 @@ for(const name of pages){
  }
  ids.set('/'+(name==='index.html'?'':name),set);
 }
+// Hidden Threads discovery routes use stable hash IDs from the sourced collection.
+for (const gem of JSON.parse(readFileSync(join(root,"hidden-threads/gems.json"),"utf8"))) ids.get("/hidden-threads.html").add("gem-"+gem.id);
+ids.get("/hidden-threads.html").add("gem-");
 // The homepage is rendered by its active React component graph.
 const visited=new Set();function readReact(path){if(visited.has(path)||!existsSync(path))return;visited.add(path);const text=readFileSync(path,'utf8');addIds(ids.get('/'),text);for(const match of text.matchAll(/from\s+["'](\.[^"']+)["']/g))readReact(resolve(path,'..',match[1]));}
 readReact(resolve('src/App.jsx'));

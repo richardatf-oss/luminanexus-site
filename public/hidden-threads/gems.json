@@ -1,0 +1,889 @@
+[
+  {
+    "id": "01",
+    "title": "Egyptian reeds preserved in languages",
+    "theme": "Words That Traveled",
+    "kind": "Historical",
+    "word": "אָחוּ · ἄχι",
+    "verse": "Genesis 41:2, 18",
+    "abstract": "An Egyptian word for marsh vegetation survives in Hebrew and Greek; Jerome recognized its Egyptian setting.",
+    "blocks": [
+      {
+        "heading": "Text",
+        "body": "Genesis 41:2,18, אָחוּ (aḥu; marsh vegetation). The Septuagint has ἄχι/ἄχει, preserving an unfamiliar Egyptian-derived plant name in Greek. Jerome eventually recognized the Egyptian context rather than treating the Greek as corrupt."
+      },
+      {
+        "heading": "Evidence",
+        "body": "Sofía Torallas Tovar, “How Egyptian Is the Greek of the Septuagint?” (2022), p. 15, [University of Chicago copy](https://knowledge.uchicago.edu/nanna/record/4967/files/How-Egyptian-is-the-Greek-of-Septuagint.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0#page=15)."
+      },
+      {
+        "heading": "Classification",
+        "body": "documented, relatively obscure lexical transmission. No claim that the Egyptian word originated in Torah."
+      }
+    ],
+    "related": [
+      "05",
+      "07",
+      "08",
+      "09",
+      "10",
+      "13"
+    ]
+  },
+  {
+    "id": "02",
+    "title": "Fire and ash",
+    "theme": "The Beautiful Coincidence",
+    "kind": "Coincidence",
+    "word": "אֵשׁ · אַשׁ · ash",
+    "verse": "Exodus 3:2",
+    "abstract": "Revocalize fire as ash, then notice the burning bush that is not consumed. The English word has a separate Germanic history.",
+    "blocks": [
+      {
+        "heading": "Richard's observation",
+        "body": "אֵשׁ (esh, fire) with experimental pataḥ אַשׁ (ash). English *ash* refers to the residue of fire."
+      },
+      {
+        "heading": "Actual vs experimental",
+        "body": "אֵשׁ is the actual Hebrew lexeme for fire, roughly /eʃ/ in modern Israeli Hebrew. The proposed sound /aʃ/ is a deliberate revocalization, not the biblical word for ash, which is אֵפֶר (efer). English ash derives through Germanic, not an established Hebrew loan. Compare attested Akkadian išātu, fire, [ORACC](https://oracc.museum.upenn.edu/cams/akno/cbd/akk/x000003080.html), a genuine Semitic correspondence."
+      },
+      {
+        "heading": "Textual resonance",
+        "body": "Exodus 3:2 depicts a bush afire without being consumed. Fire without ash is a memorable literary juxtaposition of the Hebrew and English words, not evidence of their etymological kinship."
+      },
+      {
+        "heading": "Classification",
+        "body": "poetic coincidence, with a separate documented Semitic cognate."
+      }
+    ],
+    "related": [
+      "06",
+      "08",
+      "22"
+    ]
+  },
+  {
+    "id": "03",
+    "title": "The Name is there",
+    "theme": "The Music of the Vowels",
+    "kind": "Traditional",
+    "word": "שֵׁם · שָׁם",
+    "verse": "Deuteronomy 12:5; Ezekiel 48:35",
+    "abstract": "One consonantal skeleton holds name and there. Scripture places the Name there; rabbinic tradition makes a related wordplay.",
+    "blocks": [
+      {
+        "heading": "Richard's observation",
+        "body": "שֵׁם (shem, name) and שָׁם (sham, there) share שם; where there is a place, His Name is there."
+      },
+      {
+        "heading": "Texts",
+        "body": "[Deuteronomy 12:5](https://www.sefaria.org/Deuteronomy.12.5) juxtaposes לָשׂוּם אֶת־שְׁמוֹ שָׁם (to place His name there). [Ezekiel 48:35](https://www.sefaria.org/Ezekiel.48.35) concludes with the city's name and the divine presence there. [Bava Batra 75b](https://www.sefaria.org/Bava_Batra.75b) offers the related traditional revocalization שָׁמָּה / שְׁמָהּ (there / its or her name)."
+      },
+      {
+        "heading": "Classification",
+        "body": "independent user meditation with an established rabbinic antecedent, not common etymology. “Wherever there may be” is Richard Allen Lee's particular spiritual extension."
+      }
+    ],
+    "related": [
+      "22",
+      "26"
+    ]
+  },
+  {
+    "id": "04",
+    "title": "Asher, after, and the trace",
+    "theme": "The Beautiful Coincidence",
+    "kind": "Hypothesis",
+    "word": "אֲשֶׁר · אַחַר",
+    "verse": "Hebrew relative marker",
+    "abstract": "Asher and after sound similar; compare Semitic place and trace words, without equating their histories with English.",
+    "blocks": [
+      {
+        "heading": "Richard's question",
+        "body": "Does אֲשֶׁר (asher, that/which/where) have a relationship to English after?"
+      },
+      {
+        "heading": "Historical evidence",
+        "body": "The English word is Germanic (Old English æfter); Hebrew אַחַר is the ordinary Hebrew form associated with after. A scholarly proposal relates the relative marker אֲשֶׁר to a Semitic place noun, with Akkadian ašar/ašru (where/place) and Arabic أَثَر (athar, trace/footprint) and إِثْر (ithr, following/after) worth comparing across regular sound changes. The proposed semantic pathway is a place or track, then a relation of following."
+      },
+      {
+        "heading": "Sources",
+        "body": "[Comparative Canaanite study, 2016, p. 6 of PDF](https://sites.utexas.edu/scripts/wp-content/uploads/sites/3428/2020/10/2016-AWWwPat-El-The-Features-of-Canaanite.pdf#page=6); [Lane's Arabic Lexicon, أثر](https://www.laneslexicon.com/word/%D8%A3%D8%AB%D8%B1/n197)."
+      },
+      {
+        "heading": "Classification",
+        "body": "published comparative hypothesis and genuine Arabic semantic parallel; English sound resemblance not proven ancestry. The exact proposed development of the Hebrew relative marker requires further philological review before publication."
+      }
+    ],
+    "related": [
+      "23",
+      "24",
+      "25"
+    ]
+  },
+  {
+    "id": "05",
+    "title": "From a reed to the canon",
+    "theme": "Words That Traveled",
+    "kind": "Historical",
+    "word": "קָנֶה · κανών",
+    "verse": "Exodus 25:32; Ezekiel 40:3",
+    "abstract": "A reed used as a measuring rod helps explain the word canon. Notice the menorah's reed-shaped branches.",
+    "blocks": [
+      {
+        "heading": "Texts",
+        "body": "Exodus 25:32 calls the branches of the menorah קָנִים (qanim, from קָנֶה, qaneh, reed/stalk); Ezekiel 40:3 uses קְנֵה הַמִּדָּה, a measuring rod."
+      },
+      {
+        "heading": "Historical connection",
+        "body": "Compare Akkadian qanû, reed ([ORACC](https://oracc.museum.upenn.edu/cams/akno/cbd/akk/x000000180.html)); Greek κανών (kanōn) measuring rod/standard, passing via Latin into English canon. A Semitic source is supported; the exact borrowing language need not have been Hebrew."
+      },
+      {
+        "heading": "Source",
+        "body": "Timothy H. Lim, “How Was the Canon Formed?” (2022), [PDF p. 4, University of Edinburgh](https://www.pure.ed.ac.uk/ws/portalfiles/portal/266746153/LIimET2022HowWasTheCanonFormed.pdf#page=4)."
+      },
+      {
+        "heading": "Poetic resonance",
+        "body": "A physical reed gives a word for measurement and standard; the branches holding light call to mind a written canon holding sacred teaching. This is our illustrative synthesis, not a historical claim that menorah branches caused the European name for scriptural canon."
+      }
+    ],
+    "related": [
+      "01",
+      "07",
+      "08",
+      "09",
+      "10",
+      "13"
+    ]
+  },
+  {
+    "id": "06",
+    "title": "Fire enclosed within the covenant",
+    "theme": "The Letters That Speak",
+    "kind": "Traditional",
+    "word": "בְּרֵאשִׁית · בְּרִית · אֵשׁ",
+    "verse": "Genesis 1:1; 15:17–18",
+    "abstract": "Remove the inner letters אש from בראשית and ברית remains. A traditional mystical reading joins fire and covenant.",
+    "blocks": [
+      {
+        "heading": "Richard's observation",
+        "body": "בראשית may be visually divided בר | אש | ית. Its middle letters are אש, fire. The four outside letters, in their existing order, give ברית, covenant. Neither group requires internal reordering."
+      },
+      {
+        "heading": "Prior tradition",
+        "body": "[Tikkunei Zohar 18b](https://www.zoharonline.org/zohar/tikkunei-zohar/english/daf-18b/) has the traditional association ברית אש. [Genesis 15:17–18](https://www.sefaria.org/Genesis.15.17-18) narrates the fire passing between the pieces and then the covenant with Abram."
+      },
+      {
+        "heading": "Classification",
+        "body": "visually exact consonantal pattern, traditional mystical interpretation, and Richard Allen Lee's independent observation. Not the grammatical derivation of בְּרֵאשִׁית and no priority claim."
+      }
+    ],
+    "related": [
+      "02",
+      "08",
+      "22"
+    ]
+  },
+  {
+    "id": "07",
+    "title": "Tevah, a vessel of life and speech",
+    "theme": "Words That Traveled",
+    "kind": "Historical",
+    "word": "תֵּבָה",
+    "verse": "Genesis 6:14; Exodus 2:3",
+    "abstract": "Noah’s ark and Moses’ basket share a vessel-word; an Egyptian chest term is a probable source. Later tevah means word.",
+    "blocks": [
+      {
+        "heading": "Texts",
+        "body": "תֵּבָה (tevah, ark/chest) in [Genesis 6:14](https://www.sefaria.org/Genesis.6.14) and [Exodus 2:3](https://www.sefaria.org/Exodus.2.3). Noah's vessel and infant Moses' basket share the Hebrew term. Both are waterproofed (different expressions and materials). The Ark of the Covenant is אָרוֹן (aron), another word."
+      },
+      {
+        "heading": "Historical evidence",
+        "body": "Benjamin J. Noonan, “Egyptian Loanwords as Evidence for the Authenticity of the Exodus and Wilderness Traditions,” table 1, p. 52, [PDF](https://bibleinterp.arizona.edu/sites/bibleinterp.arizona.edu/files/docs/Noonan.pdf#page=5), proposes Egyptian box/chest forms db.t, tb.t with related forms. Chayim Cohen, “Hebrew tbh: Proposed Etymologies,” JANES 4 (1972), [PDF](https://janes.scholasticahq.com/article/2202-hebrew-tbh-proposed-etymologies.pdf), discusses alternatives. Egyptian chest/coffin semantics are historically proposed, not certain. Larry Perkins, SBL Commentary on the Septuagint, Exodus, p. 77, [PDF](https://www.sbl-site.org/wp-content/uploads/2024/11/9780884142447_txt.pdf#page=95), discusses Greek θῖβις, used for a basket in papyri (P. Cairo.Zen. 69.5, 257 BCE; UPZ 149.21, third century BCE). Septuagint Moses uses this term, whereas Noah's ark is κιβωτός."
+      },
+      {
+        "heading": "Traditional development",
+        "body": "Later Hebrew tevah also means a word. [Baal Shem Tov, Noach 15:1](https://www.sefaria.org/Ba%27al_Shem_Tov%2C_Noach.15.1) and [Tzava'at HaRivash 75](https://www.sefaria.org/Tzava%27at_HaRivash.75) interpret the ark as words of Torah/prayer."
+      },
+      {
+        "heading": "Classification",
+        "body": "probable loan; longstanding Jewish wordplay; poetic synthesis that a coffin-associated vessel becomes a vessel for life and then words, not a demonstrated step-by-step historical semantic sequence."
+      }
+    ],
+    "related": [
+      "01",
+      "05",
+      "08",
+      "09",
+      "10",
+      "13"
+    ]
+  },
+  {
+    "id": "08",
+    "title": "Suf and sof: the apparent ending",
+    "theme": "The Music of the Vowels",
+    "kind": "Coincidence",
+    "word": "סוּף · סוֹף",
+    "verse": "Exodus 2:3; 13:18",
+    "abstract": "The reeds that conceal Moses and the apparent end share consonants. Change the vowel and the meaning changes.",
+    "blocks": [
+      {
+        "heading": "Text and phonetics",
+        "body": "סוּף (suf, reeds) /suf/ and סוֹף (sof, end) /sof/ share סוף without niqqud. Both are attested words, not imaginary forms. [Exodus 2:3](https://www.sefaria.org/Exodus.2.3), Moses hidden among reeds, and Exodus 13:18, יַם־סוּף, the Sea of Reeds. Jonah 2:6, סוּף חָבוּשׁ לְרֹאשִׁי, describes sea vegetation around his head. Ecclesiastes 12:13 uses סוֹף דָּבָר, the end/conclusion of a matter."
+      },
+      {
+        "heading": "Evidence",
+        "body": "[Rashi on Exodus 13:18:1](https://www.sefaria.org/Rashi_on_Exodus.13.18.1) explicitly relates the sea name to the reeds of Exodus 2. [Radak on Jonah 2:6](https://www.sefaria.org/Radak_on_Jonah.2.6) discusses vegetation and the sea. Noonan's table 1 gives Egyptian twf/twfy as the proposed donor for reeds."
+      },
+      {
+        "heading": "Poetic reading",
+        "body": "Three deliverances involving suf; what appears to be an end, sof, becomes a beginning. The switch from shureq to cholam is the explicit operation. Not evidence of shared etymology or original authorial intent."
+      }
+    ],
+    "related": [
+      "01",
+      "05",
+      "07",
+      "09",
+      "10",
+      "13",
+      "02",
+      "06",
+      "22"
+    ]
+  },
+  {
+    "id": "09",
+    "title": "Six threads in a word",
+    "theme": "The Music of the Vowels",
+    "kind": "Traditional",
+    "word": "שֵׁשׁ",
+    "verse": "Genesis 41:42; Exodus 26:1",
+    "abstract": "Fine linen and six are homonyms. Yoma 71b connects the priestly fabric with sixfold threads.",
+    "blocks": [
+      {
+        "heading": "Texts",
+        "body": "Genesis 41:42, בִּגְדֵי־שֵׁשׁ (garments of fine linen); Exodus 26:1, שֵׁשׁ מָשְׁזָר (twined fine linen); Exodus 39:27–29, priestly garments."
+      },
+      {
+        "heading": "Language",
+        "body": "שֵׁשׁ (shesh) means both fine linen and the number six. They are identical even with vowels. Noonan, table 1 p. 52 ([research PDF](https://bibleinterp.arizona.edu/sites/bibleinterp.arizona.edu/files/docs/Noonan.pdf#page=5)), associates the textile word with Egyptian šs. This does not establish that the number six was borrowed from Egyptian."
+      },
+      {
+        "heading": "Remarkable traditional result",
+        "body": "[Yoma 71b](https://www.sefaria.org/Yoma.71b) explicitly links shesh to sixfold thread in priestly vestments; [Chizkuni on Exodus 26:1](https://www.sefaria.org/Chizkuni%2C_Exodus.26.1) discusses the related construction. A homonym becomes an element of practical sacred craftsmanship through rabbinic interpretation."
+      },
+      {
+        "heading": "Classification",
+        "body": "historical loan proposal plus explicitly attested rabbinic wordplay/construction. Not a new discovery of the six-strand rule. The cross-disciplinary juxtaposition of the Egyptian loan and Jewish interpretation is book-worthy."
+      }
+    ],
+    "related": [
+      "01",
+      "05",
+      "07",
+      "08",
+      "10",
+      "13"
+    ]
+  },
+  {
+    "id": "10",
+    "title": "From sackcloth to backpack",
+    "theme": "Words That Traveled",
+    "kind": "Historical",
+    "word": "שַׂק · sack",
+    "verse": "Genesis 37:34",
+    "abstract": "Jacob's sackcloth belongs to a Semitic word family that traveled through Greek and Latin into everyday English.",
+    "blocks": [
+      {
+        "heading": "Text",
+        "body": "[Genesis 37:34](https://www.sefaria.org/Genesis.37.34), וַיָּשֶׂם שַׂק בְּמׇתְנָיו (Jacob puts on sackcloth). Compare Akkadian saqqu in a lexical tradition ([ORACC ePSD2 barag entry](https://oracc.museum.upenn.edu/epsd2/cbd/sux/o0024991.html), bilingual equivalence with saq-qu)."
+      },
+      {
+        "heading": "Historical transmission",
+        "body": "Hebrew שַׂק (saq) and Akkadian saqqu are kindred Semitic forms; Greek σάκκος (sakkos), Latin saccus, Old English sacc, modern English sack. [American Heritage Dictionary, sack¹, fifth ed.](https://ahdictionary.com/word/search.html?id=S5009900) suggests Phoenician commercial transmission but points out that the specific Phoenician word has not survived in known inscriptions. [Semitic Roots Appendix, śqq](https://ahdictionary.com/word/semitic.html) also lists satchel, sachet, rucksack, knapsack and cul-de-sac as descendants through intervening languages. Direct borrowing from Biblical Hebrew is not established."
+      },
+      {
+        "heading": "Literary synthesis",
+        "body": "Jacob wears coarse saq in grief while Joseph, presumed lost, later receives fine shesh from Pharaoh (Genesis 41:42). The former word's Semitic family travels into Europe; the latter textile term is probably Egyptian and takes on a new interpretive life in Hebrew tradition. Two garments, two directions of language contact, one father and son."
+      },
+      {
+        "heading": "Classification",
+        "body": "established broad etymological pathway; exact intermediary uncertain. The juxtaposition of garments and linguistic trajectories is a poetic synthesis, not a claim about original authorial intent."
+      }
+    ],
+    "related": [
+      "01",
+      "05",
+      "07",
+      "08",
+      "09",
+      "13"
+    ]
+  },
+  {
+    "id": "11",
+    "title": "The ox and the goad: two beginnings of the alphabet",
+    "theme": "The Letters That Speak",
+    "kind": "Hypothesis",
+    "word": "א · ל · 𐤀 · 𐤋",
+    "verse": "Job 33:33; Ecclesiastes 12:11",
+    "abstract": "The ox and oxgoad begin the alphabet’s two halves. A scholarly reconstruction finds an ancient teaching pattern.",
+    "blocks": [
+      {
+        "heading": "Alphabetic evidence",
+        "body": "In the 22-letter Northwest Semitic order, aleph (𐤀, א) begins the first 11 letters and lamed (𐤋, ל) begins the second 11. Their ancient sign names and conventional pictorial identifications are ox and oxgoad respectively. Brian Peckham, “Phoenicians and Aramaeans,” in *The World of the Aramaeans II*, p. 34 ([PDF, p. 35](https://ndl.ethernet.edu.et/bitstream/123456789/51979/1/11.P.M.%20Michele%20Daviau.pdf#page=35)), proposes that the alphabet was designed to be learned in two groups, and sees pedagogical associations in the names of their first letters. This is an interpretive reconstruction, not proof of the original inventors' intent. The displayed characters are Unicode Phoenician forms, not photographs of specific inscriptions."
+      },
+      {
+        "heading": "Texts",
+        "body": "[Job 33:33](https://www.sefaria.org/Job.33.33?lang2=en&with=all), וַאֲאַלֶּפְךָ חׇכְמָה, Elihu says he will teach Job wisdom, using the root א־ל־ף. The better-known Hebrew root ל־מ־ד gives לָמַד (learn), לִמֵּד (teach), and מַלְמַד הַבָּקָר (oxgoad, Judges 3:31; [BDB entry](https://www.blueletterbible.org/lexicon/h4451/wlc/wlc/)). [Ecclesiastes 12:11](https://www.sefaria.org/Ecclesiastes.12.11), דִּבְרֵי חֲכָמִים כַּדָּרְבֹנוֹת, explicitly likens the words of wise people to goads, using a different noun. [Chagigah 3b](https://www.sefaria.org/Chagigah.3b.1-5?with=Ecclesiastes) interprets this as Torah directing students toward life, like a goad directing an ox toward the furrow."
+      },
+      {
+        "heading": "Classification",
+        "body": "established letter order and lexical facts, a published hypothesis about ancient alphabet pedagogy, and explicit rabbinic interpretation. The pedagogical parallel is not a claim of new discovery of the ancient sign meanings or their ultimate etymology. The unusual juxtaposition is especially fitting for Ivrit HaOr and the future book."
+      }
+    ],
+    "related": [
+      "12",
+      "26"
+    ]
+  },
+  {
+    "id": "12",
+    "title": "Tav: the last letter as a signature",
+    "theme": "The Letters That Speak",
+    "kind": "Traditional",
+    "word": "ת · 𐤕 · אֱמֶת",
+    "verse": "Ezekiel 9:4; Job 31:35",
+    "abstract": "Tav is a mark or signature; the Talmud connects its final place in אמת with truth.",
+    "blocks": [
+      {
+        "heading": "Texts",
+        "body": "[Ezekiel 9:4](https://www.sefaria.org/Ezekiel.9.4), וְהִתְוִיתָ תָּו, set a mark on the foreheads of those who lament the abominations in Jerusalem; [Job 31:35](https://www.sefaria.org/Job.31.35), הֶן־תָּוִי, commonly read as Job's own mark/signature in his appeal for a hearing. BDB lists the three occurrences of the noun תָּו (Ezekiel 9:4,6, Job 31:35; [lexicon](https://www.blueletterbible.org/lexicon/h8420/wlc/wlc/))."
+      },
+      {
+        "heading": "Historical script",
+        "body": "The last letter of the early Northwest Semitic alphabet is a cross-like mark, illustrated by Phoenician 𐤕. The modern Hebrew letter is ת. See Peckham p. 34 above, and S. R. Driver and G. B. Gray, *The Book of Job*, p. 390 ([SBL PDF](https://www.sbl-site.org/wp-content/uploads/2025/01/BookofJob_SPP_Gray.pdf#page=402)), where possible readings of Job's taw are discussed. The exact shape of the sign in the prophetic vision is not specified independently, so the visual parallel must not be presented as certainty. Modern X signatures offer an analogy, not proof of a continuously documented custom."
+      },
+      {
+        "heading": "Rabbinic tradition",
+        "body": "[Shabbat 55a](https://www.sefaria.org/Shabbat.55a.17), Reish Lakish links tav with the last letter of אֱמֶת (truth), the divine seal; R. Shmuel bar Nachmani relates it to observance of all Torah from aleph to tav. Other interpretations of the mark also appear in the passage."
+      },
+      {
+        "heading": "Poetic synthesis with entry 11",
+        "body": "We begin by learning, are guided by wisdom, and finish by putting our signature on truth. This is our literary synthesis of the two alphabetic beginnings and the final mark. Not a claim about the original alphabet's secret design, or a new interpretation of Ezekiel or Shabbat."
+      }
+    ],
+    "related": [
+      "11",
+      "26"
+    ]
+  },
+  {
+    "id": "13",
+    "title": "What sealed Noah's ark: pitch, ransom, and cover",
+    "theme": "Stories Across Civilizations",
+    "kind": "Historical",
+    "word": "גֹפֶר · כֹּפֶר · kupru",
+    "verse": "Genesis 6:14; Exodus 30:12",
+    "abstract": "The ark’s wordplay joins wood, caulking and pitch. Akkadian flood stories contain the cognate pitch word; English cover is coincidental.",
+    "blocks": [
+      {
+        "heading": "Text",
+        "body": "Genesis 6:14, עֲצֵי־גֹפֶר (gopher wood; identification uncertain), וְכָפַרְתָּ (coat/caulk), בַּכֹּפֶר (with pitch). Three close consonantal sets g-p-r, k-p-r, k-p-r. Exodus 30:12 uses כֹּפֶר נַפְשׁוֹ (ransom for one's life) in the census to avert a plague. Levitical כִּפֶּר (kipper, atone) is the same consonantal skeleton, though the relationship between the roots and specific verb stems is debated."
+      },
+      {
+        "heading": "Ancient comparison",
+        "body": "Gary A. Rendsburg, “Alliteration in the Book of Genesis,” in Elizabeth R. Hayes and Karolien Vermeulen (eds.), *Doubling and Duplicating in the Book of Genesis: Literary and Stylistic Approaches to the Text* (Eisenbrauns, 2016), p. 84 and n. 14, [PDF p. 6](https://jewishstudies.rutgers.edu/images/documents/faculty/Rendsburg/Alliteration%20in%20Genesis.pdf#page=6). Rendsburg identifies the lexical/alliterative pattern and the Akkadian cognate *kupru*, pitch, attested in two Mesopotamian flood narratives, Atra-ḫasis III ii 51 and Gilgamesh XI 55; cites H. R. Cohen, *Biblical Hapax Legomena in the Light of Akkadian and Ugaritic* (1978), pp. 33–34. Compare [ORACC Akkadian kupru](https://oracc.museum.upenn.edu/dcclt/cbd/akk/K.html). Obtain original tablet/edition transliterations for a facsimile before publication. Do not assume gopher wood's identity or the direction of transmission solely from a shared material or cognate."
+      },
+      {
+        "heading": "Further interpretation",
+        "body": "James W. Watts, “The Rhetoric of Atonement,” in *Ritual and Rhetoric in Leviticus: From Sacrifice to Scripture* (2007), pp. 130–141, [Cambridge DOI](https://doi.org/10.1017/CBO9780511499159.008), outlines the debate about deriving kipper from “cover” versus an Akkadian cognate “wipe off.” Yitzhaq Feder, *Blood Expiation in Hittite and Biblical Ritual*, p. 168 ([PDF](https://www.sbl-site.org/wp-content/uploads/2024/11/BloodFeder.pdf#page=180)), warns against deducing usage directly from etymology. English *cover* is a striking sound/meaning resemblance to modern Hebrew *kofer*, but [American Heritage](https://ahdictionary.com/word/search.html?id=C5733400) traces English cover via French to Latin *cooperīre*. This is a coincidence, not a proposed historical relationship."
+      },
+      {
+        "heading": "Classification",
+        "body": "well-attested historical language/narrative parallel; published observation of Hebrew alliteration; literary synthesis of sealing together and protecting life; controversial derivation of kipper must remain qualified; English cover is coincidental. Shared story details do not demonstrate that one specific version was copied directly from the other."
+      }
+    ],
+    "related": [
+      "01",
+      "05",
+      "07",
+      "08",
+      "09",
+      "10",
+      "27",
+      "28"
+    ]
+  },
+  {
+    "id": "14",
+    "title": "Ashkelon in the kitchen",
+    "theme": "Words That Traveled",
+    "kind": "Historical",
+    "word": "אַשְׁקְלוֹן · scallion",
+    "verse": "Judges 1:18",
+    "abstract": "Scallion and shallot preserve the ancient city’s name through different European language paths.",
+    "blocks": [
+      {
+        "heading": "Text",
+        "body": "אַשְׁקְלוֹן (Ashkelon), Judges 1:18; see [Hebrew text](https://www.sefaria.org/Judges.1.18). The biblical city name survives in ordinary English food vocabulary."
+      },
+      {
+        "heading": "History",
+        "body": "[American Heritage Dictionary, scallion](https://www.ahdictionary.com/word/search.html?q=scallion) traces scallion through Middle English/Anglo-Norman to Vulgar Latin *escalōnia*, from Latin *(caepa) Ascalōnia* (an onion associated with Ascalon). [Shallot](https://www.ahdictionary.com/word/search.html?q=+SHALLOT) follows a different French path from the same Vulgar Latin form. The [Semitic Roots Appendix, ṯql](https://www.ahdictionary.com/word/semitic.html) relates Ashkelon to earlier Canaanite *ʾaṯqalōn*, with the tentative sense of a weighing place or scales, in the same family as שֶׁקֶל, shekel (weight). This is a proposed place-name etymology, not a demonstrated description of the original city's founding. Modern culinary categories scallion and shallot are distinct even though their names share an ancestry. No inference that either plant originated at that city simply from a name."
+      },
+      {
+        "heading": "Classification",
+        "body": "documented historical pathway from a Semitic place name via Latin and French; ultimate place-name interpretation tentative. A biblical place becomes a word on the modern kitchen counter. Not evidence of a direct loan from the biblical text."
+      }
+    ],
+    "related": [
+      "20",
+      "21"
+    ]
+  },
+  {
+    "id": "15",
+    "title": "Sarah's hundred-year word",
+    "theme": "The Beautiful Coincidence",
+    "kind": "Traditional",
+    "word": "מִלֵּל = 100",
+    "verse": "Genesis 21:7",
+    "abstract": "Sarah’s unusual word for speaking has a standard letter value of 100; Rashi explicitly observes the numerical resonance.",
+    "blocks": [
+      {
+        "heading": "Texts",
+        "body": "Genesis 21:5 says Abraham was 100 when Isaac was born. Genesis 21:7 contains מִלֵּל (millel, spoke) in Sarah's unusual question. Standard gematria of מלל = 40 + 30 + 30 = 100. [Rashi on Genesis 21:7](https://www.sefaria.org/Rashi_on_Genesis.21.7), citing Genesis Rabbah 53:9, explicitly notices it. This is traditional reading, not a new discovery."
+      },
+      {
+        "heading": "Additional literary fact",
+        "body": "Rendsburg, “Alliteration in the Book of Genesis” (2016), pp. 84–85 ([PDF](https://jewishstudies.rutgers.edu/images/documents/faculty/Rendsburg/Alliteration%20in%20Genesis.pdf#page=7)), proposes deliberate sound patterning among וַיָּמׇל (v. 4, circumcised), מִלֵּל (v. 7, spoke), וַיִּגָּמַל (v. 8, was weaned), and related forms. Rendsburg distinguishes the later gematria interpretation from his proposed literary explanation for the choice of a relatively unusual verb. Verify exact pointed forms with verse text before layout."
+      },
+      {
+        "heading": "Classification",
+        "body": "deterministically verifiable gematria and expressly attested rabbinic commentary; modern scholarly alliteration hypothesis. Gematria is a traditional interpretation, not independent proof of original authorial motive. No probability or statistical rarity claim. Here the beauty is the combination: sound, number, narrative of birth and early life."
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "16",
+    "title": "A son, a good thing: ben, beni, bien, bene",
+    "theme": "The Beautiful Coincidence",
+    "kind": "Coincidence",
+    "word": "בֵּן · בְּנִי · bien",
+    "verse": "Proverbs 1:8",
+    "abstract": "Hebrew son and my son echo Latin bene and Spanish bien. Their histories differ, but a Spanish dictionary’s birth example is a delightful coincidence.",
+    "blocks": [
+      {
+        "heading": "Richard's observation (December 23)",
+        "body": "Hebrew ben (son), beni (my son), Spanish bien, Latin bene. Hebrew בֵּן (ben), בְּנִי (beni), בְּנֵי (benei, sons of) offer similar sounds when placed beside Latin *bene* (well) and Spanish *bien* (well, or a good/benefit). For an attested Hebrew use of beni, see [Proverbs 1:8](https://www.sefaria.org/Proverbs.1.8), the instruction of a father and mother to their son. The first verse names Solomon as son of David. Hebrew and the Romance forms have distinct linguistic ancestries."
+      },
+      {
+        "heading": "Historical facts",
+        "body": "[American Heritage Semitic Roots Appendix, bn](https://www.ahdictionary.com/word/semitic.html) lists ancestral Semitic *b(i)n-* son, with feminine *bint-* daughter; compare Arabic ibn, son. [Royal Spanish Academy dictionary](https://dle.rae.es/bien) explicitly derives Spanish *bien* from Latin *bene*. The Latin adverb also supplies the first part of *benedīcere*, to bless (bene, well + dicere, speak), whence English *benediction*. See [AHD benediction](https://ahdictionary.com/word/search.html?q=+BENEDICTION). No established connection between Indo-European bene and Semitic ben."
+      },
+      {
+        "heading": "A remarkable actual coincidence",
+        "body": "The Royal Spanish Academy's first illustrative sentence for the noun *bien* is “El nacimiento de su hijo fue un bien para él.” A close translation: “The birth of his son was a good thing for him.” The official dictionary chose a son's birth as its own example of goodness/benefit. This was found after Richard Allen Lee's observation, independently of any search for a sentence about sons. The dictionary entry's example is a documented serendipitous match, not evidence of etymology. Preserve the Spanish wording and source date; the natural paraphrase “was a blessing to him” is interpretive, not a literal gloss of *bien*."
+      },
+      {
+        "heading": "Classification",
+        "body": "Richard Allen Lee's independently proposed phonetic resemblance; historically established Latin-to-Spanish inheritance; separate Semitic ancestry; serendipitous dictionary example; literary meditation on a child as a blessing. No priority claim. The near match of Latin bene and Hebrew benei does not make the words cognates."
+      }
+    ],
+    "related": [
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22"
+    ]
+  },
+  {
+    "id": "17",
+    "title": "Gold and His light",
+    "theme": "The Beautiful Coincidence",
+    "kind": "Coincidence",
+    "word": "אוֹרוֹ · oro",
+    "verse": "Job 29:3",
+    "abstract": "Hebrew his light and Spanish gold share a memorable sound while belonging to different linguistic histories.",
+    "blocks": [
+      {
+        "heading": "Text",
+        "body": "Job 29:3, לְאוֹרוֹ (le-oro, by His light), Job recalls God’s lamp above his head and walking in darkness. Hebrew base אוֹר (or, light), possessive אוֹרוֹ (oro, his light). Spanish *oro* means gold and is derived from Latin *aurum* ([RAE](https://dle.rae.es/oro)). Hebrew modern oro has final stress, Spanish oro initial stress; rhotics can differ. The phonetic resemblance is close but not exact."
+      },
+      {
+        "heading": "Literary connection",
+        "body": "Exodus 25:31 describes the pure gold menorah; Exodus 25:37 describes its lamps giving light. Jewish tradition and Torah join the metal and light materially; the Hebrew possessive form and Spanish word offer a memorable reflection. The actual historical origins are separate, no Hebrew-to-Spanish etymology or encoded claim."
+      },
+      {
+        "heading": "Classification",
+        "body": "phonetic and semantic coincidence, with independent scriptural pairing of gold and light. [Job 29](https://www.sefaria.org/Job.29)."
+      }
+    ],
+    "related": [
+      "16",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22"
+    ]
+  },
+  {
+    "id": "18",
+    "title": "The sea and the bitterness",
+    "theme": "The Beautiful Coincidence",
+    "kind": "Coincidence",
+    "word": "מַר · mar",
+    "verse": "Exodus 15:22–23",
+    "abstract": "Hebrew bitter and Spanish sea echo the bitter waters of Marah; there is no demonstrated etymological link.",
+    "blocks": [
+      {
+        "heading": "Text",
+        "body": "Spanish *mar*, sea, from Latin *mare* ([RAE](https://dle.rae.es/mar)); Hebrew מַר (mar), bitter. Exodus 15:22–23 follows Israel’s departure from יַם־סוּף (Yam Suf) with the arrival at מָרָה, Marah. The verse itself explains the name by מָרִים (marim, bitter) waters. [Text](https://www.sefaria.org/Exodus.15.23). Spanish mar uses a Spanish rhotic, Hebrew pronunciation varies, so the comparison is approximate."
+      },
+      {
+        "heading": "Poetic reading",
+        "body": "One body of water is crossed, the next water cannot be drunk: Spanish sea and Hebrew bitter meet after the sea crossing. Marah is not itself identified as the sea; do not conflate the bitter water source with the sea. No shared etymology established. Related traditional reading (future lead, verify from the original midrash): Kli Yakar on Ex 15:23 discusses traditions identifying the tree used at Marah as an olive tree and other possibilities ([Hebrew commentary](https://www.sefaria.org/Kli_Yakar_on_Exodus.15.23)); compare entry 20 for the true Spanish olive loan."
+      },
+      {
+        "heading": "Classification",
+        "body": "attested biblical place-name wordplay, modern cross-language sound coincidence and literary synthesis."
+      }
+    ],
+    "related": [
+      "16",
+      "17",
+      "19",
+      "20",
+      "21",
+      "22"
+    ]
+  },
+  {
+    "id": "19",
+    "title": "Luz and the gate of heaven",
+    "theme": "The Beautiful Coincidence",
+    "kind": "Coincidence",
+    "word": "לוּז · luz",
+    "verse": "Genesis 28:19",
+    "abstract": "Luz, the earlier name of Bethel, evokes Spanish light, but neither sound nor history establishes kinship.",
+    "blocks": [
+      {
+        "heading": "Text",
+        "body": "Genesis 28:11–19 recounts Jacob’s nighttime dream of a ladder/stairway, his recognition of the place as a house of God and gate of heaven, and renaming the location Bethel. The city was formerly named לוּז (Luz), verse 19. [Hebrew text](https://www.sefaria.org/Genesis.28.10-31). Spanish *luz* means light, from Latin *lux, lucis* ([RAE](https://dle.rae.es/luz)); Hebrew לוּז is the place-name, not Hebrew for light. Spanish z is pronounced /s/ in most Latin American varieties and /θ/ in much of Spain, while Hebrew zayin is /z/. Written romanization looks the same but sounds are not identical."
+      },
+      {
+        "heading": "Poetic connection",
+        "body": "The place where darkness/night precedes revelation bears a name resembling the Spanish word for light. The narrative includes the sun setting (v. 11) and Jacob's oil poured on the stone in the morning (v. 18); spiritual illumination is our interpretive image, not a literal description of supernatural physical light in the passage. No evidence for common etymology."
+      },
+      {
+        "heading": "Classification",
+        "body": "cross-language written/sound coincidence and literary association."
+      }
+    ],
+    "related": [
+      "16",
+      "17",
+      "18",
+      "20",
+      "21",
+      "22"
+    ]
+  },
+  {
+    "id": "20",
+    "title": "Olive oil speaks in Spanish",
+    "theme": "Words That Traveled",
+    "kind": "Historical",
+    "word": "זַיִת · aceite",
+    "verse": "Olive and oil vocabulary",
+    "abstract": "A documented Semitic family links Hebrew olive and Arabic oil, with related words entering Spanish via Arabic.",
+    "blocks": [
+      {
+        "heading": "Text",
+        "body": "זַיִת (zayit, olive), e.g., Exodus 27:20 שֶׁמֶן זַיִת זָךְ (pure olive oil) for the lamp, and Deuteronomy 8:8 זֵית שֶׁמֶן (oil-yielding olive). [Klein Etymological Dictionary, זית](https://www.sefaria.org/Klein_Dictionary%2C_%D7%96%D6%B7%D6%BD%D7%99%D6%B4%D7%AA/) relates Hebrew to Aramaic zayta, Ugaritic zt, Ethiopic zayt and Arabic zayt/olive oil, zaytun/olives."
+      },
+      {
+        "heading": "Historical path",
+        "body": "[RAE aceite](https://dle.rae.es/aceite) lists Aramaic zaytā > Classical Arabic azzayt > Andalusi Arabic azzáyt > Spanish aceite, oil. [RAE aceituna](https://dle.rae.es/aceituna) lists Aramaic zaytūnā > Classical Arabic zaytūnah > Andalusi Arabic azzaytúna > Spanish aceituna, olive. The Hebrew word is related, not claimed as the immediate source of Spanish. Initial a- reflects the Arabic article historically. Include both actual meanings; Spanish aceite has generalized to oils beyond olive."
+      },
+      {
+        "heading": "Classification",
+        "body": "established Arabic loan pathway according to RAE and related Semitic forms in Klein. One of the strongest positive historical examples for the Spanish gallery."
+      }
+    ],
+    "related": [
+      "14",
+      "21",
+      "16",
+      "17",
+      "18",
+      "19",
+      "22"
+    ]
+  },
+  {
+    "id": "21",
+    "title": "From painted eyes to alcohol",
+    "theme": "Words That Traveled",
+    "kind": "Historical",
+    "word": "כָּחַל · alcohol",
+    "verse": "Ezekiel 23:40",
+    "abstract": "Ancient eye paint connects to Arabic kohl and ultimately the European word alcohol through semantic change.",
+    "blocks": [
+      {
+        "heading": "Text",
+        "body": "Ezekiel 23:40, כָּחַלְתְּ עֵינַיִךְ (you painted your eyes), in an allegorical prophetic passage. The rare Hebrew verb כָּחַל (kachal/kaḥal) is compared to Aramaic, Arabic and Ethiopic in [Brown-Driver-Briggs, H3583](https://www.blueletterbible.org/lexicon/h3583/wlc/wlc). [Rashi on Ezekiel 23:40](https://www.sefaria.org/Rashi_on_Ezekiel.23.40.1) likewise explains the eye dye. Arabic kuḥl refers to the powdered eye cosmetic."
+      },
+      {
+        "heading": "Transmission",
+        "body": "[RAE alcohol](https://dle.rae.es/alcohol) traces Classical Arabic kuḥl > Andalusi Arabic al-kuḥúl > medieval Latin alcohol, with meanings shifting from fine mineral powder used for cosmetic purposes through products of sublimation or purification, then alcohol. Spanish alcohol retains the obsolete kohl sense in the dictionary. English alcohol shares the Arabic origin by historical borrowing. Do not imply drinks originally contained kohl or that Ezekiel used the word for a drink. The noun and Hebrew verb belong to a Semitic lexical family."
+      },
+      {
+        "heading": "Classification",
+        "body": "historical semantic change and documented borrowing; rare biblical lexical witness, not similarity alone."
+      }
+    ],
+    "related": [
+      "14",
+      "20",
+      "16",
+      "17",
+      "18",
+      "19",
+      "22"
+    ]
+  },
+  {
+    "id": "22",
+    "title": "Thanksgiving for the whole earth",
+    "theme": "The Beautiful Coincidence",
+    "kind": "Coincidence",
+    "word": "תּוֹדָה · תּוֹרָה · toda",
+    "verse": "Psalm 100:1; 119:7",
+    "abstract": "Richard’s meditation on gratitude for the Torah joins Hebrew thanks, Torah and Spanish all; distinct historical roots remain explicit.",
+    "blocks": [
+      {
+        "heading": "Richard's observation",
+        "body": "Hebrew todah (thanks) and Spanish toda (all/everything). Hebrew תּוֹדָה (todah, Thanksgiving/thanks); Spanish toda is the feminine singular form of todo, whole/all, and the neuter pronoun todo means everything. [RAE todo, toda](https://dle.rae.es/todo) derives the Spanish word from Latin totus. Hebrew stress is final (to-DAH); Spanish toda stress is initial (TO-da), and intervocalic Spanish d is frequently [ð], so the phonetic resemblance is not identical."
+      },
+      {
+        "heading": "Remarkable textual juxtaposition",
+        "body": "Psalm 100:1 begins מִזְמוֹר לְתוֹדָה (a psalm for thanksgiving/praise) and ends כָּל־הָאָרֶץ (all the earth). The public-domain Spanish Reina-Valera 1909 renders the latter “toda la tierra” in its first verse. [Hebrew Psalm](https://www.sefaria.org/Psalms.100.1); [RV 1909, Sociedad Bíblica Argentina](https://www.biblia.sba.org.ar/biblia/RV09/PSA.100). Psalm 100:4 uses בְּתוֹדָה (with thanksgiving/praise). The relation is a modern bilingual poetic echo of two separate concepts in the original verse; Spanish toda translates Hebrew kol, not todah. Do not imply translation of todah by toda. Compare the natural modern expressions תּוֹדָה עַל הַכֹּל and gracias por todo (thanks for everything)."
+      },
+      {
+        "heading": "Classification",
+        "body": "user-originated cross-language coincidence, verified genuine textual juxtaposition independent of historical derivation."
+      },
+      {
+        "heading": "Extension to entry 22 (Richard's reflection)",
+        "body": "He says that he always thinks of todah as giving thanks for the Torah. תּוֹדָה and תּוֹרָה differ in the consonants by only dalet versus resh, adjacent-looking square-script letter forms; not a common etymology. Psalm 119:7 thanks/praises God upon learning His righteous judgments ([text](https://www.sefaria.org/Psalms.119.7)); Psalm 119:62 likewise speaks of rising at midnight to thank/praise God for His righteous rules. Berakhot 11b records Jewish blessings for Torah study; describe rather than prescribe Jewish ritual obligations for a Noahide reader."
+      }
+    ],
+    "related": [
+      "02",
+      "06",
+      "08",
+      "03",
+      "26",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ]
+  },
+  {
+    "id": "23",
+    "title": "The name with two consonants: Dodanim and Rodanim",
+    "theme": "The Letters That Speak",
+    "kind": "Documentary",
+    "word": "דֹדָנִים · רֹדָנִים",
+    "verse": "Genesis 10:4; 1 Chronicles 1:7",
+    "abstract": "Dalet and resh distinguish two readings of a people’s name. Radak even proposes a visual confusion spreading into speech.",
+    "blocks": [
+      {
+        "heading": "Textual witnesses",
+        "body": "Genesis 10:4 דֹדָנִים (Dodanim); 1 Chronicles 1:7 רוֹדָנִים (Rodanim). See [Genesis 10:4](https://www.sefaria.org/Genesis.10.4), [Chronicles 1:7](https://www.sefaria.org/I_Chronicles.1.7); the ancient Greek Genesis reads Rhodians, compare Robert J. V. Hiebert, *A New English Translation of the Septuagint*, Genesis 10:4, [PDF p. 12](https://ccat.sas.upenn.edu/nets/edition/01-gen-nets.pdf#page=12). Samaritan Pentateuch also reported to have the R-form. The actual initial d/r distinction, not length of the written vowel, is the focus. Rhodians may refer to Rhodes; the identification and which Hebrew reading is earlier remain debated."
+      },
+      {
+        "heading": "Traditional explanation, especially pertinent to Richard's suggestion",
+        "body": "Radak on 1 Chronicles 1:7 explains that the old genealogy was read with d by some and r by others because the letters look similar. These variants persisted in oral usage; the two biblical books record them. See Richard C. Steiner, “A Jewish Theory of Biblical Redaction from Byzantium,” *Jewish Studies, an Internet Journal* 2 (2003), pp. 152–153, [PDF p. 30](https://jewish-faculty.biu.ac.il/sites/jewish-faculty/files/shared/JSIJ2/steiner.pdf#page=30), which quotes the Hebrew and discusses Radak's interpretation. Radak also cites Reuel/Deuel (Num. 2:14 and 1:14) and Diblah/Riblah (Ezek. 6:14 and 2 Kings 25:7). Radak on Gen. 10:4 treats the Torah reading as correct and Chronicles as preserving the later alternate pronunciation; do not attribute the modern critical preference for Rodanim to him."
+      },
+      {
+        "heading": "Classification",
+        "body": "documented variant among textual witnesses and ancient Greek rendering, traditionally and academically discussed graphical explanation. Not a demonstration of direct Hebrew borrowing into Greek or that Greek Rhodes is a corrupted Hebrew name. Radak's model of writing-to-speech transmission is a historical interpretive antecedent of Richard Allen Lee's idea, not a new scholarly priority claim."
+      }
+    ],
+    "related": [
+      "04",
+      "24",
+      "25",
+      "26"
+    ]
+  },
+  {
+    "id": "24",
+    "title": "Two letters, three cities: destruction, sun, and righteousness",
+    "theme": "The Letters That Speak",
+    "kind": "Documentary",
+    "word": "הֶרֶס · חֶרֶס",
+    "verse": "Isaiah 19:18",
+    "abstract": "City of destruction and city of the sun appear in divergent Hebrew witnesses. Ancient translations add a third reading.",
+    "blocks": [
+      {
+        "heading": "Texts",
+        "body": "Isaiah 19:18 עִיר הַהֶרֶס, city of destruction (Masoretic reading; the JPS note marks meaning uncertain). In the Great Isaiah Scroll 1QIsaᵃ and 4Q56 (4QIsaᵇ), עיר החרס, city of the sun. Only heh/heth in the root changes. Eric D. Reymond, *Qumran Hebrew: An Overview and a Comparison with Biblical Hebrew* (SBL, 2014), pp. 109–110, [PDF pp. 127–128](https://www.sbl-site.org/wp-content/uploads/2024/11/QumranHebrew_Reymond_SBL.pdf#page=128), discusses the alternatives: visual substitution, possible phonological component, or intentional wordplay; possible Heliopolis reference. Other examples from his list include 1QIsaᵃ Isa. 21:4 השקי vs MT חשקי and Isa. 21:15 הרבות vs MT חרבות; verify actual facsimiles before reproducing. [MT Isaiah 19:18](https://www.sefaria.org/Isaiah.19.18)."
+      },
+      {
+        "heading": "Cross-language preservation",
+        "body": "Latin Clementine Vulgate Isa. 19:18, “Civitas solis” (city of the sun; [Latin](https://douayrheims.org/vulgata/isaias/19/)). Greek LXX has “city of righteousness” (translation or transcription of a different Hebrew reading, not simply an h/ḥ change); consult scholarly apparatus and edition, see [UBS translation commentary](https://tips.translation.bible/story/translation-commentary-on-isaiah-1918/). Aramaic Targum, cited in [Menachot 110a](https://www.sefaria.org/Menachot.110a), harmonizes sun and destruction as the city of Beth Shemesh destined for destruction, linking חרס to sun in Job 9:7. [Radak on Isaiah 19:18](https://www.sefaria.org/Radak_on_Isaiah.19.18.1) likewise discusses the two consonants and the Targum."
+      },
+      {
+        "heading": "Classification",
+        "body": "documented difference in Hebrew textual witnesses, alternate readings among translations, and traditional interpretation combining two possibilities. Exact origin, motive, and sequence are debated (could reflect conscious paronomasia, not merely a copying mistake). A cross-language transmission of alternate textual readings, not a proven everyday loanword."
+      }
+    ],
+    "related": [
+      "04",
+      "23",
+      "25",
+      "26"
+    ]
+  },
+  {
+    "id": "25",
+    "title": "The ram behind, or the one ram",
+    "theme": "The Letters That Speak",
+    "kind": "Documentary",
+    "word": "אַחַר · אֶחָד",
+    "verse": "Genesis 22:13",
+    "abstract": "A ram behind Abraham versus one ram in ancient textual traditions. Resh and dalet differ by a small stroke.",
+    "blocks": [
+      {
+        "heading": "Texts",
+        "body": "Genesis 22:13 MT אַיִל אַחַר (a ram behind/after). Other Hebrew manuscript and version witnesses read אַיִל אֶחָד (one ram). Single consonantal difference אחר/אחד at final resh versus dalet (and different vocalization). [Genesis 22:13 JPS note](https://www.sefaria.org/Genesis.22.13) identifies the variant and translates with the latter; Greek Septuagint κριὸς εἷς (one ram), also Samaritan Pentateuch, Vulgate and Peshitta reported to attest that reading. [Greek verse](https://septuaginta.net/gn22-13); [NETS Genesis, PDF p. 19](https://ccat.sas.upenn.edu/nets/edition/01-gen-nets.pdf#page=19) renders idiomatically a ram. [Scholarly treatment](https://www.thetorah.com/article/the-ram-caught-in-the-thicket-by-its-horns-rosh-hashanahs-shofar) discusses the variant and associated interpretive traditions. Verify critical Hebrew and Greek editions, and the exact Latin/Syriac forms, before publication; no claim which is the original without analysis."
+      },
+      {
+        "heading": "Classification",
+        "body": "attested textual variation among Hebrew and early translations, plausible graphic substitution, traditional interpretive developments. This is a strong additional test of the hypothesis, not evidence of misidentification in an independently borrowed spoken word."
+      }
+    ],
+    "related": [
+      "04",
+      "23",
+      "24",
+      "26"
+    ]
+  },
+  {
+    "id": "26",
+    "title": "The letter that hangs above a grandfather's name",
+    "theme": "The Letters That Speak",
+    "kind": "Documentary",
+    "word": "מְנַשֶּׁה · מֹשֶׁה",
+    "verse": "Judges 18:30; Exodus 2:22",
+    "abstract": "A suspended nun in the Aleppo Codex holds two possible names; Greek witnesses and rabbinic interpretation deepen the puzzle.",
+    "blocks": [
+      {
+        "heading": "Text and physical witness",
+        "body": "Judges 18:30 names Jonathan, son of Gershom, son of Manasseh, as priest of the Danite shrine. The pointed Masoretic name is מְנַשֶּׁה, but the נ is suspended. Without it, the consonants are משה, Moses (ordinarily pointed מֹשֶׁה). Exodus 2:22 expressly names Gershom as Moses' son. Sefaria's Hebrew source for Judges 18:30 encodes the raised nun with superscript markup; [Judges 18:30](https://www.sefaria.org/Judges.18.30) and [Exodus 2:22](https://www.sefaria.org/Exodus.2.22)."
+      },
+      {
+        "heading": "Documentary image",
+        "body": "[Raised Nun in Judges 18.30](https://commons.wikimedia.org/wiki/File:Raised_Nun_in_Judges_18.30.jpg), middle column of the reverse of extant folio 33, Aleppo Codex, c. 920 CE, attributed to Shlomo ben Buya'a. Public-domain manuscript crop (323 × 169 pixels, Commons SHA-1 fad33f81b4f12da4fbd4214e0d3a9e3dccf46b44; downloaded bytes verified). In the middle line, the small nun sits above the writing line between mem and shin. This is actual manuscript evidence, not a reconstructed letterform. The image does not tell us by itself why that letter was raised or when the tradition originated."
+      },
+      {
+        "heading": "Ancient independent textual evidence",
+        "body": "NETS Judges, printed p. 232 [PDF p. 38](https://ccat.sas.upenn.edu/nets/edition/07-judges-nets.pdf#page=38): the A recension has Moyses (Moses); B has Manasses (Manasseh). NETS introductory discussion explains that these are the two Greek textual traditions identified by Rahlfs (A and B), not necessarily every manuscript in each group independently. This is more than a modern typographic puzzle. The ancient versions preserve both readings in actual textual traditions; they do not establish which reading was original or the precise circumstances of the Hebrew variant."
+      },
+      {
+        "heading": "Interpretation",
+        "body": "[Rashi on Judges 18:30:1](https://www.sefaria.org/Rashi_on_Judges.18.30.1), drawing on Bava Batra 109b, explains the tradition as a change made out of respect for Moses, whose descendant's idolatrous conduct is narrated here. The suspended letter signals the alternative identity. Tamar Weissman, “The Dangling Nun, or Moses and the Case of the Smashed Infant: A Study in Midrashic Intertextuality,” *Megadim* 64 (2025), p. *5 and following, [PDF](https://kitveyet.herzog.ac.il/wp-content/uploads/2025/11/11The-Dangling-Nun-Tamar-Weissman.pdf), discusses the wider web of rabbinic textual associations. That is an interpretive reading, not a direct demonstration of the historical scribe's psychology."
+      },
+      {
+        "heading": "Classification",
+        "body": "verified manuscript phenomenon plus actual divergent ancient translation witnesses and traditional interpretation. High confidence for attestation; uncertainty about original reading/historical motive. The verified Aleppo image and A/B distinction support this comparison. No original priority claim."
+      }
+    ],
+    "related": [
+      "03",
+      "22",
+      "11",
+      "12",
+      "23",
+      "24",
+      "25"
+    ]
+  },
+  {
+    "id": "27",
+    "title": "The two serpents of Isaiah on a tablet from Ugarit",
+    "theme": "Stories Across Civilizations",
+    "kind": "Documentary",
+    "word": "לִוְיָתָן · ltn btn brḥ",
+    "verse": "Isaiah 27:1; KTU 1.5",
+    "abstract": "Two rare serpent epithets occur together in Isaiah and an older Ugaritic text, with shared poetic imagery rather than proof of direct copying.",
+    "blocks": [
+      {
+        "heading": "Biblical text",
+        "body": "Isaiah 27:1 twice names Leviathan: לִוְיָתָן נָחָשׁ בָּרִחַ and לִוְיָתָן נָחָשׁ עֲקַלָּתוֹן, the fleeing and twisting serpent. Compare [Isaiah 27:1](https://www.sefaria.org/Isaiah.27.1) and Psalm 74:14 (Leviathan's heads). These two descriptions are not common generic similarities; they occur together in the same formula."
+      },
+      {
+        "heading": "Ugaritic witness",
+        "body": "Late Bronze Age Ugarit, Baal Cycle, CAT/KTU 1.5 I 1–3. Compare *ltn btn brḥ* and *btn ʿqltn*. The Ugaritic name ltn corresponds to biblical Leviathan; Ugaritic btn (serpent) and Hebrew nāḥāš (serpent) are different words, but the paired epithets *brḥ* / בָּרִחַ and *ʿqltn* / עֲקַלָּתוֹן preserve extraordinarily close linguistic correspondence. The next Ugaritic line refers to seven heads; Psalm 74:14 speaks of multiple heads but does not number them. Ola Wikander, *Drought, Death and the Sun in Ugarit and Ancient Israel: A Philological and Comparative Study* (Eisenbrauns, 2014), p. 52, [PDF p. 69](https://lucris.lub.lu.se/ws/portalfiles/portal/96387483/Ola_Wikander_2014_Drought_Death_and_the_Sun_in_Ugarit_and_Ancient_Israel_a_Philological_and_Comparative_Study.pdf#page=69), provides the Ugaritic transliteration and his provisional translation of the immediate context. These are widely recognized parallels, not newly discovered by us."
+      },
+      {
+        "heading": "Narrative reversal",
+        "body": "In the Ugaritic passage the deity Mot (Death) is addressing Baal in the context of his earlier victory over the serpent and threatening to devour him. Isaiah 25:8 places the opposite image close to Isaiah's Leviathan verse: בִּלַּע הַמָּוֶת לָנֶצַח, swallowing death forever, followed by the wiping away of tears. Compare J. F. Healey, ‘Death Is Swallowed Up in Victory: Canaanite Mot in Prophecy and Apocalypse,’ pp. 205–206 [Brill preview](https://brill.com/previewpdf/book/edcoll/9789004276024/B9789004276024-s015.xml), on the defeat-of-death motif; Mark S. Smith, *The Origins of Biblical Monotheism: Israel’s Polytheistic Background and the Ugaritic Texts* (Oxford, 2001), p. 36 (excerpted [here](https://intertextual.bible/text/ktu-1.5-i.7/isaiah-25.8)), explicitly compares CAT 1.5 I 6–8, II 2–6 to Isaiah 25:8 as a reversal. The original full Smith page has not been independently retrieved; the Ugaritic wording was checked in Wikander and Isaiah in the Hebrew text. This is a comparison of imagery, not an assertion that the name Mot, deity of a different tradition, is a real counterpart to HaShem or that Isaiah directly copied this particular tablet."
+      },
+      {
+        "heading": "Classification",
+        "body": "extremely strong documented Northwest Semitic poetic formula and broader comparative narrative, with cognate epithets; historical direction/path of transmission not established. Distinguish shared literary inheritance/adaptation from direct dependence. The contrast between a monster threatening to devour a deity and Isaiah's proclamation of the defeat of death is a beautiful theological/literary reading, not a claim of identity between religions."
+      }
+    ],
+    "related": [
+      "13",
+      "28"
+    ]
+  },
+  {
+    "id": "28",
+    "title": "Balaam's name and the vision on a plaster wall",
+    "theme": "Stories Across Civilizations",
+    "kind": "Documentary",
+    "word": "בִּלְעָם בֶּן־בְּעֹר",
+    "verse": "Numbers 22:5; Deir ʿAlla",
+    "abstract": "An Iron Age plaster inscription names Balaam son of Beor, a seer with a nocturnal vision. The inscription tells a different story.",
+    "blocks": [
+      {
+        "heading": "Physical witness and dating",
+        "body": "Deir ʿAlla, eastern Jordan Valley, Jordan; text in black and red ink on wall plaster, discovered in 1967. The dating varies around the eighth century BCE/c. 700 BCE. Combination I preserves the named seer *blʿm br bʿr* (Hebrew-letter transcription בלעם בר בער) and the description *ḥzh ʾlhn* (seer of the gods). The name occurs in lines I.2 and I.4; parts of the opening line I.1 are reconstructed. Script classification and dialect classification are distinct and disputed: Aramaic-like writing, local Northwest Semitic dialect, alternatives including Canaanite. Do not identify modern square Hebrew transcription with the original script."
+      },
+      {
+        "heading": "Torah comparison",
+        "body": "Numbers 22:5 בִּלְעָם בֶּן־בְּעֹר; the patronymic uses Hebrew בן instead of inscriptional בר and the ancient writing lacks the Hebrew vav in Beor. Numbers 22:8–9 and 22:20 describe a night encounter; in the wall text the gods come to the seer at night. Numbers 24:4 and 16 contain the vision formula מַחֲזֵה שַׁדַּי יֶחֱזֶה. The plaster text refers to the plural *šdyn*, transcribed שדין (often vocalized *šaddāyîn*), whereas the Torah refers to Shaddai (שַׁדַּי, traditionally Almighty) as the source of the vision. The lexical relationship is discussed in scholarship, but its precise etymology and the inscription's vocalization remain debated. This is striking because of the same name, prophetic role, night encounter and related vocabulary together, not merely a similar-sounding name."
+      },
+      {
+        "heading": "Sources",
+        "body": "J. Hoftijzer and G. van der Kooij, *Aramaic Texts from Deir ʿAlla* (Brill, 1976), original publication; Jo Ann Hackett, *The Balaam Text from Deir ʿAllā* (1980); Baruch A. Levine, “The Deir 'Alla Plaster Inscriptions (2.27),” in *The Context of Scripture*, vol. 2 (2003); Martti Nissinen, *Ancient Prophecy: Near Eastern, Biblical, and Greek Perspectives* (Oxford, 2017), pp. 108–109 [Library of Congress PDF p. 129](https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/66/78/30/2019667830/2019667830.pdf#page=129) (transliteration, discovery circumstances, genre and reference to earlier sources); Matthew Saunders, ‘Balaam Inscription from Tell Deir ʿAllā,’ ed. Andrew Danielson, Database of Religious History (2024), [DOI 10.5281/zenodo.12574440](https://doi.org/10.5281/zenodo.12574440) (scholarly transcription, discussion and references, including Shaddai-gods and alternative etymologies); [Numbers 22:5](https://www.sefaria.org/Numbers.22.5); [Numbers 24:4](https://www.sefaria.org/Numbers.24.4)."
+      },
+      {
+        "heading": "Classification",
+        "body": "actual Iron Age inscription naming an identifiable literary figure also found in Torah; strong shared narrative tradition and related lexical/formulaic vocabulary. It does not prove that all episodes in Numbers occurred historically, that this text directly derives from the Torah or vice versa, or that the polytheistic setting and the Torah's account are theologically equivalent. The wall text tells a different story."
+      }
+    ],
+    "related": [
+      "13",
+      "27"
+    ]
+  }
+]
