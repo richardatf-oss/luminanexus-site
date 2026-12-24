@@ -91,7 +91,7 @@ function page({ timezone = 'America/Phoenix', now = '2026-11-29T19:00:00Z', stor
     return { ...studyWeek(clock, timezone), diaspora: params.get('diaspora'), timezone,
       name: 'Vayeshev', ref: 'Genesis 37:1-40:23', readings: ['Genesis 37:1-37:11'], description: '' };
   };
-  const passage = { he: ['שָׁלוֹם'], en: ['Peace'], sections: [37, 1], toSections: [37, 1] };
+  const passage = { ref: 'Genesis 37:1-11', he: Array(11).fill('שָׁלוֹם'), en: Array(11).fill('Peace'), sections: [37, 1], toSections: [37, 11] };
   const ok = data => ({ ok: true, json: async () => data });
   const fetch = async (url, options) => {
     calls.push({ url, options });
@@ -238,4 +238,97 @@ test('a superseded region response cannot overwrite the latest calendar or reena
   assert.equal(ui.get('portion-current').textContent, 'Current portion: Vayeshev');
   assert.equal(ui.get('refresh-weekly-portion').disabled, false);
   assert.match(ui.get('portion-status').textContent, /Diaspora/);
+});
+
+test('calendar rollover outage recovers on network reconnection without a manual refresh', async () => {
+  let offline = false;
+  const ui = page({ now: '2026-11-29T06:59:00Z', fetcher: (url, options, data, ok) =>
+    url.includes('weekly-portion') && offline ? { ok: false } : ok(data) });
+  await settle();
+  ui.get('journal-observation').value = 'Saturday note before outage';
+  await ui.get('journal-observation').fire('input');
+  offline = true;
+  ui.setNow('2026-11-29T07:01:00Z');
+  await ui.tick();
+  assert.match(ui.get('portion-status').textContent, /could not be verified/);
+  assert.equal(ui.get('weekly-study').hidden, true);
+  assert.doesNotMatch(decodeURIComponent(ui.links[0].href), /calendar.verified.Vayeshev/);
+  assert.match(ui.get('journal-portion').textContent, /2026-11-28/);
+  assert.equal(ui.get('journal-observation').value, 'Saturday note before outage');
+  offline = false;
+  await ui.window.fire('online');
+  await settle();
+  assert.match(ui.get('portion-status').textContent, /Verified for Shabbat 2026-12-05/);
+  assert.equal(ui.get('weekly-study').hidden, false);
+  assert.equal(ui.get('journal-observation').value, '');
+  const old = [...ui.storage.entries()].find(([key]) => key.includes('2026-11-28') && key.endsWith(':journal'));
+  assert.equal(JSON.parse(old[1])['journal-observation'], 'Saturday note before outage');
+});
+
+test('a blank verse in both translations must never shift the labels of later verses', async () => {
+  const ui = page({ fetcher: (url, options, data, ok) => url.includes('weekly-portion')
+    ? ok({ ...data, readings: ['Genesis 37:1-3'] })
+    : ok({ ref:'Genesis 37:1-3', he: ['א', '', 'ג'], en: ['first', '', 'third'], sections: [37,1], toSections: [37,3] }) });
+  await settle();
+  const rows=ui.get('weekly-verses').children;
+  assert.equal(rows.length,3);
+  assert.deepEqual(rows.map(row=>row.children[0].textContent), ['Verse 37:1','Verse 37:2','Verse 37:3']);
+  assert.match(rows[1].children[1].children[1].textContent,/unavailable/);
+  assert.match(rows[1].children[2].children[1].textContent,/unavailable/);
+});
+
+test('a response for a different passage is withheld rather than mislabeled', async () => {
+  const ui=page({fetcher:(url,options,data,ok)=>url.includes('weekly-portion')
+    ? ok(data) : ok({ ...data, ref:'Genesis 38:1-11', sections:[38,1], toSections:[38,11] })});
+  await settle();
+  assert.equal(ui.get('weekly-passage').hidden,true);
+  assert.equal(ui.get('retry-weekly-passage').hidden,false);
+});
+
+test('calendar failures retry at a bounded interval and never replace a manual portion', async () => {
+  let offline = true;
+  const ui=page({fetcher:(url,options,data,ok)=>url.includes('weekly-portion') && offline ? {ok:false} : ok(data)});
+  await settle();
+  await ui.tick();
+  assert.equal(ui.calls.filter(call=>call.url.includes('weekly-portion')).length,1);
+  ui.setNow('2026-11-29T19:05:00Z');
+  offline = false;
+  await ui.tick();
+  assert.match(ui.get('portion-status').textContent,/Verified/);
+  ui.get('manual-portion').value='Noach';
+  await ui.get('apply-manual-portion').fire('click');
+  ui.setNow('2026-11-30T19:05:00Z');
+  await ui.window.fire('online');
+  await ui.tick();
+  assert.equal(ui.get('portion-current').textContent,'Current portion: Noach');
+  assert.equal(ui.calls.filter(call=>call.url.includes('weekly-portion')).length,2);
+});
+
+test('cross-chapter bilingual rows keep their exact coordinates including blank slots', async () => {
+  const ui=page({fetcher:(url,options,data,ok)=>url.includes('weekly-portion')
+    ? ok({...data,readings:['Genesis 37:35-38:2']})
+    : ok({ref:'Genesis 37:35-38:2',he:[['א',''],['ג','ד']],en:[['First',''],['Third','Fourth']],sections:['37','35'],toSections:['38','2']})});
+  await settle();
+  assert.deepEqual(ui.get('weekly-verses').children.map(row=>row.children[0].textContent),['Verse 37:35','Verse 37:36','Verse 38:1','Verse 38:2']);
+});
+
+test('refresh and outage recovery preserve a user-selected section on the same day', async () => {
+  let offline=false;
+  const readings=Array.from({length:7},(_,i)=>`Genesis 37:${i+1}`);
+  const ui=page({fetcher:(url,options,data,ok)=>{
+    if(url.includes('weekly-portion'))return offline?{ok:false}:ok({...data,readings});
+    const ref=new URL(url,'https://example.test').searchParams.get('ref');
+    const verse=Number(ref.split(':')[1]);return ok({ref,he:'א',en:'Fixture',sections:[37,verse],toSections:[37,verse]});
+  }});
+  await settle();
+  ui.get('weekly-reading-day').value=readings[4];
+  await ui.get('weekly-reading-day').fire('change');
+  offline=true;
+  await ui.get('refresh-weekly-portion').fire('click');
+  await settle();
+  offline=false;
+  await ui.window.fire('online');
+  await settle();
+  assert.equal(ui.get('weekly-reading-day').value,readings[4]);
+  assert.match(new URL(ui.links[0].href,'https://example.test').searchParams.get('chavrutaQuestion'),/Genesis 37:5/);
 });

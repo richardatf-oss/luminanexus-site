@@ -25,7 +25,7 @@ const JUDAISM_PROMPTS = [
 
 const defaultProfile = {
   displayName: "",
-  gradeBand: "K-2",
+  gradeBand: "",
   track: "Aleph",
   currentSkill: "Finding Hebrew starting point",
 };
@@ -34,7 +34,7 @@ function ChavrutaClassroom() {
   const [profile, setProfile] = useState(defaultProfile);
   const [lessonContext, setLessonContext] = useState(null);
   const [question, setQuestion] = useState("");
-  const [mode, setMode] = useState("hebrew-classroom");
+  const [mode, setMode] = useState("judaism-study");
   const [answer, setAnswer] = useState("");
   const [conversation, setConversation] = useState([]);
   const inFlight = useRef(false);
@@ -180,7 +180,6 @@ function ChavrutaClassroom() {
         body: JSON.stringify({
           question: trimmedQuestion,
           profile: {
-            name: activeProfile.displayName,
             gradeBand: activeProfile.gradeBand,
             track: activeProfile.track,
             currentSkill: activeProfile.currentSkill,
@@ -339,12 +338,7 @@ function ChavrutaClassroom() {
 
             {mode === "source-library" && (
               <p className="context-note">
-                Explore Jewish texts and commentaries. When you name a Genesis,
-                Exodus, Leviticus, Numbers, or Deuteronomy verse, Chavruta fetches
-                that exact range from Sefaria. This verifies the biblical text,
-                not a commentary; commentary citations are identified as checked
-                or suggested for you to look up. Automatic verse lookup currently
-                covers the Torah; other text references are not fetched here.
+                Explore Jewish texts and commentaries. When you name a Tanakh book, chapter, and verse in English, Chavruta requests that exact range from Sefaria, using Jewish versification. This verifies the biblical text only, not commentary; suggested commentary citations still need to be checked.
                 <span className="hero-actions">
                   <button className="button secondary" type="button" disabled={loading} onClick={() => usePrompt("Study Genesis 1:1–5. Summarize only this range, quote one Hebrew phrase exactly, and separate the text from interpretation.")}>Try a source-based Torah study</button>
                 </span>
@@ -373,7 +367,7 @@ function ChavrutaClassroom() {
 
             <p className="note" id="chavruta-keyboard-help">The Hebrew keyboard opens when you focus this box. Use it to enter Hebrew letters and vowel marks, or keep using your device keyboard and paste.</p>
             <p className="note">Press Enter to ask. Press Shift + Enter for a new line.</p>
-            <p className="note">Your question, the last four exchanges in this open study, and any learning preferences are sent to our answer service and OpenAI when you ask. The conversation is kept only in this page session, not saved on this device. Please leave out private personal information.</p>
+            <p className="note">Your question, up to four recent exchanges, and learning preferences are sent to our answer service and OpenAI. Your optional profile nickname stays on this device. Chat history is not saved by this page. Please leave out private personal information; children should study with a teacher or parent.</p>
             <button className="button primary" type="submit" disabled={loading}>
               {loading ? "Asking..." : conversation.length ? "Continue with Chavruta" : "Ask Chavruta"}
             </button>
@@ -422,6 +416,7 @@ function ChavrutaClassroom() {
               value={profile.gradeBand}
               onChange={event => updateProfile("gradeBand", event.target.value)}
             >
+              <option value="">Not specified</option>
               <option value="K-2">K-2</option>
               <option value="3-5">3-5</option>
               <option value="6-8">6-8</option>
@@ -455,9 +450,7 @@ function ChavrutaClassroom() {
             <p className="note">
               Use a first name or nickname only. Your profile is saved on this
               device when you save it. When you ask a question, your question,
-              nickname, grade band, Hebrew track, and current Hebrew skill are
-              sent to our answer service and OpenAI. You can leave the nickname
-              blank. Please avoid private personal information.
+              grade band, Hebrew track, and current Hebrew skill are sent to our answer service and OpenAI. The profile nickname is not sent. Please avoid private personal information.
             </p>
             <a className="button secondary" href="/placement-quick-check.html">Hebrew Placement Quick-Check</a>
 

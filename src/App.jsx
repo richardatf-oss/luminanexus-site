@@ -3,12 +3,13 @@ import Header from "./components/Header.jsx";
 import ChavrutaClassroom from "./components/ChavrutaClassroom.jsx";
 import DoorwayFinder from "./components/DoorwayFinder.jsx";
 import { openChavruta, readLessonContext } from "./data/chavruta-navigation.js";
+import { lessonLimits } from "./data/curriculum.js";
 import "./styles/home.css";
 
 const tracks = [
-  { name: "Aleph", letter: "א", subtitle: "First letters", lessons: 36, image: "aleph-doorway.webp", description: "Learn the shapes, sounds, and vowels. Begin reading with small, encouraging steps." },
-  { name: "Bet", letter: "ב", subtitle: "Build words", lessons: 32, image: "bet-building-words.webp", description: "Blend familiar sounds into words, greetings, and short conversations." },
-  { name: "Gimel", letter: "ג", subtitle: "Read with meaning", lessons: 32, image: "gimel-reading-meaning.webp", description: "Read words and phrases, connect them to meaning, and explain what you notice." },
+  { name: "Aleph", letter: "א", subtitle: "First letters", lessons: lessonLimits.aleph, image: "aleph-doorway.webp", description: "Learn the shapes, sounds, and vowels. Begin reading with small, encouraging steps." },
+  { name: "Bet", letter: "ב", subtitle: "Build words", lessons: lessonLimits.bet, image: "bet-building-words.webp", description: "Blend familiar sounds into words, greetings, and short conversations." },
+  { name: "Gimel", letter: "ג", subtitle: "Read with meaning", lessons: lessonLimits.gimel, image: "gimel-reading-meaning.webp", description: "Read words and phrases, connect them to meaning, and explain what you notice." },
 ];
 const legacyPages = new Set(["mission", "pilot", "schools", "support"]);
 
@@ -75,22 +76,65 @@ export default function App() {
     <div className="site home-page">
       <Header />
       <main id="main-content" tabIndex={-1}>
+        {learningPlace && <aside className="home-resume" aria-label="Continue learning">
+          <div><span className="eyebrow">Welcome back</span><p><strong>{learningPlace.track} · Lesson {learningPlace.lesson}</strong> — {learningPlace.title}</p><small>Your last opened lesson on this device.</small></div>
+          <div className="home-resume-actions"><a className="button primary" href={learningPlace.href}>Continue learning</a><button className="text-button" type="button" onClick={() => { try { localStorage.removeItem("luminanexus-learning-place-v1"); } catch {} setLearningPlace(null); }}>Clear saved place</button></div>
+        </aside>}
+
         <section id="home" className="hero home-hero">
           <div className="home-hero-copy">
             <p className="eyebrow">LuminaNexus Foundation · Ivrit HaOr</p>
             <h1>Every letter is <span>a beginning.</span></h1>
-            <p className="hero-text">Learn Hebrew. Explore Jewish wisdom. Find a place to begin, and a study partner for the journey.</p>
+            <p className="hero-text">Learn Hebrew with confidence. Discover the language, explore Torah with care, and find a study partner for the journey.</p>
             <nav className="hero-actions" aria-label="Featured study paths">
               <a className="button primary" href="#tracks">Start learning Hebrew</a>
-              <a className="home-hero-link" href="/root-explorer.html">Study Hebrew roots</a>
-              <a className="home-hero-link" href="/231-gates.html">Explore the 231 Gates</a>
+              <a className="button secondary hero-study" href="/noahide-parcha.html#portion">This week’s Torah</a>
+              <a className="home-hero-link" href="/#chavruta">Study with Chavruta →</a>
             </nav>
-            <p className="home-welcome">No student is late to Hebrew. Start by readiness, at any age.</p>
+            <p className="home-welcome">{tracks.reduce((sum, track) => sum + track.lessons, 0)} guided lessons · Printable workbooks · Open study tools</p>
           </div>
           <figure className="home-hero-art">
             <img src="/images/ivrit-haor-hero.webp" alt="An open book becoming a luminous tree, with a welcoming doorway among its roots" fetchPriority="high" width="1024" height="1024" />
             <figcaption><span lang="he" dir="rtl">אוֹר</span><span>or · light</span></figcaption>
           </figure>
+        </section>
+
+        <section id="study-doorways" className="section home-paths" aria-labelledby="paths-heading">
+          <div className="section-heading"><p className="eyebrow">Begin wherever you are</p><h2 id="paths-heading">Choose your doorway.</h2></div>
+          <div className="home-path-grid">
+            <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">א</span><h3>Learn Hebrew</h3><p>Letters, sounds, words, and meaning. Three gentle tracks meet you where you are.</p><a href="#tracks">Choose a Hebrew track</a></article>
+            <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">ס</span><h3>Study Torah</h3><p>Follow the weekly portion, consult Jewish sources, or ask Chavruta a thoughtful question.</p><a href="/study.html">Find a study path</a></article>
+            <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">מ</span><h3>Discover Hebrew</h3><p>Explore roots, historical scripts, letter pairs and the patterns hidden in text.</p><a href="/discover.html">Open discovery tools</a></article>
+          </div>
+        </section>
+
+        <aside className="home-resume" aria-label="Weekly Torah study"><div><span className="eyebrow">Weekly Torah study</span><p><strong>Read this week’s portion</strong></p><small>Hebrew, English, guided reflection and source links.</small></div><a className="button primary" href="/noahide-parcha.html#portion">Open weekly reading</a></aside>
+
+        <section id="ivrit-haor" className="section home-learning">
+          <div id="tracks" className="section-heading"><p className="eyebrow">Ivrit HaOr · Hebrew of Light</p><h2>From the first letter<br />to the meaning of a word.</h2><p className="section-intro">Choose by what feels familiar, rather than age or grade. Each track pairs online lessons with a printable workbook. Repeat a lesson whenever it helps.</p></div>
+          <div className="track-grid">
+            {tracks.map(track => <article className="track-card home-track" key={track.name}>
+              <img className="track-image" src={`/images/${track.image}`} alt="" loading="lazy" width="1024" height="1024" />
+              <div className="home-track-copy"><p className="eyebrow">{track.lessons} lessons · {track.name} Track</p><h3><span lang="he" aria-hidden="true">{track.letter}</span> {track.subtitle}</h3><p>{track.description}</p>
+              <a className="button primary" href={`/${track.name.toLowerCase()}-track.html#lesson-1`}>Begin {track.name}</a>
+              <a className="home-download" href={`/downloads/${track.name}_Track_Printable.pdf`}>Printable workbook <span className="file-type">PDF</span></a></div>
+            </article>)}
+          </div>
+          <details id="find-your-doorway" className="home-placement" open={finderOpen} onToggle={event => setFinderOpen(event.currentTarget.open)}><summary>Not sure where to start? Find your Hebrew track.</summary><DoorwayFinder /></details>
+        </section>
+
+        <section id="hebrew-discovery-laboratory" className="section home-laboratory" aria-labelledby="laboratory-heading">
+          <div className="section-heading">
+            <p className="eyebrow">Explore at your own pace</p>
+            <h2 id="laboratory-heading">Hebrew Discovery Laboratory</h2>
+            <p className="section-intro">Look closely at letters, experiment with vowel patterns, and compare the ways Hebrew has been written through time.</p>
+          </div>
+          <div className="home-lab-grid">
+            <article className="home-path"><h3>Letters &amp; vowels</h3><p>Compare letter shapes, try vowel patterns, and match the five final forms.</p><a href="/letter-lab.html">Enter the Letter &amp; Vowel Laboratory</a></article>
+            <article className="home-path"><h3>Scripts through time</h3><p>Compare four script traditions, follow a Hebrew word, and explore artifact cases in the Historical Script Museum.</p><a href="/script-museum.html">Explore the script museum</a></article>
+            <article className="home-path"><h3>Torah Engine</h3><p>Explore source-labelled corpus statistics, letter frequencies, and research tools.</p><a href="/torah-engine.html">Open the Torah Engine</a></article><article className="home-path"><h3>Numbers &amp; names</h3><p>Calculate letter values or explore the spelling and sounds of a name with Chavruta.</p><a href="/gematria.html">Try the gematria calculator</a></article>
+          </div>
+          <a className="home-text-link home-lab-more" href="/discover.html">Browse all discovery tools</a>
         </section>
 
         <section id="root-gates" className="section home-explorations" aria-labelledby="explorations-heading">
@@ -140,49 +184,6 @@ export default function App() {
             <a className="button primary" href="/bridge-campaign.html">Play the game</a>
           </div>
           <img src="/images/bridge-of-letters/restored-bridge.webp" alt="Elijah and Blaze beside a lantern-lit bridge in a woodland adventure" loading="lazy" width="960" height="640" />
-        </section>
-
-        <section id="hebrew-discovery-laboratory" className="section home-laboratory" aria-labelledby="laboratory-heading">
-          <div className="section-heading">
-            <p className="eyebrow">Explore at your own pace</p>
-            <h2 id="laboratory-heading">Hebrew Discovery Laboratory</h2>
-            <p className="section-intro">Look closely at letters, experiment with vowel patterns, and compare the ways Hebrew has been written through time.</p>
-          </div>
-          <div className="home-lab-grid">
-            <article className="home-path"><h3>Letters &amp; vowels</h3><p>Compare letter shapes, try vowel patterns, and match the five final forms.</p><a href="/letter-lab.html">Enter the Letter &amp; Vowel Laboratory</a></article>
-            <article className="home-path"><h3>Scripts through time</h3><p>Compare four script traditions, follow a Hebrew word, and explore artifact cases in the Historical Script Museum.</p><a href="/script-museum.html">Explore the script museum</a></article>
-            <article className="home-path"><h3>Numbers &amp; names</h3><p>Calculate letter values or explore the spelling and sounds of a name with Chavruta.</p><a href="/gematria.html">Try the gematria calculator</a></article>
-          </div>
-          <a className="home-text-link home-lab-more" href="/discover.html">Browse all discovery tools</a>
-        </section>
-
-        {learningPlace && <aside className="home-resume" aria-label="Continue learning">
-          <div><span className="eyebrow">Welcome back</span><p><strong>{learningPlace.track} · Lesson {learningPlace.lesson}</strong> — {learningPlace.title}</p><small>Your last opened lesson on this device.</small></div>
-          <div className="home-resume-actions"><a className="button primary" href={learningPlace.href}>Continue learning</a><button className="text-button" type="button" onClick={() => { try { localStorage.removeItem("luminanexus-learning-place-v1"); } catch {} setLearningPlace(null); }}>Clear saved place</button></div>
-        </aside>}
-
-        <section id="study-doorways" className="section home-paths" aria-labelledby="paths-heading">
-          <div className="section-heading"><p className="eyebrow">Your next step</p><h2 id="paths-heading">What brings you here?</h2></div>
-          <div className="home-path-grid">
-            <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">א</span><h3>Learn Hebrew</h3><p>Letters, sounds, words, and meaning. Three gentle tracks meet you where you are.</p><a href="#tracks">Choose a Hebrew track</a></article>
-            <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">ס</span><h3>Jewish study</h3><p>Read a source, follow the weekly Noahide study, or browse guided learning resources.</p><a href="/study.html">Find a study path</a></article>
-            <article className="home-path"><span className="home-path-mark" lang="he" aria-hidden="true">מ</span><h3>Teach a class</h3><p>A teacher guide, a first lesson, and practical tools to help every learner begin.</p><a href="/teacher-resources.html">Open teacher resources</a></article>
-          </div>
-        </section>
-
-        <aside className="home-resume" aria-label="Weekly Torah study"><div><span className="eyebrow">Weekly Torah study</span><p><strong>Read this week’s portion</strong></p><small>Hebrew, English, guided reflection and source links.</small></div><a className="button primary" href="/noahide-parcha.html#portion">Open weekly reading</a></aside>
-
-        <section id="ivrit-haor" className="section home-learning">
-          <div id="tracks" className="section-heading"><p className="eyebrow">Ivrit HaOr · Hebrew of Light</p><h2>From the first letter<br />to the meaning of a word.</h2><p className="section-intro">Choose by what feels familiar, rather than age or grade. Each track pairs online lessons with a printable workbook. Repeat a lesson whenever it helps.</p></div>
-          <div className="track-grid">
-            {tracks.map(track => <article className="track-card home-track" key={track.name}>
-              <img className="track-image" src={`/images/${track.image}`} alt="" loading="lazy" width="1024" height="1024" />
-              <div className="home-track-copy"><p className="eyebrow">{track.lessons} lessons · {track.name} Track</p><h3><span lang="he" aria-hidden="true">{track.letter}</span> {track.subtitle}</h3><p>{track.description}</p>
-              <a className="button primary" href={`/${track.name.toLowerCase()}-track.html#lesson-1`}>Begin {track.name}</a>
-              <a className="home-download" href={`/downloads/${track.name}_Track_Printable.pdf`}>Printable workbook <span className="file-type">PDF</span></a></div>
-            </article>)}
-          </div>
-          <details id="find-your-doorway" className="home-placement" open={finderOpen} onToggle={event => setFinderOpen(event.currentTarget.open)}><summary>Not sure where to start? Find your Hebrew track.</summary><DoorwayFinder /></details>
         </section>
 
         <section id="resources" className="section home-teachers">

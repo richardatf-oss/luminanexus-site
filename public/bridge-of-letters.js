@@ -33,6 +33,7 @@ function choicesWithCorrectAnswer(items, correctIndex, previousPosition = null) 
 }
 let findOrderKey = null, findOrder = [], currentFindCorrectPosition = null, previousFindCorrectPosition = null;
 let meaningOrderKey = null, meaningOrder = [];
+let buildOrderKey = null, buildOrder = [];
 const targetFor = state => TARGET_ORDER[state.findIndex] || null;
 
 export function createInitialState(saved) {
@@ -197,7 +198,7 @@ if (root) {
       stageMarkup = panel("Find " + names[target.id], '<p class="task-copy">Choose the stone named below. Look carefully at its shape and marks.</p><p class="target-prompt">' + escapeText(names[target.id]) + (target.id === "cholam" ? " — the dot above Vav" : "") + '</p><div class="progress-dots" aria-label="Letters collected: ' + state.collected.length + ' of 3">' + TARGET_ORDER.map(id => '<span class="' + (state.collected.includes(id) ? "is-complete" : "") + '">' + (state.collected.includes(id) ? "✓" : "•") + '</span>').join("") + '</div><div class="stone-grid" aria-label="Six letter stones">' + tiles + '</div><div class="game-actions"><button type="button" class="secondary-button" data-action="help">Help me</button><button type="button" class="quiet-button" data-action="showTarget">Show me</button></div><p class="live-message">' + escapeText(clues || state.message) + '</p>');
     } else if (state.stage === "build") {
       const slotButtons = TARGET_ORDER.map((id, index) => '<div class="word-slot"><span class="slot-number" aria-hidden="true">' + (index + 1) + '</span><span class="slot-glyph">' + (state.placed[index] ? he(stoneById(state.placed[index]).glyph, "slot-hebrew") : '<span aria-hidden="true">·</span>') + '</span></div>').join("");
-      const trayKey = state.placed.length;
+      const trayKey = state.placed.join(",");
       if (buildOrderKey !== trayKey) { buildOrder = shuffled(state.collected.filter(id => !state.placed.includes(id))); buildOrderKey = trayKey; }
       const availableIds = buildOrder;
       const available = availableIds.map(id => {
@@ -230,6 +231,7 @@ if (root) {
     else if (action === "chooseMeaning") state = transition(state, { type: action, meaning: button.dataset.meaning });
     else state = transition(state, { type: action });
     const stageChanged = state.stage !== previousStage;
+    if (stageChanged) { buildOrderKey = null; meaningOrderKey = null; findOrderKey = null; }
     saveState();
     render();
     if (stageChanged) {

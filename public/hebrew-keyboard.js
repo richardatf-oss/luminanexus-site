@@ -8,6 +8,7 @@ const MARKS = [
   ['ַ', 'Patach'], ['ָ', 'Qamatz'], ['ֶ', 'Segol'], ['ֵ', 'Tsere'],
   ['ִ', 'Hiriq'], ['ֹ', 'Holam'], ['ֻ', 'Kubutz'], ['ְ', 'Sheva'],
   ['ּ', 'Dagesh'], ['ׁ', 'Shin dot'], ['ׂ', 'Sin dot'],
+  ['ֲ', 'Hataf Patach'], ['ֱ', 'Hataf Segol'], ['ֳ', 'Hataf Qamatz'],
 ];
 
 const FIELD_SELECTOR = 'input[lang="he"], textarea[lang="he"], [data-hebrew-keyboard]';
@@ -39,17 +40,25 @@ const wiredFields = new WeakSet();
   panel.append(keyRows);
   let activeField = null;
   let activeTrigger = null;
+  let restoringFocus = false;
+
+  function updateValue(field, next, caret) {
+    // Use the native setter so controlled React fields receive the change too.
+    const proto = field instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, 'value').set.call(field, next);
+    field.setSelectionRange(caret, caret);
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  }
 
   function insertText(value) {
-    if (!activeField) return;
+    if (!activeField?.isConnected || activeField.disabled || activeField.readOnly) return;
     const field = activeField;
     const start = Number.isInteger(field.selectionStart) ? field.selectionStart : field.value.length;
     const end = Number.isInteger(field.selectionEnd) ? field.selectionEnd : start;
     const current = field.value;
     if (value === 'BACKSPACE') {
       if (start !== end) {
-        field.value = current.slice(0, start) + current.slice(end);
-        field.setSelectionRange(start, start);
+        updateValue(field, current.slice(0, start) + current.slice(end), start);
       } else if (start > 0) {
         const prefix = current.slice(0, start);
         let removeStart;
@@ -65,19 +74,18 @@ const wiredFields = new WeakSet();
           }
           removeStart = start - removed.length;
         }
-        field.value = current.slice(0, removeStart) + current.slice(end);
-        field.setSelectionRange(removeStart, removeStart);
+        updateValue(field, current.slice(0, removeStart) + current.slice(end), removeStart);
       }
+    } else if (value === 'REMOVE_MARK') {
+      // Remove only the immediately preceding combining mark, never its base letter.
+      const mark = current.slice(0, start).match(/\p{M}$/u)?.[0];
+      if (start === end && mark) updateValue(field, current.slice(0, start - mark.length) + current.slice(end), start - mark.length);
     } else if (value === 'CLEAR') {
-      field.value = '';
-      field.setSelectionRange(0, 0);
+      updateValue(field, '', 0);
     } else {
       const next = current.slice(0, start) + value + current.slice(end);
-      field.value = next;
-      const caret = start + value.length;
-      field.setSelectionRange(caret, caret);
+      if (field.maxLength < 0 || next.length <= field.maxLength) updateValue(field, next, start + value.length);
     }
-    field.dispatchEvent(new Event('input', { bubbles: true }));
     field.focus({ preventScroll: true });
   }
 
@@ -85,7 +93,7 @@ const wiredFields = new WeakSet();
     const key = document.createElement('button');
     key.type = 'button';
     key.className = `hebrew-key hebrew-key--${kind}`;
-    key.textContent = value === ' ' ? 'Space' : value === 'BACKSPACE' ? '⌫' : value === 'CLEAR' ? 'Clear' : value;
+    key.textContent = value === ' ' ? 'Space' : value === 'BACKSPACE' ? '⌫' : value === 'CLEAR' ? 'Clear' : value === 'REMOVE_MARK' ? 'Remove mark' : value;
     key.setAttribute('aria-label', label);
     if (kind === 'letter' || kind === 'mark') {
       key.lang = 'he';
@@ -121,6 +129,7 @@ const wiredFields = new WeakSet();
     makeKey('Insert maqaf', '־', 'action'),
     makeKey('Insert geresh', '׳', 'action'),
     makeKey('Insert gershayim', '״', 'action'),
+    makeKey('Remove mark', 'REMOVE_MARK', 'action'),
     makeKey('Delete before the cursor', 'BACKSPACE', 'action'),
     makeKey('Clear the text field', 'CLEAR', 'action'),
   );
@@ -128,12 +137,15 @@ const wiredFields = new WeakSet();
   document.body.append(panel);
 
   function show(field, trigger) {
+    if (field.disabled || field.readOnly) return;
+    if (activeTrigger !== trigger) activeTrigger?.setAttribute('aria-expanded', 'false');
     activeField = field;
     activeTrigger = trigger;
     panel.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
     field.setAttribute('aria-keyshortcuts', 'Escape');
     requestAnimationFrame(() => {
+      if (panel.hidden || activeField !== field) return;
       const panelTop = panel.getBoundingClientRect().top;
       const fieldBottom = field.getBoundingClientRect().bottom;
       if (fieldBottom > panelTop - 12) window.scrollBy({ top: fieldBottom - panelTop + 24, behavior: 'smooth' });
@@ -141,10 +153,15 @@ const wiredFields = new WeakSet();
   }
 
   function hide() {
+    const field = activeField;
     panel.hidden = true;
     activeTrigger?.setAttribute('aria-expanded', 'false');
     activeField = null;
     activeTrigger = null;
+    if (field?.isConnected && !field.disabled) {
+      restoringFocus = true;
+      try { field.focus({ preventScroll: true }); } finally { restoringFocus = false; }
+    }
   }
 
   close.addEventListener('click', hide);
@@ -173,7 +190,7 @@ const wiredFields = new WeakSet();
     });
     const label = field.closest('label');
     (label || field).after(trigger);
-    field.addEventListener('focus', () => show(field, trigger));
+    field.addEventListener('focus', () => { if (!restoringFocus) show(field, trigger); });
     field.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !panel.hidden) hide();
     });

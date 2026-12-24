@@ -9,10 +9,10 @@
   font: 400 1rem/1.5 Arial, sans-serif;
 }
 .ln-navigation *, .ln-navigation *::before, .ln-navigation *::after { box-sizing: border-box; }
-.ln-navigation .ln-nav { display: flex; align-items: center; gap: 1.4rem; width: 100%; max-width: 1680px; margin: 0 auto; padding: .85rem 1.25rem; border: 0; font: inherit; }
+.ln-navigation .ln-nav { display: flex; align-items: center; gap: 1.1rem; width: 100%; max-width: 1360px; margin: 0 auto; padding: .85rem 1.25rem; border: 0; font: inherit; }
 .ln-navigation .ln-brand { display: flex; flex-shrink: 0; align-items: center; gap: .7rem; padding: 0; color: #14213d; background: none; border: 0; border-radius: 0; text-decoration: none; font: 700 1.2rem/1.5 Georgia, serif; }
 .ln-navigation .ln-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #14213d; color: #f2c14e; font-size: 1.6rem; }
-.ln-navigation .ln-links { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
+.ln-navigation .ln-links { display: flex; align-items: center; gap: 1.15rem; margin-left: auto; }
 .ln-navigation .ln-actions { display: flex; align-items: center; gap: .75rem; order: 1; }
 .ln-navigation .ln-chavruta { display: block; padding: .65rem 1rem; border: 1px solid #14213d; border-radius: 8px; color: #fff; background: #14213d; text-decoration: none; font: 700 .95rem/1.5 Arial, sans-serif; white-space: nowrap; }
 .ln-navigation .ln-chavruta:hover { background: #1f3b73; }
@@ -36,7 +36,7 @@
 .ln-navigation .ln-skip { position: absolute; top: .5rem; left: 1rem; transform: translateY(-200%); z-index: 2; padding: .7rem 1rem; background: #14213d; color: #fff; border-radius: 6px; font: 700 1rem/1.5 Arial, sans-serif; }
 .ln-navigation .ln-skip:focus { transform: none; }
 html { scroll-padding-top: 90px; }
-@media (max-width: 1400px) {
+@media (max-width: 1080px) {
   .ln-navigation .ln-nav { gap: .75rem; flex-wrap: wrap; }
   .ln-navigation .ln-actions { margin-left: auto; }
   .ln-navigation .ln-toggle { display: flex; }
@@ -71,3 +71,12 @@ html { scroll-padding-top: 90px; }
 .ln-audio-playback { position: fixed; bottom: 1rem; left: 1rem; width: min(360px,calc(100vw - 135px)); z-index: 40; box-shadow: 0 3px 16px #14213d20; border-radius: 28px; }
 .ln-audio-playback[hidden] { display: none !important; }
 @media print { .ln-audio-playback { display: none; } }
+
+/* Keep all header controls reachable on small touchscreens. */
+@media (max-width: 360px) {
+  .ln-navigation .ln-mark { width: 26px; height: 26px; }
+  .ln-navigation .ln-brand { font-size: .92rem; gap: .3rem; }
+  .ln-navigation .ln-nav { padding-inline: .55rem; gap: .3rem; }
+  .ln-navigation .ln-chavruta { font-size: .82rem; padding-inline: .45rem; }
+  .ln-navigation .ln-toggle { font-size: .82rem; padding-inline: .45rem; }
+}

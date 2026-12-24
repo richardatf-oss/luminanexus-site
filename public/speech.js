@@ -30,8 +30,10 @@ export function createAISpeechController({fetchAudio,player,createURL,revokeURL}
   }
   async function resume(){
     if(!supported||!url||!player.src)return false;
-    try{await player.play();return true;}
+    const current=generation,source=url;
+    try{await player.play();return current===generation && source===url;}
     catch(error){
+      if(current!==generation || source!==url)return false;
       if(error.name==='NotAllowedError'){status='Audio is ready. Tap Play audio or use the audio controls.';notify();return false;}
       stop('Audio could not play. Please try again.');return false;
     }

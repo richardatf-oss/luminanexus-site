@@ -110,3 +110,25 @@ test('long mixed-language text is retained in bounded chunks',()=>{
   assert.equal(chunks.map(x=>x.text).join('').replace(/\s/g,''),text.replace(/\s/g,''));
   assert.equal(splitSpeechText('**Hebrew** מַ')[0].text,'Hebrew מַ');
 });
+
+test('a stale Play audio rejection cannot stop a newer selection', async()=>{
+  const h=harness();
+  let rejectOldResume,attempts=0;
+  h.player.play=()=>{
+    attempts++;
+    if(attempts===1)return Promise.reject(Object.assign(new Error(),{name:'NotAllowedError'}));
+    if(attempts===2)return new Promise((_,reject)=>{rejectOldResume=reject;});
+    return Promise.resolve();
+  };
+  h.controller.speak([{kind:'pattern',letter:'ח',vowel:'patach'}]);await tick();
+  assert.match(h.state.status,/Audio is ready/);
+  const oldResume=h.controller.resume();
+  h.controller.speak([{kind:'pattern',letter:'ל',vowel:'patach'}]);await tick();
+  const newSource=h.player.src;
+  rejectOldResume(new Error('Old playback interrupted'));
+  assert.equal(await oldResume,false);
+  assert.equal(h.player.src,newSource);
+  assert.equal(h.state.speaking,true);
+  assert.equal(h.state.status,'Playing AI voice.');
+  h.controller.stop();
+});

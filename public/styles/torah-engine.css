@@ -3,3 +3,24 @@
 @media(max-width:850px){.te-grid-two{grid-template-columns:1fr}.te-section-head{display:block}.te-section-head>.te-status{margin-top:.5rem}.te-index-controls .te-primary{margin-left:0}.te-controls label{flex:1}.te-analysis-controls label{flex-basis:40%}}
 @media(max-width:540px){.te-panel{padding:.85rem}.te-progress-wrap{grid-template-columns:1fr}.te-search-row{align-items:stretch;flex-direction:column}.te-search-row .te-primary{width:100%}.te-archive-tools{align-items:stretch;flex-direction:column}.te-archive-tools label{max-width:none}.te-hero{padding-inline:.2rem}.te-tabs a{font-size:.84rem;padding:.55rem .7rem}.te-analysis-controls label{flex-basis:100%}.te-index-controls .te-primary{width:100%}}
 #custom-edition-wrap[hidden]{display:none!important}
+
+/* Keep the 22×22 matrix scrollable within its panel, not the document. */
+.te-grid-two{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.te-panel,.te-grid-two>*{min-width:0;max-width:100%}
+.te-panel-head{flex-wrap:wrap}
+.te-panel :is(select,input,textarea),.te-controls label,.te-archive-tools label{min-width:0;max-width:100%}
+.te-heat-scroll{min-width:0;max-width:100%;overflow:auto}
+.te-heat-scroll:focus-visible,.te-wheel [role=button]:focus-visible{outline:3px solid #8f5d08;outline-offset:2px}
+.te-wheel .te-edge:focus-visible{stroke:#875306;stroke-opacity:1;stroke-width:4}
+.te-wheel [role=button]:focus-visible .te-node{stroke:#875306;stroke-width:3}
+.te-heat-cell{color:#101e30}
+.landing-page a.te-primary{background:#184d7d;color:#fff;border-color:#184d7d}
+.landing-page a.te-primary:hover{background:#103e6c;color:#fff}
+@media(max-width:850px){.te-grid-two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.te-panel-head{display:block}.te-compact{margin-top:.5rem}.te-wheel{min-height:0}.te-link-button{white-space:normal}}
+
+.te-controls label,.te-archive-tools label{grid-template-columns:minmax(0,1fr)}
+.te-controls :is(select,input),.te-panel :is(select,input){max-width:100%;min-width:0}
+.te-controls select{width:100%}
+.te-controls label[hidden]{display:none}
+@media(max-width:540px){.te-index-controls label{flex:1 1 100%}}
