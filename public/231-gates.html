@@ -16,6 +16,32 @@
     .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.35rem;box-shadow:0 10px 30px rgba(20,33,61,.07);margin:1rem 0}.principle{background:var(--cream);border-left:6px solid var(--gold);padding:1rem 1.2rem;border-radius:10px}
     .explorer{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:1.25rem;align-items:start}.tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0}.tools input{flex:1 1 230px;min-width:0;padding:.75rem .85rem;border:1px solid #aeb9c9;border-radius:10px;font:inherit}.tools button,.gate-item,.saved-item{font:inherit}.tools button,.save-button{padding:.68rem .9rem;border:1px solid #aeb9c9;border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}.gate-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.42rem;max-height:580px;overflow:auto;padding:.3rem}.gate-item{min-width:0;padding:.45rem .15rem;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}.gate-item:hover,.gate-item[aria-pressed="true"]{border-color:var(--blue);background:#edf4ff}.gate-item[aria-pressed="true"]{box-shadow:0 0 0 2px #1f5fbf40}.gate-item small{display:block;color:var(--muted);font:600 .72rem Arial,sans-serif}.gate-item b{font-family:"Frank Ruhl Libre",serif;font-size:1.25rem;direction:rtl;unicode-bidi:isolate}
     .selected{position:sticky;top:1rem}.word-lab{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:14px;background:#f7fbf8}.word-lab h3{margin:.2rem 0 .6rem}.root-match-list{display:grid;gap:.7rem;padding:0;list-style:none}.root-match{padding:.75rem;border:1px solid var(--line);border-radius:10px;background:#fff}.root-match h4{margin:.1rem 0 .45rem;font-family:Arial,sans-serif}.root-examples{margin:.25rem 0 .6rem;padding-inline-start:1.2rem}.root-match a{font:600 .92rem Arial,sans-serif;color:var(--blue)}.pair-display{font-family:"Frank Ruhl Libre",serif;font-size:clamp(3rem,9vw,5rem);text-align:center;line-height:1.25;letter-spacing:.05em;margin:.4rem 0;color:var(--green)}.pair-name{text-align:center;font:700 1.15rem Arial,sans-serif;color:var(--muted)}.prompt{padding:1rem;background:var(--soft);border-radius:12px}.prompt h3,.mystic h3{margin:.25rem 0 .6rem}.mystic{padding:1rem;background:radial-gradient(circle at 88% 8%,rgba(217,164,65,.2),transparent 35%),linear-gradient(145deg,#fbf5ff,#fffaf0);border:1px solid #e4d4ef;border-radius:14px;margin:1rem 0}.mystic .eyebrow{color:#65417c;margin-bottom:.35rem}.saved-list{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}.saved-item{padding:.45rem .7rem;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}.status{min-height:1.5em;color:var(--muted)}.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a16a27;outline-offset:3px}.gate-game .tools button{min-width:5rem;font-family:"Frank Ruhl Libre",serif;font-size:1.7rem;min-height:64px}.gate-game .tools button[dir="rtl"]{direction:rtl}.source{font-size:.94rem;color:var(--muted)}footer{width:min(1100px,92vw);margin:auto;padding:2rem 0;border-top:1px solid var(--line);color:var(--muted)}
+    .gate-comparison{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:14px;background:#fafcff}
+    .gate-comparison summary{font:700 1rem/1.5 Arial,sans-serif;color:var(--blue);cursor:pointer}
+    .gate-comparison summary:focus-visible{outline:3px solid #a16a27;outline-offset:3px}
+    .gate-comparison p,.gate-comparison li,.gate-comparison dd{font-size:.94rem;overflow-wrap:anywhere}
+    .gate-evidence-direction{border:1px solid var(--line);padding:.75rem;margin:.75rem 0;background:#fff;border-radius:10px}
+    .gate-evidence-direction h4{font-size:.98rem;margin:0 0 .6rem}
+    .gate-evidence-direction dl{margin:0;min-width:0}
+    .gate-evidence-direction dt{font:700 .85rem Arial,sans-serif;color:var(--green);margin-top:.5rem}
+    .gate-evidence-direction dd{margin:.2rem 0 .6rem;min-width:0}
+    .gate-evidence-direction dd p{margin:.2rem 0;color:var(--muted)}
+    .gate-evidence-direction ul{padding-inline-start:1.2rem;margin:.2rem 0}
+    .gate-comparison a{color:var(--blue)}
+    .gate-comparison-methods{margin:.75rem 0 .1rem}
+    .gate-comparison-methods summary{font-size:.88rem}
+    .gate-link-tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.5rem 0}
+    .gate-link-tools a{font:700 .9rem/1.5 Arial,sans-serif;color:var(--blue)}
+    .gate-link-tools button{font:700 .85rem/1.5 Arial,sans-serif;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:.4rem .65rem}
+    #gate-link-fallback{width:100%;min-width:0;box-sizing:border-box;font:inherit}
+    #gate-link-status:empty,#gate-evidence-status:empty{display:none}
+    .gate-evidence-export{border-top:1px solid var(--line);padding:.7rem 0 0;margin:.8rem 0}
+    .gate-evidence-export h4{margin:.25rem 0;font:700 .95rem/1.45 Arial,sans-serif;color:var(--green)}
+    .gate-evidence-export p{margin:.35rem 0}
+    .gate-evidence-export label{display:block;font:700 .85rem/1.5 Arial,sans-serif}
+    .gate-evidence-export select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;background:#fff;border:1px solid #aeb9c9;border-radius:8px;padding:.45rem;font:inherit;color:var(--ink)}
+    .gate-evidence-export select:focus-visible{outline:3px solid #a16a27;outline-offset:3px}
+    .gate-evidence-export .gate-link-tools button{min-height:44px}
     @media(max-width:760px){.explorer{grid-template-columns:1fr}.selected{position:static}.gate-grid{grid-template-columns:repeat(5,minmax(0,1fr));max-height:420px}.tools{align-items:stretch}.tools input,.tools button{flex:1 1 100%}}
   </style>
   <script type="module" src="/231-gates.js"></script>
@@ -84,7 +110,36 @@
           <p id="gate-mysticism" aria-live="polite">Select a gate and let its two source-based correspondences meet in a clearly labeled LuminaNexus reflection.</p>
           <p id="mystic-question" class="principle" aria-live="polite">What new possibility opens when these two currents meet?</p>
         </div>
+        <details class="gate-comparison" id="gate-comparison">
+          <summary>Optional research comparison</summary>
+          <p>One letter-pair identity, three different kinds of evidence. The text counts, classical instruction traces, and QEC directional rule status do not measure the same thing. None establishes a mystical meaning or quantum-hardware execution.</p>
+          <p class="source">Pinned MAM-simple Torah counts (within text atoms) · eight local IvritCode reference traces · QEC rule snapshot v0.1.</p>
+          <div id="gate-comparison-result" aria-live="polite"></div>
+          <p class="source">Open this exact pair in the Torah Engine: <a id="gate-audit-qere" href="/torah-engine.html#gates">qere audit</a> · <a id="gate-audit-ketiv" href="/torah-engine.html#gates">ketiv audit</a>.</p>
+          <section class="gate-evidence-export" aria-labelledby="gate-evidence-heading">
+            <h4 id="gate-evidence-heading">Download a study card</h4>
+            <p class="source">Choose a study direction. Both directions, pinned sources and the three separate evidence classes are included. Generated locally; no personal notes or new runs.</p>
+            <label for="gate-evidence-direction">Study direction</label>
+            <select id="gate-evidence-direction"></select>
+            <div class="gate-link-tools">
+              <button id="download-gate-json" type="button">Download JSON</button>
+              <button id="download-gate-text" type="button">Download text</button>
+            </div>
+            <p id="gate-evidence-status" class="source" role="status"></p>
+          </section>
+          <details class="gate-comparison-methods"><summary>Methods and pinned sources</summary>
+          <p class="source"><strong>Torah:</strong> Pinned MAM-simple, 5,846 verses, qere/ketiv separately; adjacent letters within the same text atom only. Final forms folded; marks omitted; no crossings of spaces, maqaf, punctuation or verses. Independent recount passed; scholarly review pending. <a href="/torah-engine.html#gates">Explore the full audit</a> · <a href="https://github.com/bdenckla/MAM-basics/tree/efa475deae6ed8992e4487298448e7954c0f2c4c/MAM-simple">MAM source snapshot</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+          <p class="source"><strong>IvritCode:</strong> <a href="https://github.com/Richardatf/IvritCode/tree/118fa8e14fe6d8a96426c345a7f08368979dc11c/packages/core">Pinned v1.0.0 classical VM</a>; eight QEC-declared reference inputs replayed locally with their named numeric seeds. Only distinct adjacent executed instructions within each run counted, with no circular wrap or joining runs. <a href="https://github.com/Richardatf/IvritCode/blob/118fa8e14fe6d8a96426c345a7f08368979dc11c/packages/analysis/src/index.ts">Analysis source</a>.</p>
+          <p class="source"><strong>QEC:</strong> <a href="https://github.com/Richardatf/QuantumEtzChaim/blob/d278ff99789797336fce2b76ac17f7e764391920/specifications/qec-gate-rules-v0.1.json">Pinned qec-gate-rules-0.1</a> (22 approved directions; 440 reserved). Approval concerns the symbolic QEC rule profile, not a Unicode property, textual frequency or independently verified quantum execution.</p>
+          </details>
+        </details>
         <p id="pair-number" class="source">Gate 1 of 231</p>
+        <div class="gate-link-tools">
+          <a id="gate-permalink" href="/231-gates.html">Permanent gate link</a>
+          <button id="copy-gate-link" type="button">Copy link</button>
+        </div>
+        <input id="gate-link-fallback" type="text" readonly aria-label="Permanent gate link, select to copy" hidden />
+        <p id="gate-link-status" class="source" role="status"></p>
         <button id="save-gate" class="save-button" type="button" aria-pressed="false">Save this gate</button>
         <h3>Your saved gates</h3>
         <p id="saved-empty" class="status">No gates saved on this device yet.</p>

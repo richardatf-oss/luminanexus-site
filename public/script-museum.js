@@ -1,4 +1,4 @@
-import {letters,scripts,words,consonants,spellInScript,regularLetter,trails} from './script-museum-model.js';
+import {letters,scripts,words,consonants,spellInScript,regularLetter,trails,ivritCodeWordUrl} from './script-museum-model.js';
 import {getSpeech} from './speech.js';
 
 const get=id=>document.getElementById(id),picker=get('picker'),speech=getSpeech();
@@ -41,6 +41,8 @@ function renderWord(){
   }
   get('word-summary').textContent=`${word.say} · ${word.meaning}. ${consonants(word.pointed).length} consonant letters, read from right to left.`;
   get('word-notice').textContent=word.notice;
+  const source=spellInScript(word.pointed,'modern',{showVowels:get('show-vowels').checked});
+  get('ivritcode-word-link').href=ivritCodeWordUrl(source);
   get('word-letters').replaceChildren();
   for(const char of consonants(word.pointed)){
     const regular=regularLetter(char),index=letters.findIndex(entry=>entry.letter===regular);

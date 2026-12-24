@@ -18,9 +18,10 @@ export function speechChunks(segments) {
 export function createAISpeechController({fetchAudio,player,createURL,revokeURL}) {
   const supported=Boolean(fetchAudio && player && createURL && revokeURL);
   const listeners=new Set(),cache=new Map();
-  let generation=0, speaking=false,status='',aborter=null,url=null,queue=[],rate=1;
+  let generation=0, clipGeneration=0, speaking=false,status='',aborter=null,url=null,queue=[],rate=1;
   const notify=()=>{for(const listener of listeners)listener({supported,speaking,status});};
   function clearPlayer(){
+    clipGeneration++;
     if(!player)return;
     player.onended=null;player.onerror=null;player.onplaying=null;player.pause();player.removeAttribute('src');player.load?.();player.hidden=true;
     if(url){revokeURL(url);url=null;}
@@ -30,16 +31,19 @@ export function createAISpeechController({fetchAudio,player,createURL,revokeURL}
   }
   async function resume(){
     if(!supported||!url||!player.src)return false;
-    const current=generation,source=url;
-    try{await player.play();return current===generation && source===url;}
+    const current=generation,source=url,clip=clipGeneration;
+    try{await player.play();return current===generation && source===url && clip===clipGeneration;}
     catch(error){
-      if(current!==generation || source!==url)return false;
+      if(current!==generation || source!==url || clip!==clipGeneration)return false;
       if(error.name==='NotAllowedError'){status='Audio is ready. Tap Play audio or use the audio controls.';notify();return false;}
       stop('Audio could not play. Please try again.');return false;
     }
   }
   async function next(current){
     if(current!==generation)return;
+    // Retire the preceding clip before any asynchronous fetch. Old media
+    // callbacks or play() promises must not skip or interrupt the new clip.
+    clearPlayer();
     const part=queue.shift();
     if(!part){speaking=false;clearPlayer();status='Finished.';notify();return;}
     const key=JSON.stringify(part);
@@ -60,12 +64,14 @@ export function createAISpeechController({fetchAudio,player,createURL,revokeURL}
       }
       if(current!==generation)return;
       clearPlayer();url=createURL(blob);player.src=url;player.playbackRate=rate;player.preservesPitch=true;player.hidden=false;
-      player.onended=()=>{if(current===generation)next(current);};
-      player.onerror=()=>{if(current===generation)stop('Audio could not play. Please try again.');};
-      player.onplaying=()=>{if(current===generation){status='Playing AI voice.';notify();}};
+      const clip=clipGeneration;
+      const active=()=>current===generation && clip===clipGeneration;
+      player.onended=()=>{if(active())next(current);};
+      player.onerror=()=>{if(active())stop('Audio could not play. Please try again.');};
+      player.onplaying=()=>{if(active()){status='Playing AI voice.';notify();}};
       status='Playing AI voice.';notify();
       try{await player.play();}catch(error){
-        if(current!==generation)return;
+        if(!active())return;
         if(error.name==='NotAllowedError'){status='Audio is ready. Tap Play audio or use the audio controls.';notify();}
         else stop('Audio could not play. Please try again.');
       }

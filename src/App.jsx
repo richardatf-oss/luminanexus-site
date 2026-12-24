@@ -47,7 +47,7 @@ export default function App() {
       if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash !== "#chavruta") return;
       event.preventDefault();
       history.pushState(null, "", url);
-      openChavruta({ mode: url.searchParams.get("chavrutaMode"), question: url.searchParams.get("chavrutaQuestion") ?? undefined, ...readLessonContext(url.search) });
+      openChavruta({ mode: url.searchParams.get("chavrutaMode"), question: url.searchParams.get("chavrutaQuestion") ?? undefined, calendarRegion: url.searchParams.get("chavrutaRegion"), ...readLessonContext(url.search) });
     }
     const refreshPlace = () => setLearningPlace(readLearningPlace());
     document.addEventListener("click", activateChavruta);

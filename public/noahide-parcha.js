@@ -172,7 +172,7 @@
       ? `${currentPortion}${reference ? `, ${reference}` : ''}`
       : "this week's parsha";
     const question = `Selected calendar: Sefaria ${calendarName}. ${calendarContext} Help me study ${portion} from a Noahide perspective. When checking this week's reading, use this selected region; if calendar verification is unavailable, say so and do not substitute another region. Explain the passage, distinguish commentary from reflection, and give me one practical question.`;
-    return '/?' + new URLSearchParams({chavrutaMode:'noahide-parcha', chavrutaQuestion:question}) + '#chavruta';
+    return '/?' + new URLSearchParams({chavrutaMode:'noahide-parcha', chavrutaQuestion:question, chavrutaRegion:region.value}) + '#chavruta';
   }
 
   function updateStudyLinks() {

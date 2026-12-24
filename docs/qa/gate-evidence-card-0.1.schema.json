@@ -1,0 +1,581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LuminaNexus Gate Evidence Card 0.1",
+  "description": "Shape contract for the deterministic private candidate. Canonical ordering, witness references, exact source counts and direction agreement are verified by gate-evidence-card.test.mjs.",
+  "type": "object",
+  "required": [
+    "schema",
+    "identity",
+    "selectedDirection",
+    "evidenceClasses",
+    "researchContext"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "lumina-gate-evidence-card-0.1"
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "id",
+        "ivritPairId",
+        "ivritIndex",
+        "atlasNumber",
+        "left",
+        "right"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^gate-([1-9]|1[0-9]|2[0-2])-([1-9]|1[0-9]|2[0-2])$"
+        },
+        "ivritPairId": {
+          "type": "string",
+          "pattern": "^[אבגדהוזחטיכלמנסעפצקרשת]-[אבגדהוזחטיכלמנסעפצקרשת]$"
+        },
+        "ivritIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 230
+        },
+        "atlasNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 231
+        },
+        "left": {
+          "$ref": "#/$defs/letter"
+        },
+        "right": {
+          "$ref": "#/$defs/letter"
+        }
+      }
+    },
+    "selectedDirection": {
+      "type": "object",
+      "required": [
+        "focus",
+        "from",
+        "to",
+        "orderedPair"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "focus": {
+          "enum": [
+            "forward",
+            "reverse"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/letter"
+        },
+        "to": {
+          "$ref": "#/$defs/letter"
+        },
+        "orderedPair": {
+          "type": "string",
+          "pattern": "^[אבגדהוזחטיכלמנסעפצקרשת]→[אבגדהוזחטיכלמנסעפצקרשת]$"
+        }
+      }
+    },
+    "evidenceClasses": {
+      "type": "object",
+      "required": [
+        "torahText",
+        "ivritCode",
+        "qec"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "torahText": {
+          "type": "object",
+          "required": [
+            "evidenceClass",
+            "edition",
+            "sourceCommit",
+            "corpusSha256",
+            "sourceUrl",
+            "license",
+            "licenseUrl",
+            "method",
+            "limitation",
+            "projections"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "evidenceClass": {
+              "const": "observed-pinned-torah-adjacency"
+            },
+            "edition": {
+              "$ref": "#/$defs/str"
+            },
+            "sourceCommit": {
+              "$ref": "#/$defs/commit"
+            },
+            "corpusSha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "sourceUrl": {
+              "$ref": "#/$defs/uri"
+            },
+            "license": {
+              "const": "CC BY-SA 4.0"
+            },
+            "licenseUrl": {
+              "$ref": "#/$defs/uri"
+            },
+            "method": {
+              "$ref": "#/$defs/str"
+            },
+            "limitation": {
+              "$ref": "#/$defs/str"
+            },
+            "projections": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/projection"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "ivritCode": {
+          "type": "object",
+          "required": [
+            "evidenceClass",
+            "engine",
+            "sourceCommit",
+            "registryChecksum",
+            "registrySha256",
+            "sourceUrl",
+            "analysisUrl",
+            "method",
+            "limitation",
+            "sampleRunCount",
+            "sampleRuns",
+            "directions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "evidenceClass": {
+              "const": "sampled-local-classical-executed-instruction-adjacency"
+            },
+            "engine": {
+              "$ref": "#/$defs/str"
+            },
+            "sourceCommit": {
+              "$ref": "#/$defs/commit"
+            },
+            "registryChecksum": {
+              "$ref": "#/$defs/str"
+            },
+            "registrySha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "sourceUrl": {
+              "$ref": "#/$defs/uri"
+            },
+            "analysisUrl": {
+              "$ref": "#/$defs/uri"
+            },
+            "method": {
+              "$ref": "#/$defs/str"
+            },
+            "limitation": {
+              "$ref": "#/$defs/str"
+            },
+            "sampleRunCount": {
+              "const": 8
+            },
+            "sampleRuns": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/sampleRun"
+              },
+              "minItems": 8,
+              "maxItems": 8
+            },
+            "directions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/traceDirection"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "qec": {
+          "type": "object",
+          "required": [
+            "evidenceClass",
+            "profile",
+            "sourceCommit",
+            "profileSha256",
+            "sourceUrl",
+            "method",
+            "limitation",
+            "directions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "evidenceClass": {
+              "const": "pinned-symbolic-directional-rule-status"
+            },
+            "profile": {
+              "$ref": "#/$defs/str"
+            },
+            "sourceCommit": {
+              "$ref": "#/$defs/commit"
+            },
+            "profileSha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "sourceUrl": {
+              "$ref": "#/$defs/uri"
+            },
+            "method": {
+              "$ref": "#/$defs/str"
+            },
+            "limitation": {
+              "$ref": "#/$defs/str"
+            },
+            "directions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ruleDirection"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      }
+    },
+    "researchContext": {
+      "type": "object",
+      "required": [
+        "note",
+        "localStudyRoutes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "$ref": "#/$defs/str"
+        },
+        "localStudyRoutes": {
+          "type": "object",
+          "required": [
+            "gateAtlas",
+            "torahQere",
+            "torahKetiv"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "gateAtlas": {
+              "type": "string",
+              "pattern": "^/231-gates[.]html[?]gate=gate-[0-9]+-[0-9]+#gate-comparison$"
+            },
+            "torahQere": {
+              "type": "string",
+              "pattern": "^/torah-engine[.]html[?]gate=gate-[0-9]+-[0-9]+&gateDataset=Torah-qere#gates$"
+            },
+            "torahKetiv": {
+              "type": "string",
+              "pattern": "^/torah-engine[.]html[?]gate=gate-[0-9]+-[0-9]+&gateDataset=Torah-ketiv#gates$"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "letter": {
+      "type": "string",
+      "pattern": "^[אבגדהוזחטיכלמנסעפצקרשת]$"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "str": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "directionCount": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/letter"
+        },
+        "to": {
+          "$ref": "#/$defs/letter"
+        },
+        "count": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "traceWitness": {
+      "type": "object",
+      "required": [
+        "programId",
+        "source",
+        "seed",
+        "fromStep",
+        "toStep"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "programId": {
+          "$ref": "#/$defs/str"
+        },
+        "source": {
+          "$ref": "#/$defs/str"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "fromStep": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "toStep": {
+          "type": "integer",
+          "minimum": 2
+        }
+      }
+    },
+    "traceDirection": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "count",
+        "witnesses"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/letter"
+        },
+        "to": {
+          "$ref": "#/$defs/letter"
+        },
+        "count": {
+          "$ref": "#/$defs/count"
+        },
+        "witnesses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/traceWitness"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "ruleWitness": {
+      "type": "object",
+      "required": [
+        "programId",
+        "gateIndex"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "programId": {
+          "$ref": "#/$defs/str"
+        },
+        "gateIndex": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "ruleDirection": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "status",
+        "executable",
+        "composition",
+        "witness"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/letter"
+        },
+        "to": {
+          "$ref": "#/$defs/letter"
+        },
+        "status": {
+          "enum": [
+            "approved",
+            "reserved",
+            "rejected"
+          ]
+        },
+        "executable": {
+          "type": "boolean"
+        },
+        "composition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "witness": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ruleWitness"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "sampleRun": {
+      "type": "object",
+      "required": [
+        "id",
+        "source",
+        "seed",
+        "executedLetters",
+        "steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/str"
+        },
+        "source": {
+          "$ref": "#/$defs/str"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "executedLetters": {
+          "type": "string",
+          "pattern": "^[אבגדהוזחטיכלמנסעפצקרשת]+$"
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "corpusStats": {
+      "type": "object",
+      "required": [
+        "scope",
+        "projection",
+        "verses",
+        "atoms",
+        "letters",
+        "eligible_transitions",
+        "distinct_pair_transitions",
+        "repeated_letter_transitions",
+        "independent_recount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "const": "Torah"
+        },
+        "projection": {
+          "enum": [
+            "qere",
+            "ketiv"
+          ]
+        },
+        "verses": {
+          "$ref": "#/$defs/count"
+        },
+        "atoms": {
+          "$ref": "#/$defs/count"
+        },
+        "letters": {
+          "$ref": "#/$defs/count"
+        },
+        "eligible_transitions": {
+          "$ref": "#/$defs/count"
+        },
+        "distinct_pair_transitions": {
+          "$ref": "#/$defs/count"
+        },
+        "repeated_letter_transitions": {
+          "$ref": "#/$defs/count"
+        },
+        "independent_recount": {
+          "const": "PASS"
+        }
+      }
+    },
+    "projection": {
+      "type": "object",
+      "required": [
+        "dataset",
+        "projection",
+        "projectionLabel",
+        "corpusStats",
+        "directions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dataset": {
+          "enum": [
+            "Torah-qere",
+            "Torah-ketiv"
+          ]
+        },
+        "projection": {
+          "enum": [
+            "qere",
+            "ketiv"
+          ]
+        },
+        "projectionLabel": {
+          "enum": [
+            "read",
+            "written"
+          ]
+        },
+        "corpusStats": {
+          "$ref": "#/$defs/corpusStats"
+        },
+        "directions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/directionCount"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    }
+  }
+}

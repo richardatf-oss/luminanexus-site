@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { readLessonContext } from "../data/chavruta-navigation.js";
+import { createStudyRequestSlot, fetchStudyAnswer } from "../data/chavruta-request.js";
 
 const STORAGE_KEY = "chavrutaStudentProfile";
 const MODES = new Set([
@@ -35,9 +36,11 @@ function ChavrutaClassroom() {
   const [lessonContext, setLessonContext] = useState(null);
   const [question, setQuestion] = useState("");
   const [mode, setMode] = useState("judaism-study");
+  const [handoffCalendarRegion, setHandoffCalendarRegion] = useState(null);
   const [answer, setAnswer] = useState("");
   const [conversation, setConversation] = useState([]);
-  const inFlight = useRef(false);
+  const requestSlot = useRef(null);
+  if (!requestSlot.current) requestSlot.current = createStudyRequestSlot();
   const speech = useRef(null);
   const [voiceState, setVoiceState] = useState({supported:false,speaking:false,status:''});
   useEffect(() => {
@@ -78,6 +81,8 @@ function ChavrutaClassroom() {
     const requestedQuestion = params.get("chavrutaQuestion");
 
     if (MODES.has(requestedMode)) setMode(requestedMode);
+    const requestedRegion = params.get("chavrutaRegion");
+    if (requestedMode === "noahide-parcha" && ["0", "1"].includes(requestedRegion)) setHandoffCalendarRegion(requestedRegion);
     if (requestedQuestion) setQuestion(requestedQuestion.slice(0, 1200));
     const context = readLessonContext(window.location.search);
     if (context.track) {
@@ -87,6 +92,11 @@ function ChavrutaClassroom() {
 
     function openWithContext(event) {
       const detail = event.detail || {};
+      if (detail.lessonHref || MODES.has(detail.mode) || typeof detail.question === "string" ||
+          ["Aleph", "Bet", "Gimel"].includes(detail.track) || typeof detail.currentSkill === "string") {
+        cancelPending();
+        setError("");
+      }
       if (["Aleph", "Bet", "Gimel"].includes(detail.track)) {
         setProfile(current => ({ ...current, track: detail.track }));
         setProfileStatus(`${detail.track} Track selected for this session. Save your profile to remember it on this device.`);
@@ -100,6 +110,7 @@ function ChavrutaClassroom() {
       }
       if (MODES.has(detail.mode)) {
         setMode(detail.mode);
+        setHandoffCalendarRegion(detail.mode === "noahide-parcha" && ["0", "1"].includes(detail.calendarRegion) ? detail.calendarRegion : null);
         setConversation([]);
         setAnswer("");
         setQuestion("");
@@ -108,7 +119,10 @@ function ChavrutaClassroom() {
     }
 
     window.addEventListener("luminanexus:open-chavruta", openWithContext);
-    return () => window.removeEventListener("luminanexus:open-chavruta", openWithContext);
+    return () => {
+      window.removeEventListener("luminanexus:open-chavruta", openWithContext);
+      requestSlot.current.cancel();
+    };
   }, []);
 
   const activeProfile = useMemo(
@@ -144,6 +158,7 @@ function ChavrutaClassroom() {
   }
 
   function clearProfile() {
+    cancelPending();
     try {
       window.localStorage.removeItem(STORAGE_KEY);
       setProfileStatus("Profile cleared from this device.");
@@ -156,62 +171,56 @@ function ChavrutaClassroom() {
     setError("");
   }
 
+  function cancelPending() {
+    if (requestSlot.current.cancel()) setLoading(false);
+  }
+
+  function cancelStudyRequest() {
+    cancelPending();
+    setError("Study request cancelled. Your question is still here.");
+    requestAnimationFrame(() => document.getElementById("chavruta-question")?.focus());
+  }
+
   async function askChavruta(event) {
     event.preventDefault();
-    if (inFlight.current) return;
     const trimmedQuestion = question.trim();
-
     if (!trimmedQuestion) {
       setError("Please enter a study question first.");
       return;
     }
 
-    inFlight.current = true;
+    const request = requestSlot.current.begin();
+    if (!request) return;
     setLoading(true);
     setError("");
-    setAnswer("");
+    speech.current?.stop('');
 
     let calendarRegion = '1';
     try { if (window.localStorage.getItem('luminanexus-reading-region') === '0') calendarRegion = '0'; } catch {}
+    if (mode === 'noahide-parcha' && handoffCalendarRegion !== null) calendarRegion = handoffCalendarRegion;
     try {
-      const response = await fetch("/.netlify/functions/chavruta", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question: trimmedQuestion,
-          profile: {
-            gradeBand: activeProfile.gradeBand,
-            track: activeProfile.track,
-            currentSkill: activeProfile.currentSkill,
-          },
-          mode,
-          history: conversation.slice(-8),
-          calendar: { diaspora: calendarRegion, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' },
-        }),
-      });
-
-      const text = await response.text();
-      let data = {};
-      try {
-        data = JSON.parse(text);
-      } catch {
-        data = { error: text || "The server returned an unreadable response." };
-      }
-
-      if (!response.ok) throw new Error(data.error || `Request failed with status ${response.status}.`);
-      const answerText = data.answer || data.response;
-      if (!answerText) throw new Error("Chavruta answered, but no answer text came back.");
+      const answerText = await fetchStudyAnswer({
+        question: trimmedQuestion,
+        profile: {
+          gradeBand: activeProfile.gradeBand,
+          track: activeProfile.track,
+          currentSkill: activeProfile.currentSkill,
+        },
+        mode,
+        history: conversation.slice(-8),
+        calendar: { diaspora: calendarRegion, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' },
+      }, { controller: request });
+      if (!requestSlot.current.owns(request)) return;
       setAnswer(answerText);
       setConversation(current => [...current,
         { role: "user", content: trimmedQuestion },
         { role: "assistant", content: answerText },
       ].slice(-8));
-      setQuestion("");
+      setQuestion(current => current.trim() === trimmedQuestion ? "" : current);
     } catch (err) {
-      setError(err.message || "Chavruta could not answer.");
+      if (requestSlot.current.owns(request)) setError(err.message || "Chavruta could not answer.");
     } finally {
-      inFlight.current = false;
-      setLoading(false);
+      if (requestSlot.current.finish(request)) setLoading(false);
     }
   }
 
@@ -223,6 +232,7 @@ function ChavrutaClassroom() {
   }
 
   function usePrompt(prompt) {
+    cancelPending();
     setQuestion(prompt);
     setConversation([]);
     setAnswer("");
@@ -230,6 +240,7 @@ function ChavrutaClassroom() {
   }
 
   function startNewStudy() {
+    cancelPending();
     setConversation([]);
     setAnswer("");
     setQuestion("");
@@ -270,6 +281,7 @@ function ChavrutaClassroom() {
             <label htmlFor="chavruta-mode">Study area</label>
             <select id="chavruta-mode" value={mode} disabled={loading} onChange={event => {
               setMode(event.target.value);
+              setHandoffCalendarRegion(null);
               setConversation([]);
               setAnswer("");
               setQuestion("");
@@ -371,6 +383,7 @@ function ChavrutaClassroom() {
             <button className="button primary" type="submit" disabled={loading}>
               {loading ? "Asking..." : conversation.length ? "Continue with Chavruta" : "Ask Chavruta"}
             </button>
+            {loading && <button type="button" className="button secondary" onClick={cancelStudyRequest}>Cancel request</button>}
           </form>
 
           <p role="status">{loading ? "Chavruta is preparing your answer…" : ""}</p>
