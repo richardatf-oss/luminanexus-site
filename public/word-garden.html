@@ -7,9 +7,9 @@
   <title>Word Garden | Ivrit HaOr</title>
   <link rel="stylesheet" href="/styles/hebrew.css">
   <link rel="stylesheet" href="/styles/site-navigation.css">
-  <link rel="stylesheet" href="/styles/word-garden.css">
+  <link rel="stylesheet" href="/styles/word-garden.css?v=20261225-1">
   <script src="/site-navigation.js" defer></script>
-  <script src="/word-garden.js" defer></script>
+  <script src="/word-garden.js?v=20261225-1" defer></script>
 </head>
 <body>
   <luminanexus-navigation></luminanexus-navigation>
@@ -18,7 +18,7 @@
       <p class="wg-eyebrow">Ivrit HaOr · Bet Track game</p>
       <h1>Word Garden</h1>
       <p class="wg-lead">Read a Hebrew word. Choose its meaning. Grow your garden.</p>
-      <p><strong>Goal:</strong> Complete five words from lessons you have finished. Read each word first, choose its meaning, and try again if needed. Your score is practice, not a ranking.</p>
+      <p><strong>Goal:</strong> Complete five reading cards from lessons you have finished. Read each word or phrase first, choose its meaning, and practice missed cards if needed. Your score is practice, not a ranking.</p>
       <p>No timer and no lives to lose. Take your time sounding out each word.</p>
     </div>
   </header>
@@ -28,12 +28,12 @@
     <section class="wg-card" aria-labelledby="game-title">
       <div class="wg-card-heading">
         <div>
-          <p class="wg-eyebrow">A five word round</p>
+          <p class="wg-eyebrow">A five-card round</p>
           <h2 id="game-title">Practice words you have learned</h2>
         </div>
         <span class="wg-badge" aria-hidden="true">א · ב</span>
       </div>
-      <p class="wg-intro">Choose the latest Bet lesson you have finished, now including connected-reading lessons through lesson 36. The game will only use words introduced by that lesson.</p>
+      <p class="wg-intro">Choose the latest Bet lesson you have finished, from lesson 2 (the first with five reading cards) through lesson 36. The game only uses cards introduced by that lesson.</p>
 
       <div class="wg-setup" id="game-setup">
         <label for="lesson-range">I have finished through</label>
@@ -49,7 +49,7 @@
 
       <section class="wg-round" id="round-panel" aria-label="Word Garden round" hidden>
         <div class="wg-round-header">
-          <p class="wg-counter" id="round-counter">Word 1 of 5</p>
+          <p class="wg-counter" id="round-counter">Card 1 of 5</p>
           <p class="wg-score" id="round-score">Garden: 0 blooms</p>
         </div>
         <div class="wg-progress-track" id="round-progress" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
@@ -57,13 +57,13 @@
         </div>
         <div class="wg-word-card">
           <p class="wg-eyebrow" id="lesson-source">From Bet Lesson 1</p>
-          <p class="wg-hebrew" id="hebrew-word" lang="he" dir="rtl">אִמָּא</p>
+          <p class="wg-hebrew" id="hebrew-word" lang="he" dir="rtl" tabindex="-1">אִמָּא</p>
           <p class="wg-instruction">Read from right to left, then choose the meaning.</p>
         </div>
         <div class="wg-choices" id="answer-choices" role="group" aria-label="Choose the word meaning"></div>
         <div class="wg-feedback" id="answer-feedback" role="status" aria-live="polite" hidden></div>
         <a class="wg-review-link" id="review-lesson" href="/bet-track.html#lesson-1" hidden>Review this lesson</a>
-        <button class="wg-button wg-button-primary wg-next" id="next-word" type="button" hidden>Next word</button>
+        <button class="wg-button wg-button-primary wg-next" id="next-word" type="button" hidden>Next card</button>
       </section>
 
       <section class="wg-results" id="round-results" aria-labelledby="results-title" hidden>
@@ -72,9 +72,9 @@
         <p class="wg-result-score" id="final-score"></p>
         <p id="result-message">Every word you read is practice worth keeping.</p>
         <div class="wg-garden" id="garden-blooms" aria-label="Garden growth from this round"></div>
-        <div class="wg-result-actions">
+        <section id="practice-review" class="wg-practice-review" aria-labelledby="practice-title" hidden><h3 id="practice-title">Ready for another look?</h3><p>These are the cards to practice next.</p><ul id="practice-list"></ul></section><div class="wg-result-actions"><button class="wg-button wg-button-primary" id="retry-missed" type="button" hidden>Practice these cards again</button>
           <button class="wg-button wg-button-primary" id="play-again" type="button">Grow another garden</button>
-          <a class="wg-button wg-button-secondary" href="/bet-track.html">Back to Bet Track</a>
+          <button class="wg-button wg-button-secondary" id="change-lesson-range" type="button">Choose another lesson</button><a class="wg-button wg-button-secondary" href="/bet-track.html">Back to Bet Track</a>
         </div>
       </section>
     </section>

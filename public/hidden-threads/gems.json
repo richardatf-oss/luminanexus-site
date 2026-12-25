@@ -885,5 +885,113 @@
       "13",
       "27"
     ]
+  },
+  {
+    "id": "29",
+    "title": "The scribe with a blue-stone belt",
+    "theme": "The Letters That Speak",
+    "kind": "Documentary",
+    "word": "קֶסֶת הַסֹּפֵר · סַפִּיר",
+    "verse": "Ezekiel 9:2–4,11; Exodus 24:10",
+    "abstract": "Hebrew describes a writing case, while the Greek version describes a blue-stone belt. The source of the variation is uncertain.",
+    "blocks": [
+      {
+        "heading": "Textual witnesses",
+        "body": "Ezekiel 9:2–3 MT קֶסֶת הַסֹּפֵר (qeset ha-sofer, a scribe's writing case or ink container; exact implement uncertain). In 9:11 the noun appears without the genitive. The ancient Greek 9:2 instead reads ζώνη σαπφείρου (zōnē sappheirou, a belt/sash of the blue stone traditionally called sapphire; ancient usage often signifies lapis lazuli). Greek 9:3 and 9:11 retain the belt but not the gemstone specification. Syriac Peshitta 9:2–3 also has a belt and sapilā (blue stone), but no equivalent of the noun in 9:11. Targum uses a writing tablet; Latin Vulgate a scribe's inkstand. See [MT Ezekiel 9](https://www.mechon-mamre.org/p/pt/pt1209.htm), verses 2–4 and 11; [NETS Iezekiel, pp. 952–953](https://ccat.sas.upenn.edu/nets/edition/38-iezekiel-nets.pdf#page=7); Konrad D. Jenner and Geert Jan Veldman, “[קֶסֶת qèset – inkpot (?), writing-case (?)](https://sahd-online.com/words/qeseth/),” *Semantics of Ancient Hebrew Database*, first published 7 March 2025, work in progress, §§4, 6, 7. The figure is commissioned in 9:4 to mark a תָּו; this connects to entry 12, not an additional inference that an ancient letter was a gemstone."
+      },
+      {
+        "heading": "Hypothesis already in print",
+        "body": "סופר (S-W-P-R) versus ספיר (S-P-Y-R) are not a simple vowel variation: the mater lectionis changes and moves relative to pe. Margaret Barker proposed that the ancient translator might have read a form of קֶשֶׁת and סַפִּיר; Ross E. Winkle, “Iridescence in Ezekiel,” *Andrews University Seminary Studies* 44/1 (2006), pp. 51–77, esp. 56–63, [original article](https://www.andrews.edu/library/car/cardigital/Periodicals/AUSS/2006-1/2006-1-03.pdf#page=6), develops possible alternative Hebrew readings and also considers translator interpretation. The proposed different Hebrew text is a scholarly retroversion, not a recovered manuscript witness; Greek and Syriac agreement may reflect dependence. SAHD likewise discusses the uncertain derivation of qeset and Egyptian palette/Greek writing-case hypotheses. Avoid presenting them as established loan origins."
+      },
+      {
+        "heading": "Textual resonance",
+        "body": "Exodus 24:10 compares what lay beneath the God of Israel’s feet to לִבְנַת הַסַּפִּיר, a sapphire/lapis-like pavement. Ezekiel 10:1 (also 1:26) compares the throne's appearance to אֶבֶן סַפִּיר. Ramban on [Exodus 24:10](https://www.sefaria.org/Ramban_on_Exodus.24.10) explicitly connects the Sinai pavement and Ezekiel's throne. The Greek rendering of Ezekiel 9 adds blue-stone imagery to the linen/robe figure in that visionary setting, a coherent literary comparison, not proof of a different Hebrew original. The ancient term cannot be assumed to refer to modern blue corundum in every case; no material assay of a visionary object is possible."
+      },
+      {
+        "heading": "Classification",
+        "body": "high confidence for attested translation contrast, repeated blue-stone imagery and classical commentary. Specific mechanism of textual divergence uncertain; scholarly reconstruction, not historical certainty. Compare letter changes across scripts and dated witnesses, not just modern glyph similarity. This is relevant to Richard's interest in consonant substitutions and ancient scripts."
+      },
+      {
+        "heading": "Chapter theme",
+        "body": "The Scribe and the Stone. Use a labeled two-column comparison and cross-reference discoveries 12 and 23–26. No claim of first discovery."
+      }
+    ],
+    "related": [
+      "12",
+      "23",
+      "24",
+      "25"
+    ]
+  },
+  {
+    "id": "30",
+    "title": "Hu is he, hi is she: a bilingual conversation",
+    "theme": "The Beautiful Coincidence",
+    "kind": "Coincidence",
+    "word": "הוּא · הִיא · מִי · מָה",
+    "verse": "Genesis 24:65; 12:19",
+    "abstract": "Four short Hebrew words sound like different English words. Rebekah’s actual question and the servant’s answer make the coincidence memorable.",
+    "blocks": [
+      {
+        "heading": "Richard's observation (Dec. 24)",
+        "body": "Hebrew הוּא (hu, he/it, approx. /hu/) resembles English who /huː/; הִיא (hi, she, /hi/) resembles English he /hiː/; מִי (mi, who, /mi/) sounds like English me /miː/; מָה (mah, what, /ma/) resembles English Ma /mɑː/ (mother), with dialect-dependent vowel quality. These are genuine modern auditory similarities, not etymological equivalences. No experimental revocalization is required. English forms have established distinct histories: [who](https://ahdictionary.com/word/search.html?id=W5146400) < Old English hwā; [he](https://www.ahdictionary.com/word/search.html?id=H5100500) < hē; [me](https://ahdictionary.com/word/search.html?id=M5184000) < mē; [ma](https://www.ahdictionary.com/word/search.html?q=ma) shortened from mama, a nursery word. The Hebrew forms belong to Semitic grammar; modern vowel resemblance does not bridge historical phonology."
+      },
+      {
+        "heading": "Actual biblical dialogue",
+        "body": "Genesis 24:65 — Rebekah asks מִי־הָאִישׁ, who is the man, and the servant answers הוּא אֲדֹנִי, he is my master. [Genesis 24, v. 65](https://www.mechon-mamre.org/p/pt/pt0124.htm). Genesis 12:18–19 records the feminine pronoun in a special Pentateuch spelling אֲחֹתִי הִוא (she is my sister), and מַה־זֹּאת (what is this). [Genesis 12](https://www.mechon-mamre.org/p/pt/pt0112.htm); Gesenius–Kautzsch–Cowley, *Hebrew Grammar* (1910), [§32](https://en.wikisource.org/wiki/Gesenius%27_Hebrew_Grammar/32), discusses the Pentateuch's written הוא for the feminine reading hi, as distinguished by pointing. This is a concrete orthographic observation, not a license to interchange all vav/yod in Hebrew or claim that gender was undifferentiated in speech."
+      },
+      {
+        "heading": "Original lighthearted classroom exchange",
+        "body": "English student, “Who?” Hebrew teacher, “הוּא means he.” Student, “He?” Teacher, “הִיא means she.” Student, “Me?” Teacher, “מִי means who.” Child, “Ma!” Teacher, “מָה?” (What?). The humor rests on false friends and switching languages, not reproducing anyone else's dialogue. Comparison uses approximate modern pronunciations; no assertion of historical cognacy or improbable statistical frequency."
+      },
+      {
+        "heading": "Classification",
+        "body": "user-originated cross-language phonetic coincidence, with unusually apt biblical question-and-answer and a separately attested writing convention. Confidence high for meanings and source forms; no historical derivation demonstrated. Treat as a single cluster rather than four padded entries."
+      },
+      {
+        "heading": "Chapter theme",
+        "body": "Who Is He? A playful comparison plate; cross-link to 31, the manna question in Exodus."
+      }
+    ],
+    "related": [
+      "16",
+      "22",
+      "31"
+    ]
+  },
+  {
+    "id": "31",
+    "title": "A question that became the name of a gift",
+    "theme": "Words That Traveled",
+    "kind": "Historical",
+    "word": "מָן הוּא · מַה־הוּא",
+    "verse": "Exodus 16:15,31",
+    "abstract": "The Torah juxtaposes two questions in its account of manna. English manna preserves the biblical name through ancient language transmission; the original etymology is debated.",
+    "blocks": [
+      {
+        "heading": "Text",
+        "body": "Exodus 16:15, מָן הוּא כִּי לֹא יָדְעוּ מַה־הוּא (mān hu, because they did not know what it was). Moses identifies the substance as the bread supplied for them. Exodus 16:31, וַיִּקְרְאוּ בֵית־יִשְׂרָאֵל אֶת־שְׁמוֹ מָן (Israel named it man). [Exodus 16:15,31](https://www.mechon-mamre.org/p/pt/pt0216.htm). The narrative explicitly juxtaposes mān hu and the ordinary interrogative mah hu. The first phrase is often interpreted as an unusual question, but mān in that sense is not the ordinary Hebrew interrogative; the ultimate derivation of the food name cannot be settled from the narrative alone."
+      },
+      {
+        "heading": "Traditional readings",
+        "body": "Zvi Ron, “‘What Is It?’ Interpreting Exodus 16:15,” *Jewish Bible Quarterly* 38/4 (2010), pp. 231–236, [article](https://www.jewishbible.org/articles/what-is-it-interpreting-exodus-16-15/), traces differing explanations, including Dunash's comparison to Aramaic man (who), contextual/foreign-language explanations and the interpretation as prepared food or gift. Compare the primary commentaries [Rashbam on Exodus 16:15](https://www.sefaria.org/Rashbam_on_Exodus.16.15), who cites Dunash and proposes Egyptian usage, and [Rashi](https://www.sefaria.org/Rashi_on_Exodus.16.15), who compares Daniel 1:5 and reads it as prepared food. Do not assert their suggested dialect/etymological identifications are verified Egyptian or historical facts."
+      },
+      {
+        "heading": "English word transmission",
+        "body": "unlike the sound-alikes in 30, English *manna* really does preserve the biblical food name, with an Aramaic, Greek and Latin route before Old and Middle English, as traced by [American Heritage Dictionary, manna](https://www.ahdictionary.com/word/search.html?q=manna). The modern figurative sense of welcome, unexpected provision reflects the biblical reference. The sound of English ordinary *man* is unrelated to this established borrowing route; no need for a speculative man/manna equation."
+      },
+      {
+        "heading": "Classification",
+        "body": "documented biblical wordplay/naming, diverse traditional interpretations, historically supported lexical transmission to English. Precise original derivation of the disputed question word uncertain. A useful methodological pair with 30: matching sounds can be coincidence, a native literary pun, or true historical transmission; the distinction comes from witnesses."
+      },
+      {
+        "heading": "Chapter theme",
+        "body": "The Question You Could Eat; combine with 30 in a non-repetitive gallery essay. Cross-reference entry 07 (objects preserving language and life)."
+      }
+    ],
+    "related": [
+      "07",
+      "30"
+    ]
   }
 ]

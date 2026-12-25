@@ -1,5 +1,6 @@
 'use strict';
 import { EVIDENCE_KIND_DESCRIPTIONS as kindInfo, LABS } from './study-data.js';
+import { emptyNotebook, validateNotebook, importNotebook, mergeNotebooks, exportNotebook, MAX_IMPORT_BYTES } from './notebook-model.js';
 import { catalogProvenance, createDiscoveryStudyCard, createWordLabStudyCard, studyCardDownload } from './source-study-card.js';
 const $=id=>document.getElementById(id);
 const THEMES=['The Letters That Speak','The Music of the Vowels','Words That Traveled','Stories Across Civilizations','The Beautiful Coincidence'];
@@ -7,12 +8,11 @@ const SYMBOLS=['א','ֵ','קָנֶה','𐤀','שׁ'];
 const KINDS=['Historical','Traditional','Documentary','Hypothesis','Coincidence'];
 const STORE='hidden-threads-notebook-v1';
 let records=[],index=new Map(),activeGem=null,theme='',kind='',savedOnly=false,labIndex=0,labChoice=0,quizIndex=0,quizScore=0,quizAnswered=false,quizSelected=null;
-let notebook={saved:[],read:[],notes:{}};
-let catalogSource=null;
-function validId(id){return typeof id==='string'&&/^\d{2,}$/.test(id)}
-function cleanNotebook(value){const ok=Array.isArray(value?.saved)&&Array.isArray(value?.read)&&value.notes&&typeof value.notes==='object'&&!Array.isArray(value.notes);if(!ok)throw Error('Not a Hidden Threads notebook.');return {saved:[...new Set(value.saved.filter(validId))].slice(0,300),read:[...new Set(value.read.filter(validId))].slice(0,300),notes:Object.fromEntries(Object.entries(value.notes).filter(([k,v])=>validId(k)&&typeof v==='string').slice(0,300).map(([k,v])=>[k,v.slice(0,4000)]))}}
-try{const stored=JSON.parse(localStorage.getItem(STORE)||'null');if(stored)notebook=cleanNotebook(stored)}catch{}
-function persist(){try{localStorage.setItem(STORE,JSON.stringify(notebook));return true}catch{return false}}
+let notebook=emptyNotebook();
+let catalogSource=null, storedNotebookUnreadable=false;
+function validId(id){return typeof id==='string'&&/^\d{2,32}$/.test(id)}
+try{const stored=JSON.parse(localStorage.getItem(STORE)||'null');if(stored)notebook=validateNotebook(stored)}catch{storedNotebookUnreadable=true}
+function persist(){if(storedNotebookUnreadable)return false;try{localStorage.setItem(STORE,JSON.stringify(validateNotebook(notebook)));return true}catch{return false}}
 function el(tag,opts={},children=[]){const node=document.createElement(tag);for(const [k,v] of Object.entries(opts)){if(k==='class')node.className=v;else if(k==='text')node.textContent=v;else if(k.startsWith('on'))node.addEventListener(k.slice(2).toLowerCase(),v);else if(v!==null&&v!==undefined)node.setAttribute(k,String(v))}for(const c of [].concat(children))if(c!=null)node.append(c);return node}
 function hyperlink(text,href,external=false){return el('a',{text,href,...(external?{target:'_blank',rel:'noopener noreferrer'}:{})})}
 function normalize(s){return s.normalize('NFD').replace(/[\u0591-\u05c7\u0300-\u036f]/g,'').toLowerCase()}
@@ -84,7 +84,7 @@ function reader(gem){
  const note=el('textarea',{id:'personal-note',maxlength:4000,placeholder:'What do you notice or want to investigate?'});
  note.value=notebook.notes[gem.id]||'';const status=el('p',{role:'status'});
  const save=el('button',{class:'button dark',type:'button',text:'Save reflection',onClick:()=>{const value=note.value.trim();if(value)notebook.notes[gem.id]=value;else delete notebook.notes[gem.id];status.textContent=persist()?'Reflection saved on this device.':'Reflection saved for this session; browser storage unavailable.';counters()}});
- root.append(el('section',{class:'reader-notes'},[el('h2',{text:'Your reflection'}),el('label',{for:'personal-note',text:'Write a note'}),note,el('small',{text:'Saved only in this browser. Export it from My Notebook.'}),save,status]));
+ root.append(el('section',{class:'reader-notes'},[el('h2',{text:'Your reflection'}),el('label',{for:'personal-note',text:'Write a note'}),note,el('small',{text:'Saved only in this browser. Export it from My Notebook.'}),save,status,alternateReflections(gem.id)]));
  const related=gem.related.map(id=>index.get(id)).filter(Boolean).slice(0,6);
  if(related.length)root.append(el('section',{class:'related'},[el('h2',{text:'Follow a connected thread'}),el('p',{text:'Connections to explore, not a claim that all share an etymology.'}),el('div',{class:'related-list'},related.map(g=>hyperlink(g.title,'#gem-'+g.id)))]));
 }
@@ -105,7 +105,10 @@ const QUIZ=[
  {q:'What remains when אש is removed from בראשית?',answers:['בית','ברית','ראש'],correct:1,id:'06',why:'The remaining outside letters spell ברית (covenant), in their existing order.'},
  {q:'The raised nun in Judges 18:30 is…',answers:['A modern illustration only','A proven translation error','A visible feature of a historic manuscript'],correct:2,id:'26',why:'The Aleppo Codex preserves the raised letter; its historical motive remains uncertain.'},
  {q:'Which connection is a documented linguistic pathway?',answers:['Hebrew luz → Spanish luz','Semitic oil vocabulary → Arabic → Spanish aceite','Hebrew fire → English ash'],correct:1,id:'20',why:'Arabic zayt and the Spanish oil vocabulary share a documented transmission pathway. Hebrew olive belongs to the wider Semitic family.'},
- {q:'What does the Ugaritic comparison show about Isaiah’s Leviathan?',answers:['A shared pair of unusual serpent epithets','Proof Isaiah copied one particular tablet','Isaiah explicitly says seven heads'],correct:0,id:'27',why:'The paired epithets are extraordinary textual parallels, not proof of direct copying.'}
+ {q:'What does the Ugaritic comparison show about Isaiah’s Leviathan?',answers:['A shared pair of unusual serpent epithets','Proof Isaiah copied one particular tablet','Isaiah explicitly says seven heads'],correct:0,id:'27',why:'The paired epithets are extraordinary textual parallels, not proof of direct copying.'},
+ {q:'What does the Greek version of Ezekiel 9:2 describe?',answers:['A recovered original Hebrew manuscript','A blue-stone belt instead of a writing case','A historical photograph of the scribe'],correct:1,id:'29',why:'The Greek witness describes a blue-stone belt; the Hebrew describes a writing case. A different underlying Hebrew reading is a hypothesis, not an established reconstruction.'},
+ {q:'What does Hebrew מִי (mi) mean?',answers:['Me','He','Who'],correct:2,id:'30',why:'מִי means who; הוּא means he. These echoes of English sounds are delightful coincidences, not evidence of shared ancestry.'},
+ {q:'Which connection is historically documented?',answers:['The biblical name manna traveled into English through other languages','English who comes from Hebrew הוּא','The original etymology of manna is settled'],correct:0,id:'31',why:'The transmission of the biblical name into English is documented through Aramaic, Greek and Latin; the original Hebrew term’s etymology remains debated.'}
 ];
 function drawQuiz(){
  const root=$('quiz');root.replaceChildren();
@@ -117,11 +120,17 @@ function drawQuiz(){
  }}));
  root.append(el('section',{class:'quiz-panel'},[el('p',{class:'quiz-progress',text:'Question '+(quizIndex+1)+' of '+QUIZ.length+' · '+quizScore+' correct'}),el('h2',{text:item.q}),el('div',{class:'quiz-options'},cards),feedback,el('div',{class:'quiz-actions'},[next])]));if(quizAnswered&&quizSelected!==null)finishAnswer(quizSelected);
 }
+function alternateReflections(id){
+ const items=notebook.alternates[id]||[];
+ if(!items.length)return null;
+ return el('details',{class:'alternate-reflections'},[el('summary',{text:items.length+' alternate reflection'+(items.length===1?'':'s')+' preserved'}),el('p',{class:'muted',text:'These are distinct reflections retained from notebook imports. They are included in your next export.'}),...items.map((v,i)=>el('section',{class:'alternate-reflection'},[el('strong',{text:'Alternate '+(i+1)}),el('p',{dir:'auto',text:v})]))]);
+}
 function drawNotebook(){
+ if(storedNotebookUnreadable&&!$('notebook-status').textContent)$('notebook-status').textContent='Existing browser storage could not be read and will not be overwritten. Export any new session notes before leaving.';
  const root=$('notebook-content');root.replaceChildren();
- const ids=[...new Set([...notebook.saved,...Object.keys(notebook.notes),...notebook.read])].filter(id=>index.has(id));
+ const ids=[...new Set([...notebook.saved,...Object.keys(notebook.notes),...Object.keys(notebook.alternates),...notebook.read])].filter(id=>index.has(id));
  if(!ids.length){root.append(el('div',{class:'empty'},[el('p',{text:'Your notebook is empty. Save a discovery, mark it explored, or write a reflection.'}),hyperlink('Explore the discoveries','#explore')]));return}
- for(const id of ids){const gem=index.get(id),note=notebook.notes[id];root.append(el('article',{class:'notebook-card'},[tag(gem.kind),el('h3',{},[hyperlink(gem.title,'#gem-'+id)]),el('p',{text:note||'No reflection yet.'}),el('small',{text:[notebook.saved.includes(id)?'Saved':null,notebook.read.includes(id)?'Explored':null].filter(Boolean).join(' · ')}),el('div',{class:'article-controls'},[markButton(gem),hyperlink('Read or edit reflection','#gem-'+id)])]))}
+ for(const id of ids){const gem=index.get(id),note=notebook.notes[id];root.append(el('article',{class:'notebook-card'},[tag(gem.kind),el('h3',{},[hyperlink(gem.title,'#gem-'+id)]),el('p',{text:note||'No primary reflection yet.'}),alternateReflections(id),el('small',{text:[notebook.saved.includes(id)?'Saved':null,notebook.read.includes(id)?'Explored':null].filter(Boolean).join(' · ')}),el('div',{class:'article-controls'},[markButton(gem),hyperlink('Read or edit reflection','#gem-'+id)])]))}
 }
 function route(){
  const hash=location.hash.slice(1)||'explore';
@@ -145,8 +154,8 @@ async function init(){
   $('theme-filter').onchange=e=>{theme=e.target.value;drawCards();drawPaths()};$('kind-filter').onchange=e=>{kind=e.target.value;drawCards()};$('only-saved').onchange=e=>{savedOnly=e.target.checked;drawCards()};
   $('clear-filters').onclick=()=>{$('search').value='';$('kind-filter').value='';$('theme-filter').value='';$('only-saved').checked=false;theme=kind='';savedOnly=false;drawPaths();drawCards()};
   $('random-gem').onclick=()=>{const unread=records.filter(g=>!notebook.read.includes(g.id));const pool=unread.length?unread:records;location.hash='gem-'+pool[Math.floor(Math.random()*pool.length)].id};
-  $('export').onclick=()=>{const blob=new Blob([JSON.stringify({format:'hidden-threads-notebook-v1',...notebook},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a',{href:url,download:'Hidden_Threads_My_Notebook.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('notebook-status').textContent='Export prepared.'};
-  $('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>1500000)throw Error('Notebook is too large.');const data=JSON.parse(await file.text());if(data.format!=='hidden-threads-notebook-v1')throw Error('Wrong notebook format.');const imported=cleanNotebook(data);notebook={saved:[...new Set([...notebook.saved,...imported.saved])],read:[...new Set([...notebook.read,...imported.read])],notes:{...imported.notes,...notebook.notes}};const ok=persist();$('notebook-status').textContent=ok?'Merged notebook; existing reflections preserved.':'Merged for this session only.';drawNotebook();counters()}catch(err){$('notebook-status').textContent=err.message}finally{e.target.value=''}};
+  $('export').onclick=()=>{try{const blob=new Blob([exportNotebook(notebook)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a',{href:url,download:'Hidden_Threads_My_Notebook.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('notebook-status').textContent='Export prepared.'}catch(err){$('notebook-status').textContent=err.message}};
+  $('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>MAX_IMPORT_BYTES)throw Error('Notebook is too large; no changes made.');const imported=importNotebook(await file.text());const merged=mergeNotebooks(notebook,imported);notebook=merged.notebook;const ok=persist();const summary=merged.addedAlternates?' '+merged.addedAlternates+' distinct alternate reflection(s) preserved.':'';$('notebook-status').textContent=(ok?'Merged notebook; existing reflections preserved.':'Merged for this session only; export before leaving.')+summary;drawNotebook();counters()}catch(err){$('notebook-status').textContent=err.message}finally{e.target.value=''}};
   window.addEventListener('hashchange',route);route();
  }catch(err){$('loading').hidden=true;$('error').hidden=false;$('error').textContent=err.message+' Please refresh or try again later.'}
 }

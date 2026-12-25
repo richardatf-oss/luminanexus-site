@@ -1,3 +1,4 @@
+import {validateReaderResponse,readerLanguageEvidence,safeSourceUrl} from './source-reader-evidence.js?v=20261225-1';
 (() => {
   const panel=document.getElementById('source-reader'); if(!panel)return;
   const select=document.getElementById('reader-reference'),form=document.getElementById('reader-form'),status=document.getElementById('reader-status'),body=document.getElementById('reader-text'),external=document.getElementById('reader-external');
@@ -8,9 +9,26 @@
   let controller=null,sequence=0;
   function setLink(){external.href='https://www.sefaria.org/'+select.value.replaceAll(' ','_').replaceAll(':','.');external.textContent=`Open ${select.value} on Sefaria`;}
   function cleanText(value){
-    const list=Array.isArray(value)?value.flat(Infinity):[value];
     const decode=document.createElement('textarea');
-    return list.filter(item=>typeof item==='string').map(item=>{decode.innerHTML=item.replace(/<[^>]*>/g,'');return decode.value;}).join('\n\n').trim();
+    decode.innerHTML=value.replace(/<[^>]*>/g,'');return decode.value.trim();
+  }
+  function editionLabel(element,edition){
+    element.replaceChildren(document.createTextNode(
+      edition?.title?`Edition: ${edition.title} · License: ${edition.license||'not specified'}.`:'Edition and reuse license not supplied.'));
+    const href=safeSourceUrl(edition?.source);
+    if(href){const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Edition source';element.append(document.createTextNode(' '),a);}
+  }
+  function renderLanguage(id,editionId,value,edition,expected,language){
+    const result=readerLanguageEvidence(value,edition,expected,cleanText),element=document.getElementById(id);
+    const available=result.status==='ready'||result.status==='partial';
+    element.textContent=available?result.segments.map(s=>s.text).join('\n\n'):
+      result.status==='license'?'This edition has no clearly reusable license. Open the passage on Sefaria.':
+      result.status==='shape'?'The returned segment structure is incomplete or unexpected. Open Sefaria for the exact passage.':
+      language==='he'?'No Hebrew text is available for this edition.':'No English translation is available for this edition. Open Sefaria to choose another version.';
+    element.lang=available?language:'en';element.dir=available&&language==='he'?'rtl':'ltr';
+    element.classList.toggle('reader-hebrew',available&&language==='he');
+    editionLabel(document.getElementById(editionId),edition);
+    return result.status;
   }
   async function read(){
     const request=++sequence;controller?.abort();controller=new AbortController();const current=controller;
@@ -20,13 +38,17 @@
       const response=await fetch('/.netlify/functions/sefaria?'+new URLSearchParams({ref}),{signal:current.signal});
       if(!response.ok)throw Error('source unavailable');
       const data=await response.json();if(request!==sequence)return;
-      const he=cleanText(data.he),en=cleanText(data.en);if(!he&&!en)throw Error('empty source');
-      document.getElementById('reader-title').textContent=ref;
-      const hebrew=document.getElementById('reader-hebrew');hebrew.textContent=he||'No Hebrew text is available for this edition.';hebrew.lang=he?'he':'en';hebrew.dir=he?'rtl':'ltr';hebrew.classList.toggle('reader-hebrew',Boolean(he));
-      document.getElementById('reader-english').textContent=en||'No English translation is available for this edition. Open Sefaria to choose another version.';
-      body.hidden=false;status.textContent=`${ref} is ready. Read the passage before drawing a conclusion.`;
+      const expected=validateReaderResponse(data,ref);
+      document.getElementById('reader-title').textContent=data.returnedRef;
+      const he=renderLanguage('reader-hebrew','reader-he-edition',data.he,data.heEdition,expected,'he');
+      const en=renderLanguage('reader-english','reader-en-edition',data.en,data.enEdition,expected,'en');
+      body.hidden=false;
+      status.textContent=he==='ready'&&en==='ready'?`${ref} is ready. Read the passage before drawing a conclusion.`:
+        `${ref}: partial or unavailable inline text. The source link remains available; see the edition notes below.`;
     } catch(error) {
-      if(request===sequence)status.textContent='This passage could not load here. The Sefaria link below still opens the source; you can use the study prompts on this page.';
+      if(request===sequence)status.textContent=error.message?.startsWith('The provider returned')?
+        `${error.message} No text displayed. Open the source link below.`:
+        'This passage could not load here. The Sefaria link below still opens the source; you can use the study prompts on this page.';
     } finally {clearTimeout(timeout);if(request===sequence)form.setAttribute('aria-busy','false');}
   }
   form.addEventListener('submit',event=>{event.preventDefault();read();});

@@ -9,7 +9,8 @@
   const feedback = byId('answer-feedback');
   const reviewLink = byId('review-lesson');
   const nextButton = byId('next-word');
-  const roundLength = 5;
+  const standardRoundLength = 5;
+  let responses = [];
   let stages = [];
   let activeStage;
   let deck = [];
@@ -65,16 +66,19 @@
   function updateProgress() {
     const completed = questionIndex + (answered ? 1 : 0);
     byId('round-progress').setAttribute('aria-valuenow', String(completed));
-    byId('round-progress-fill').style.width = `${(completed / roundLength) * 100}%`;
+    byId('round-progress-fill').style.width = `${(completed / deck.length) * 100}%`;
     byId('round-score').textContent = `Garden: ${blooms} ${blooms === 1 ? 'bloom' : 'blooms'}`;
   }
 
   function showQuestion() {
     answered = false;
     const card = deck[questionIndex];
-    byId('round-counter').textContent = `Word ${questionIndex + 1} of ${roundLength}`;
+    byId('round-counter').textContent = `Card ${questionIndex + 1} of ${deck.length}`;
     byId('lesson-source').textContent = `From Bet Lesson ${card.lessonId}`;
-    byId('hebrew-word').textContent = card.hebrew;
+    const prompt=byId('hebrew-word');
+    prompt.textContent=card.hebrew;
+    prompt.classList.toggle('is-passage', /\s/u.test(card.hebrew));
+    byId('round-progress').setAttribute('aria-valuemax',String(deck.length));
     byId('answer-choices').replaceChildren();
     feedback.hidden = true;
     feedback.textContent = '';
@@ -90,25 +94,28 @@
       choices.append(button);
     }
     updateProgress();
+    prompt.focus();
   }
 
   function chooseAnswer(selectedButton, correct, card) {
     if (answered) return;
     answered = true;
     if (correct) blooms += 1;
+    responses.push({card,correct});
     for (const button of choices.querySelectorAll('button')) {
       button.disabled = true;
       if (button === selectedButton) button.classList.add(correct ? 'is-correct' : 'is-practice');
       if (button !== selectedButton && button.textContent === card.meaning) button.classList.add('is-correct');
     }
-    feedback.textContent = correct
-      ? `That is right. ${card.hebrew} means ${card.meaning}.`
-      : `Keep practicing. ${card.hebrew} means ${card.meaning}. You can review the lesson before playing again.`;
+    const quote=document.createElement('bdi');
+    quote.lang='he';quote.dir='rtl';quote.textContent=card.hebrew;
+    feedback.replaceChildren(document.createTextNode(correct?'That is right. ':'Keep practicing. '),quote,
+      document.createTextNode(` means ${card.meaning}.${correct?'':' You can review the lesson before playing again.'}`));
     feedback.className = `wg-feedback ${correct ? 'is-positive' : 'is-gentle'}`;
     feedback.hidden = false;
     reviewLink.href = `/bet-track.html#lesson-${card.lessonId}`;
     reviewLink.hidden = false;
-    nextButton.textContent = questionIndex === roundLength - 1 ? 'See your garden' : 'Next word';
+    nextButton.textContent = questionIndex === deck.length - 1 ? 'See your garden' : 'Next card';
     nextButton.hidden = false;
     updateProgress();
     nextButton.focus();
@@ -117,52 +124,63 @@
   function finishRound() {
     roundPanel.hidden = true;
     resultsPanel.hidden = false;
-    byId('final-score').textContent = `${blooms} of ${roundLength} words read correctly`;
-    byId('result-message').textContent = blooms === roundLength
+    byId('final-score').textContent = `${blooms} of ${deck.length} meanings matched`;
+    byId('result-message').textContent = blooms === deck.length
       ? 'Wonderful reading. Your garden is full of blooms.'
-      : 'Every word was useful practice. Review one, then grow another garden when you are ready.';
+      : 'Every card was useful practice. Review the missed cards, then grow another garden when you are ready.';
     const garden = byId('garden-blooms');
     garden.replaceChildren();
-    deck.forEach((card, index) => {
+    responses.forEach(({correct}) => {
       const token = document.createElement('span');
-      token.className = `wg-seed ${index < blooms ? 'is-bloom' : 'is-seed'}`;
+      token.className = `wg-seed ${correct ? 'is-bloom' : 'is-seed'}`;
       token.setAttribute('aria-hidden', 'true');
-      token.textContent = index < blooms ? '✿' : '❋';
+      token.textContent = correct ? '✿' : '❋';
       garden.append(token);
     });
-    byId('garden-blooms').setAttribute('aria-label', `${blooms} blooms and ${roundLength - blooms} seeds for practice`);
+    byId('garden-blooms').setAttribute('aria-label', `${blooms} blooms and ${deck.length - blooms} seeds for practice`);
+    const missed=responses.filter(item=>!item.correct).map(item=>item.card);
+    const review=byId('practice-review'),list=byId('practice-list');
+    list.replaceChildren();review.hidden=missed.length===0;
+    for(const card of missed){
+      const li=document.createElement('li'),word=document.createElement('bdi'),link=document.createElement('a');
+      word.lang='he';word.dir='rtl';word.textContent=card.hebrew;
+      link.href=`/bet-track.html#lesson-${card.lessonId}`;link.textContent=`Review Bet Lesson ${card.lessonId}`;
+      li.append(word,document.createTextNode(` — ${card.meaning} · `),link);list.append(li);
+    }
+    byId('retry-missed').hidden=missed.length===0;
     byId('results-title').focus?.({preventScroll: true});
   }
 
-  function startRound() {
-    activeStage = stages.find((stage) => stage.throughLesson === Number(lessonRange.value));
-    if (!activeStage || activeStage.cards.length < roundLength) return;
-    deck = shuffle(activeStage.cards).slice(0, roundLength);
-    questionIndex = 0;
-    blooms = 0;
-    previousCorrectPosition = -1;
-    setup.hidden = true;
-    resultsPanel.hidden = true;
-    roundPanel.hidden = false;
+  function beginRound(cards) {
+    deck=shuffle(cards);
+    questionIndex=0;blooms=0;responses=[];previousCorrectPosition=-1;
+    setup.hidden=true;resultsPanel.hidden=true;roundPanel.hidden=false;
     showQuestion();
-    choices.querySelector('button')?.focus();
+  }
+  function startRound() {
+    activeStage=stages.find(stage=>stage.throughLesson===Number(lessonRange.value));
+    if(!activeStage||activeStage.cards.length<standardRoundLength)return;
+    beginRound(shuffle(activeStage.cards).slice(0,standardRoundLength));
   }
 
   startButton.addEventListener('click', startRound);
   nextButton.addEventListener('click', () => {
     if (!answered) return;
-    if (questionIndex === roundLength - 1) {
+    if (questionIndex === deck.length - 1) {
       finishRound();
       return;
     }
     questionIndex += 1;
     showQuestion();
-    choices.querySelector('button')?.focus();
   });
-  byId('play-again').addEventListener('click', () => {
-    resultsPanel.hidden = true;
-    setup.hidden = false;
-    startRound();
+  byId('play-again').addEventListener('click', startRound);
+  byId('retry-missed').addEventListener('click',()=>{
+    const missed=responses.filter(item=>!item.correct).map(item=>item.card);
+    if(missed.length)beginRound(missed);
+  });
+  byId('change-lesson-range').addEventListener('click',()=>{
+    resultsPanel.hidden=true;roundPanel.hidden=true;setup.hidden=false;
+    lessonRange.focus();
   });
 
   fetch('/word-garden-data.json', {cache: 'no-store'})

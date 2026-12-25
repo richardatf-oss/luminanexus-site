@@ -13,19 +13,21 @@ const tracks = [
 ];
 const legacyPages = new Set(["mission", "pilot", "schools", "support"]);
 
-function readLearningPlace() {
+function readLearningPlaces() {
   try {
-    const place = JSON.parse(localStorage.getItem("luminanexus-learning-place-v1"));
-    const track = tracks.find(item => item.name === place?.track);
-    if (track && Number.isInteger(place.lesson) && place.lesson >= 1 && place.lesson <= track.lessons && typeof place.title === "string") {
-      return { ...place, title: place.title.slice(0, 160), href: `/${track.name.toLowerCase()}-track.html#lesson-${place.lesson}` };
+    const result = window.LuminaLearningPlaces?.snapshot(localStorage, lessonLimits);
+    if (result) {
+      const withHref = place => place ? { ...place, href: `/${place.track.toLowerCase()}-track.html#lesson-${place.lesson}` } : null;
+      return { latest: withHref(result.latest), places: Object.fromEntries(Object.entries(result.places).map(([track, place]) => [track, withHref(place)])) };
     }
   } catch {}
-  return null;
+  return { latest: null, places: {} };
 }
 
 export default function App() {
-  const [learningPlace, setLearningPlace] = useState(readLearningPlace);
+  const [learningPlaces, setLearningPlaces] = useState(readLearningPlaces);
+  const learningPlace = learningPlaces.latest;
+  const [clearNotice, setClearNotice] = useState("");
   const [finderOpen, setFinderOpen] = useState(location.hash === "#find-your-doorway");
   const [name, setName] = useState("");
   const [nameError, setNameError] = useState("");
@@ -46,16 +48,17 @@ export default function App() {
       const url = new URL(link.href);
       if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash !== "#chavruta") return;
       event.preventDefault();
-      history.pushState(null, "", url);
-      openChavruta({ mode: url.searchParams.get("chavrutaMode"), question: url.searchParams.get("chavrutaQuestion") ?? undefined, calendarRegion: url.searchParams.get("chavrutaRegion"), ...readLessonContext(url.search) });
+      const accepted = openChavruta({ mode: url.searchParams.get("chavrutaMode"), question: url.searchParams.get("chavrutaQuestion") ?? undefined, calendarRegion: url.searchParams.get("chavrutaRegion"), ...readLessonContext(url.search) });
+      if (accepted) history.pushState(null, "", url);
     }
-    const refreshPlace = () => setLearningPlace(readLearningPlace());
+    const refreshPlace = () => setLearningPlaces(readLearningPlaces());
     document.addEventListener("click", activateChavruta);
     window.addEventListener("hashchange", alignDestination);
     window.addEventListener("load", alignDestination, { once: true });
     window.addEventListener("storage", refreshPlace);
     window.addEventListener("pageshow", refreshPlace);
     alignDestination();
+    refreshPlace();
     return () => {
       document.removeEventListener("click", activateChavruta);
       window.removeEventListener("hashchange", alignDestination);
@@ -64,6 +67,14 @@ export default function App() {
       window.removeEventListener("pageshow", refreshPlace);
     };
   }, []);
+
+  function clearLearningPlaces() {
+    if (!window.confirm("Clear the saved lesson places for all three Hebrew tracks on this device? Your reviewed foundation and other study data stay unchanged.")) return;
+    let cleared = false;
+    try { cleared = window.LuminaLearningPlaces?.clear(localStorage); } catch {}
+    setLearningPlaces(readLearningPlaces());
+    setClearNotice(cleared ? "Saved lesson places cleared." : "Some saved places could not be cleared in this browser.");
+  }
 
   function exploreName(event) {
     event.preventDefault();
@@ -77,9 +88,10 @@ export default function App() {
       <Header />
       <main id="main-content" tabIndex={-1}>
         {learningPlace && <aside className="home-resume" aria-label="Continue learning">
-          <div><span className="eyebrow">Welcome back</span><p><strong>{learningPlace.track} · Lesson {learningPlace.lesson}</strong> — {learningPlace.title}</p><small>Your last opened lesson on this device.</small></div>
-          <div className="home-resume-actions"><a className="button primary" href={learningPlace.href}>Continue learning</a><button className="text-button" type="button" onClick={() => { try { localStorage.removeItem("luminanexus-learning-place-v1"); } catch {} setLearningPlace(null); }}>Clear saved place</button></div>
+          <div><span className="eyebrow">Welcome back</span><p><strong>{learningPlace.track} · Lesson {learningPlace.lesson}</strong> — {learningPlace.title}</p><small>Your most recently opened lesson on this device; other tracks keep their own places.</small></div>
+          <div className="home-resume-actions"><a className="button primary" href={learningPlace.href}>Continue learning</a><button className="text-button" type="button" onClick={clearLearningPlaces}>Clear saved places</button></div>
         </aside>}
+        {clearNotice && <p className="home-clear-notice" role="status">{clearNotice}</p>}
 
         <section id="home" className="hero home-hero">
           <div className="home-hero-copy">
@@ -116,7 +128,10 @@ export default function App() {
             {tracks.map(track => <article className="track-card home-track" key={track.name}>
               <img className="track-image" src={`/images/${track.image}`} alt="" loading="lazy" width="1024" height="1024" />
               <div className="home-track-copy"><p className="eyebrow">{track.lessons} lessons · {track.name} Track</p><h3><span lang="he" aria-hidden="true">{track.letter}</span> {track.subtitle}</h3><p>{track.description}</p>
-              <a className="button primary" href={`/${track.name.toLowerCase()}-track.html#lesson-1`}>Begin {track.name}</a>
+              {learningPlaces.places[track.name] ? <>
+                <a className="button primary" href={learningPlaces.places[track.name].href}>Continue {track.name} · lesson {learningPlaces.places[track.name].lesson}</a>
+                <a className="home-download" href={`/${track.name.toLowerCase()}-track.html#lesson-1`} aria-label={`Start ${track.name} from lesson 1`}>Start from lesson 1</a>
+              </> : <a className="button primary" href={`/${track.name.toLowerCase()}-track.html#lesson-1`}>Begin {track.name}</a>}
               <a className="home-download" href={`/downloads/${track.name}_Track_Printable.pdf`}>Printable workbook <span className="file-type">PDF</span></a></div>
             </article>)}
           </div>

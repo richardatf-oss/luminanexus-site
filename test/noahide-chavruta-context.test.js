@@ -14,7 +14,7 @@ test('the Noahide Chavruta submit handler blocks duplicate in-flight requests',(
   const owns=classroomSource.indexOf('if (!requestSlot.current.owns(request)) return;',awaitAnswer);
   const finish=classroomSource.indexOf('if (requestSlot.current.finish(request)) setLoading(false);',owns);
   assert.ok(start>=0 && guard>start && awaitAnswer>guard && owns>awaitAnswer && finish>owns,'only the owned request can set an answer or clear the loading state');
-  assert.match(classroomSource,/type="submit" disabled=\{loading\}/);
+  assert.match(classroomSource,/type="submit" disabled=\{loading \|\| dictationState\.listening\}/);
 });
 
 test('the response handler returns the guarded answer',()=>{

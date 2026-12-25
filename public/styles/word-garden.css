@@ -62,3 +62,9 @@ button,select{font:inherit}
 [hidden]{display:none!important}
 @media(max-width:620px){.wg-hero-inner{padding:2.25rem 0}.wg-card{border-radius:18px}.wg-choices{grid-template-columns:1fr}.wg-choice{min-height:52px}.wg-setup-controls>*{width:100%}.wg-setup select{min-width:0}.wg-round-header{align-items:start}.wg-result-actions>*{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.wg-hebrew.is-passage{font-size:clamp(1.8rem,7vw,3rem);line-height:1.65}
+.wg-hebrew:focus-visible{outline:3px solid var(--wg-gold);outline-offset:4px;border-radius:8px}
+.wg-practice-review li{margin:.55rem 0;overflow-wrap:anywhere}
+.wg-practice-review bdi{font-family:"Frank Ruhl Libre",David,serif;font-size:1.35rem}
+.wg-practice-review a{color:var(--wg-blue-dark);text-underline-offset:.2em}

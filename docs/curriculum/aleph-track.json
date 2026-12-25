@@ -1016,16 +1016,16 @@
     {
       "id": 37,
       "title": "Hear the Vowel, Then Read the Whole Word",
-      "focus": "בַּת · בָּא · בֶּן",
+      "focus": "בַּת · בָּא · בֵּן",
       "goal": "Notice the vowel mark before blending familiar letters into a word.",
       "teach": [
-        "Review the Stick Vowels, Pea Vowel, and Three Eggs before reading.",
+        "Review the Stick Vowels and Tsere before reading. Tsere has two dots (AY, as in brake, in our class cue); Segol has three (EH, as in egg).",
         "Keep the focus on the marks already introduced; do not guess from a picture."
       ],
       "examples": [
         "בַּת · daughter",
         "בָּא · came",
-        "בֶּן · son"
+        "בֵּן · son"
       ],
       "practice": [
         "Point to the vowel mark in each word before saying it.",
@@ -1035,12 +1035,12 @@
       "question": "Which word means “son”?",
       "options": [
         "בָּא",
-        "בֶּן",
+        "בֵּן",
         "בַּת"
       ],
       "answer": 1,
-      "teacher_note": "Accept the community pronunciation taught in class. Keep decoding separate from picture guessing.",
-      "feedback": "Correct. בֶּן means son; its Three Eggs cue was introduced earlier."
+      "teacher_note": "The standalone word בֵּן has Tsere (Genesis 4:25); the linked form בֶּן־ can have Segol (Genesis 5:32). Our AY cue is a classroom aid; many modern Israeli speakers pronounce both vowels as e.",
+      "feedback": "Correct. בֵּן means son. The two dots are Tsere."
     },
     {
       "id": 38,
@@ -1105,7 +1105,8 @@
     {
       "id": 40,
       "title": "Aleph Reading Trail",
-      "focus": "בַּת · בֶּן · אוֹר · שָׁלוֹם · בַּיִת",
+      "print_example_columns": 2,
+      "focus": "בַּת · בֵּן · אוֹר · שָׁלוֹם · בַּיִת",
       "goal": "Choose a familiar word, decode it before using a picture, and tell what it means.",
       "teach": [
         "Review each word's letter and vowel cues before beginning.",
@@ -1113,7 +1114,7 @@
       ],
       "examples": [
         "בַּת · daughter",
-        "בֶּן · son",
+        "בֵּן · son",
         "אוֹר · light",
         "שָׁלוֹם · peace / hello",
         "בַּיִת · house"

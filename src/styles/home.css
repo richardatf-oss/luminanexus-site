@@ -198,3 +198,5 @@
 .home-page main > .home-resume:first-child { max-width: 1260px; margin-top: 1.25rem; margin-bottom: .8rem; }
 .home-page main > .home-resume:first-child + .home-hero { margin-top: .65rem; }
 @media(max-width:600px){.home-page main > .home-resume:first-child{margin-inline:.75rem;gap:.65rem;padding:1rem}.home-page main > .home-resume:first-child .home-resume-actions{flex-direction:row;flex-wrap:wrap;justify-content:space-between}}
+.home-clear-notice { max-width: 1140px; margin: .5rem auto; padding: 0 1rem; color: #526075; font: .875rem/1.5 Arial,sans-serif; }
+.home-track .home-download { display: block; }

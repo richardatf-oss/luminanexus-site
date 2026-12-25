@@ -1,3 +1,4 @@
+import {createSourceProgress, legacyProgressKey, cardProgressPrefix} from "./source-progress.js";
 (() => {
   const form = document.querySelector("#library-filter");
   const search = document.querySelector("#library-search");
@@ -12,32 +13,26 @@
   const progressBar = document.querySelector("#library-progress-bar");
   const nextButton = document.querySelector("#library-show-unexplored");
   const clearButton = document.querySelector("#library-clear-progress");
-  const storageKey = "luminanexus-source-library-progress-v1";
 
   if (!form || !search || !category || !level || !progressFilter || !status || cards.length === 0) return;
 
-  let explored = {};
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
-    if (saved && typeof saved === "object" && !Array.isArray(saved)) explored = saved;
-  } catch (_) {}
+  const progress = createSourceProgress(() => window.localStorage, cards.map(card=>card.dataset.studyId));
 
-  function fold(value) {
-    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase();
+  function storageNote() {
+    const state = progress.status;
+    if (state.unsaved) return " Some changes are only in this tab and could not be saved.";
+    if (state.readFailed) return " Saved progress is unavailable in this browser.";
+    if (state.malformed) return " Some saved progress could not be read. You can mark those cards again or reset progress.";
+    return "";
   }
 
-  function saveProgress() {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(explored));
-      progressLabel.dataset.storage = "saved";
-    } catch (_) {
-      progressLabel.dataset.storage = "unavailable";
-    }
+  function fold(value) {
+    return value.normalize("NFKD").replace(/[\u0300-\u036f\u0591-\u05bd\u05bf\u05c1-\u05c2\u05c4-\u05c5\u05c7]/gu, "").toLocaleLowerCase();
   }
 
   function updateButtons() {
     buttons.forEach((button) => {
-      const isExplored = explored[button.dataset.completion] === true;
+      const isExplored = progress.isExplored(button.dataset.completion);
       button.setAttribute("aria-pressed", String(isExplored));
       button.textContent = isExplored ? "Explored · click to undo" : "Mark explored";
       button.closest(".source-card")?.classList.toggle("is-explored", isExplored);
@@ -45,7 +40,7 @@
   }
 
   function updateProgress() {
-    const count = cards.filter((card) => explored[card.dataset.studyId] === true).length;
+    const count = cards.filter((card) => progress.isExplored(card.dataset.studyId)).length;
     progressLabel.textContent = `${count} of ${cards.length} cards explored`;
     progressBar.max = cards.length;
     progressBar.value = count;
@@ -53,25 +48,24 @@
   }
 
   function filterCards() {
-    const query = fold(search.value.trim());
+    const typed = search.value.trim(), query = fold(typed);
     const topic = category.value;
     const readiness = level.value;
-    const progress = progressFilter.value;
+    const progressSelection = progressFilter.value;
     let visible = 0;
     cards.forEach((card) => {
-      const matchesText = !query || fold(card.textContent).includes(query);
+      const matchesText = !typed || (Boolean(query) && fold(card.textContent).includes(query));
       const categories = (card.dataset.categories || "").split(/\s+/);
       const levels = (card.dataset.level || "").split(/\s+/);
-      const isExplored = explored[card.dataset.studyId] === true;
+      const isExplored = progress.isExplored(card.dataset.studyId);
       const matchesTopic = topic === "all" || categories.includes(topic);
       const matchesLevel = readiness === "all" || levels.includes(readiness);
-      const matchesProgress = progress === "all" || (progress === "explored" ? isExplored : !isExplored);
+      const matchesProgress = progressSelection === "all" || (progressSelection === "explored" ? isExplored : !isExplored);
       card.hidden = !(matchesText && matchesTopic && matchesLevel && matchesProgress);
       if (!card.hidden) visible += 1;
     });
-    const totalExplored = cards.filter((card) => explored[card.dataset.studyId] === true).length;
-    const storageNote = progressLabel.dataset.storage === "unavailable" ? " Progress cannot be saved in this browser." : "";
-    status.textContent = `Showing ${visible} of ${cards.length} cards · ${totalExplored} explored.${storageNote}`;
+    const totalExplored = cards.filter((card) => progress.isExplored(card.dataset.studyId)).length;
+    status.textContent = `Showing ${visible} of ${cards.length} cards · ${totalExplored} explored.${storageNote()}`;
     empty.hidden = visible > 0;
   }
 
@@ -86,9 +80,9 @@
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
       const id = button.dataset.completion;
-      explored[id] = explored[id] !== true;
-      if (!explored[id]) delete explored[id];
-      saveProgress();
+      // Use the intent visible to the learner, not an inverted stale snapshot.
+      const desired = button.getAttribute("aria-pressed") !== "true";
+      progress.set(id,desired);
       updateButtons();
       updateProgress();
       filterCards();
@@ -109,9 +103,9 @@
 
   nextButton.addEventListener("click", () => {
     resetFilters();
-    const card = cards.find((item) => explored[item.dataset.studyId] !== true);
+    const card = cards.find((item) => !progress.isExplored(item.dataset.studyId));
     if (!card) {
-      status.textContent = "You have explored all the study cards. You can reset progress to begin again.";
+      status.textContent = "You have explored all the study cards. You can reset progress to begin again." + storageNote();
       clearButton.focus();
       return;
     }
@@ -124,19 +118,33 @@
   });
 
   clearButton.addEventListener("click", () => {
-    explored = {};
+    if (!window.confirm("Reset all Source Library study card progress on this browser?")) return;
+    const saved = progress.reset();
     progressFilter.value = "all";
-    try { localStorage.removeItem(storageKey); } catch (_) {}
     updateButtons();
     updateProgress();
     filterCards();
-    status.textContent = "Study progress cleared on this device.";
+    status.textContent = (saved ? "Study progress cleared on this browser." : "Cards cleared in this tab, but the reset could not be fully saved.") + storageNote();
   });
+
+  function refreshFromStorage() {
+    const active = document.activeElement;
+    progress.refresh();
+    updateButtons();
+    updateProgress();
+    filterCards();
+    if(active?.closest(".source-card")?.hidden) {
+      (cards.find(card=>!card.hidden)?.querySelector("[data-completion]") || progressFilter).focus();
+    }
+  }
+  window.addEventListener("storage", event => {
+    if (event.key === null || event.key === legacyProgressKey || event.key.startsWith(cardProgressPrefix)) refreshFromStorage();
+  });
+  window.addEventListener("pageshow", refreshFromStorage);
+  window.addEventListener("focus", refreshFromStorage);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshFromStorage();});
 
   updateButtons();
   updateProgress();
   filterCards();
-  if (progressLabel.dataset.storage === "unavailable") {
-    status.textContent = "Progress is available while this page is open, but this browser could not save it.";
-  }
 })();

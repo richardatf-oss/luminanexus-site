@@ -28,6 +28,7 @@
   inset: auto 0 0;
   max-height: min(68vh, 430px);
   overflow: auto;
+  scroll-padding-block-start: 5rem;
   padding: .7rem max(.75rem, env(safe-area-inset-right)) calc(.75rem + env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left));
   border-top: 3px solid #d1aa43;
   background: #fbfaf6;
@@ -37,6 +38,11 @@
 }
 
 .hebrew-keyboard__heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fbfaf6;
+  padding-block: .2rem;
   display: flex;
   align-items: center;
   gap: .75rem;
@@ -78,15 +84,21 @@
   touch-action: manipulation;
   user-select: none;
 }
-.hebrew-key--mark { flex-basis: 52px; font-size: 1.8rem; }
+.hebrew-key--pointed { max-width: 160px; }
+.hebrew-key--mark { flex-basis: 72px; font-size: 1.8rem; }
+.hebrew-key__caption { display: block; font: 600 .7rem/1.15 Arial, sans-serif; color: #48566a; }
+.hebrew-keyboard__status { max-width: 1040px; margin: 0 auto; font-size: .88rem; color: #673600; }
+.hebrew-keyboard__status:not(:empty) { margin-bottom: .4rem; }
 .hebrew-key--action { flex: 1 1 90px; font: 700 .95rem/1.2 Arial, sans-serif; }
 .hebrew-key:hover, .hebrew-keyboard__close:hover, .hebrew-keyboard-trigger:hover { background: #e8eef5; }
 
 @media (max-width: 480px) {
   .hebrew-keyboard { padding-inline: .45rem; }
   .hebrew-keyboard__rows { gap: .25rem; }
+  .hebrew-keyboard__heading { flex-wrap: wrap; gap: .25rem .5rem; }
+  .hebrew-keyboard__heading span { order: 1; flex-basis: 100%; }
   .hebrew-keyboard__row { gap: .25rem; }
   .hebrew-key { flex-basis: 38px; min-width: 38px; min-height: 46px; }
-  .hebrew-key--mark { flex-basis: 44px; }
+  .hebrew-key--mark { flex-basis: 64px; }
   .hebrew-key--action { flex-basis: 70px; }
 }

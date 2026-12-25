@@ -133,7 +133,7 @@ with sync_playwright() as engine:
         page.locator('#next-word').click()
     assert '5 of 5' in page.locator('#final-score').inner_text()
     page.locator('#play-again').click()
-    assert 'Word 1 of 5' in page.locator('#round-counter').inner_text()
+    assert 'Card 1 of 5' in page.locator('#round-counter').inner_text()
     print('Word Garden full round and replay passed.')
     assert not errors, errors
     print('Lantern Bridge incorrect answer, reload, undo, completion and replay passed.')

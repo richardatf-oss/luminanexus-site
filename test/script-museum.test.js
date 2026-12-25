@@ -44,7 +44,7 @@ test('museum page includes labeled examples, the Ktav Ashurit proof, and timelin
   }
   for(const asset of ['NotoSansUgaritic-Regular.ttf','NotoSansNabataean-Regular.ttf','NotoRashiHebrew-Regular.ttf','GveretLevin-Regular.ttf','GveretLevin-OFL.txt'])assert.ok(existsSync(new URL(`../public/fonts/${asset}`,import.meta.url)),`missing specimen font asset: ${asset}`);
 });
-test('vowel marks stay in modern Hebrew only; final forms map to ordinary historical alphabet positions',()=>{
+test('reading marks belong to Hebrew type-style views; final forms map to ordinary historical alphabet positions',()=>{
   assert.equal(consonants('שָׁלוֹם'),'שלום');
   assert.equal(spellInScript('מֶלֶךְ','modern',{showVowels:true}),'מֶלֶךְ');
   assert.equal(spellInScript('מֶלֶךְ','modern'),'מלך');
@@ -66,4 +66,18 @@ test('unknown input is rejected, spaces are preserved, and visit trails target r
   const html=readFileSync(new URL('../public/script-museum.html',import.meta.url),'utf8');
   const sections=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match=>'#'+match[1]));
   for(const trail of trails){assert.equal(trail.steps.length,3);assert.ok(trail.steps.every(step=>sections.has(step.href)));}
+});
+
+test('Word Desk examples include all five final forms using the existing classroom spellings',async()=>{
+  const {finals}=await import('../public/letter-lab-model.js');
+  for(const final of finals){
+    const example=words.find(w=>consonants(w.pointed).endsWith(final.letter));
+    assert.ok(example,`missing example for ${final.name}`);
+    if(['ן','ף','ץ'].includes(final.letter))assert.equal(example.pointed.normalize('NFC'),final.word.normalize('NFC'));
+    assert.equal(spellInScript(final.letter,'modern'),final.letter);
+    assert.equal(spellInScript(final.letter,'sacred'),final.letter);
+    for(const script of scripts.filter(item=>item.start)){
+      assert.equal(spellInScript(final.letter,script.id),spellInScript(final.normal,script.id));
+    }
+  }
 });

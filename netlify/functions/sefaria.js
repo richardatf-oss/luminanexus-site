@@ -53,6 +53,11 @@ export async function handler(event) {
     const versions = data.versions || []
     const hebrewVersion = versions.find((item) => item.language === 'he')
     const englishVersion = versions.find((item) => item.language === 'en')
+    const edition = (version) => version ? {
+      title: typeof version.versionTitle === 'string' ? version.versionTitle : null,
+      source: typeof version.versionSource === 'string' ? version.versionSource : null,
+      license: typeof version.license === 'string' ? version.license : null,
+    } : null
 
     return {
       statusCode: 200,
@@ -62,6 +67,10 @@ export async function handler(event) {
       },
       body: JSON.stringify({
         ref: data.ref || ref,
+        returnedRef: typeof data.ref === 'string' ? data.ref : null,
+        warnings: Array.isArray(data.warnings) ? data.warnings : null,
+        heEdition: edition(hebrewVersion),
+        enEdition: edition(englishVersion),
         he: hebrewVersion ? hebrewVersion.text : '',
         en: englishVersion ? englishVersion.text : '',
         sections: data.sections || [],

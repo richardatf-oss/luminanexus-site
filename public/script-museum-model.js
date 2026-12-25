@@ -14,12 +14,23 @@ export const scripts=[
   {id:'samaritan',name:'Samaritan',className:'samaritan',start:0x800},
 ];
 const finalForms={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+// Reuse Letter Lab's already reviewed final-form vocabulary rather than
+// maintaining a second spelling/pronunciation list.
+function finalExample(id,letter,notice){
+  const entry=alphabetFinals.find(item=>item.letter===letter);
+  return {id,pointed:entry.word,say:entry.say,meaning:entry.meaning,notice};
+}
+
 export const words=[
   {id:'light',pointed:'אוֹר',say:'or',meaning:'light',notice:'Vav stays in the spelling when the vowel points are hidden. A consonant letter and a vowel mark are different things.'},
   {id:'peace',pointed:'שָׁלוֹם',say:'shalom',meaning:'peace',notice:'Notice the final Mem in modern Hebrew. The corresponding historical characters use their ordinary Mem forms.'},
   {id:'king',pointed:'מֶלֶךְ',say:'melekh',meaning:'king',notice:'Final Kaf becomes the ordinary Kaf alphabet position in the other columns. These are letter correspondences, not ancient pronunciation recordings.'},
   {id:'father',pointed:'אָב',say:'av',meaning:'father',notice:'Two consonant letters can form a word. Hiding the points removes reading marks without changing the consonant spelling.'},
   {id:'mother',pointed:'אֵם',say:'em',meaning:'mother',notice:'Compare this word with av. The first consonant is Aleph in both, while the vowel and final consonant differ.'},
+  finalExample('son','ן','Notice Final Nun in modern Hebrew. Select it below to compare its written final form with the ordinary historical alphabet position.'),
+  finalExample('silver','ף','Notice Final Peh in modern Hebrew. The historical columns correspond to the regular Peh alphabet position, not a separate final letter.'),
+  finalExample('tree','ץ','Notice Final Tsadi in modern Hebrew. Compare the final shape with the letter’s ordinary position in the historical scripts.'),
+
 ];
 export function consonants(text){return String(text).normalize('NFD').replace(/[\u0591-\u05c7]/gu,'').normalize('NFC');}
 export function spellInScript(text,scriptId,{showVowels=false}={}){

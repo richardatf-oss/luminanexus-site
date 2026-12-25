@@ -44,7 +44,8 @@
   const retryPassageButton = document.querySelector('#retry-weekly-passage');
   const refreshCalendarButton = document.querySelector('#refresh-weekly-portion');
   const journalDrafts = new Map();
-  const unsavedJournals = new Set();
+  const journalBaselines = new Map();
+  const journalWarnings = new Map();
   let pendingJournalDraft = null;
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   try { if (localStorage.getItem('luminanexus-reading-region') === '0') region.value = '0'; } catch (_) {}
@@ -231,7 +232,7 @@
     return value.toLocaleLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
 
-  function storedWeekValue(suffix, fallback) {
+  function storedWeekValue(suffix, fallback, strict = false) {
     try {
       const saved = localStorage.getItem(progressKey + suffix);
       if (saved !== null) return JSON.parse(saved);
@@ -244,7 +245,7 @@
         const date = key.slice(prefix.length, prefix.length+10); return date >= firstDate && date <= calendarDate;
       }).sort().reverse();
       if (candidates.length) return JSON.parse(localStorage.getItem(candidates[0]));
-    } catch (_) {}
+    } catch (error) { if (strict) throw error; }
     return fallback;
   }
 
@@ -286,46 +287,78 @@
     journalSourceHint.textContent = " Check the passage and citation on Sefaria before using it.";
   }
 
+  const readJournalFields = value => Object.fromEntries(journalFields.map(field => [field.id, typeof value?.[field.id] === 'string' ? value[field.id] : '']));
+  const openJournalFields = () => Object.fromEntries(journalFields.map(field => [field.id, field.value]));
+  function readStoredJournal() {
+    const stored = storedWeekValue(':journal', {}, true);
+    if (!stored || typeof stored !== 'object' || Array.isArray(stored)) throw Error('Unreadable stored journal');
+    return stored;
+  }
+  function showJournalFields(values) {
+    journalFields.forEach(field => { field.value = values[field.id]; });
+    renderJournalSource();
+  }
+  function warnJournal(message, values) {
+    journalDrafts.set(journalKey, values);
+    journalWarnings.set(journalKey, message);
+    journalStatus.textContent = message;
+  }
   function loadJournal() {
     journalPortion.textContent = currentPortion
       ? `Journal for ${currentPortion} · ${calendarDate}`
       : "Choose or enter this week’s portion above to begin.";
     journalKey = progressKey ? `${progressKey}:journal` : "";
-    let saved = {};
-    if (progressKey) saved = journalDrafts.get(journalKey) || storedWeekValue(':journal', {});
-    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {};
+    let stored = {};
+    if (journalKey && !journalDrafts.has(journalKey)) {
+      try { stored = readStoredJournal(); journalWarnings.delete(journalKey); }
+      catch { journalWarnings.set(journalKey, 'Saved journal could not be read. Your edits remain on this page; download or copy them before leaving.'); }
+      journalBaselines.set(journalKey, readJournalFields(stored));
+    }
+    let saved = journalDrafts.get(journalKey) || readJournalFields(stored);
     const adoptDraft = journalKey && pendingJournalDraft;
     if (adoptDraft) {
       saved = { ...saved, ...pendingJournalDraft };
       pendingJournalDraft = null;
     }
-    journalFields.forEach((field) => {
-      field.value = typeof saved[field.id] === "string" ? saved[field.id] : "";
-    });
-    renderJournalSource();
+    showJournalFields(saved);
     journalStatus.textContent = journalKey
-      ? unsavedJournals.has(journalKey)
-        ? "The journal remains open on this page, but this browser could not save it."
-        : "Entries save locally on this device."
+      ? journalWarnings.get(journalKey) || "Entries save locally on this device."
       : "Choose a portion first; entries will then save by portion and week.";
     if (adoptDraft) saveJournal();
   }
 
-  function saveJournal() {
+  function saveJournal({clear = false} = {}) {
     if (!journalKey) {
       journalStatus.textContent = "Choose or enter a portion above before saving a journal.";
       return;
     }
-    const values = Object.fromEntries(journalFields.map((field) => [field.id, field.value]));
-    // Keep the open draft across refreshes and portion changes even if storage fails.
-    journalDrafts.set(journalKey, values);
-    unsavedJournals.add(journalKey);
+    const values = openJournalFields();
+    const baseline = journalBaselines.get(journalKey) || readJournalFields({});
+    const changed = Object.keys(values).filter(key => values[key] !== baseline[key]);
+    if (!clear && !changed.length) {
+      // A tab that only viewed the journal must never replace another tab’s edits.
+      if (journalDrafts.has(journalKey)) journalDrafts.set(journalKey, values);
+      if (!journalWarnings.has(journalKey)) journalStatus.textContent = 'Entries save locally on this device.';
+      return;
+    }
     try {
-      localStorage.setItem(journalKey, JSON.stringify(values));
-      unsavedJournals.delete(journalKey);
-      journalStatus.textContent = "Journal saved on this device.";
+      const remote = readStoredJournal();
+      const remoteFields = readJournalFields(remote);
+      if (!clear && changed.some(key => remoteFields[key] !== baseline[key] && remoteFields[key] !== values[key])) {
+        warnJournal('This journal was edited in another tab. Your draft stays open; download or copy it before leaving. The saved journal has not been overwritten.', values);
+        return;
+      }
+      // Preserve unrelated stored fields and nonconflicting edits from other tabs.
+      const merged = clear ? readJournalFields({}) : {...remote, ...remoteFields, ...Object.fromEntries(changed.map(key => [key,values[key]]))};
+      localStorage.setItem(journalKey, JSON.stringify(merged));
+      const savedFields = readJournalFields(merged);
+      journalBaselines.set(journalKey, savedFields);
+      journalDrafts.delete(journalKey);
+      journalWarnings.delete(journalKey);
+      showJournalFields(savedFields);
+      journalStatus.textContent = clear ? 'This week’s journal is blank. Older daily records have not been changed.' : 'Journal saved on this device.';
     } catch (_) {
-      journalStatus.textContent = "The journal remains open on this page, but this browser could not save it.";
+      warnJournal('The journal remains open on this page, but this browser could not save it. Download or copy your draft before leaving.', values);
     }
   }
 
@@ -413,17 +446,25 @@
     field.addEventListener("change", () => scheduleJournalSave(field));
   });
   printJournalButton.addEventListener("click", () => window.print());
+  document.querySelector('#download-journal').addEventListener('click', () => {
+    // Export the visible draft, not the potentially older saved snapshot.
+    const labels = {'journal-reference':'Passage reference','journal-observation':'Observation','journal-word':'Hebrew word','journal-commentary':'Commentary question','journal-lens':'Reflection lens','journal-reflection':'Reflection','journal-action':'Practical step','journal-question':'Further study question'};
+    const heading = journalKey ? `Portion: ${currentPortion} | Shabbat: ${calendarDate} | Calendar: ${journalKey.split(':')[1] === '0' ? 'Israel' : 'Diaspora'}` : 'Unassigned journal draft';
+    const content = ['LuminaNexus guided passage journal',heading,...journalFields.map(field => `${labels[field.id] || field.id}:\n${field.value}`)].join('\n\n');
+    const url = URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = journalKey ? `journal-${slug(currentPortion)}-${calendarDate}.txt` : 'journal-draft.txt';
+    document.body.append(link); link.click(); link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
   clearJournalButton.addEventListener("click", () => {
     window.clearTimeout(journalTimer);
     pendingJournalDraft = null;
     journalFields.forEach((field) => { field.value = ""; });
-    if (journalKey) {
-      journalDrafts.delete(journalKey);
-      unsavedJournals.delete(journalKey);
-      try { localStorage.removeItem(journalKey); } catch (_) {}
-    }
+    if (journalKey) saveJournal({clear:true});
+    else journalStatus.textContent = 'The unsaved journal draft is blank.';
     renderJournalSource();
-    journalStatus.textContent = "This portion’s journal has been cleared from this device.";
     journalReference.focus();
   });
   resetButton.addEventListener("click", () => {

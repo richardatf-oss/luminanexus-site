@@ -7,7 +7,7 @@
       .filter(element => /^lesson-[1-9]\d*$/.test(element.id) && !element.closest('[hidden]'))
       .sort((a, b) => Number(a.id.slice(7)) - Number(b.id.slice(7)));
     if (!lessons.length) return;
-    const key = 'luminanexus-learning-place-v1';
+    const learningPlaces = globalThis.LuminaLearningPlaces;
     const foundationKey = 'luminanexus-letter-vowel-foundation-reviewed-v1';
     const map = document.getElementById('lesson-map') || document.getElementById('lessons');
     const supplementalGated = [...document.querySelectorAll('#contents, #gimel-static-fallback')];
@@ -16,7 +16,7 @@
     const bar = document.createElement('section');
     bar.className = 'course-journey';
     bar.setAttribute('aria-label', `${track} learning path`);
-    bar.innerHTML = '<div class="course-journey-heading"><div><p class="journey-eyebrow"></p><h2>Your next small step.</h2><p class="journey-place"></p></div><a class="journey-continue">Start lesson 1</a></div><aside class="journey-foundation" aria-label="Required Hebrew foundation"><p><strong>Before your first reading lesson:</strong> Study all 22 letters, five final forms, and all 13 common vowel signs, including Sheva and the three reduced Hataf vowels.</p><p><a class="journey-foundation-link" href="/letter-vowel-foundations.html">Open Hebrew Letters and Vowels</a></p><button class="journey-foundation-complete" type="button">I’ve studied the foundation — continue</button></aside><label class="journey-jump">Go to a lesson<span class="journey-select"><select aria-label="Go to a lesson"></select></span></label><p class="journey-storage">Your last opened lesson stays on this device. No account needed.</p>';
+    bar.innerHTML = '<div class="course-journey-heading"><div><p class="journey-eyebrow"></p><h2>Your next small step.</h2><p class="journey-place"></p></div><a class="journey-continue">Start lesson 1</a></div><aside class="journey-foundation" aria-label="Required Hebrew foundation"><p><strong>Before your first reading lesson:</strong> Study all 22 letters, five final forms, and all 13 common vowel signs, including Sheva and the three reduced Hataf vowels.</p><p><a class="journey-foundation-link" href="/letter-vowel-foundations.html">Open Hebrew Letters and Vowels</a></p><button class="journey-foundation-complete" type="button">I’ve studied the foundation — continue</button></aside><label class="journey-jump">Go to a lesson<span class="journey-select"><select aria-label="Go to a lesson"></select></span></label><p class="journey-storage">Your last opened lesson in each track stays on this device. No account needed.</p>';
     bar.querySelector('.journey-eyebrow').textContent = `${track} Track · ${lessons.length} lessons`;
     const resume = bar.querySelector('.journey-continue');
     const place = bar.querySelector('.journey-place');
@@ -46,19 +46,23 @@
       renderView();
       if (lessons.some(lesson => `#${lesson.id}` === location.hash)) alignLesson();
     });
-    showPlace(0);
-    try {
-      const saved = JSON.parse(localStorage.getItem(key));
+    function refreshPlace() {
+      let saved = null;
+      try { saved = learningPlaces?.snapshot(localStorage).places[track]; } catch {}
       const index = lessons.findIndex(lesson => lesson.id === `lesson-${saved?.lesson}`);
-      if (saved?.track === track && Number.isInteger(saved.lesson) && index >= 0) showPlace(index, true);
-    } catch {}
+      if (index >= 0) showPlace(index, true);
+      else showPlace(0);
+      if (activeIndex < 0) jump.value = index >= 0 ? lessons[index].id : '';
+    }
+    // Read before creating the course view; no navigation or storage write is implied.
+    let activeIndex = -1;
+    refreshPlace();
     document.querySelector('main').prepend(bar);
     const view = document.createElement('button');
     view.type = 'button';
     view.className = 'journey-view';
     bar.append(view);
     let showAll = false;
-    let activeIndex = -1;
     function renderView() {
       const blocked = !foundationReviewed;
       const focused = !blocked && !showAll && activeIndex >= 0;
@@ -91,11 +95,11 @@
       lastSaved = index;
       showPlace(index, true);
       jump.value = lessons[index].id;
-      try {
-        localStorage.setItem(key, JSON.stringify({track, lesson: Number(lessons[index].id.slice(7)), title: titles[index]}));
-      } catch {
-        bar.querySelector('.journey-storage').textContent = 'This browser cannot save your place. Bookmark the lesson link to return later.';
-      }
+      let persisted = false;
+      try { persisted = learningPlaces?.remember(localStorage, {track, lesson: Number(lessons[index].id.slice(7)), title: titles[index]}); } catch {}
+      bar.querySelector('.journey-storage').textContent = persisted
+        ? 'Your last opened lesson in each track stays on this device. No account needed.'
+        : 'This browser cannot save your place. Bookmark the lesson link to return later.';
     }
     function alignLesson() {
       const index = lessons.findIndex(lesson => `#${lesson.id}` === location.hash);
@@ -158,6 +162,10 @@
       lesson.append(nav);
     });
     window.addEventListener('hashchange', alignLesson);
+    window.addEventListener('storage', event => {
+      if (learningPlaces?.isPlaceKey(event.key)) { lastSaved = null; refreshPlace(); }
+    });
+    window.addEventListener('pageshow', refreshPlace);
     alignLesson();
     // Content added above an initial fragment can shift the browser's first scroll.
     if (lessons.some(lesson => `#${lesson.id}` === location.hash)) {

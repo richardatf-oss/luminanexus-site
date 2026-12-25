@@ -2,6 +2,7 @@ const LETTER_ROWS = [
   [['א', 'Aleph'], ['ב', 'Bet'], ['ג', 'Gimel'], ['ד', 'Dalet'], ['ה', 'Hei'], ['ו', 'Vav'], ['ז', 'Zayin'], ['ח', 'Chet'], ['ט', 'Tet']],
   [['י', 'Yod'], ['כ', 'Kaf'], ['ל', 'Lamed'], ['מ', 'Mem'], ['נ', 'Nun'], ['ס', 'Samekh'], ['ע', 'Ayin'], ['פ', 'Pe'], ['צ', 'Tsadi']],
   [['ק', 'Qof'], ['ר', 'Resh'], ['ש', 'Shin'], ['ת', 'Tav'], ['ך', 'Final Kaf'], ['ם', 'Final Mem'], ['ן', 'Final Nun'], ['ף', 'Final Pe'], ['ץ', 'Final Tsadi']],
+  [['שׁ', 'Shin (right dot)'], ['שׂ', 'Sin (left dot)']],
 ];
 
 const MARKS = [
@@ -26,7 +27,7 @@ const wiredFields = new WeakSet();
   const title = document.createElement('strong');
   title.textContent = 'Hebrew keyboard';
   const help = document.createElement('span');
-  help.textContent = 'Letters and vowel marks';
+  help.textContent = 'Letters and marks · Alt+↓ to enter, Esc to close';
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'hebrew-keyboard__close';
@@ -34,6 +35,10 @@ const wiredFields = new WeakSet();
   close.setAttribute('aria-label', 'Close Hebrew keyboard');
   heading.append(title, help, close);
   panel.append(heading);
+  const status = document.createElement('p');
+  status.className = 'hebrew-keyboard__status';
+  status.setAttribute('role', 'status');
+  panel.append(status);
 
   const keyRows = document.createElement('div');
   keyRows.className = 'hebrew-keyboard__rows';
@@ -50,12 +55,29 @@ const wiredFields = new WeakSet();
     field.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
+  // Apply exactly one mark of each keyboard category to a Hebrew base.
+  // Do not normalize the whole field: preserve unrelated text and research marks.
+  function applyMark(current, start, end, mark) {
+    const clusters = [...current.matchAll(/[\u05d0-\u05ea]\p{M}*/gu)];
+    const cluster = clusters.find(({index, 0: text}) => start === end
+      ? index < start && start <= index + text.length
+      : index === start && index + text.length === end);
+    if (!cluster) return { error: 'Place the cursor after a Hebrew letter or select one complete letter.' };
+    const [base, ...marks] = Array.from(cluster[0]);
+    const category = char => /[\u05b0-\u05bb]/u.test(char) ? 'vowel'
+      : char === 'ּ' ? 'dagesh' : /[ׁׂ]/u.test(char) ? 'shin' : null;
+    if (category(mark) === 'shin' && base !== 'ש') return {error: 'Shin and Sin dots belong on ש only.'};
+    const replacement = (base + marks.filter(char => category(char) !== category(mark)).join('') + mark).normalize('NFD');
+    return {next:current.slice(0, cluster.index) + replacement + current.slice(cluster.index + cluster[0].length), caret:cluster.index + replacement.length};
+  }
+
   function insertText(value, keepKeyFocus = false) {
     if (!activeField?.isConnected || activeField.disabled || activeField.readOnly) return;
     const field = activeField;
     const start = Number.isInteger(field.selectionStart) ? field.selectionStart : field.value.length;
     const end = Number.isInteger(field.selectionEnd) ? field.selectionEnd : start;
     const current = field.value;
+    status.textContent = '';
     if (value === 'BACKSPACE') {
       if (start !== end) {
         updateValue(field, current.slice(0, start) + current.slice(end), start);
@@ -82,6 +104,11 @@ const wiredFields = new WeakSet();
       if (start === end && mark) updateValue(field, current.slice(0, start - mark.length) + current.slice(end), start - mark.length);
     } else if (value === 'CLEAR') {
       updateValue(field, '', 0);
+    } else if (MARKS.some(([mark]) => mark === value)) {
+      const edit = applyMark(current, start, end, value);
+      if (edit.error) status.textContent = edit.error;
+      else if (field.maxLength >= 0 && edit.next.length > field.maxLength) status.textContent = 'Text field is full.';
+      else updateValue(field, edit.next, edit.caret);
     } else {
       const next = current.slice(0, start) + value + current.slice(end);
       if (field.maxLength < 0 || next.length <= field.maxLength) updateValue(field, next, start + value.length);
@@ -93,11 +120,27 @@ const wiredFields = new WeakSet();
     const key = document.createElement('button');
     key.type = 'button';
     key.className = `hebrew-key hebrew-key--${kind}`;
-    key.textContent = value === ' ' ? 'Space' : value === 'BACKSPACE' ? '⌫' : value === 'CLEAR' ? 'Clear' : value === 'REMOVE_MARK' ? 'Remove mark' : value;
+    key.textContent = kind === 'mark' ? '◌' + value : value === ' ' ? 'Space' : value === 'BACKSPACE' ? '⌫' : value === 'CLEAR' ? 'Clear' : value === 'REMOVE_MARK' ? 'Remove mark' : value;
     key.setAttribute('aria-label', label);
+    key.title = label;
     if (kind === 'letter' || kind === 'mark') {
-      key.lang = 'he';
-      key.dir = 'rtl';
+      // The accessible name is English; only the displayed glyph is Hebrew.
+      key.lang = 'en';
+      const glyph = document.createElement('span');
+      glyph.lang = 'he';
+      glyph.dir = 'rtl';
+      glyph.textContent = key.textContent;
+      key.replaceChildren(glyph);
+    }
+    if (kind === 'mark' || value === 'שׁ' || value === 'שׂ') {
+      const caption = document.createElement('span');
+      caption.className = 'hebrew-key__caption';
+      caption.lang = 'en';
+      caption.dir = 'ltr';
+      caption.textContent = label;
+      caption.setAttribute('aria-hidden', 'true');
+      key.append(caption);
+      if (kind === 'letter') key.classList.add('hebrew-key--pointed');
     }
     key.addEventListener('pointerdown', event => event.preventDefault());
     key.addEventListener('click', event => insertText(value, event.detail === 0 && document.activeElement === key));
@@ -142,8 +185,8 @@ const wiredFields = new WeakSet();
     activeField = field;
     activeTrigger = trigger;
     panel.hidden = false;
+    status.textContent = '';
     trigger.setAttribute('aria-expanded', 'true');
-    field.setAttribute('aria-keyshortcuts', 'ArrowDown Escape');
     requestAnimationFrame(() => {
       if (panel.hidden || activeField !== field) return;
       const panelTop = panel.getBoundingClientRect().top;
@@ -152,21 +195,37 @@ const wiredFields = new WeakSet();
     });
   }
 
-  function hide() {
+  function hide(restore = true) {
+    if (panel.hidden) return;
     const field = activeField;
     panel.hidden = true;
     activeTrigger?.setAttribute('aria-expanded', 'false');
     activeField = null;
     activeTrigger = null;
-    if (field?.isConnected && !field.disabled) {
+    if (restore && field?.isConnected && !field.disabled) {
       restoringFocus = true;
       try { field.focus({ preventScroll: true }); } finally { restoringFocus = false; }
     }
   }
 
-  close.addEventListener('click', hide);
+  function belongsToKeyboard(target) {
+    return target instanceof Node && (
+      panel.contains(target) || activeField?.contains(target) || activeTrigger?.contains(target)
+    );
+  }
+
+  close.addEventListener('click', () => hide());
+  // This is a non-modal writing aid. Leaving it for another control must
+  // never restore focus to the abandoned field or cover that control.
+  document.addEventListener('focusin', event => {
+    if (!panel.hidden && !belongsToKeyboard(event.target)) hide(false);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!panel.hidden && !belongsToKeyboard(event.target)) hide(false);
+  }, true);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !panel.hidden) {
+    if (event.key === 'Escape' && !panel.hidden && belongsToKeyboard(event.target)) {
+      event.preventDefault();
       hide();
     }
   });
@@ -174,6 +233,7 @@ const wiredFields = new WeakSet();
   function wireField(field) {
     if (wiredFields.has(field) || ['button', 'checkbox', 'radio', 'submit', 'reset'].includes(field.type)) return;
     wiredFields.add(field);
+    field.setAttribute('aria-keyshortcuts', 'Alt+ArrowDown Escape');
     if (field.hasAttribute('data-hebrew-keyboard-only')) field.setAttribute('inputmode', 'none');
     const trigger = document.createElement('button');
     trigger.type = 'button';
@@ -192,11 +252,11 @@ const wiredFields = new WeakSet();
     (label || field).after(trigger);
     field.addEventListener('focus', () => { if (!restoringFocus) show(field, trigger); });
     field.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !panel.hidden) hide();
       // A physical keyboard can enter the key panel without traversing
       // all intervening page controls. Escape returns to the text field.
-      if (event.key === 'ArrowDown' && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && field instanceof HTMLInputElement && activeField === field && !panel.hidden) {
+      if (event.key === 'ArrowDown' && event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !field.disabled && !field.readOnly) {
         event.preventDefault();
+        if (activeField !== field || panel.hidden) show(field, trigger);
         keyRows.querySelector('button')?.focus();
       }
     });
@@ -209,6 +269,7 @@ const wiredFields = new WeakSet();
 
   scanFields(document);
   new MutationObserver(records => {
+    if (activeField && !activeField.isConnected) hide(false);
     for (const record of records) record.addedNodes.forEach(node => {
       if (node instanceof Element) scanFields(node);
     });

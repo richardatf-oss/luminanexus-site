@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 root=Path('dist')
 records=json.loads((root/'hidden-threads/gems.json').read_text())
 ids={x['id'] for x in records}
-assert len(ids)==len(records)>=28
+assert len(ids)==len(records)>=31
 assert all(g['blocks'] and all(x in ids for x in g['related']) for g in records)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
@@ -17,7 +17,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root)))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}'
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE'))
+    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE'),args=['--no-sandbox','--disable-dev-shm-usage','--single-process'] if os.environ.get('CHROMIUM_EXECUTABLE') else [])
     page=browser.new_page(viewport={'width':390,'height':850},has_touch=True,accept_downloads=True)
     page.set_default_timeout(8000)
     errors=[]
@@ -36,6 +36,10 @@ with sync_playwright() as p:
         page.locator('#search').fill('תודה')
         assert 'Thanksgiving for the whole earth' in page.locator('.gem-card h3').all_text_contents()
         page.locator('#clear-filters').click()
+        for q,id in [('קסת הספר','29'),('מִי','30'),('מַה־הוּא','31')]:
+            page.locator('#search').fill(q)
+            page.locator(f'.gem-card a[href="#gem-{id}"]').wait_for()
+            page.locator('#clear-filters').click()
         page.locator('#kind-filter').select_option('Documentary')
         assert page.locator('.gem-card').count()==sum(x['kind']=='Documentary' for x in records)
         page.locator('#clear-filters').click()
@@ -68,7 +72,42 @@ with sync_playwright() as p:
     page.locator('#import').set_input_files({'name':'import.json','mimeType':'application/json','buffer':json.dumps({'format':'hidden-threads-notebook-v1','saved':['06'],'read':[],'notes':{'02':'Should not overwrite existing reflection.','06':'Imported fixture.'}}).encode()})
     page.wait_for_function("document.querySelector('#notebook-content').textContent.includes('Imported fixture.')")
     assert 'Synthetic regression reflection.' in page.locator('#notebook-content').inner_text()
-    print('Notebook persisted, exported and imported; existing reflection preserved.')
+    assert '1 distinct alternate reflection(s) preserved' in page.locator('#notebook-status').inner_text()
+    page.get_by_text('1 alternate reflection preserved',exact=True).click()
+    assert 'Should not overwrite existing reflection.' in page.locator('.alternate-reflection').inner_text()
+    page.reload()
+    page.locator('.alternate-reflections').wait_for()
+    page.locator('.alternate-reflections summary').click()
+    assert 'Should not overwrite existing reflection.' in page.locator('.alternate-reflection').inner_text()
+    with page.expect_download() as info:page.locator('#export').click()
+    downloaded=json.loads(Path(info.value.path()).read_text())
+    assert downloaded['notes']['02']=='Synthetic regression reflection.' and downloaded['alternates']['02']==['Should not overwrite existing reflection.']
+    # Malformed imported reflection rejected, and current notebook continues unchanged.
+    page.locator('#import').set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':json.dumps({'format':'hidden-threads-notebook-v1','saved':['99'],'read':[],'notes':{'99':'x'*4001}}).encode()})
+    page.wait_for_function("document.querySelector('#notebook-status').textContent.includes('4,000 characters')")
+    assert 'Synthetic regression reflection.' in page.locator('#notebook-content').inner_text()
+    print('Notebook persisted, exported and imported; conflicting reflection retained, invalid merge rejected.')
+    # New discovery source cards contain the exact selected text; old notes survive.
+    for id in ['29','30','31']:
+        page.goto(base+'/hidden-threads.html#gem-'+id)
+        gem=next(x for x in records if x['id']==id)
+        page.locator('#detail-title',has_text=gem['title']).wait_for()
+        assert page.locator('.article-head .word').inner_text()==gem['word']
+        page.get_by_text('Download a source study card',exact=True).click()
+        with page.expect_download() as info: page.get_by_role('button',name='Download JSON').click()
+        card=json.loads(Path(info.value.path()).read_text())
+        assert card['discovery']['id']==id and card['discovery']['displayedWord']['exactDisplay']==gem['word']
+        assert card['discovery']['evidenceClassification']['label']==gem['kind']
+        assert 'Synthetic regression reflection.' not in json.dumps(card)
+        assert page.locator('.reader-body a[target=_blank]').count()>0
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.locator('#article .bookmark').click()
+    page.locator('#personal-note').fill('New manna fixture.')
+    page.get_by_role('button',name='Save reflection').click()
+    page.locator('[data-nav=notebook]').click()
+    assert 'Synthetic regression reflection.' in page.locator('#notebook-content').inner_text()
+    assert 'New manna fixture.' in page.locator('#notebook-content').inner_text()
+    print('New source cards, exact classification, and old/new notebook persistence passed.')
     # Open a real source-based question without submitting it.
     page.goto(base+'/hidden-threads.html#gem-27')
     page.locator('#detail-title',has_text='The two serpents').wait_for()
@@ -78,7 +117,7 @@ with sync_playwright() as p:
     assert page.locator('#chavruta-mode').input_value()=='source-library'
     print('Prepared precise Chavruta question, no submission.')
     page.goto(base+'/hidden-threads.html#study')
-    correct=[0,1,1,2,1,0]
+    correct=[0,1,1,2,1,0,1,2,0]
     for i,n in enumerate(correct):
         page.locator('.quiz-option').nth(n).click()
         page.locator('.quiz-feedback',has_text='Correct.').wait_for()
@@ -87,10 +126,10 @@ with sync_playwright() as p:
             page.locator('[data-nav=study]').click()
             assert 'Correct.' in page.locator('.quiz-feedback').inner_text()
         page.get_by_role('button',name='Next question').click()
-    assert '6 of 6' in page.locator('#quiz').inner_text()
+    assert '9 of 9' in page.locator('#quiz').inner_text()
     page.get_by_role('button',name='Practice again').click()
-    assert 'Question 1 of 6' in page.locator('.quiz-progress').inner_text()
+    assert 'Question 1 of 9' in page.locator('.quiz-progress').inner_text()
     assert not errors,errors
-    print('Six-question study trail, return from sources, and restart passed.')
+    print('Nine-question study trail, return from sources, and restart passed.')
     browser.close()
 server.shutdown()
