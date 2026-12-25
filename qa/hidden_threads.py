@@ -105,8 +105,15 @@ with sync_playwright() as p:
     page.locator('#personal-note').fill('New manna fixture.')
     page.get_by_role('button',name='Save reflection').click()
     page.locator('[data-nav=notebook]').click()
+    # Hash navigation is dispatched asynchronously. The previous notebook
+    # remains in the DOM until the new route redraws; wait for the new note
+    # to be present and visible rather than inspecting stale content.
+    page.locator('#notebook-content',has_text='New manna fixture.').wait_for()
     assert 'Synthetic regression reflection.' in page.locator('#notebook-content').inner_text()
     assert 'New manna fixture.' in page.locator('#notebook-content').inner_text()
+    page.reload()
+    page.locator('#notebook-content',has_text='New manna fixture.').wait_for()
+    assert 'Synthetic regression reflection.' in page.locator('#notebook-content').inner_text()
     print('New source cards, exact classification, and old/new notebook persistence passed.')
     # Open a real source-based question without submitting it.
     page.goto(base+'/hidden-threads.html#gem-27')
