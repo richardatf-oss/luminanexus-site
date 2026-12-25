@@ -53,6 +53,7 @@ def make_page(data):
 <script src="/site-navigation.js" defer></script>
 
 <link rel="stylesheet" href="/styles/learning-journey.css">
+<script src="/learning-places.js" defer></script>
 <script src="/learning-journey.js" defer></script>
 </head>
 <body><luminanexus-navigation></luminanexus-navigation><header><p>Ivrit HaOr · LuminaNexus Foundation</p><h1>{escape(track)} Track</h1><p class="lead">{escape(data['description'])}</p></header>
@@ -140,6 +141,36 @@ def add_sample(doc, text, size=12, style=None, centered=False):
         bidi = OxmlElement("w:bidi"); p._element.get_or_add_pPr().append(bidi)
     return p
 
+
+def add_workbook_examples(doc, lesson):
+    """Use an explicitly requested two-column review grid, preserving all text and font sizes."""
+    examples = lesson.get("examples", [lesson.get("word", "")])
+    columns = lesson.get("print_example_columns", 1)
+    if columns not in (1, 2):
+        raise ValueError("print_example_columns must be 1 or 2")
+    def sample(example):
+        return add_sample(doc, example, size=20 if re.search(r"[\u0590-\u05ff]", example) else 12, centered=True)
+    if columns == 1:
+        for example in examples:
+            sample(example)
+        return
+    table = doc.add_table(rows=(len(examples)+1)//2, cols=2)
+    table.autofit = False
+    for index, example in enumerate(examples):
+        row, col = divmod(index, 2)
+        cell = table.cell(row, col)
+        if index == len(examples)-1 and col == 0:
+            cell = cell.merge(table.cell(row, 1))
+        placeholder = cell.paragraphs[0]
+        paragraph = sample(example)
+        placeholder._element.getparent().replace(placeholder._element, paragraph._element)
+        # The existing example font sizes and paragraph spacing are retained.
+        # No row is allowed to split into a detached fragment.
+        trPr = table.rows[row]._tr.get_or_add_trPr()
+        if trPr.find(qn("w:cantSplit")) is None:
+            trPr.append(OxmlElement("w:cantSplit"))
+
+
 def add_direction(doc):
     table = doc.add_table(rows=1, cols=3)
     table.autofit = False
@@ -198,8 +229,7 @@ def make_workbook(data):
                 add_sample(doc, line, style="List Bullet")
         doc.add_heading("Examples", 2)
         if lesson.get("direction_demo"): add_direction(doc)
-        for example in lesson.get("examples", [lesson.get("word", "")]):
-            add_sample(doc, example, size=20 if re.search(r"[\u0590-\u05ff]", example) else 12, centered=True)
+        add_workbook_examples(doc, lesson)
         doc.add_heading("Practice", 2)
         tasks = lesson.get("practice", [lesson.get("cue", "Read the word, write it, then explain what it means."), "Read the word again and show the meaning."])
         for number, task in enumerate(tasks, 1):

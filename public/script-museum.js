@@ -25,8 +25,9 @@ function show(index){
   Array.from(picker.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
 }
 letters.forEach((entry,index)=>{
-  const button=document.createElement('button');button.type='button';button.lang='he';button.dir='rtl';
-  button.textContent=entry.letter;button.setAttribute('aria-label',entry.name);
+  const button=document.createElement('button');button.type='button';button.lang='en';
+  const glyph=document.createElement('span');glyph.lang='he';glyph.dir='rtl';glyph.textContent=entry.letter;button.append(glyph);
+  button.setAttribute('aria-label',entry.name);
   button.addEventListener('click',()=>{speech.stop('');show(index);});picker.append(button);
 });
 show(0);
@@ -45,10 +46,14 @@ function renderWord(){
   get('ivritcode-word-link').href=ivritCodeWordUrl(source);
   get('word-letters').replaceChildren();
   for(const char of consonants(word.pointed)){
-    const regular=regularLetter(char),index=letters.findIndex(entry=>entry.letter===regular);
-    const button=document.createElement('button');button.type='button';button.textContent=char;button.lang='he';button.dir='rtl';
-    button.setAttribute('aria-label',`Inspect ${letters[index].name}${regular!==char?' (final form in this word)':''}`);
+    // Preserve the exact written final form in Hebrew type styles. The
+    // model alone maps it to its ordinary position for historical scripts.
+    const index=letters.findIndex(entry=>entry.letter===char);
+    const button=document.createElement('button');button.type='button';button.lang='en';
+    const glyph=document.createElement('span');glyph.lang='he';glyph.dir='rtl';glyph.textContent=char;button.append(glyph);
+    button.setAttribute('aria-label',`Inspect ${letters[index].name}`);
     button.addEventListener('click',()=>{
+      speech.stop('');activeSpeechContext='letter';get('word-voice-status').textContent='';get('letter-voice-status').textContent='';
       show(index);get('compare').scrollIntoView({block:'start'});picker.children[index].focus({preventScroll:true});
     });
     get('word-letters').append(button);

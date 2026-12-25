@@ -46,7 +46,7 @@ class Element {
   scrollIntoView() {}
 }
 
-function page({ timezone = 'America/Phoenix', now = '2026-11-29T19:00:00Z', storageFails = false, fetcher } = {}) {
+function page({ timezone = 'America/Phoenix', now = '2026-11-29T19:00:00Z', storageFails = false, sharedStorage, fetcher } = {}) {
   const elements = new Map();
   for (const match of html.matchAll(/<(\w+)[^>]*\bid="([^"]+)"[^>]*>/g)) {
     const element = new Element(match[1]);
@@ -67,7 +67,7 @@ function page({ timezone = 'America/Phoenix', now = '2026-11-29T19:00:00Z', stor
     : selector.includes('chavrutaMode') ? links : [];
   document.createElement = tag => new Element(tag);
   document.createDocumentFragment = () => new Element('fragment');
-  const storage = new Map();
+  const storage = sharedStorage || new Map();
   const localStorage = {
     getItem: key => storage.get(key) ?? null,
     setItem(key, value) { if (storageFails) throw Error('Storage blocked'); storage.set(key, value); },
@@ -343,4 +343,41 @@ test('Noahide link explicitly carries the chosen calendar even when saving regio
   const query = new URL(ui.links[0].href,'https://example.test').searchParams;
   assert.equal(query.get('chavrutaRegion'),'0');
   assert.match(query.get('chavrutaQuestion'), /Selected calendar: Sefaria Israel/);
+});
+
+
+test('an unchanged stale journal tab never overwrites another tab on navigation', async () => {
+  const storage = new Map();
+  const a = page({sharedStorage:storage}); const b = page({sharedStorage:storage});
+  await settle();
+  a.get('journal-observation').value = 'A new reflection';
+  await a.get('journal-observation').fire('input'); await a.flushSave();
+  await b.window.fire('pagehide');
+  const value = [...storage.entries()].find(([key]) => key.endsWith(':journal'))[1];
+  assert.equal(JSON.parse(value)['journal-observation'],'A new reflection');
+});
+
+test('disjoint journal edits merge; conflicting edits retain the open draft without overwriting', async () => {
+  const storage = new Map();
+  const a = page({sharedStorage:storage}); const b = page({sharedStorage:storage});
+  await settle();
+  a.get('journal-observation').value = 'First tab';
+  await a.get('journal-observation').fire('input'); await a.flushSave();
+  b.get('journal-reflection').value = 'Second tab';
+  await b.get('journal-reflection').fire('input'); await b.flushSave();
+  const key = [...storage.keys()].find(key => key.endsWith(':journal'));
+  assert.equal(JSON.parse(storage.get(key))['journal-observation'],'First tab');
+  assert.equal(JSON.parse(storage.get(key))['journal-reflection'],'Second tab');
+  const c = page({sharedStorage:storage}); const d = page({sharedStorage:storage});
+  await settle();
+  c.get('journal-observation').value = 'Third tab';
+  await c.get('journal-observation').fire('input'); await c.flushSave();
+  d.get('journal-observation').value = 'Fourth tab';
+  await d.get('journal-observation').fire('input'); await d.flushSave();
+  assert.equal(JSON.parse(storage.get(key))['journal-observation'],'Third tab');
+  assert.equal(d.get('journal-observation').value,'Fourth tab');
+  assert.match(d.get('journal-status').textContent,/another tab/);
+  await d.get('refresh-weekly-portion').fire('click'); await settle();
+  assert.equal(d.get('journal-observation').value,'Fourth tab');
+  assert.match(d.get('journal-status').textContent,/another tab/);
 });

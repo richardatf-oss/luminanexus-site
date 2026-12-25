@@ -16,6 +16,7 @@
       .progress-panel{display:grid;grid-template-columns:auto minmax(150px,1fr) auto auto;gap:.8rem;align-items:center}.progress-panel progress{width:100%;height:1rem}.progress-panel button{padding:.6rem .75rem;border:1px solid #aeb9c9;border-radius:9px;background:#fff;font:700 .9rem Arial,sans-serif;cursor:pointer}.filter-status{color:var(--muted);min-height:1.5em}.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.source-card{display:flex;flex-direction:column;min-width:0}.source-card[hidden]{display:none!important}.source-card h3{color:var(--ink)}.source-card a:not(.button){color:var(--blue);font-weight:700}.tag-row{display:flex;gap:.4rem;flex-wrap:wrap;margin:.3rem 0 .75rem}.tag{padding:.2rem .5rem;border-radius:999px;background:var(--soft);color:#304365;font:700 .73rem Arial,sans-serif}.source-card details{margin:.2rem 0 .8rem;border-top:1px solid var(--line);padding-top:.65rem}.source-card summary{cursor:pointer;color:var(--blue);font-weight:700}.study-details{padding-top:.35rem}.study-details p{margin:.65rem 0}.study-question{background:var(--cream);border-radius:11px;padding:.75rem;margin:.7rem 0}.source-meta{color:var(--muted);font-size:.92rem}.completion-toggle{margin-top:auto;align-self:flex-start;padding:.6rem .75rem;border:1px solid #aeb9c9;border-radius:9px;background:#fff;color:var(--ink);font:700 .9rem Arial,sans-serif;cursor:pointer}.completion-toggle[aria-pressed="true"]{background:#edf7f0;border-color:#9dbfa7;color:#244d34}.empty-state{padding:1rem;background:var(--soft);border-radius:12px}.boundary h2{margin-top:.3rem;border:0;padding:0}.footer-links{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
       @media(max-width:900px){.library-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.library-guide{grid-template-columns:1fr}}
       @media(max-width:600px){.library-filter,.card-grid{grid-template-columns:1fr}.progress-panel{grid-template-columns:1fr auto}.progress-panel progress{grid-column:1/-1;grid-row:2}.progress-panel button{justify-self:start}}
+       .reader-credit{overflow-wrap:anywhere}
       @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     </style>
 
@@ -45,18 +46,18 @@
       <section id="source-reader" class="reader-panel" aria-labelledby="reader-heading">
 <h2 id="reader-heading" tabindex="-1">Read a source, right here.</h2><p>Open a short passage in Hebrew and an available English translation. Read the surrounding text on Sefaria when you need more context.</p>
 <form id="reader-form" class="reader-controls"><label for="reader-reference">Choose a passage<select id="reader-reference"></select></label><button type="submit">Read this passage</button></form><p id="reader-status" role="status">Choose a passage to begin.</p>
-<div id="reader-text" hidden><h3 id="reader-title"></h3><div class="reader-columns"><section aria-label="Hebrew source"><h3>Hebrew</h3><p id="reader-hebrew" class="reader-hebrew" lang="he" dir="rtl"></p></section><section aria-label="English translation"><h3>English translation</h3><p id="reader-english" lang="en" dir="ltr"></p></section></div><div class="reader-context"><strong>Study before interpreting:</strong> identify who is speaking, notice one repeated word or image, and keep your paraphrase separate from the source.</div></div>
-<p><a id="reader-external" href="https://www.sefaria.org/Genesis.1.1-3" target="_blank" rel="noopener noreferrer">Open the passage on Sefaria</a></p><p class="reader-credit">Text and translations are supplied by Sefaria. Its source page identifies the edition, translation, attribution, and licensing details. Translations can differ.</p><p><a href="/jewish-study.html">Use the guided Jewish study introductions</a></p></section>
+<div id="reader-text" hidden><h3 id="reader-title"></h3><div class="reader-columns"><section aria-label="Hebrew source"><h3>Hebrew</h3><p id="reader-he-edition" class="reader-credit"></p><p id="reader-hebrew" class="reader-hebrew" lang="he" dir="rtl"></p></section><section aria-label="English translation"><h3>English translation</h3><p id="reader-en-edition" class="reader-credit"></p><p id="reader-english" lang="en" dir="ltr"></p></section></div><div class="reader-context"><strong>Study before interpreting:</strong> identify who is speaking, notice one repeated word or image, and keep your paraphrase separate from the source.</div></div>
+<p><a id="reader-external" href="https://www.sefaria.org/Genesis.1.1-3" target="_blank" rel="noopener noreferrer">Open the passage on Sefaria</a></p><p class="reader-credit">Text and translations are supplied by Sefaria. The reader shows reported edition and reuse license; copyright or unclear-license versions are linked rather than displayed here. Translations can differ.</p><p><a href="/jewish-study.html">Use the guided Jewish study introductions</a></p></section>
       <section id="guided-cards" aria-labelledby="guided-heading">
         <h2 id="guided-heading">Guided Study Cards</h2>
         <form class="library-filter" id="library-filter" role="search">
-          <label for="library-search">Search cards<input id="library-search" type="search" placeholder="Try light, blessing, Hebrew…" autocomplete="off" data-hebrew-keyboard /></label>
+          <label for="library-search">Search cards<input id="library-search" type="search" placeholder="Try light, שלום, blessing…" aria-describedby="library-search-note" autocomplete="off" data-hebrew-keyboard /></label>
           <label for="library-category">Topic<select id="library-category"><option value="all">All topics</option><option value="hebrew">Hebrew learning</option><option value="scripture">Biblical texts</option><option value="weekly">Weekly study</option><option value="culture">Jewish context</option><option value="mystical">Mystical text study</option><option value="study">Learning pathways</option></select></label>
           <label for="library-level">Readiness<select id="library-level"><option value="all">All levels</option><option value="beginning">Beginning</option><option value="building">Building</option><option value="confident">Confident reader</option><option value="teacher">Teacher prep</option></select></label>
           <label for="library-progress-filter">Progress<select id="library-progress-filter"><option value="all">All cards</option><option value="unexplored">Not explored</option><option value="explored">Explored</option></select></label>
           <button type="reset">Clear filters</button>
         </form>
-        <div class="progress-panel" aria-label="Study card progress">
+        <p id="library-search-note" class="filter-status">Card search ignores Hebrew vowel and accent marks. Pointed and unpointed spellings match the same cards.</p><div class="progress-panel" aria-label="Study card progress">
           <strong id="library-progress-label">0 of 10 cards explored</strong>
           <progress id="library-progress-bar" max="10" value="0" aria-label="Study card progress"></progress>
           <button id="library-show-unexplored" type="button">Next unexplored</button>
@@ -135,7 +136,7 @@
         <div class="footer-links"><a class="button secondary" href="/teacher-guide.html">Teacher Guide</a><a class="button secondary" href="/placement-quick-check.html">Placement Quick-Check</a><a class="button secondary" href="/noahide-parcha.html">Noahide Daily Parcha</a></div>
       </section>
     </main>
-    <script src="/source-library.js" defer></script>
-<script src="/source-reader.js" defer></script>
+    <script type="module" src="/source-library.js?v=20261225-2"></script>
+<script type="module" src="/source-reader.js?v=20261225-1"></script>
   </body>
 </html>

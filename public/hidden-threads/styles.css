@@ -24,3 +24,8 @@ main{max-width:1240px;padding:1.25rem;margin:auto;min-height:70vh}.narrow{max-wi
 .source-study-card .source-export-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:.55rem 0}
 .source-study-card .source-export-actions button{min-height:44px}
 .source-export-status:empty{display:none}
+
+.alternate-reflections{margin:.9rem 0;border:1px solid #c1c9c4;border-radius:8px;padding:.85rem 1rem;background:#f9f8f3;overflow-wrap:anywhere}
+.alternate-reflections summary{font-weight:700;color:var(--blue);cursor:pointer}
+.alternate-reflection{border-top:1px solid var(--line);padding-top:.65rem;margin-top:.65rem}
+.alternate-reflection p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.35rem 0}

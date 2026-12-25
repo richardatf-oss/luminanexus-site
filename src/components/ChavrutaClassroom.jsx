@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { readLessonContext } from "../data/chavruta-navigation.js";
 import { createStudyRequestSlot, fetchStudyAnswer } from "../data/chavruta-request.js";
+import { createDictationController, appendDictation, DICTATION_LANGUAGES } from "../data/speech-recognition.js";
 
 const STORAGE_KEY = "chavrutaStudentProfile";
 const MODES = new Set([
@@ -35,6 +36,8 @@ function ChavrutaClassroom() {
   const [profile, setProfile] = useState(defaultProfile);
   const [lessonContext, setLessonContext] = useState(null);
   const [question, setQuestion] = useState("");
+  const draftRef = useRef("");
+  draftRef.current = question;
   const [mode, setMode] = useState("judaism-study");
   const [handoffCalendarRegion, setHandoffCalendarRegion] = useState(null);
   const [answer, setAnswer] = useState("");
@@ -42,6 +45,12 @@ function ChavrutaClassroom() {
   const requestSlot = useRef(null);
   if (!requestSlot.current) requestSlot.current = createStudyRequestSlot();
   const speech = useRef(null);
+  const dictation = useRef(null);
+  const [dictationState, setDictationState] = useState({supported:false,listening:false,interim:"",status:""});
+  const [dictationLanguage, setDictationLanguage] = useState("en-US");
+  const [autoSpeak, setAutoSpeak] = useState(false);
+  const autoSpeakRef = useRef(false);
+  const [answerRevision, setAnswerRevision] = useState(0);
   const [voiceState, setVoiceState] = useState({supported:false,speaking:false,status:''});
   useEffect(() => {
     let active=true,unsubscribe;
@@ -52,7 +61,38 @@ function ChavrutaClassroom() {
     }).catch(()=>setVoiceState({supported:false,speaking:false,status:'Audio playback is unavailable.'}));
     return ()=>{active=false;unsubscribe?.();speech.current?.stop('');};
   }, []);
-  useEffect(()=>{speech.current?.stop('');},[answer]);
+  useEffect(() => {
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const controller = createDictationController({
+      Recognition,
+      onState: setDictationState,
+      onFinal: text => setQuestion(current => appendDictation(current, text)),
+    });
+    dictation.current = controller;
+    setDictationState({supported:controller.supported,listening:false,interim:"",status:""});
+    const onHide = () => controller.cancel("");
+    const onVisibility = () => { if (document.hidden) onHide(); };
+    window.addEventListener("pagehide", onHide);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => { window.removeEventListener("pagehide",onHide); document.removeEventListener("visibilitychange",onVisibility); controller.cancel(""); dictation.current=null; };
+  }, []);
+  useEffect(()=>{
+    speech.current?.stop('');
+    if (answer && autoSpeakRef.current && !dictation.current?.isListening()) readAnswer(answer);
+  },[answer,answerRevision]);
+  function readAnswer(text = answer) {
+    dictation.current?.cancel("");
+    speech.current?.speak([{text:text.replace(/[*#_`]/g,'')}]);
+  }
+  function toggleAutoSpeak(event) {
+    autoSpeakRef.current = event.target.checked;
+    setAutoSpeak(event.target.checked);
+    if (!event.target.checked) speech.current?.stop('');
+  }
+  function beginDictation() {
+    speech.current?.stop('');
+    dictation.current?.start(dictationLanguage);
+  }
   const [profileStatus, setProfileStatus] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -92,10 +132,17 @@ function ChavrutaClassroom() {
 
     function openWithContext(event) {
       const detail = event.detail || {};
-      if (detail.lessonHref || MODES.has(detail.mode) || typeof detail.question === "string" ||
-          ["Aleph", "Bet", "Gimel"].includes(detail.track) || typeof detail.currentSkill === "string") {
+      const changesContext = detail.lessonHref || MODES.has(detail.mode) || typeof detail.question === "string" ||
+          ["Aleph", "Bet", "Gimel"].includes(detail.track) || typeof detail.currentSkill === "string";
+      if (changesContext) {
+        const replacesDraft = detail.lessonHref || MODES.has(detail.mode) || typeof detail.question === "string";
+        if (replacesDraft && !approveDraftReplacement(typeof detail.question === "string" ? detail.question.slice(0,1200) : "")) {
+          event.preventDefault();
+          return;
+        }
         cancelPending();
         setError("");
+        if (!detail.lessonHref) setLessonContext(null);
       }
       if (["Aleph", "Bet", "Gimel"].includes(detail.track)) {
         setProfile(current => ({ ...current, track: detail.track }));
@@ -172,6 +219,8 @@ function ChavrutaClassroom() {
   }
 
   function cancelPending() {
+    dictation.current?.cancel("");
+    speech.current?.stop('');
     if (requestSlot.current.cancel()) setLoading(false);
   }
 
@@ -183,6 +232,7 @@ function ChavrutaClassroom() {
 
   async function askChavruta(event) {
     event.preventDefault();
+    if (dictation.current?.isListening()) return;
     const trimmedQuestion = question.trim();
     if (!trimmedQuestion) {
       setError("Please enter a study question first.");
@@ -212,6 +262,7 @@ function ChavrutaClassroom() {
       }, { controller: request });
       if (!requestSlot.current.owns(request)) return;
       setAnswer(answerText);
+      setAnswerRevision(current => current + 1);
       setConversation(current => [...current,
         { role: "user", content: trimmedQuestion },
         { role: "assistant", content: answerText },
@@ -231,7 +282,13 @@ function ChavrutaClassroom() {
     }
   }
 
+  function approveDraftReplacement(replacement = "") {
+    const draft = draftRef.current;
+    return !draft.trim() || draft === replacement || window.confirm("Replace your unsent draft? Choose Cancel to keep editing it.");
+  }
+
   function usePrompt(prompt) {
+    if (!approveDraftReplacement(prompt)) return;
     cancelPending();
     setQuestion(prompt);
     setConversation([]);
@@ -240,6 +297,7 @@ function ChavrutaClassroom() {
   }
 
   function startNewStudy() {
+    if (!approveDraftReplacement()) return;
     cancelPending();
     setConversation([]);
     setAnswer("");
@@ -280,11 +338,13 @@ function ChavrutaClassroom() {
           <form className="form-stack" onSubmit={askChavruta} aria-busy={loading}>
             <label htmlFor="chavruta-mode">Study area</label>
             <select id="chavruta-mode" value={mode} disabled={loading} onChange={event => {
+              cancelPending();
               setMode(event.target.value);
               setHandoffCalendarRegion(null);
+              setLessonContext(null);
               setConversation([]);
               setAnswer("");
-              setQuestion("");
+              // Keep the unsent draft in the new study area. Nothing is submitted automatically.
               setError("");
             }}>
               <option value="hebrew-classroom">Hebrew learning</option>
@@ -295,7 +355,7 @@ function ChavrutaClassroom() {
               <option value="source-library">Jewish Source Library</option>
               <option value="noahide-parcha">Noahide Parcha</option>
             </select>
-            <p className="note">Choose a focus for the conversation. Chavruta can still answer safe educational questions beyond that focus.</p>
+            <p className="note">Choose a focus for the conversation. Changing the study area starts a new conversation but keeps your unsent question. Review it before asking.</p>
 
             {mode === "name-study" && (
               <p className="context-note">
@@ -364,7 +424,7 @@ function ChavrutaClassroom() {
               maxLength={1200}
               value={question}
               disabled={loading}
-              onChange={event => setQuestion(event.target.value)}
+              onChange={event => { dictation.current?.cancel(""); setQuestion(event.target.value); }}
               onKeyDown={handleQuestionKeyDown}
               placeholder={isJudaismMode
                 ? conversation.length ? "Continue this study, or name a new question..." : "Ask about any area of Judaism or Jewish life..."
@@ -377,10 +437,28 @@ function ChavrutaClassroom() {
               aria-describedby="chavruta-keyboard-help"
             />
 
-            <p className="note" id="chavruta-keyboard-help">The Hebrew keyboard opens when you focus this box. Use it to enter Hebrew letters and vowel marks, or keep using your device keyboard and paste.</p>
+            <details className="chavruta-voice-panel" data-speech-ignore="">
+              <summary>Voice conversation · speak and listen</summary>
+              <p className="note">Dictate in English or Hebrew, then check and edit the text before asking. This is speech-to-text, not identifying who is speaking. LuminaNexus does not record or store your microphone audio; your browser may send it to its speech-recognition provider. Children should use the microphone only with a parent or teacher. Do not say private information.</p>
+              <label htmlFor="dictation-language">Speaking language</label>
+              <select id="dictation-language" value={dictationLanguage} disabled={loading || dictationState.listening} onChange={e=>setDictationLanguage(e.target.value)}>
+                {DICTATION_LANGUAGES.map(language=><option value={language.id} key={language.id}>{language.label}</option>)}
+              </select>
+              <div className="button-row">
+                <button type="button" className="button secondary" disabled={loading || dictationState.listening || !dictationState.supported} onClick={beginDictation}>🎙 Start listening</button>
+                <button type="button" className="button secondary" disabled={!dictationState.listening} onClick={()=>dictation.current?.stop()}>Finish listening</button>
+                <button type="button" className="button secondary" disabled={!dictationState.listening} onClick={()=>dictation.current?.cancel()}>Cancel listening</button>
+              </div>
+              {!dictationState.supported && <p className="note">Microphone dictation is unavailable in this browser. Typing and the Hebrew keyboard still work.</p>}
+              <p role="status" aria-live="polite">{dictationState.status}</p>
+              {dictationState.interim && <p className="context-note" dir="auto">Listening preview: {dictationState.interim}</p>}
+              <label className="voice-auto-option"><input type="checkbox" checked={autoSpeak} disabled={!voiceState.supported} onChange={toggleAutoSpeak}/> Read new Chavruta answers aloud</label>
+              <p className="note">Optional AI voice sends answer text to the existing speech service. This setting is only for this page session. Stop voice at any time.</p>
+            </details>
+            <p className="note" id="chavruta-keyboard-help">The Hebrew keyboard opens when you focus this box. Use it to enter Hebrew letters and vowel marks, or keep using your device keyboard and paste. Press Alt+Down Arrow to enter the on-screen keys, or Escape to close.</p>
             <p className="note">Press Enter to ask. Press Shift + Enter for a new line.</p>
             <p className="note">Your question, up to four recent exchanges, and learning preferences are sent to our answer service and OpenAI. Your optional profile nickname stays on this device. Chat history is not saved by this page. Please leave out private personal information; children should study with a teacher or parent.</p>
-            <button className="button primary" type="submit" disabled={loading}>
+            <button className="button primary" type="submit" disabled={loading || dictationState.listening}>
               {loading ? "Asking..." : conversation.length ? "Continue with Chavruta" : "Ask Chavruta"}
             </button>
             {loading && <button type="button" className="button secondary" onClick={cancelStudyRequest}>Cancel request</button>}
@@ -400,8 +478,9 @@ function ChavrutaClassroom() {
                 ))}
               </ol>
               <div className="button-row" data-speech-ignore="">
-                <button type="button" className="button secondary" disabled={!answer || !voiceState.supported} onClick={()=>speech.current?.speak([{text:answer.replace(/[*#_`]/g,'')}])}>Hear latest response</button>
+                <button type="button" className="button secondary" disabled={!answer || !voiceState.supported} onClick={()=>readAnswer()}>Hear latest response</button>
                 <button type="button" className="button secondary" disabled={!voiceState.speaking} onClick={()=>speech.current?.stop()}>Stop voice</button>
+                {voiceState.status.startsWith("Audio is ready.") && <button type="button" className="button secondary" onClick={()=>speech.current?.resume()}>Play audio</button>}
                 <button type="button" className="button secondary" disabled={loading} onClick={startNewStudy}>Start a new study</button>
               </div>
               <p className="note" data-speech-ignore="">AI-generated voice. Hebrew pronunciation is a practice aid; follow your teacher.</p>

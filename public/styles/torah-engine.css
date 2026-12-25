@@ -24,3 +24,5 @@
 .te-controls select{width:100%}
 .te-controls label[hidden]{display:none}
 @media(max-width:540px){.te-index-controls label{flex:1 1 100%}}
+
+.te-archive-item{overflow-wrap:anywhere}

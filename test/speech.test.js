@@ -47,10 +47,10 @@ test('audio uses the existing server key, returns playable bytes, caches canonic
     assert.equal((await speech(request({kind:'text',text:'Read this.'}))).status,502);
   }finally{globalThis.fetch=oldFetch;if(oldKey===undefined)delete process.env.OPENAI_API_KEY;else process.env.OPENAI_API_KEY=oldKey;}
 });
-function harness(fetchAudio=async()=>({ok:true,headers:new Headers({'Content-Type':'audio/mpeg'}),blob:async()=>new Blob(['audio'])})){
+function harness(fetchAudio=async()=>({ok:true,headers:new Headers({'Content-Type':'audio/mpeg'}),blob:async()=>new Blob(['audio'])}),options={}){
   const revoked=[],requests=[];
   const player={hidden:true,pause(){},removeAttribute(){delete this.src;},load(){},play(){return Promise.resolve();}};
-  const controller=createAISpeechController({fetchAudio:(...args)=>{requests.push(args);return fetchAudio(...args);},player,createURL:()=>`blob:${requests.length}`,revokeURL:url=>revoked.push(url)});
+  const controller=createAISpeechController({fetchAudio:(...args)=>{requests.push(args);return fetchAudio(...args);},player,createURL:()=>`blob:${requests.length}`,revokeURL:url=>revoked.push(url),...options});
   let state;controller.subscribe(next=>state=next);
   return {controller,player,requests,revoked,get state(){return state;}};
 }
@@ -167,4 +167,86 @@ test('a stale native play rejection after Chet-to-Lamed switch cannot reset the 
   assert.equal(h.player.src,source);assert.equal(h.state.speaking,true);
   assert.equal(JSON.parse(h.requests[1][1].body).letter,'ל');
   h.controller.stop();
+});
+
+test('ownership identifies the currently active audio queue and is cleared on stop or finish',async()=>{
+  const h=harness(),reader=Symbol('reader'),lab=Symbol('lab');
+  h.controller.speak([{text:'Page text'}],{owner:reader});await tick();
+  assert.equal(h.state.owner,reader);assert.equal(h.controller.owns(reader),true);
+  h.controller.speak([{text:'Lab sound'}],{owner:lab});await tick();
+  assert.equal(h.controller.owns(reader),false);assert.equal(h.controller.owns(lab),true);
+  h.player.onended();assert.equal(h.state.owner,null);assert.equal(h.controller.owns(lab),false);
+  h.controller.speak([{text:'Ordinary audio'}]);await tick();
+  assert.equal(h.controller.owns(null),false);h.controller.stop();
+  assert.equal(h.state.owner,null);
+});
+
+const responseFixture=()=>({ok:true,headers:new Headers({'Content-Type':'audio/mpeg'}),blob:async()=>new Blob(['audio'])});
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+test('a hung fetch expires, aborts, ignores late bytes and allows explicit retry',async()=>{
+  let late,attempts=0;const h=harness(()=>++attempts===1?new Promise(resolve=>late=resolve):Promise.resolve(responseFixture()),{requestTimeoutMs:20});
+  h.controller.speak([{text:'First reading'},{text:'Unstarted next chunk'}]);
+  await wait(45);
+  assert.match(h.state.status,/took too long/);
+  assert.equal(h.state.speaking,false);assert.equal(h.player.hidden,true);
+  assert.equal(h.requests.length,1);assert.equal(h.requests[0][1].signal.aborted,true);
+  late(responseFixture());await tick();assert.equal(h.player.src,undefined);
+  h.controller.speak([{text:'First reading'}]);await tick();
+  assert.equal(h.requests.length,2);assert.equal(h.state.status,'Playing AI voice.');
+  await wait(45);assert.equal(h.state.status,'Playing AI voice.');h.controller.stop();
+});
+test('a timeout also covers a stalled response body',async()=>{
+  let finish;const h=harness(async()=>({...responseFixture(),blob:()=>new Promise(resolve=>finish=resolve)}),{requestTimeoutMs:20});
+  h.controller.speak([{text:'Stalled audio body'}]);await tick();
+  assert.equal(typeof finish,'function');await wait(45);
+  assert.match(h.state.status,/took too long/);assert.equal(h.requests[0][1].signal.aborted,true);
+  finish(new Blob(['ignored']));await tick();assert.equal(h.player.src,undefined);
+});
+test('the retired request timer cannot interrupt a new queue',async()=>{
+  let late;const h=harness(()=>new Promise(resolve=>late=resolve),{requestTimeoutMs:20});
+  h.controller.speak([{text:'Old'}]);const oldResolve=late;
+  h.controller.speak([{text:'New'}]);const newResolve=late;
+  assert.equal(h.requests[0][1].signal.aborted,true);
+  newResolve(responseFixture());await tick();
+  oldResolve(responseFixture());await wait(45);
+  assert.equal(h.state.speaking,true);assert.equal(h.state.status,'Playing AI voice.');
+  assert.equal(h.requests[1][1].signal.aborted,false);h.controller.stop();
+});
+test('explicit Stop retires an unfinished request without a delayed timeout notice',async()=>{
+  const h=harness(()=>new Promise(()=>{}),{requestTimeoutMs:15});
+  h.controller.speak([{text:'Stop now'}]);h.controller.stop();await wait(40);
+  assert.equal(h.state.status,'Stopped.');assert.equal(h.state.speaking,false);
+  assert.equal(h.requests[0][1].signal.aborted,true);
+});
+
+test('speech chunks preserve marked Hebrew and full graphemes at the 450-unit boundary',()=>{
+  const fixtures=[
+    ['א'.repeat(449),'שָׁ'],
+    ['א'.repeat(448),'מִ֖'],
+    ['a'.repeat(449),'😀'],
+    ['a'.repeat(448),'👩‍🔬'],
+    ['a'.repeat(448),'🇮🇱'],
+    ['a'.repeat(449),'👍🏽'],
+  ];
+  for(const [prefix,cluster] of fixtures){
+    const chunks=speechChunks([{text:prefix+cluster+'Z'}]);
+    assert.equal(chunks.map(x=>x.text).join(''),prefix+cluster+'Z');
+    assert.equal(chunks[0].text,prefix);
+    assert.equal(chunks[1].text,cluster+'Z');
+    for(const chunk of chunks){assert.ok(chunk.text.length<=450);assert.doesNotThrow(()=>speechInput(chunk));}
+  }
+});
+test('older browser fallback retains Hebrew marks, emoji, and CRLF where segmentation is unavailable',()=>{
+  const old=Intl.Segmenter;
+  try{
+    Intl.Segmenter=undefined;
+    const text='א'.repeat(449)+'שָׁ👩‍🔬🇮🇱👍🏽';
+    assert.deepEqual(speechChunks([{text}]).map(x=>x.text),['א'.repeat(449),'שָׁ👩‍🔬🇮🇱👍🏽']);
+  }finally{Intl.Segmenter=old;}
+});
+test('a pathological single grapheme rejects the entire queue without sending partial text',()=>{
+  const h=harness();
+  assert.equal(h.controller.speak([{text:'Prior safe text'},{text:'ש'+'ָ'.repeat(450)}]),false);
+  assert.match(h.state.status,/too many marks/);
+  assert.equal(h.state.speaking,false);assert.equal(h.requests.length,0);
 });

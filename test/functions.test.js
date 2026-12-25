@@ -26,9 +26,12 @@ test("Sefaria returns normalized bilingual text", async (context) => {
     text: async () =>
       JSON.stringify({
         ref: "Genesis 1:1",
+        warnings: [],
+        sections: ["1","1"],
+        toSections: ["1","1"],
         versions: [
-          { language: "he", text: "בראשית" },
-          { language: "en", text: "In the beginning" },
+          { language: "he", text: "בראשית", versionTitle: "Fixture Hebrew", license: "CC-BY-SA", versionSource: "https://example.invalid/he" },
+          { language: "en", text: "In the beginning", versionTitle: "Fixture English", license: "CC-BY", versionSource: "https://example.invalid/en" },
         ],
       }),
   });
@@ -42,6 +45,10 @@ test("Sefaria returns normalized bilingual text", async (context) => {
   assert.equal(response.statusCode, 200);
   assert.equal(body.he, "בראשית");
   assert.equal(body.en, "In the beginning");
+  assert.equal(body.returnedRef,"Genesis 1:1");
+  assert.deepEqual(body.warnings,[]);
+  assert.deepEqual(body.heEdition,{title:"Fixture Hebrew",license:"CC-BY-SA",source:"https://example.invalid/he"});
+  assert.equal(body.enEdition.title,"Fixture English");
 });
 
 test("Chavruta rejects an empty question before calling OpenAI", async (context) => {
@@ -59,4 +66,13 @@ test("Chavruta rejects an empty question before calling OpenAI", async (context)
 
   assert.equal(response.statusCode, 400);
   assert.match(response.body, /Question is required/);
+});
+
+test("Sefaria keeps the returned reference distinct from request fallback", async context=>{
+  const original=globalThis.fetch;context.after(()=>{globalThis.fetch=original;});
+  globalThis.fetch=async()=>({ok:true,text:async()=>JSON.stringify({versions:[]})});
+  const response=await sefaria({httpMethod:"GET",queryStringParameters:{ref:"Genesis 1:1"}});
+  const body=JSON.parse(response.body);
+  assert.equal(body.ref,"Genesis 1:1");assert.equal(body.returnedRef,null);
+  assert.equal(body.warnings,null);assert.equal(body.heEdition,null);
 });

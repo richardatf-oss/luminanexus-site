@@ -1,6 +1,7 @@
 import { lessonLimits } from "./curriculum.js";
 export function openChavruta(detail = {}) {
-  window.dispatchEvent(new CustomEvent("luminanexus:open-chavruta", { detail }));
+  const accepted = window.dispatchEvent(new CustomEvent("luminanexus:open-chavruta", { detail, cancelable:true }));
+  if (!accepted) return false;
   requestAnimationFrame(() => {
     const section = document.getElementById("chavruta");
     if (!section) return;
@@ -9,6 +10,7 @@ export function openChavruta(detail = {}) {
     const header = document.querySelector(".ln-navigation, .site-header");
     window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - (header?.getBoundingClientRect().height || 0), behavior: "instant" });
   });
+  return true;
 }
 
 export function readLessonContext(search) {

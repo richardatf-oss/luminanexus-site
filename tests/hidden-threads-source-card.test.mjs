@@ -9,11 +9,11 @@ const bytes=readFileSync(new URL('../public/hidden-threads/gems.json',import.met
 const records=JSON.parse(bytes);
 const provenance=await catalogProvenance(bytes);
 
-test('all 28 printed discovery cards preserve exact curated classification, verse labels, blocks and catalog bytes deterministically',()=>{
+test('all curated discovery cards preserve exact curated classification, verse labels, blocks and catalog bytes deterministically',()=>{
   assert.equal(provenance.digestStatus,'computed');
   assert.equal(provenance.sha256,createHash('sha256').update(bytes).digest('hex'));
   assert.equal(provenance.byteLength,bytes.length);
-  assert.ok(records.length>=28);
+  assert.ok(records.length>=31);
   for(const gem of records){
     const card=createDiscoveryStudyCard(gem,provenance),d=card.discovery;
     assert.equal(card.schema,SOURCE_STUDY_CARD_SCHEMA);
@@ -90,4 +90,14 @@ test('card is public-data-only with explicit hash unavailability, no personal no
   assert.throws(()=>createWordLabStudyCard(records[0],LABS[0],0,provenance));
   assert.throws(()=>createWordLabStudyCard(records.find(g=>g.id===LABS[0].id),LABS[0],2,provenance));
   assert.throws(()=>studyCardDownload(card,'html'));
+});
+
+test('December 25 additions retain stable identity, evidence classifications, and resolved reading trails',()=>{
+  const ids=records.map(g=>g.id);
+  assert.equal(new Set(ids).size,records.length);
+  assert.deepEqual(records.slice(28,31).map(g=>[g.id,g.kind]),[['29','Documentary'],['30','Coincidence'],['31','Historical']]);
+  for(const g of records){
+    assert.ok(g.blocks.length);
+    assert.ok(g.related.every(id=>ids.includes(id)&&id!==g.id));
+  }
 });
