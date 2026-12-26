@@ -77,12 +77,22 @@ speech.subscribe(state=>{
 renderWord();
 
 const sacredCard=get('sacred').closest('article'),quickSacredCard=get('quick-sacred-card'),taginPractice=get('tagin-practice');
+// Font completion is independent of the learner's controls. Reconcile only
+// the newly available specimens with the current selections. Rebuilding the
+// Word Desk here previously removed the focused letter during a slow download.
+function renderLoadedSacredSpecimens(){
+  const glyph=spellInScript(letters[selectedIndex].letter,'sacred');
+  get('sacred').textContent=glyph;
+  get('sacred-code').textContent='U+'+glyph.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
+  get('word-sacred').textContent=spellInScript(word.pointed,'sacred',{showVowels:get('show-vowels').checked});
+}
 const sacredFontLoad=document.fonts?.load
   ?document.fonts.load('4rem "Shlomo Stam"','אבגדהוזחטיכלמנסעפצקרשתךםןףץ')
   :Promise.reject(new Error('Font Loading API unavailable'));
 sacredFontLoad.then(loaded=>{
   sacredFontReady=loaded.some(face=>face.family.replaceAll('"','')==='Shlomo Stam'&&face.status==='loaded');
   if(sacredFontReady){
+    renderLoadedSacredSpecimens();
     sacredCard.hidden=false;
     quickSacredCard.hidden=false;
     taginPractice.hidden=false;
@@ -97,8 +107,6 @@ sacredFontLoad.then(loaded=>{
     get('font-note').textContent='The Shlomo Stam font could not be loaded, so its specimens are withheld. Modern and historical columns remain available.';
     get('tagin-font-note').textContent='The Shlomo Stam font could not be loaded, so Ktav Ashurit type specimens in the comparison panel are withheld. The supplied crowned-letter proof remains visible above.';
   }
-  show(selectedIndex);
-  renderWord();
 }).catch(()=>{
   sacredFontReady=false;
   sacredCard.hidden=true;

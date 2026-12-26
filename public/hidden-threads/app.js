@@ -3,8 +3,8 @@ import { EVIDENCE_KIND_DESCRIPTIONS as kindInfo, LABS } from './study-data.js';
 import { emptyNotebook, validateNotebook, importNotebook, mergeNotebooks, exportNotebook, MAX_IMPORT_BYTES } from './notebook-model.js';
 import { catalogProvenance, createDiscoveryStudyCard, createWordLabStudyCard, studyCardDownload } from './source-study-card.js';
 const $=id=>document.getElementById(id);
-const THEMES=['The Letters That Speak','The Music of the Vowels','Words That Traveled','Stories Across Civilizations','The Beautiful Coincidence'];
-const SYMBOLS=['א','ֵ','קָנֶה','𐤀','שׁ'];
+const THEMES=['The Letters That Speak','The Music of the Vowels','Words That Traveled','Stories Across Civilizations','The Beautiful Coincidence','Letters That Changed the Story'];
+const SYMBOLS=['א','ֵ','קָנֶה','𐤀','שׁ','יו'];
 const KINDS=['Historical','Traditional','Documentary','Hypothesis','Coincidence'];
 const STORE='hidden-threads-notebook-v1';
 let records=[],index=new Map(),activeGem=null,theme='',kind='',savedOnly=false,labIndex=0,labChoice=0,quizIndex=0,quizScore=0,quizAnswered=false,quizSelected=null;
@@ -109,7 +109,8 @@ const QUIZ=[
  {q:'What does the Greek version of Ezekiel 9:2 describe?',answers:['A recovered original Hebrew manuscript','A blue-stone belt instead of a writing case','A historical photograph of the scribe'],correct:1,id:'29',why:'The Greek witness describes a blue-stone belt; the Hebrew describes a writing case. A different underlying Hebrew reading is a hypothesis, not an established reconstruction.'},
  {q:'What does Hebrew מִי (mi) mean?',answers:['Me','He','Who'],correct:2,id:'30',why:'מִי means who; הוּא means he. These echoes of English sounds are delightful coincidences, not evidence of shared ancestry.'},
  {q:'Which connection is historically documented?',answers:['The biblical name manna traveled into English through other languages','English who comes from Hebrew הוּא','The original etymology of manna is settled'],correct:0,id:'31',why:'The transmission of the biblical name into English is documented through Aramaic, Greek and Latin; the original Hebrew term’s etymology remains debated.'},
- {q:'What is established about the mirror comparison?',answers:['English mirror is proven to descend from Hebrew מַרְאָה','The pointed plural בְּמַרְאֹת occurs in both the night-vision and bronze-mirror passages','Marah the bitter place-name is the same word'],correct:1,id:'32',why:'Genesis 46:2 and Exodus 38:8 use the same pointed form, but different contexts. English mirror and Spanish mirar have a Latin history; their resemblance to Hebrew is not proof of borrowing.'}
+ {q:'What is established about the mirror comparison?',answers:['English mirror is proven to descend from Hebrew מַרְאָה','The pointed plural בְּמַרְאֹת occurs in both the night-vision and bronze-mirror passages','Marah the bitter place-name is the same word'],correct:1,id:'32',why:'Genesis 46:2 and Exodus 38:8 use the same pointed form, but different contexts. English mirror and Spanish mirar have a Latin history; their resemblance to Hebrew is not proof of borrowing.'},
+ {q:'What is established about Iyov (איוב) and oyev (אויב)?',answers:['Job’s name is proven to mean enemy','Their middle letters exchange places in a traditional rhetorical wordplay','A scribe demonstrably changed Job’s name'],correct:1,id:'33',why:'Bava Batra 16a:8 interprets Job’s rhetorical question. The spellings are anagrams, so each totals 19; this is neither a textual variant nor proof of the name’s derivation.'}
 ];
 function drawQuiz(){
  const root=$('quiz');root.replaceChildren();

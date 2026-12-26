@@ -11,7 +11,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory='dist'))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}'
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE'))
+    browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE'),args=['--no-sandbox','--disable-dev-shm-usage','--single-process'] if os.environ.get('CHROMIUM_EXECUTABLE') else [])
     page=browser.new_page(has_touch=True)
     page.set_default_timeout(8000)
     errors=[]
@@ -46,13 +46,14 @@ with sync_playwright() as pw:
         assert page.locator('#reader-title').inner_text()=='Genesis 1:1-3'
         assert 'Synthetic Hebrew edition' in page.locator('#reader-he-edition').inner_text()
         assert 'CC-BY' in page.locator('#reader-en-edition').inner_text()
-        assert page.locator('#reader-hebrew').get_attribute('dir')=='rtl'
-        assert page.locator('#reader-hebrew').inner_text().replace('\n',' ')=='אָב  בֵּן  שָׁלוֹם'
+        assert page.locator('#reader-hebrew .reader-segment p').first.get_attribute('dir')=='rtl'
+        assert page.locator('#reader-hebrew .reader-segment p').all_text_contents()==['אָב','בֵּן','שָׁלוֹם']
         assert page.locator('#reader-he-edition a').get_attribute('href')=='https://example.invalid/he'
         state['kind']='partial'
         page.locator('#reader-form button').click()
         body.wait_for()
-        assert '[Missing segment 2]' in page.locator('#reader-hebrew').inner_text()
+        assert page.locator('#reader-hebrew .reader-segment').nth(1).locator('.reader-coordinate').inner_text()=='Genesis 1:2'
+        assert page.locator('#reader-hebrew .reader-segment').nth(1).locator('p').inner_text()=='Text missing in this edition.'
         assert 'partial' in status.inner_text().lower()
         state['kind']='missing'
         page.locator('#reader-form button').click()

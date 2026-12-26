@@ -80,6 +80,9 @@ export function mountPageReader(host) {
     if(!selected?.isConnected){refresh();status.textContent='Choose an available reading section.';return;}
     const segments=readingSegments(selected);
     if(!segments.length){status.textContent='No visible lesson text is ready to read yet.';return;}
+    // Return the shared native controls to their normal page position. The
+    // Letter Lab places them inline only when its own sound is requested.
+    speech.mountPlayer(document.body);
     if(speech.speak(segments,{rate:rate.value==='0.75'?0.75:1,owner}) && speech.owns(owner)){
       snapshot={selected,text:JSON.stringify(segments)};
       observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','aria-hidden','inert','open','class','style','data-speech-ignore','aria-live','role']});

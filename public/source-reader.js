@@ -1,4 +1,4 @@
-import {validateReaderResponse,readerLanguageEvidence,safeSourceUrl} from './source-reader-evidence.js?v=20261225-1';
+import {validateReaderResponse,readerLanguageEvidence,safeSourceUrl,readerSegmentReferences} from './source-reader-evidence.js?v=20261226-2';
 (() => {
   const panel=document.getElementById('source-reader'); if(!panel)return;
   const select=document.getElementById('reader-reference'),form=document.getElementById('reader-form'),status=document.getElementById('reader-status'),body=document.getElementById('reader-text'),external=document.getElementById('reader-external');
@@ -18,15 +18,27 @@ import {validateReaderResponse,readerLanguageEvidence,safeSourceUrl} from './sou
     const href=safeSourceUrl(edition?.source);
     if(href){const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Edition source';element.append(document.createTextNode(' '),a);}
   }
-  function renderLanguage(id,editionId,value,edition,expected,language){
+  function renderLanguage(id,editionId,value,edition,expected,language,refs){
     const result=readerLanguageEvidence(value,edition,expected,cleanText),element=document.getElementById(id);
     const available=result.status==='ready'||result.status==='partial';
-    element.textContent=available?result.segments.map(s=>s.text).join('\n\n'):
+    element.replaceChildren();
+    element.lang='en';element.dir='ltr';
+    element.classList.remove('reader-hebrew');
+    if(available){
+      const list=document.createElement('ol');list.className='reader-segments';
+      for(const [index,segment] of result.segments.entries()){
+        const row=document.createElement('li');row.className='reader-segment';
+        const cite=document.createElement('span');cite.className='reader-coordinate';cite.lang='en';cite.dir='ltr';cite.textContent=refs[index];
+        const text=document.createElement('p');text.lang=segment.missing?'en':language;text.dir=!segment.missing&&language==='he'?'rtl':'ltr';
+        text.textContent=segment.missing?'Text missing in this edition.':segment.text;
+        text.className=segment.missing?'reader-missing':language==='he'?'reader-hebrew':'';
+        row.append(cite,text);list.append(row);
+      }
+      element.append(list);
+    }else element.textContent=
       result.status==='license'?'This edition has no clearly reusable license. Open the passage on Sefaria.':
       result.status==='shape'?'The returned segment structure is incomplete or unexpected. Open Sefaria for the exact passage.':
       language==='he'?'No Hebrew text is available for this edition.':'No English translation is available for this edition. Open Sefaria to choose another version.';
-    element.lang=available?language:'en';element.dir=available&&language==='he'?'rtl':'ltr';
-    element.classList.toggle('reader-hebrew',available&&language==='he');
     editionLabel(document.getElementById(editionId),edition);
     return result.status;
   }
@@ -38,10 +50,11 @@ import {validateReaderResponse,readerLanguageEvidence,safeSourceUrl} from './sou
       const response=await fetch('/.netlify/functions/sefaria?'+new URLSearchParams({ref}),{signal:current.signal});
       if(!response.ok)throw Error('source unavailable');
       const data=await response.json();if(request!==sequence)return;
-      const expected=validateReaderResponse(data,ref);
+      const expected=validateReaderResponse(data,ref),refs=readerSegmentReferences(ref);
+      if(refs.length!==expected)throw Error('The provider returned a passage without usable segment coordinates.');
       document.getElementById('reader-title').textContent=data.returnedRef;
-      const he=renderLanguage('reader-hebrew','reader-he-edition',data.he,data.heEdition,expected,'he');
-      const en=renderLanguage('reader-english','reader-en-edition',data.en,data.enEdition,expected,'en');
+      const he=renderLanguage('reader-hebrew','reader-he-edition',data.he,data.heEdition,expected,'he',refs);
+      const en=renderLanguage('reader-english','reader-en-edition',data.en,data.enEdition,expected,'en',refs);
       body.hidden=false;
       status.textContent=he==='ready'&&en==='ready'?`${ref} is ready. Read the passage before drawing a conclusion.`:
         `${ref}: partial or unavailable inline text. The source link remains available; see the edition notes below.`;

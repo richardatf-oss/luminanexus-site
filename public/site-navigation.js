@@ -38,6 +38,7 @@ const navigation = [
   ]},
   { label: "About", links: [
     ["The Foundation", "/about.html"],
+    ["Install the app", "/install-app.html"],
     ["Support the work", "/about.html#support"],
   ]},
 ];
@@ -64,6 +65,13 @@ class LuminaNexusNavigation extends HTMLElement {
     }).catch(()=>{/* Navigation and lessons stay usable without speech support. */});
     const toggle = this.querySelector(".ln-toggle");
     const groups = [...this.querySelectorAll("details")];
+    const syncMenuHeight = () => this.style.setProperty("--ln-header-height", `${Math.ceil(this.getBoundingClientRect().height)}px`);
+    syncMenuHeight();
+    if (typeof ResizeObserver === "function") {
+      const sizes = new ResizeObserver(syncMenuHeight);
+      sizes.observe(this);
+      signal.addEventListener("abort", () => sizes.disconnect(), { once: true });
+    }
     const closeGroups = () => groups.forEach(group => { group.open = false; });
     const closeMenu = () => {
       this.classList.remove("ln-open");
@@ -76,6 +84,12 @@ class LuminaNexusNavigation extends HTMLElement {
       toggle.setAttribute("aria-expanded", String(open));
       toggle.firstChild.textContent = open ? "Close " : "Menu ";
       if (!open) closeGroups();
+      else {
+        // The floating reader occupies the same lower viewport as the mobile
+        // menu. Close its disclosure without stopping any active narration.
+        const reader = this.querySelector(".ln-reader");
+        if (reader) reader.open = false;
+      }
     }, { signal });
     groups.forEach(group => group.querySelector("summary").addEventListener("click", () => {
       groups.forEach(other => { if (other !== group) other.open = false; });

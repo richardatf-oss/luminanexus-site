@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="/styles/site-navigation.css">
 <script src="/site-navigation.js" defer></script>
 <script src="/hebrew-keyboard.js" defer></script>
-</head>
+<meta name="theme-color" content="#14213d"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app-icons/apple-touch-icon.png"><script src="/app-install.js" defer></script></head>
 <body>
 <luminanexus-navigation></luminanexus-navigation>
   <header>
@@ -78,7 +78,7 @@
     <section class="explorer" aria-label="Interactive letter-pair explorer">
       <div class="card">
         <h2>Choose a gate</h2>
-        <p>There are 231 pairings below. Search by a letter name or Hebrew character, choose any pair, or ask for a random one. Focus the search to open the on-screen Hebrew keyboard.</p>
+        <p>There are 231 pairings below. Search by a letter name or Hebrew character, or enter two Hebrew letters to find their unordered pair (with or without vowel marks). Choose any pair or ask for a random one. Focus the search to open the on-screen Hebrew keyboard.</p>
         <div class="tools">
           <label for="gate-search" class="visually-hidden">Search gates by Hebrew letter or name</label>
 <input id="gate-search" type="search" placeholder="Search Aleph, Bet, א, ב…" autocomplete="off" data-hebrew-keyboard />
@@ -86,7 +86,7 @@
           <button id="show-saved" type="button" aria-pressed="false">Show saved gates</button>
         </div>
         <p id="gate-count" class="status" role="status" aria-live="polite">231 gates</p>
-        <div id="gate-grid" class="gate-grid" aria-label="All two-letter gates"></div>
+        <p id="gate-key-help" class="source">Tab enters or leaves the gate list; use arrow keys to move, Home or End for the first or last visible gate, and Enter or Space to select.</p><div id="gate-grid" class="gate-grid" role="group" aria-label="All two-letter gates" aria-describedby="gate-key-help"></div>
       </div>
       <aside class="card selected" aria-labelledby="selected-heading">
         <p class="eyebrow">Selected Pair</p>
