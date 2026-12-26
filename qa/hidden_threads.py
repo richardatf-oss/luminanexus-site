@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 root=Path('dist')
 records=json.loads((root/'hidden-threads/gems.json').read_text())
 ids={x['id'] for x in records}
-assert len(ids)==len(records)>=31
+assert len(ids)==len(records)>=32
 assert all(g['blocks'] and all(x in ids for x in g['related']) for g in records)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
@@ -36,7 +36,7 @@ with sync_playwright() as p:
         page.locator('#search').fill('תודה')
         assert 'Thanksgiving for the whole earth' in page.locator('.gem-card h3').all_text_contents()
         page.locator('#clear-filters').click()
-        for q,id in [('קסת הספר','29'),('מִי','30'),('מַה־הוּא','31')]:
+        for q,id in [('קסת הספר','29'),('מִי','30'),('מַה־הוּא','31'),('מראה','32'),('mirar','32')]:
             page.locator('#search').fill(q)
             page.locator(f'.gem-card a[href="#gem-{id}"]').wait_for()
             page.locator('#clear-filters').click()
@@ -50,10 +50,21 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
         page.locator('.lab-toggle').nth(1).click()
         assert 'Qamatz gives the meaning there' in page.locator('.lab-result').inner_text()
+        page.locator('#lab-options button',has_text='Vision / appearance / mirrors').click()
+        for n,word in enumerate(['מַרְאָה','מַרְאֶה','מַרְאֹת']):
+            page.locator('.lab-toggle').nth(n).click()
+            assert page.locator('.lab-result .big').inner_text()==word
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
+        assert 'Genesis 46:2 and Exodus 38:8' in page.locator('.lab-result').inner_text()
+        page.locator('.lab-result a').click()
+        page.locator('#detail-title',has_text='The Mirrors of Prophecy').wait_for()
+        assert 'phonetic and semantic coincidence' in page.locator('.reader-body').inner_text()
+        page.locator('[data-nav=lab]').click()
         page.locator('#lab-options button',has_text='Fire / ash').click()
         page.locator('.lab-toggle').nth(1).click()
         assert 'Experimental revocalization' in page.locator('.lab-result').inner_text()
         page.locator('.lab-result a').click()
+        page.locator('#detail-title',has_text='Fire and ash').wait_for()
         assert page.locator('#detail-title').inner_text()=='Fire and ash'
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
         print(f'{width}px: list/search/path/evidence filters, word lab, detail and document fit passed.')
@@ -88,7 +99,7 @@ with sync_playwright() as p:
     assert 'Synthetic regression reflection.' in page.locator('#notebook-content').inner_text()
     print('Notebook persisted, exported and imported; conflicting reflection retained, invalid merge rejected.')
     # New discovery source cards contain the exact selected text; old notes survive.
-    for id in ['29','30','31']:
+    for id in ['29','30','31','32']:
         page.goto(base+'/hidden-threads.html#gem-'+id)
         gem=next(x for x in records if x['id']==id)
         page.locator('#detail-title',has_text=gem['title']).wait_for()
@@ -102,17 +113,17 @@ with sync_playwright() as p:
         assert page.locator('.reader-body a[target=_blank]').count()>0
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     page.locator('#article .bookmark').click()
-    page.locator('#personal-note').fill('New manna fixture.')
+    page.locator('#personal-note').fill('New mirrors fixture.')
     page.get_by_role('button',name='Save reflection').click()
     page.locator('[data-nav=notebook]').click()
     # Hash navigation is dispatched asynchronously. The previous notebook
     # remains in the DOM until the new route redraws; wait for the new note
     # to be present and visible rather than inspecting stale content.
-    page.locator('#notebook-content',has_text='New manna fixture.').wait_for()
+    page.locator('#notebook-content',has_text='New mirrors fixture.').wait_for()
     assert 'Synthetic regression reflection.' in page.locator('#notebook-content').inner_text()
-    assert 'New manna fixture.' in page.locator('#notebook-content').inner_text()
+    assert 'New mirrors fixture.' in page.locator('#notebook-content').inner_text()
     page.reload()
-    page.locator('#notebook-content',has_text='New manna fixture.').wait_for()
+    page.locator('#notebook-content',has_text='New mirrors fixture.').wait_for()
     assert 'Synthetic regression reflection.' in page.locator('#notebook-content').inner_text()
     print('New source cards, exact classification, and old/new notebook persistence passed.')
     # Open a real source-based question without submitting it.
@@ -124,7 +135,7 @@ with sync_playwright() as p:
     assert page.locator('#chavruta-mode').input_value()=='source-library'
     print('Prepared precise Chavruta question, no submission.')
     page.goto(base+'/hidden-threads.html#study')
-    correct=[0,1,1,2,1,0,1,2,0]
+    correct=[0,1,1,2,1,0,1,2,0,1]
     for i,n in enumerate(correct):
         page.locator('.quiz-option').nth(n).click()
         page.locator('.quiz-feedback',has_text='Correct.').wait_for()
@@ -133,10 +144,10 @@ with sync_playwright() as p:
             page.locator('[data-nav=study]').click()
             assert 'Correct.' in page.locator('.quiz-feedback').inner_text()
         page.get_by_role('button',name='Next question').click()
-    assert '9 of 9' in page.locator('#quiz').inner_text()
+    assert '10 of 10' in page.locator('#quiz').inner_text()
     page.get_by_role('button',name='Practice again').click()
-    assert 'Question 1 of 9' in page.locator('.quiz-progress').inner_text()
+    assert 'Question 1 of 10' in page.locator('.quiz-progress').inner_text()
     assert not errors,errors
-    print('Nine-question study trail, return from sources, and restart passed.')
+    print('Ten-question study trail, return from sources, and restart passed.')
     browser.close()
 server.shutdown()

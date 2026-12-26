@@ -1,3 +1,5 @@
+import { MAM_EXPECTED_COUNTS } from './torah-corpus-mam-manifest.js';
+
 (() => {
   const region = document.querySelector("#calendar-region");
   const status = document.querySelector("#portion-status");
@@ -79,8 +81,12 @@
     const [, book, chapter, verse, lastChapter, lastVerse] = match;
     const start = [Number(chapter), Number(verse)];
     const end = [Number(lastChapter || chapter), Number(lastVerse || verse)];
-    if (start.some(n => !Number.isSafeInteger(n) || n < 1) || end.some(n => !Number.isSafeInteger(n) || n < 1) ||
-        end[0] < start[0] || (end[0] === start[0] && end[1] < start[1])) throw Error('Invalid Torah passage');
+    const counts = MAM_EXPECTED_COUNTS[book];
+    const valid = ([chapter, verse]) => Number.isSafeInteger(chapter) &&
+      Number.isSafeInteger(verse) && chapter >= 1 && chapter <= counts.length &&
+      verse >= 1 && verse <= counts[chapter - 1];
+    if (!valid(start) || !valid(end) || end[0] < start[0] ||
+        (end[0] === start[0] && end[1] < start[1])) throw Error('Invalid Torah passage');
     return { book, start, end };
   }
 
@@ -103,7 +109,7 @@
     }
     function appendChapter(hebrew, english, chapter, start, expectedCount) {
       const he = verses(hebrew, expectedCount), en = verses(english, expectedCount);
-      const count = expectedCount ?? Math.max(he.length, en.length);
+      const count = expectedCount;
       if (!count || (he.length && he.length !== count) || (en.length && en.length !== count)) throw Error('Incomplete verse coordinates');
       for (let i = 0; i < count; i++) rows.push({
         label: `${chapter}:${start + i}`,
@@ -120,8 +126,14 @@
         return value;
       };
       const he = chapters(data.he), en = chapters(data.en);
-      for (let i = 0; i < count; i++) appendChapter(he[i], en[i], firstChapter + i,
-        i === 0 ? firstVerse : 1, i === count - 1 ? lastVerse : undefined);
+      // Use pinned Masoretic structure rather than the provider array length.
+      // Equal truncation in Hebrew and English cannot silently skip a verse.
+      for (let i = 0; i < count; i++) {
+        const chapter = firstChapter + i;
+        const start = i === 0 ? firstVerse : 1;
+        const end = i === count - 1 ? lastVerse : MAM_EXPECTED_COUNTS[requested.book][chapter - 1];
+        appendChapter(he[i], en[i], chapter, start, end - start + 1);
+      }
     }
     if (!rows.some(pair => pair.he || pair.en)) throw Error('No verse text returned');
     return rows;
@@ -412,6 +424,9 @@
           !payload.readings.every(ref => typeof ref === 'string' && torahReference.test(ref))) {
         throw Error('No verified weekly reading returned');
       }
+      // Reject invalid chapter or verse endpoints before loading a passage.
+      passageCoordinates(payload.ref);
+      payload.readings.forEach(passageCoordinates);
       loadedLocalDate = payload.date;
       calendarVerified = true;
       setPortion(payload.name, sourceUrl(payload.ref), payload.shabbat, `Verified for Shabbat ${payload.shabbat} · Sefaria ${region.value === "1" ? "Diaspora" : "Israel"} calendar · ${timezone}.`);

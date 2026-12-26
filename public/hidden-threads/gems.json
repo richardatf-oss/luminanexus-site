@@ -993,5 +993,44 @@
       "07",
       "30"
     ]
+  },
+  {
+    "id": "32",
+    "title": "The Mirrors of Prophecy",
+    "theme": "The Music of the Vowels",
+    "kind": "Traditional",
+    "word": "מַרְאָה · מַרְאֶה · מַרְאֹת",
+    "verse": "Numbers 12:6–8; Genesis 46:2; Exodus 38:8",
+    "abstract": "Richard's observation: the Torah distinguishes vision from Moses' manifest revelation using the same unpointed letters מראה. It also uses an identical pointed plural for Jacob's night visions and the women's physical mirrors. Rabbinic tradition compares prophetic perception to looking glasses of differing clarity.",
+    "blocks": [
+      {
+        "heading": "The prophet and Moses",
+        "body": "Numbers 12:6 says בַּמַּרְאָה (ba-mar'ah, in a vision) for how the LORD makes Himself known to a prophet. In 12:8, Moses receives speech mouth to mouth, וּמַרְאֶה וְלֹא בְחִידֹת (u-mar'eh ve-lo ve-chidot, manifestly and not in riddles). Remove the prefixes and look at מַרְאָה (vision, feminine) and מַרְאֶה (appearance or sight, masculine). The same four consonants מראה take different vowels; both derive from ראה, to see. The words describe modes of revelation rather than titles of the prophets. [Numbers 12:6–8](https://mechon-mamre.org/p/pt/pt0412.htm)."
+      },
+      {
+        "heading": "One pointed form, two contexts",
+        "body": "In Genesis 46:2, בְּמַרְאֹת הַלַּיְלָה describes the visions of the night in which God addresses Jacob. In Exodus 38:8, בְּמַרְאֹת הַצֹּבְאֹת describes the mirrors of the serving women, from which the bronze laver and its base were made. In the cited Masoretic text the two occurrences of בְּמַרְאֹת are identical, including the vowel points. The context distinguishes spiritual vision from physical reflection. The biblical spelling uses a holam without a vowel-letter vav here; the familiar modern plural is מראות. [Genesis 46:2](https://mechon-mamre.org/p/pt/pt0146.htm) · [Exodus 38:8](https://mechon-mamre.org/p/pt/pt0238.htm)."
+      },
+      {
+        "heading": "The rabbinic looking glasses",
+        "body": "Yevamot 49b:10 explains that the other prophets gazed through a non-shining aspaklaria (looking glass), while Moses gazed through a shining one. The word aspaklaria itself is distinct from מראה; this is a traditional comparison between modes of perception, not a second dictionary definition. Rashi on Exodus 38:8:1 also describes the women's mirrors as instruments of hope and renewal in Egypt, later welcomed into the Tabernacle. [Yevamot 49b:10](https://www.sefaria.org/Yevamot.49b.10) · [Rashi on Exodus 38:8](https://www.sefaria.org/Rashi_on_Exodus.38.8.1)."
+      },
+      {
+        "heading": "A mirror across languages",
+        "body": "Richard also noticed the sound of English mirror beside Hebrew מַרְאָה (mar’ah). Compare Classical Arabic مِرْآة (mirʾah, mirror), Palestinian Arabic mrēye, and Akkadian nāmaru (mirror), related to amāru (to see), as discussed in [Semantics of Ancient Hebrew Database, מַרְאָה, §§1 and 6](https://sahd-online.com/words/mar2ah/). English mirror instead reached English through Old French mireor/mirer from Latin mīrārī (wonder at), as traced by [American Heritage Dictionary](https://ahdictionary.com/word/search.html?q=mirror). Spanish mirar (to look; mira, look!) also derives from Latin mirārī, according to the [Real Academia Española](https://dle.rae.es/mirar). The Semitic comparative evidence and Romance derivation are distinct historical lines. The Hebrew–English/Spanish sound-and-meaning echo is an intriguing coincidence; no shared origin or borrowing between those families has been established."
+      },
+      {
+        "heading": "Classification",
+        "body": "High confidence: documented biblical morphology, exact pointed homography across Genesis and Exodus, and explicit rabbinic looking-glass metaphor. The literary synthesis is Richard's observation, not a claim that the traditional comparison was previously unknown. Moses' clarity is not a claim to comprehend God's essence. The bitter place-name Marah (מָרָה) has no aleph and is a different word. The cross-family mirror/mar’ah/mirar comparison is a phonetic and semantic coincidence, not an additional established etymology."
+      },
+      {
+        "heading": "Chapter theme",
+        "body": "The Mirrors of Prophecy: the mirror does not create the light; it makes visible what reaches it. This is a poetic reflection, not a claim about optical laws or how prophecy physically functions. Compare the two singular vocalizations in Word Lab, then reveal the identical plural in different passages."
+      }
+    ],
+    "related": [
+      "03",
+      "08"
+    ]
   }
 ]

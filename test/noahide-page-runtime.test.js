@@ -4,7 +4,10 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { studyWeek } from '../netlify/functions/lib/weeklyPortion.js';
 
-const source = readFileSync('public/noahide-parcha.js', 'utf8');
+import { MAM_EXPECTED_COUNTS } from '../public/torah-corpus-mam-manifest.js';
+
+// The browser loads this ES module; run its same controller in the DOM adapter with the real pinned manifest.
+const source = readFileSync('public/noahide-parcha.js', 'utf8').replace(/^import \{ MAM_EXPECTED_COUNTS \} from '\.\/torah-corpus-mam-manifest\.js';\n/, '');
 const html = readFileSync('public/noahide-parcha.html', 'utf8');
 
 // A small DOM adapter runs the unmodified page controller and its event handlers.
@@ -99,7 +102,7 @@ function page({ timezone = 'America/Phoenix', now = '2026-11-29T19:00:00Z', stor
     return fetcher ? fetcher(url, options, data, ok) : ok(data);
   };
   vm.runInNewContext(source, { document, window, localStorage, fetch, Intl: intl, Date: Clock,
-    URLSearchParams, AbortController, setTimeout, clearTimeout });
+    URLSearchParams, AbortController, setTimeout, clearTimeout, MAM_EXPECTED_COUNTS });
   return { get, document, window, calls, links, storage, checks,
     setNow: value => { clock = new Date(value); },
     async tick() { intervals.forEach(fn => fn()); await settle(); },
@@ -380,4 +383,53 @@ test('disjoint journal edits merge; conflicting edits retain the open draft with
   await d.get('refresh-weekly-portion').fire('click'); await settle();
   assert.equal(d.get('journal-observation').value,'Fourth tab');
   assert.match(d.get('journal-status').textContent,/another tab/);
+});
+
+test('weekly cross-chapter reader rejects equally truncated parallel chapter arrays', async () => {
+  let truncated = true;
+  const ui = page({fetcher:(url,options,data,ok)=>url.includes('weekly-portion')
+    ? ok({...data,readings:['Genesis 37:35-38:2']})
+    : ok({ref:'Genesis 37:35-38:2',he:[truncated ? ['א'] : ['א','ב'],['ג','ד']],
+      en:[truncated ? ['First'] : ['First','Second'],['Third','Fourth']],
+      sections:['37','35'],toSections:['38','2']})});
+  await settle();
+  assert.equal(ui.get('weekly-passage').hidden,true);
+  assert.equal(ui.get('retry-weekly-passage').hidden,false);
+  truncated = false;
+  await ui.get('retry-weekly-passage').fire('click');
+  await settle();
+  assert.equal(ui.get('weekly-passage').hidden,false);
+  assert.deepEqual(ui.get('weekly-verses').children.map(row=>row.children[0].textContent),
+    ['Verse 37:35','Verse 37:36','Verse 38:1','Verse 38:2']);
+});
+
+
+test('weekly reader validates intermediate chapter size and retains explicit missing-language slots', async () => {
+  let truncated = true;
+  const ref = 'Genesis 37:36-39:1';
+  const ui = page({fetcher:(url,options,data,ok)=>url.includes('weekly-portion')
+    ? ok({...data,readings:[ref]})
+    : ok({ref,he:[['א'],Array(truncated ? 29 : 30).fill('ב'),['ג']],
+      en:[],sections:[37,36],toSections:[39,1]})});
+  await settle();
+  assert.equal(ui.get('weekly-passage').hidden,true);
+  truncated = false;
+  await ui.get('retry-weekly-passage').fire('click');
+  await settle();
+  const rows = ui.get('weekly-verses').children;
+  assert.equal(rows.length,32);
+  assert.equal(rows[0].children[0].textContent,'Verse 37:36');
+  assert.equal(rows[30].children[0].textContent,'Verse 38:30');
+  assert.equal(rows[31].children[0].textContent,'Verse 39:1');
+  assert.match(rows[30].children[2].children[1].textContent,/English translation is unavailable/);
+});
+
+test('weekly calendar refuses impossible verse or chapter endpoints before reading', async () => {
+  for (const reference of ['Genesis 37:37', 'Genesis 51:1','Exodus 20:24','Genesis 38:1-37:36']) {
+    const ui = page({fetcher:(url,options,data,ok)=>ok({...data,readings:[reference]})});
+    await settle();
+    assert.equal(ui.get('weekly-study').hidden,true,reference);
+    assert.match(ui.get('portion-status').textContent,/could not be verified/);
+    assert.equal(ui.calls.filter(call=>call.url.includes('/sefaria?')).length,0);
+  }
 });
