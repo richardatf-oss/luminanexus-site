@@ -51,7 +51,7 @@ class LuminaNexusNavigation extends HTMLElement {
       <a class="ln-skip" href="#main-content">Skip to content</a>
       <nav class="ln-nav" aria-label="Main navigation">
         <a class="ln-brand" href="/"><span class="ln-mark" lang="he" aria-hidden="true">א</span> <span>LuminaNexus</span></a>
-        <div class="ln-actions"><a class="ln-chavruta" href="/#chavruta">Chavruta</a><button class="ln-toggle" type="button" aria-expanded="false" aria-controls="ln-links">Menu <span aria-hidden="true">☰</span></button></div>
+        <div class="ln-actions"><a class="ln-app" href="/install-app.html">Install App</a><a class="ln-chavruta" href="/#chavruta">Chavruta</a><button class="ln-toggle" type="button" aria-expanded="false" aria-controls="ln-links">Menu <span aria-hidden="true">☰</span></button></div>
         <div class="ln-links" id="ln-links">${navigation.map(item => item.href
           ? `<a class="ln-direct ${item.className || ""}" href="${item.href}">${item.label}</a>`
           : `<details class="ln-group"><summary>${item.label}<span class="ln-chevron" aria-hidden="true"></span></summary>
@@ -128,7 +128,7 @@ class LuminaNexusNavigation extends HTMLElement {
       }
     }, { signal });
     const markCurrent = () => {
-      this.querySelectorAll(".ln-dropdown a, .ln-direct").forEach(link => {
+      this.querySelectorAll(".ln-dropdown a, .ln-direct, .ln-app").forEach(link => {
         const url = new URL(link.href);
         const current = url.pathname === location.pathname && (url.hash ? url.hash === location.hash : true);
         if (current) link.setAttribute("aria-current", url.hash ? "location" : "page");
