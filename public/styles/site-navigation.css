@@ -16,6 +16,8 @@
 .ln-navigation .ln-actions { display: flex; align-items: center; gap: .75rem; order: 1; }
 .ln-navigation .ln-chavruta { display: block; padding: .65rem 1rem; border: 1px solid #14213d; border-radius: 8px; color: #fff; background: #14213d; text-decoration: none; font: 700 .95rem/1.5 Arial, sans-serif; white-space: nowrap; }
 .ln-navigation .ln-chavruta:hover { background: #1f3b73; }
+.ln-navigation .ln-app { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .6rem .8rem; border: 1px solid #a16a27; border-radius: 8px; color: #14213d; background: #fff5d6; text-decoration: none; font: 700 .9rem/1.5 Arial, sans-serif; white-space: nowrap; }
+.ln-navigation .ln-app:hover, .ln-navigation .ln-app[aria-current="page"] { background: #f2c14e; }
 .ln-navigation .ln-direct { display: block; padding: .5rem .05rem; color: #14213d; text-decoration: none; font: 600 .9rem/1.35 Arial, sans-serif; white-space: nowrap; }
 .ln-navigation .ln-direct:hover, .ln-navigation .ln-direct[aria-current] { text-decoration: underline; text-decoration-color: #b57b12; text-underline-offset: .4rem; }
 .ln-navigation .ln-direct.ln-game { padding: .65rem .85rem; border: 1px solid #d6aa44; border-radius: 8px; color: #14213d; background: #f2c14e; font-weight: 700; }
@@ -55,6 +57,7 @@ html { scroll-padding-top: 90px; }
   .ln-navigation .ln-brand { gap: .4rem; font-size: 1rem; }
   .ln-navigation .ln-mark { width: 32px; height: 32px; font-size: 1.3rem; }
   .ln-navigation .ln-actions { gap: .4rem; }
+  .ln-navigation .ln-app { font-size: .875rem; padding-inline: .55rem; }
   .ln-navigation .ln-chavruta { padding: .65rem .6rem; font-size: .875rem; }
   .ln-navigation .ln-toggle { padding: .5rem; font-size: .875rem; }
 }
@@ -81,4 +84,5 @@ html { scroll-padding-top: 90px; }
   .ln-navigation .ln-nav { padding-inline: .55rem; gap: .3rem; }
   .ln-navigation .ln-chavruta { font-size: .82rem; padding-inline: .45rem; }
   .ln-navigation .ln-toggle { font-size: .82rem; padding-inline: .45rem; }
+  .ln-navigation .ln-app { font-size: .82rem; padding-inline: .45rem; }
 }
