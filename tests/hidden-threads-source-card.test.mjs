@@ -13,7 +13,7 @@ test('all curated discovery cards preserve exact curated classification, verse l
   assert.equal(provenance.digestStatus,'computed');
   assert.equal(provenance.sha256,createHash('sha256').update(bytes).digest('hex'));
   assert.equal(provenance.byteLength,bytes.length);
-  assert.ok(records.length>=31);
+  assert.ok(records.length>=32);
   for(const gem of records){
     const card=createDiscoveryStudyCard(gem,provenance),d=card.discovery;
     assert.equal(card.schema,SOURCE_STUDY_CARD_SCHEMA);
@@ -34,7 +34,7 @@ test('all curated discovery cards preserve exact curated classification, verse l
     assert.equal(studyCardDownload(card,'text').filename,`hidden-thread-${gem.id}-source-card.txt`);
   }
 });
-test('all 12 Word Lab cards preserve the exact selected form and its distinction from the alternate reading',()=>{
+test('all 15 Word Lab cards preserve the exact selected form and its distinction from the alternate reading',()=>{
   let count=0;
   for(const lab of LABS){
     const gem=records.find(g=>g.id===lab.id);
@@ -52,7 +52,7 @@ test('all 12 Word Lab cards preserve the exact selected form and its distinction
       count++;
     }
   }
-  assert.equal(count,12);
+  assert.equal(count,15);
   const fire=LABS.find(lab=>lab.id==='02'),gem=records.find(g=>g.id==='02');
   const experimental=createWordLabStudyCard(gem,fire,1,provenance);
   assert.equal(experimental.wordLab.selectedReading.readingStatus,'Experimental revocalization');
@@ -100,4 +100,17 @@ test('December 25 additions retain stable identity, evidence classifications, an
     assert.ok(g.blocks.length);
     assert.ok(g.related.every(id=>ids.includes(id)&&id!==g.id));
   }
+});
+
+test('Mirrors of Prophecy keeps pointed forms, independent sources and evidence boundaries',()=>{
+  const gem=records.find(g=>g.id==='32'),lab=LABS.find(x=>x.id==='32');
+  assert.equal(gem.kind,'Traditional');
+  assert.equal(lab.options.length,3);
+  const card=createWordLabStudyCard(gem,lab,2,provenance);
+  assert.equal(card.wordLab.selectedReading.displayedReading.exactDisplay,'מַרְאֹת');
+  assert.deepEqual(displayedHebrew('מַרְאָה · מַרְאֶה').normalization.hebrewTokens.map(x=>x.normalizedConsonants),['מראה','מראה']);
+  assert.equal(card.wordLab.comparisonReadings.length,3);
+  const sourceLinks=gem.blocks.flatMap(b=>curatedSourceLinks(b.body).map(l=>l.url));
+  for(const url of ['https://mechon-mamre.org/p/pt/pt0412.htm','https://mechon-mamre.org/p/pt/pt0146.htm','https://mechon-mamre.org/p/pt/pt0238.htm','https://www.sefaria.org/Yevamot.49b.10','https://sahd-online.com/words/mar2ah/','https://dle.rae.es/mirar'])assert.ok(sourceLinks.includes(url));
+  assert.ok(gem.blocks.find(b=>b.heading==='Classification').body.includes('phonetic and semantic coincidence'));
 });
