@@ -27,3 +27,13 @@ export function readerLanguageEvidence(value,edition,expected,clean){
   if(segments.every(s=>s.missing))return {status:'missing',segments:[]};
   return {status:segments.some(s=>s.missing)?'partial':'ready',segments};
 }
+
+// Number each source slot by the actual requested reference, never its position
+// in the displayed excerpt. Caller first verifies provider ref and coordinates.
+export function readerSegmentReferences(requested){
+  const match=/^(.+\s)(\d+):(\d+)(?:-(\d+))?$/u.exec(requested);
+  if(!match)return [];
+  const [,prefix,chapter,start,last]=match,end=Number(last||start),first=Number(start);
+  if(!Number.isSafeInteger(first)||!Number.isSafeInteger(end)||first<1||end<first||end-first>100)return [];
+  return Array.from({length:end-first+1},(_,index)=>prefix+chapter+':'+(first+index));
+}

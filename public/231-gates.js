@@ -2,6 +2,7 @@ import { families } from './root-explorer-data.js';
 import { renderGateComparison } from './gate-comparison.js';
 import { readGateLink, gateAtlasHref, gateAuditHref } from './gate-links.js';
 import { createGateEvidenceCard, gateEvidenceDownload } from './gate-evidence-card.js';
+import { gateMatchesQuery, gateKeyboardIndex } from './gate-search-model.js';
 
 (() => {
   // Letter classes and correspondences follow one Gra Version of Sefer Yetzirah.
@@ -177,7 +178,7 @@ import { createGateEvidenceCard, gateEvidenceDownload } from './gate-evidence-ca
         mysticQuestion.textContent = "In the root " + Array.from(sampleRoot.root).join("־") + ", where do both selected letters appear? How does a real root differ from an assigned meaning for the gate?";
       }
     } else {
-      gateRootNote.textContent = "No root in LuminaNexus’s current collection of ${families.length} teaching families contains both letters. That describes this introductory collection, not the Hebrew language as a whole.";
+      gateRootNote.textContent = `No root in LuminaNexus’s current collection of ${families.length} teaching families contains both letters. That describes this introductory collection, not the Hebrew language as a whole.`;
       const more = document.createElement("li"); more.className = "source"; more.textContent = "Choose a Hebrew word source or ask a qualified teacher to find a real root containing both letters."; gateRootMatches.append(more);
       gateMysticism.textContent = "The source gives " + first[1] + " and " + second[1] + " their own associations; it does not assign this pair one fixed translation. Keep source associations, actual word meanings, and your own reflection in separate steps.";
       mysticQuestion.textContent = "Which articulation place is easier to notice for " + first[1] + " and which for " + second[1] + "? What changes when you reverse their order?";
@@ -209,6 +210,7 @@ import { createGateEvidenceCard, gateEvidenceDownload } from './gate-evidence-ca
     grid.querySelectorAll(".gate-item").forEach(button => {
       button.setAttribute("aria-pressed", String(Number(button.dataset.id) === gate.id));
     });
+    setGridEntry(gate.id);
   }
 
   function renderSaved() {
@@ -228,17 +230,23 @@ import { createGateEvidenceCard, gateEvidenceDownload } from './gate-evidence-ca
     });
   }
 
+  function setGridEntry(id) {
+    const buttons=[...grid.querySelectorAll(".gate-item")];
+    const entry=buttons.find(button=>Number(button.dataset.id)===id)||buttons[0];
+    buttons.forEach(button=>{button.tabIndex=button===entry?0:-1;});
+    return entry;
+  }
+
   function visibleGates() {
     const term = search.value.trim().toLocaleLowerCase();
     return gates.filter(gate => {
       if (savedOnly && !saved.has(gate.id)) return false;
-      if (!term) return true;
-      const lettersForPair = [letters[gate.left], letters[gate.right]];
-      return lettersForPair.some(([character, name]) => character.includes(term) || name.toLocaleLowerCase().includes(term));
+      return gateMatchesQuery([letters[gate.left], letters[gate.right]], term);
     });
   }
 
   function renderGrid() {
+    const focused=grid.contains(document.activeElement)?Number(document.activeElement.dataset.id):null;
     const items = visibleGates();
     grid.replaceChildren();
     items.forEach(gate => {
@@ -246,6 +254,7 @@ import { createGateEvidenceCard, gateEvidenceDownload } from './gate-evidence-ca
       button.type = "button";
       button.className = "gate-item";
       button.dataset.id = String(gate.id);
+      button.tabIndex = -1;
       button.setAttribute("aria-pressed", String(gate.id === selected));
       const lettersText = document.createElement("b");
       lettersText.lang = "he";
@@ -260,6 +269,8 @@ import { createGateEvidenceCard, gateEvidenceDownload } from './gate-evidence-ca
       button.addEventListener("click", () => selectGate(gate.id));
       grid.append(button);
     });
+    const entry=setGridEntry(focused??selected);
+    if(focused!==null)(entry||search).focus();
     count.textContent = `${items.length} ${items.length === 1 ? "gate" : "gates"}${savedOnly ? " saved" : ""}${search.value.trim() ? " match this search" : ""}`;
   }
 
@@ -324,6 +335,21 @@ import { createGateEvidenceCard, gateEvidenceDownload } from './gate-evidence-ca
     }
   });
   if(initialLink.status==="valid"&&window.location.hash==="#gate-comparison")document.querySelector("#gate-comparison").open=true;
+  grid.addEventListener("focusin",event=>{
+    const button=event.target.closest(".gate-item");
+    if(button)setGridEntry(Number(button.dataset.id));
+  });
+  grid.addEventListener("keydown",event=>{
+    const button=event.target.closest(".gate-item");
+    if(!button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)return;
+    const buttons=[...grid.querySelectorAll(".gate-item")];
+    const style=getComputedStyle(grid);
+    const columns=style.gridTemplateColumns.trim().split(/\s+/).length;
+    const next=gateKeyboardIndex(buttons.indexOf(button),buttons.length,columns,event.key,style.direction==="rtl");
+    if(next===null)return;
+    event.preventDefault();
+    buttons[next].focus();
+  });
   search.addEventListener("input", renderGrid);
   document.querySelector("#random-gate").addEventListener("click", () => {
     const candidates = visibleGates();

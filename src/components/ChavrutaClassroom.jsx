@@ -45,21 +45,32 @@ function ChavrutaClassroom() {
   const requestSlot = useRef(null);
   if (!requestSlot.current) requestSlot.current = createStudyRequestSlot();
   const speech = useRef(null);
+  const voiceOwner = useRef(Symbol("chavruta-answer"));
   const dictation = useRef(null);
   const [dictationState, setDictationState] = useState({supported:false,listening:false,interim:"",status:""});
   const [dictationLanguage, setDictationLanguage] = useState("en-US");
   const [autoSpeak, setAutoSpeak] = useState(false);
   const autoSpeakRef = useRef(false);
   const [answerRevision, setAnswerRevision] = useState(0);
-  const [voiceState, setVoiceState] = useState({supported:false,speaking:false,status:''});
+  const [voiceState, setVoiceState] = useState({supported:false,speaking:false,otherSpeaking:false,status:''});
   useEffect(() => {
-    let active=true,unsubscribe;
+    let active=true,unsubscribe,previouslyOwned=false;
     const speechModule='/speech.js';
     import(/* @vite-ignore */ speechModule).then(({getSpeech})=>{
       if(!active)return;
-      speech.current=getSpeech();unsubscribe=speech.current.subscribe(setVoiceState);
+      speech.current=getSpeech();
+      unsubscribe=speech.current.subscribe(state=>{
+        const speaking=state.speaking && state.owner===voiceOwner.current;
+        const otherSpeaking=state.speaking && !speaking;
+        const completedOwn=previouslyOwned && !state.speaking;
+        previouslyOwned=speaking;
+        setVoiceState({
+          supported:state.supported, speaking, otherSpeaking,
+          status:speaking || completedOwn ? state.status : otherSpeaking ? 'Another audio tool is playing.' : '',
+        });
+      });
     }).catch(()=>setVoiceState({supported:false,speaking:false,status:'Audio playback is unavailable.'}));
-    return ()=>{active=false;unsubscribe?.();speech.current?.stop('');};
+    return ()=>{active=false;unsubscribe?.();stopOwnVoice('');};
   }, []);
   useEffect(() => {
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -77,17 +88,22 @@ function ChavrutaClassroom() {
     return () => { window.removeEventListener("pagehide",onHide); document.removeEventListener("visibilitychange",onVisibility); controller.cancel(""); dictation.current=null; };
   }, []);
   useEffect(()=>{
-    speech.current?.stop('');
-    if (answer && autoSpeakRef.current && !dictation.current?.isListening()) readAnswer(answer);
+    stopOwnVoice('');
+    // Opt-in automatic answer reading must not take over a different audio tool.
+    if (answer && autoSpeakRef.current && !voiceState.otherSpeaking && !dictation.current?.isListening()) readAnswer(answer);
   },[answer,answerRevision]);
+  function stopOwnVoice(message) {
+    if (speech.current?.owns(voiceOwner.current)) speech.current.stop(message);
+  }
   function readAnswer(text = answer) {
     dictation.current?.cancel("");
-    speech.current?.speak([{text:text.replace(/[*#_`]/g,'')}]);
+    const started=speech.current?.speak([{text:text.replace(/[*#_`]/g,'')}], {owner:voiceOwner.current});
+    if (!started) setVoiceState(current=>({...current,status:'This answer could not be read aloud. Please try again.',speaking:false}));
   }
   function toggleAutoSpeak(event) {
     autoSpeakRef.current = event.target.checked;
     setAutoSpeak(event.target.checked);
-    if (!event.target.checked) speech.current?.stop('');
+    if (!event.target.checked) stopOwnVoice('');
   }
   function beginDictation() {
     speech.current?.stop('');
@@ -220,7 +236,7 @@ function ChavrutaClassroom() {
 
   function cancelPending() {
     dictation.current?.cancel("");
-    speech.current?.stop('');
+    stopOwnVoice('');
     if (requestSlot.current.cancel()) setLoading(false);
   }
 
@@ -243,7 +259,7 @@ function ChavrutaClassroom() {
     if (!request) return;
     setLoading(true);
     setError("");
-    speech.current?.stop('');
+    stopOwnVoice('');
 
     let calendarRegion = '1';
     try { if (window.localStorage.getItem('luminanexus-reading-region') === '0') calendarRegion = '0'; } catch {}
@@ -303,7 +319,7 @@ function ChavrutaClassroom() {
     setAnswer("");
     setQuestion("");
     setError("");
-    speech.current?.stop();
+    stopOwnVoice();
   }
 
   const isJudaismMode = mode === "judaism-study";
@@ -479,8 +495,8 @@ function ChavrutaClassroom() {
               </ol>
               <div className="button-row" data-speech-ignore="">
                 <button type="button" className="button secondary" disabled={!answer || !voiceState.supported} onClick={()=>readAnswer()}>Hear latest response</button>
-                <button type="button" className="button secondary" disabled={!voiceState.speaking} onClick={()=>speech.current?.stop()}>Stop voice</button>
-                {voiceState.status.startsWith("Audio is ready.") && <button type="button" className="button secondary" onClick={()=>speech.current?.resume()}>Play audio</button>}
+                <button type="button" className="button secondary" disabled={!voiceState.speaking} onClick={()=>stopOwnVoice()}>Stop voice</button>
+                {voiceState.status.startsWith("Audio is ready.") && <button type="button" className="button secondary" onClick={()=>{if(speech.current?.owns(voiceOwner.current))speech.current.resume()}}>Play audio</button>}
                 <button type="button" className="button secondary" disabled={loading} onClick={startNewStudy}>Start a new study</button>
               </div>
               <p className="note" data-speech-ignore="">AI-generated voice. Hebrew pronunciation is a practice aid; follow your teacher.</p>

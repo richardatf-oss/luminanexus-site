@@ -34,7 +34,7 @@ test('all curated discovery cards preserve exact curated classification, verse l
     assert.equal(studyCardDownload(card,'text').filename,`hidden-thread-${gem.id}-source-card.txt`);
   }
 });
-test('all 15 Word Lab cards preserve the exact selected form and its distinction from the alternate reading',()=>{
+test('all 17 Word Lab cards preserve the exact selected form and its distinction from the alternate reading',()=>{
   let count=0;
   for(const lab of LABS){
     const gem=records.find(g=>g.id===lab.id);
@@ -52,7 +52,7 @@ test('all 15 Word Lab cards preserve the exact selected form and its distinction
       count++;
     }
   }
-  assert.equal(count,15);
+  assert.equal(count,17);
   const fire=LABS.find(lab=>lab.id==='02'),gem=records.find(g=>g.id==='02');
   const experimental=createWordLabStudyCard(gem,fire,1,provenance);
   assert.equal(experimental.wordLab.selectedReading.readingStatus,'Experimental revocalization');
@@ -113,4 +113,16 @@ test('Mirrors of Prophecy keeps pointed forms, independent sources and evidence 
   const sourceLinks=gem.blocks.flatMap(b=>curatedSourceLinks(b.body).map(l=>l.url));
   for(const url of ['https://mechon-mamre.org/p/pt/pt0412.htm','https://mechon-mamre.org/p/pt/pt0146.htm','https://mechon-mamre.org/p/pt/pt0238.htm','https://www.sefaria.org/Yevamot.49b.10','https://sahd-online.com/words/mar2ah/','https://dle.rae.es/mirar'])assert.ok(sourceLinks.includes(url));
   assert.ok(gem.blocks.find(b=>b.heading==='Classification').body.includes('phonetic and semantic coincidence'));
+});
+
+test('Job and enemy preserve pointed spelling and traditional evidence, not a textual variant',()=>{
+  const gem=records.find(g=>g.id==='33'),lab=LABS.find(x=>x.id==='33');
+  assert.equal(gem.kind,'Traditional');
+  assert.equal(gem.theme,'Letters That Changed the Story');
+  assert.deepEqual(displayedHebrew(gem.word).normalization.hebrewTokens.map(x=>x.normalizedConsonants),['איוב','אויב']);
+  assert.equal(lab.options.length,2);
+  assert.equal(createWordLabStudyCard(gem,lab,1,provenance).wordLab.selectedReading.displayedReading.exactDisplay,'אוֹיֵב');
+  const links=gem.blocks.flatMap(b=>curatedSourceLinks(b.body).map(x=>x.url));
+  for(const url of ['https://mechon-mamre.org/p/pt/pt2713.htm','https://mechon-mamre.org/p/pt/pt2709.htm','https://mechon-mamre.org/p/pt/pt2738.htm','https://www.sefaria.org/Bava_Batra.16a.8?lang=bi','https://www.sefaria.org/BDB%2C_%D7%90%D6%B8%D7%99%D6%B7%D7%91'])assert.ok(links.includes(url));
+  assert.ok(gem.blocks.find(b=>b.heading==='Classification').body.includes('Neither a scribal variant'));
 });

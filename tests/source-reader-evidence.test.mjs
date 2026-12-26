@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateReaderResponse,readerLanguageEvidence,reusableReaderLicense,safeSourceUrl} from '../public/source-reader-evidence.js';
+import {validateReaderResponse,readerLanguageEvidence,reusableReaderLicense,safeSourceUrl,readerSegmentReferences} from '../public/source-reader-evidence.js';
 const ref='Genesis 1:1-3',data={returnedRef:ref,sections:['1','1'],toSections:['1','3'],warnings:[]};
 test('exact returned reference, range coordinates, warning status',()=>{
   assert.equal(validateReaderResponse(data,ref),3);
@@ -22,4 +22,12 @@ test('missing versus partial or unexpected text; original slots preserved',()=>{
   assert.equal(readerLanguageEvidence('',edition,3,clean).status,'missing');
   assert.equal(readerLanguageEvidence('א',{license:'unknown'},1,clean).status,'license');
   assert.equal(readerLanguageEvidence('א',edition,1,clean).status,'ready');
+});
+
+test('short passage coordinates retain actual chapter and start, including single segments',()=>{
+  assert.deepEqual(readerSegmentReferences('Numbers 6:24-26'),['Numbers 6:24','Numbers 6:25','Numbers 6:26']);
+  assert.deepEqual(readerSegmentReferences('Pirkei Avot 1:6'),['Pirkei Avot 1:6']);
+  assert.deepEqual(readerSegmentReferences('Mishneh Torah, Repentance 2:2'),['Mishneh Torah, Repentance 2:2']);
+  assert.deepEqual(readerSegmentReferences('Numbers 6:26-24'),[]);
+  assert.deepEqual(readerSegmentReferences('Genesis 1'),[]);
 });

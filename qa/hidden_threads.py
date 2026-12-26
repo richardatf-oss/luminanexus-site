@@ -30,13 +30,16 @@ with sync_playwright() as p:
     def wait_home():page.wait_for_function(f"document.querySelectorAll('.gem-card').length==={len(records)}")
     for width in (320,390,768,1366):
         page.set_viewport_size({'width':width,'height':850})
-        page.goto(base+'/hidden-threads.html')
+        page.goto(base+'/',wait_until='networkidle')
+        if width<1081:page.locator('.ln-toggle').click()
+        page.locator('.ln-group summary',has_text='Discover').click()
+        page.locator('.ln-dropdown a',has_text='Hidden Threads of Torah').click()
         wait_home()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
         page.locator('#search').fill('תודה')
         assert 'Thanksgiving for the whole earth' in page.locator('.gem-card h3').all_text_contents()
         page.locator('#clear-filters').click()
-        for q,id in [('קסת הספר','29'),('מִי','30'),('מַה־הוּא','31'),('מראה','32'),('mirar','32')]:
+        for q,id in [('קסת הספר','29'),('מִי','30'),('מַה־הוּא','31'),('מראה','32'),('mirar','32'),('אִיּוֹב','33'),('אויב','33'),('Iyov','33'),('oyev','33')]:
             page.locator('#search').fill(q)
             page.locator(f'.gem-card a[href="#gem-{id}"]').wait_for()
             page.locator('#clear-filters').click()
@@ -45,6 +48,9 @@ with sync_playwright() as p:
         page.locator('#clear-filters').click()
         page.locator('#paths button',has_text='The Letters That Speak').click()
         assert page.locator('.gem-card').count()==sum(x['theme']=='The Letters That Speak' for x in records)
+        page.locator('#clear-filters').click()
+        page.locator('#paths button',has_text='Letters That Changed the Story').click()
+        assert page.locator('.gem-card').count()==1
         page.locator('#clear-filters').click()
         page.locator('[data-nav=lab]').click()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
@@ -59,6 +65,13 @@ with sync_playwright() as p:
         page.locator('.lab-result a').click()
         page.locator('#detail-title',has_text='The Mirrors of Prophecy').wait_for()
         assert 'phonetic and semantic coincidence' in page.locator('.reader-body').inner_text()
+        page.locator('[data-nav=lab]').click()
+        page.locator('#lab-options button',has_text='Job / enemy').click()
+        page.locator('.lab-toggle').nth(1).click()
+        assert page.locator('.lab-result .big').inner_text()=='אוֹיֵב'
+        page.locator('.lab-result a').click()
+        page.locator('#detail-title',has_text='When Job Became the Enemy').wait_for()
+        assert page.locator('.reader-body a[href="https://www.sefaria.org/Bava_Batra.16a.8?lang=bi"]').count()==1
         page.locator('[data-nav=lab]').click()
         page.locator('#lab-options button',has_text='Fire / ash').click()
         page.locator('.lab-toggle').nth(1).click()
@@ -99,7 +112,7 @@ with sync_playwright() as p:
     assert 'Synthetic regression reflection.' in page.locator('#notebook-content').inner_text()
     print('Notebook persisted, exported and imported; conflicting reflection retained, invalid merge rejected.')
     # New discovery source cards contain the exact selected text; old notes survive.
-    for id in ['29','30','31','32']:
+    for id in ['29','30','31','32','33']:
         page.goto(base+'/hidden-threads.html#gem-'+id)
         gem=next(x for x in records if x['id']==id)
         page.locator('#detail-title',has_text=gem['title']).wait_for()
@@ -135,7 +148,7 @@ with sync_playwright() as p:
     assert page.locator('#chavruta-mode').input_value()=='source-library'
     print('Prepared precise Chavruta question, no submission.')
     page.goto(base+'/hidden-threads.html#study')
-    correct=[0,1,1,2,1,0,1,2,0,1]
+    correct=[0,1,1,2,1,0,1,2,0,1,1]
     for i,n in enumerate(correct):
         page.locator('.quiz-option').nth(n).click()
         page.locator('.quiz-feedback',has_text='Correct.').wait_for()
@@ -144,10 +157,10 @@ with sync_playwright() as p:
             page.locator('[data-nav=study]').click()
             assert 'Correct.' in page.locator('.quiz-feedback').inner_text()
         page.get_by_role('button',name='Next question').click()
-    assert '10 of 10' in page.locator('#quiz').inner_text()
+    assert '11 of 11' in page.locator('#quiz').inner_text()
     page.get_by_role('button',name='Practice again').click()
-    assert 'Question 1 of 10' in page.locator('.quiz-progress').inner_text()
+    assert 'Question 1 of 11' in page.locator('.quiz-progress').inner_text()
     assert not errors,errors
-    print('Ten-question study trail, return from sources, and restart passed.')
+    print('Eleven-question study trail, return from sources, and restart passed.')
     browser.close()
 server.shutdown()

@@ -3,7 +3,12 @@ import { getSpeech } from './speech.js';
 
 const byId=id=>document.getElementById(id);
 const speech=getSpeech();
-speech.mountPlayer(byId('lab-audio'));
+const labSpeechOwner=Symbol('letter-lab');
+function stopLabSpeech(message){if(speech.owns(labSpeechOwner))speech.stop(message);}
+function speakLab(segments,options={}){
+  speech.mountPlayer(byId('lab-audio'));
+  return speech.speak(segments,{...options,owner:labSpeechOwner});
+}
 const requested=new URLSearchParams(location.search);
 const initial=requested.get('letter')?.trim().toLowerCase();
 const initialLetter=letters.find(([glyph,name])=>glyph===initial || name.toLowerCase()===initial)?.[0]
@@ -51,7 +56,7 @@ function render(){
   if(variantGroup.dataset.letter!==selectedLetter){
     variantGroup.replaceChildren();variantGroup.dataset.letter=selectedLetter;
     for(const [id,label] of options){
-      const b=button(label,()=>{speech.stop('');combinationMessage='';selectedVariant=id;render();});
+      const b=button(label,()=>{stopLabSpeech('');combinationMessage='';selectedVariant=id;render();});
       b.dataset.variant=id;variantGroup.append(b);
     }
   }
@@ -67,7 +72,7 @@ function updateSpeech(){
   byId('voice-availability').textContent=speech.supported?'AI-generated voice. Press Hear it to listen to your selected pattern.':'Audio playback is unavailable in this browser.';
 }
 function chooseLetter(letter){
-  speech.stop('');combinationMessage='';selectedLetter=letter;selectedVariant='primary';
+  stopLabSpeech('');combinationMessage='';selectedLetter=letter;selectedVariant='primary';
   if(!finals.some(item=>item.letter===letter) && !canUseVowel(letter,selectedVowel)){
     combinationMessage=vowelAvailability(letter,selectedVowel).message+' The pattern has changed to Patach.';
     selectedVowel='patach';
@@ -82,7 +87,7 @@ for(const item of finals){
 }
 for(const item of vowels){
   const b=button(item.name,()=>{
-    speech.stop('');
+    stopLabSpeech('');
     const availability=vowelAvailability(selectedLetter,item.id);
     combinationMessage=availability.allowed?'':availability.message+' The current example has been kept.';
     if(availability.allowed)selectedVowel=item.id;
@@ -96,12 +101,21 @@ byId('regular-letter').addEventListener('click',()=>{
 });
 byId('hear-pattern').addEventListener('click',()=>{
   const sample=makeSample(selectedLetter,selectedVowel,selectedVariant);
-  if(sample.canHear)speech.speak([{kind:'pattern',letter:selectedLetter,vowel:selectedVowel,variant:selectedVariant}],{rate:Number(byId('playback-speed').value)});
+  if(sample.canHear)speakLab([{kind:'pattern',letter:selectedLetter,vowel:selectedVowel,variant:selectedVariant}],{rate:Number(byId('playback-speed').value)});
 });
-byId('play-ready-audio').addEventListener('click',()=>speech.resume());
-byId('read-instructions').addEventListener('click',()=>speech.speak([{lang:'en',text:'Choose a Hebrew letter first. Then select a vowel below it. The large pattern combines your chosen letter and vowel. Read from right to left. Use Hear it for an AI voice model, and follow your teacher for pronunciation. Final forms are shown in example words.'}]));
-byId('stop-speech').addEventListener('click',()=>speech.stop());
-speech.subscribe(state=>{byId('speech-status').textContent=state.status;byId('stop-speech').disabled=!state.speaking;byId('play-ready-audio').hidden=!state.status.startsWith('Audio is ready.');updateSpeech();});
+byId('play-ready-audio').addEventListener('click',()=>{if(speech.owns(labSpeechOwner))speech.resume();});
+byId('read-instructions').addEventListener('click',()=>speakLab([{lang:'en',text:'Choose a Hebrew letter first. Then select a vowel below it. The large pattern combines your chosen letter and vowel. Read from right to left. Use Hear it for an AI voice model, and follow your teacher for pronunciation. Final forms are shown in example words.'}]));
+byId('stop-speech').addEventListener('click',()=>stopLabSpeech());
+let previouslyOwnedSpeech=false;
+speech.subscribe(state=>{
+  const labSpeaking=state.speaking && state.owner===labSpeechOwner;
+  const ownTerminal=previouslyOwnedSpeech && !state.speaking;
+  previouslyOwnedSpeech=labSpeaking;
+  byId('speech-status').textContent=labSpeaking||ownTerminal?state.status:state.speaking?'Another audio tool is playing.':'';
+  byId('stop-speech').disabled=!labSpeaking;
+  byId('play-ready-audio').hidden=!labSpeaking||!state.status.startsWith('Audio is ready.');
+  updateSpeech();
+});
 function shuffled(items){
   const result=[...items];
   for(let i=result.length-1;i>0;i--){

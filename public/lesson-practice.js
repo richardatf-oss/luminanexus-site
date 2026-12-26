@@ -20,12 +20,12 @@
   panel.id = "aleph-practice";
   panel.className = "aleph-interactive card";
   panel.setAttribute("aria-labelledby", "aleph-practice-title");
-  panel.innerHTML = '<p class="eyebrow">Try it as you learn</p><h2 id="aleph-practice-title">Aleph Track Practice</h2><p>Answer the lesson checks and use the recall cards. Your progress is saved in this browser, so you can return later. It is only a learning aid; you can revisit any part whenever you like.</p><div class="aleph-progress"><div class="aleph-progress-heading"><strong id="aleph-progress-label">0 practice steps complete</strong><button class="aleph-reset" type="button">Reset my progress</button></div><progress id="aleph-progress-bar" max="1" value="0" aria-label="Aleph Track practice progress"></progress></div><div class="aleph-flashcards"><h3>Recall cards</h3><p>Try to remember the answer, then reveal it. Mark a card “I know it” when you feel ready.</p><div class="aleph-card-grid"></div></div>';
-  const firstCard = document.querySelector("main > section.card");
+  panel.innerHTML = '<p class="eyebrow">Try it as you learn</p><h2 id="aleph-practice-title">Aleph Track Practice</h2><p>Answer the lesson checks and use the recall cards. Your progress is saved in this browser, so you can return later. It is only a learning aid; you can revisit any part whenever you like.</p><div class="aleph-progress"><div class="aleph-progress-heading"><strong id="aleph-progress-label" role="status">0 practice steps complete</strong><button class="aleph-reset" type="button">Reset my progress</button></div><progress id="aleph-progress-bar" max="1" value="0" aria-label="Aleph Track practice progress"></progress></div><div class="aleph-flashcards"><h3>Recall cards</h3><p>Review these early concepts after learning them. Try to remember the answer, then reveal it. Mark a card “I know it” when you feel ready.</p><div class="aleph-card-grid"></div></div>';
+  const firstCard = document.querySelector("main > section.intro, main > section.card");
   if (firstCard) firstCard.insertAdjacentElement("afterend", panel);
 
-  const route = document.querySelector(".lesson-route");
-  if (route && !route.querySelector('a[href="#aleph-practice"]')) {
+  const route = document.querySelector(".course-nav, .lesson-route");
+  if (panel.isConnected && route && !route.querySelector('a[href="#aleph-practice"]')) {
     const link = document.createElement("a");
     link.href = "#aleph-practice";
     link.textContent = "Quick Practice";
@@ -82,11 +82,14 @@
     card.className = "aleph-recall-card";
     const title = document.createElement("h4");
     title.textContent = "Card " + (index + 1);
+    title.id = "aleph-recall-title-" + (index + 1);
+    card.setAttribute("aria-labelledby", title.id);
     const question = document.createElement("p");
     question.className = "aleph-card-question";
     question.textContent = item.question;
     const answer = document.createElement("p");
     answer.className = "aleph-card-answer";
+    answer.id = "aleph-recall-answer-" + (index + 1);
     answer.textContent = item.answer;
     answer.hidden = true;
     const reveal = document.createElement("button");
@@ -94,6 +97,7 @@
     reveal.className = "aleph-reveal";
     reveal.textContent = "Show answer";
     reveal.setAttribute("aria-expanded", "false");
+    reveal.setAttribute("aria-controls", answer.id);
     const mastered = document.createElement("button");
     mastered.type = "button";
     mastered.className = "aleph-mastered";
@@ -109,7 +113,7 @@
       reveal.textContent = answer.hidden ? "Show answer" : "Hide answer";
       reveal.setAttribute("aria-expanded", String(!answer.hidden));
       mastered.hidden = answer.hidden;
-      if (!answer.hidden) mastered.focus();
+      // Keep focus on the disclosure. The answer follows it in reading order.
     });
     mastered.addEventListener("click", () => {
       saved.cards[index] = saved.cards[index] !== true;
@@ -117,7 +121,7 @@
       syncCard();
       renderProgress();
     });
-    card.append(title, question, answer, reveal, mastered);
+    card.append(title, question, reveal, answer, mastered);
     grid.append(card);
     syncCard();
   });
@@ -156,7 +160,7 @@
     });
     save();
     renderProgress();
-    panel.querySelector("#aleph-progress-label").focus?.();
+    // Keep keyboard focus on the reset control; the status announces the change.
   });
   renderProgress();
 })();

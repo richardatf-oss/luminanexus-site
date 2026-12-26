@@ -1032,5 +1032,41 @@
       "03",
       "08"
     ]
+  },
+  {
+    "id": "33",
+    "title": "When Job Became the Enemy",
+    "theme": "Letters That Changed the Story",
+    "kind": "Traditional",
+    "word": "אִיּוֹב · אוֹיֵב",
+    "verse": "Job 13:24; 9:17; 38:1; Bava Batra 16a:8",
+    "abstract": "Job (Iyov) asks why he is treated as an enemy (oyev). A rabbinic reading turns their near-identical spelling into a rhetorical question: could Job have been mistaken for an enemy amid the storm? The two words are anagrams, not a documented textual variant.",
+    "blocks": [
+      {
+        "heading": "Job's question",
+        "body": "Job 13:24 asks וְתַחְשְׁבֵנִי לְאוֹיֵב לָךְ, why do You regard me as Your enemy? Job 9:17 speaks of being crushed בִּשְׂעָרָה (in a tempest); Job 38:1 introduces the divine answer מִן הַסְּעָרָה (from the tempest). The storms in these verses use related Hebrew lexical forms written with sin (שׂ) and samekh (ס) respectively. Read these forms in their contexts, not as an asserted copying mistake. [Job 13:24](https://mechon-mamre.org/p/pt/pt2713.htm) · [Job 9:17](https://mechon-mamre.org/p/pt/pt2709.htm) · [Job 38:1](https://mechon-mamre.org/p/pt/pt2738.htm)."
+      },
+      {
+        "heading": "The traditional play on letters",
+        "body": "Bava Batra 16a:8 reads Job's complaint about the storm together with his question about being treated as an enemy. In the rabbinic interpretation, Job rhetorically asks whether he, Iyov (אִיּוֹב), has been mistaken for an enemy, oyev (אוֹיֵב), amid the storm. This is a dramatic interpretation of Job's speech, not a claim that God actually made an error. [Bava Batra 16a:8](https://www.sefaria.org/Bava_Batra.16a.8?lang=bi)."
+      },
+      {
+        "heading": "What the letters actually do",
+        "body": "Remove the vowel marks: איוב is aleph–yod–vav–bet (1, 10, 6, 2); אויב is aleph–vav–yod–bet (1, 6, 10, 2). The middle letters exchange places. Each word has conventional gematria 19 because each contains the same four letters. This equality follows automatically from the anagram; it is not independent numerical evidence. For the historical lexicon, compare [BDB, אָיַב](https://www.sefaria.org/BDB%2C_%D7%90%D6%B8%D7%99%D6%B7%D7%91). The etymology of the personal name Job is disputed; the rabbinic juxtaposition does not establish it."
+      },
+      {
+        "heading": "Classification",
+        "body": "Traditional: an explicit rabbinic rhetorical wordplay and an observable consonant transposition. The biblical words and storm vocabulary are documented in the cited verses. Neither a scribal variant, an established derivation of Job's name, numerical proof, nor an actual divine misidentification is asserted. The literary force belongs to Job's question."
+      },
+      {
+        "heading": "Chapter theme",
+        "body": "When Job Became the Enemy: a tiny reversal becomes a vast question about suffering and recognition. Compare the two attested spellings in Word Lab; notice that the consonants change order, rather than merely changing their vowels."
+      }
+    ],
+    "related": [
+      "23",
+      "25",
+      "32"
+    ]
   }
 ]
