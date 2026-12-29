@@ -39,7 +39,7 @@ with sync_playwright() as p:
         page.locator('#search').fill('תודה')
         assert 'Thanksgiving for the whole earth' in page.locator('.gem-card h3').all_text_contents()
         page.locator('#clear-filters').click()
-        for q,id in [('קסת הספר','29'),('מִי','30'),('מַה־הוּא','31'),('מראה','32'),('mirar','32'),('אִיּוֹב','33'),('אויב','33'),('Iyov','33'),('oyev','33')]:
+        for q,id in [('קסת הספר','29'),('מִי','30'),('מַה־הוּא','31'),('מראה','32'),('mirar','32'),('אִיּוֹב','33'),('אויב','33'),('Iyov','33'),('oyev','33'),('שֹׁפְטִים','34'),('שופטים','34'),('sufetes','34'),('סריס','35'),('BM 114789','35')]:
             page.locator('#search').fill(q)
             page.locator(f'.gem-card a[href="#gem-{id}"]').wait_for()
             page.locator('#clear-filters').click()
@@ -112,7 +112,7 @@ with sync_playwright() as p:
     assert 'Synthetic regression reflection.' in page.locator('#notebook-content').inner_text()
     print('Notebook persisted, exported and imported; conflicting reflection retained, invalid merge rejected.')
     # New discovery source cards contain the exact selected text; old notes survive.
-    for id in ['29','30','31','32','33']:
+    for id in ['29','30','31','32','33','34','35']:
         page.goto(base+'/hidden-threads.html#gem-'+id)
         gem=next(x for x in records if x['id']==id)
         page.locator('#detail-title',has_text=gem['title']).wait_for()
@@ -148,7 +148,7 @@ with sync_playwright() as p:
     assert page.locator('#chavruta-mode').input_value()=='source-library'
     print('Prepared precise Chavruta question, no submission.')
     page.goto(base+'/hidden-threads.html#study')
-    correct=[0,1,1,2,1,0,1,2,0,1,1]
+    correct=[0,1,1,2,1,0,1,2,0,1,1,0,2]
     for i,n in enumerate(correct):
         page.locator('.quiz-option').nth(n).click()
         page.locator('.quiz-feedback',has_text='Correct.').wait_for()
@@ -157,10 +157,10 @@ with sync_playwright() as p:
             page.locator('[data-nav=study]').click()
             assert 'Correct.' in page.locator('.quiz-feedback').inner_text()
         page.get_by_role('button',name='Next question').click()
-    assert '11 of 11' in page.locator('#quiz').inner_text()
+    assert '13 of 13' in page.locator('#quiz').inner_text()
     page.get_by_role('button',name='Practice again').click()
-    assert 'Question 1 of 11' in page.locator('.quiz-progress').inner_text()
+    assert 'Question 1 of 13' in page.locator('.quiz-progress').inner_text()
     assert not errors,errors
-    print('Eleven-question study trail, return from sources, and restart passed.')
+    print('Thirteen-question study trail, return from sources, and restart passed.')
     browser.close()
 server.shutdown()

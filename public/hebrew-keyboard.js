@@ -15,6 +15,72 @@ const MARKS = [
 const FIELD_SELECTOR = 'input[lang="he"], textarea[lang="he"], [data-hebrew-keyboard]';
 const wiredFields = new WeakSet();
 
+// Read the entire string, not only the prefix before the UTF-16 caret.
+// This prevents splitting a pointed letter when a browser provides an
+// interior caret or a partial cluster selection.
+function keyboardGraphemes(text) {
+  if (typeof Intl.Segmenter === 'function') {
+    return Array.from(new Intl.Segmenter('he', {granularity:'grapheme'}).segment(text),
+      ({index,segment})=>({start:index,end:index+segment.length}));
+  }
+  // Older browsers: preserve Unicode code points and their combining marks.
+  return Array.from(text.matchAll(/\P{M}\p{M}*|\p{M}+/gu),
+    match=>({start:match.index,end:match.index+match[0].length}));
+}
+
+// Apply exactly one mark of each keyboard category to a Hebrew base.
+// Do not normalize the whole field: preserve unrelated text and research marks.
+function applyMark(current, start, end, mark) {
+  const clusters = [...current.matchAll(/[\u05d0-\u05ea]\p{M}*/gu)];
+  const cluster = clusters.find(({index, 0: text}) => start === end
+    ? index < start && start <= index + text.length
+    : index === start && index + text.length === end);
+  if (!cluster) return { error: 'Place the cursor after a Hebrew letter or select one complete letter.' };
+  const [base, ...marks] = Array.from(cluster[0]);
+  const category = char => /[\u05b0-\u05bb]/u.test(char) ? 'vowel'
+    : char === 'ּ' ? 'dagesh' : /[ׁׂ]/u.test(char) ? 'shin' : null;
+  if (category(mark) === 'shin' && base !== 'ש') return {error: 'Shin and Sin dots belong on ש only.'};
+  const replacement = (base + marks.filter(char => category(char) !== category(mark)).join('') + mark).normalize('NFD');
+  return {next:current.slice(0, cluster.index) + replacement + current.slice(cluster.index + cluster[0].length), caret:cluster.index + replacement.length};
+}
+
+
+function editHebrewKeyboardText(current,start,end,value,maxLength=-1) {
+  const noop={next:current,caret:start};
+  const replace=(from,to,withText='')=>({
+    next:current.slice(0,from)+withText+current.slice(to),
+    caret:from+withText.length
+  });
+  let edit;
+  if (value==='CLEAR') edit={next:'',caret:0};
+  else if (value==='REMOVE_MARK') {
+    // Explicit mark editing may remove only the mark just before the caret.
+    const mark=current.slice(0,start).match(/\p{M}$/u)?.[0];
+    edit=start===end&&mark?replace(start-mark.length,start):noop;
+  } else if (MARKS.some(([mark])=>mark===value)) {
+    edit=applyMark(current,start,end,value);
+  } else {
+    const ranges=keyboardGraphemes(current);
+    const containing=point=>ranges.find(r=>r.start<point&&point<r.end);
+    if (start!==end) {
+      // Extend a partial selection only to the touched grapheme boundaries.
+      edit=replace(containing(start)?.start??start,containing(end)?.end??end,
+        value==='BACKSPACE'?'':value);
+    } else if (value==='BACKSPACE') {
+      const previous=ranges.find(r=>r.start<start&&start<=r.end);
+      edit=previous?replace(previous.start,previous.end):noop;
+    } else {
+      // Insert after the whole visible letter, never between its base and marks.
+      const point=containing(start)?.end??start;
+      edit=replace(point,point,value);
+    }
+  }
+  if (edit.error) return edit;
+  if(maxLength>=0&&edit.next.length>maxLength) return {error:'Text field is full.'};
+  return edit;
+}
+
+if (typeof document !== "undefined") {
   const panel = document.createElement('section');
   panel.className = 'hebrew-keyboard';
   panel.id = 'hebrew-keyboard-panel';
@@ -55,63 +121,18 @@ const wiredFields = new WeakSet();
     field.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
-  // Apply exactly one mark of each keyboard category to a Hebrew base.
-  // Do not normalize the whole field: preserve unrelated text and research marks.
-  function applyMark(current, start, end, mark) {
-    const clusters = [...current.matchAll(/[\u05d0-\u05ea]\p{M}*/gu)];
-    const cluster = clusters.find(({index, 0: text}) => start === end
-      ? index < start && start <= index + text.length
-      : index === start && index + text.length === end);
-    if (!cluster) return { error: 'Place the cursor after a Hebrew letter or select one complete letter.' };
-    const [base, ...marks] = Array.from(cluster[0]);
-    const category = char => /[\u05b0-\u05bb]/u.test(char) ? 'vowel'
-      : char === 'ּ' ? 'dagesh' : /[ׁׂ]/u.test(char) ? 'shin' : null;
-    if (category(mark) === 'shin' && base !== 'ש') return {error: 'Shin and Sin dots belong on ש only.'};
-    const replacement = (base + marks.filter(char => category(char) !== category(mark)).join('') + mark).normalize('NFD');
-    return {next:current.slice(0, cluster.index) + replacement + current.slice(cluster.index + cluster[0].length), caret:cluster.index + replacement.length};
-  }
-
   function insertText(value, keepKeyFocus = false) {
     if (!activeField?.isConnected || activeField.disabled || activeField.readOnly) return;
     const field = activeField;
     const start = Number.isInteger(field.selectionStart) ? field.selectionStart : field.value.length;
     const end = Number.isInteger(field.selectionEnd) ? field.selectionEnd : start;
-    const current = field.value;
-    status.textContent = '';
-    if (value === 'BACKSPACE') {
-      if (start !== end) {
-        updateValue(field, current.slice(0, start) + current.slice(end), start);
-      } else if (start > 0) {
-        const prefix = current.slice(0, start);
-        let removeStart;
-        if (typeof Intl.Segmenter === 'function') {
-          const segments = [...new Intl.Segmenter('he', { granularity: 'grapheme' }).segment(prefix)];
-          removeStart = start - (segments.at(-1)?.segment.length || 1);
-        } else {
-          const points = Array.from(prefix);
-          let removed = points.pop() || '';
-          if (/\p{M}/u.test(removed)) {
-            while (points.length && /\p{M}/u.test(points.at(-1))) removed = points.pop() + removed;
-            if (points.length) removed = points.pop() + removed;
-          }
-          removeStart = start - removed.length;
-        }
-        updateValue(field, current.slice(0, removeStart) + current.slice(end), removeStart);
-      }
-    } else if (value === 'REMOVE_MARK') {
-      // Remove only the immediately preceding combining mark, never its base letter.
-      const mark = current.slice(0, start).match(/\p{M}$/u)?.[0];
-      if (start === end && mark) updateValue(field, current.slice(0, start - mark.length) + current.slice(end), start - mark.length);
-    } else if (value === 'CLEAR') {
-      updateValue(field, '', 0);
-    } else if (MARKS.some(([mark]) => mark === value)) {
-      const edit = applyMark(current, start, end, value);
-      if (edit.error) status.textContent = edit.error;
-      else if (field.maxLength >= 0 && edit.next.length > field.maxLength) status.textContent = 'Text field is full.';
-      else updateValue(field, edit.next, edit.caret);
-    } else {
-      const next = current.slice(0, start) + value + current.slice(end);
-      if (field.maxLength < 0 || next.length <= field.maxLength) updateValue(field, next, start + value.length);
+    const edit=editHebrewKeyboardText(field.value,start,end,value,field.maxLength);
+    status.textContent=edit.error||'';
+    if(!edit.error) {
+      // A no-op may reposition the caret but cannot invalidate a search or
+      // a research draft by emitting a made-up input event.
+      if(edit.next!==field.value) updateValue(field,edit.next,edit.caret);
+      else if(start===end&&edit.caret!==start) field.setSelectionRange(edit.caret,edit.caret);
     }
     if (!keepKeyFocus) field.focus({ preventScroll: true });
   }
@@ -274,3 +295,5 @@ const wiredFields = new WeakSet();
       if (node instanceof Element) scanFields(node);
     });
   }).observe(document.body, { childList: true, subtree: true });
+
+}

@@ -4,8 +4,15 @@
   const button=()=>document.getElementById('install-native');
   const status=()=>document.getElementById('install-status');
   function render(message){
-    if(button())button().hidden=!promptEvent||standalone();
-    if(status())status().textContent=message||(standalone()?'You opened LuminaNexus as an installed web app.':'Use the browser instructions below. If a compatible browser offers installation, a button appears here.');
+    const control=button(), feedback=status();
+    const hide=!promptEvent||standalone();
+    const restoreFocus=hide&&control&&document.activeElement===control;
+    if(feedback)feedback.textContent=message||(standalone()?'You opened LuminaNexus as an installed web app.':'Use the browser instructions below. If a compatible browser offers installation, a button appears here.');
+    // A one-use install prompt removes the focused control. Keep keyboard
+    // and assistive-technology users at the status rather than losing focus
+    // to the document body. Background events must not steal focus.
+    if(restoreFocus&&feedback)feedback.focus({preventScroll:true});
+    if(control)control.hidden=hide;
   }
   window.addEventListener('beforeinstallprompt',event=>{
     if(!button())return; // Other pages keep the browser's normal install behavior.

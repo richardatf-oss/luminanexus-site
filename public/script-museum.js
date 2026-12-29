@@ -4,7 +4,17 @@ import {getSpeech} from './speech.js';
 const get=id=>document.getElementById(id),picker=get('picker'),speech=getSpeech();
 let word=words[0];
 let sacredFontReady=false,selectedIndex=0;
-let activeSpeechContext='word';
+// The page reader, letter desk and word desk share one audio player but
+// are independent contexts. Only an explicit Hear request replaces another.
+const speechOwners={letter:Symbol('museum-letter'),word:Symbol('museum-word')};
+function stopContext(context,message=''){
+  if(speech.owns(speechOwners[context]))speech.stop(message);
+  else if(!message)get(context+'-voice-status').textContent='';
+}
+function speakContext(context,text){
+  speech.mountPlayer(document.body);
+  speech.speak([{text,lang:'he'}],{owner:speechOwners[context]});
+}
 const spokenLetterNames={
   'א':'אָלֶף','ב':'בֵּית','ג':'גִּימֶל','ד':'דָּלֶת','ה':'הֵא','ו':'וָו',
   'ז':'זַיִן','ח':'חֵית','ט':'טֵית','י':'יוֹד','כ':'כָּף','ל':'לָמֶד',
@@ -28,7 +38,7 @@ letters.forEach((entry,index)=>{
   const button=document.createElement('button');button.type='button';button.lang='en';
   const glyph=document.createElement('span');glyph.lang='he';glyph.dir='rtl';glyph.textContent=entry.letter;button.append(glyph);
   button.setAttribute('aria-label',entry.name);
-  button.addEventListener('click',()=>{speech.stop('');show(index);});picker.append(button);
+  button.addEventListener('click',()=>{stopContext('letter');show(index);});picker.append(button);
 });
 show(0);
 for(const entry of words){
@@ -53,26 +63,35 @@ function renderWord(){
     const glyph=document.createElement('span');glyph.lang='he';glyph.dir='rtl';glyph.textContent=char;button.append(glyph);
     button.setAttribute('aria-label',`Inspect ${letters[index].name}`);
     button.addEventListener('click',()=>{
-      speech.stop('');activeSpeechContext='letter';get('word-voice-status').textContent='';get('letter-voice-status').textContent='';
+      stopContext('letter');
       show(index);get('compare').scrollIntoView({block:'start'});picker.children[index].focus({preventScroll:true});
     });
     get('word-letters').append(button);
   }
 }
-get('museum-word').addEventListener('change',()=>{activeSpeechContext='word';speech.stop('');word=words.find(entry=>entry.id===get('museum-word').value);renderWord();});
+get('museum-word').addEventListener('change',()=>{stopContext('word');word=words.find(entry=>entry.id===get('museum-word').value);renderWord();});
 get('show-vowels').addEventListener('change',renderWord);
-get('hear-word').addEventListener('click',()=>{activeSpeechContext='word';get('letter-voice-status').textContent='';speech.speak([{text:word.pointed,lang:'he'}]);});
+get('hear-word').addEventListener('click',()=>{speakContext('word',word.pointed);});
 get('hear-letter').addEventListener('click',()=>{
-  activeSpeechContext='letter';get('word-voice-status').textContent='';
   const selected=letters[selectedIndex],base=regularLetter(selected.letter);
-  speech.speak([{text:spokenLetterNames[base],lang:'he'}]);
+  speakContext('letter',spokenLetterNames[base]);
 });
-get('stop-word').addEventListener('click',()=>speech.stop());
-get('stop-letter').addEventListener('click',()=>speech.stop());
+get('stop-word').addEventListener('click',()=>stopContext('word','Stopped.'));
+get('stop-letter').addEventListener('click',()=>stopContext('letter','Stopped.'));
+let previousContext=null;
 speech.subscribe(state=>{
-  get('hear-word').disabled=!state.supported;get('hear-letter').disabled=!state.supported;
-  get('stop-word').disabled=!state.speaking;get('stop-letter').disabled=!state.speaking;
-  get(activeSpeechContext==='letter'?'letter-voice-status':'word-voice-status').textContent=state.status;
+  const context=state.speaking
+    ? Object.keys(speechOwners).find(key=>state.owner===speechOwners[key])||null : null;
+  for(const key of Object.keys(speechOwners)){
+    get('hear-'+key).disabled=!state.supported;
+    get('stop-'+key).disabled=context!==key;
+    // Only the owning panel announces preparing, playback and the terminal
+    // result. An unrelated page reader does not activate Museum controls.
+    const status=context===key || (!state.speaking && previousContext===key)
+      ? state.status : '';
+    get(key+'-voice-status').textContent=status;
+  }
+  previousContext=context;
 });
 renderWord();
 

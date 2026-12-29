@@ -126,3 +126,20 @@ test('Job and enemy preserve pointed spelling and traditional evidence, not a te
   for(const url of ['https://mechon-mamre.org/p/pt/pt2713.htm','https://mechon-mamre.org/p/pt/pt2709.htm','https://mechon-mamre.org/p/pt/pt2738.htm','https://www.sefaria.org/Bava_Batra.16a.8?lang=bi','https://www.sefaria.org/BDB%2C_%D7%90%D6%B8%D7%99%D6%B7%D7%91'])assert.ok(links.includes(url));
   assert.ok(gem.blocks.find(b=>b.heading==='Classification').body.includes('Neither a scribal variant'));
 });
+
+test('new cross-cultural title gems preserve inscription witnesses, historical labels and limits',()=>{
+  const [judges,courtier]=records.slice(-2);
+  assert.deepEqual([judges.id,courtier.id],['34','35']);
+  for(const gem of [judges,courtier]){
+    assert.equal(gem.kind,'Historical');assert.equal(gem.theme,'Words That Traveled');
+    const card=createDiscoveryStudyCard(gem,provenance);assert.equal(card.discovery.evidenceClassification.label,'Historical');
+    assert.equal(card.discovery.evidenceClassification.explicitClassificationNotes.length,1);
+  }
+  assert.deepEqual(displayedHebrew(judges.word).normalization.hebrewTokens.map(t=>t.normalizedConsonants),['שפטים','שפט','משפט']);
+  assert.deepEqual(displayedHebrew(courtier.word).normalization.hebrewTokens.map(t=>t.normalizedConsonants),['סריס','סריס','רב','סריס']);
+  const links=g=>g.blocks.flatMap(b=>curatedSourceLinks(b.body).map(l=>l.url));
+  assert.ok(links(judges).includes('https://livres.louvre.fr/steles-puniques-carthage/catalogue/502/'));
+  assert.ok(links(courtier).includes('https://sepoa.fr/wp/wp-content/uploads/2012/06/2008-1.pdf#page=9'));
+  assert.match(judges.blocks.find(b=>b.heading==='Classification').body,/Nothing here demonstrates that Carthage borrowed/);
+  assert.match(courtier.blocks.find(b=>b.heading==='Classification').body,/not a direct archaeological attestation of Potiphar/);
+});
