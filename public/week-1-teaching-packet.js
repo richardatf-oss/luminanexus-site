@@ -47,23 +47,35 @@
     renderTrack();
   });
   try { notes.value = localStorage.getItem(notesKey) || ""; } catch (_) {}
-  let noteTimer;
-  notes.addEventListener("input", () => {
+  let noteTimer = null;
+  function savePendingNotes() {
+    if (noteTimer === null) return; // Do not overwrite a different tab when nothing changed here.
     window.clearTimeout(noteTimer);
+    noteTimer = null;
+    try {
+      localStorage.setItem(notesKey, notes.value);
+      notesStatus.textContent = "Notes saved on this device.";
+    } catch (_) {
+      notesStatus.textContent = "Notes remain here while this page is open; this browser could not save them.";
+    }
+  }
+  notes.addEventListener("input", () => {
+    if (noteTimer !== null) window.clearTimeout(noteTimer);
     notesStatus.textContent = "Saving notes on this device…";
-    noteTimer = window.setTimeout(() => {
-      try {
-        localStorage.setItem(notesKey, notes.value);
-        notesStatus.textContent = "Notes saved on this device.";
-      } catch (_) {
-        notesStatus.textContent = "Notes remain here while this page is open; this browser could not save them.";
-      }
-    }, 250);
+    noteTimer = window.setTimeout(savePendingNotes, 250);
   });
+  notes.addEventListener("change", savePendingNotes);
+  window.addEventListener("pagehide", savePendingNotes);
   document.querySelector("#clear-notes").addEventListener("click", () => {
+    if (noteTimer !== null) window.clearTimeout(noteTimer);
+    noteTimer = null;
     notes.value = "";
-    try { localStorage.removeItem(notesKey); } catch (_) {}
-    notesStatus.textContent = "Notes cleared from this device.";
+    try {
+      localStorage.removeItem(notesKey);
+      notesStatus.textContent = "Notes cleared from this device.";
+    } catch (_) {
+      notesStatus.textContent = "Notes cleared on this page; this browser could not clear the saved copy.";
+    }
     notes.focus();
   });
   renderTrack();

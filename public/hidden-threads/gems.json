@@ -1068,5 +1068,81 @@
       "25",
       "32"
     ]
+  },
+  {
+    "id": "34",
+    "title": "The Judges Across the Sea",
+    "theme": "Words That Traveled",
+    "kind": "Historical",
+    "word": "שֹׁפְטִים · שָׁפַט · מִשְׁפָּט",
+    "verse": "Deuteronomy 16:18; Louvre AO 23867 (CIS 210); Livy 30.7.5",
+    "abstract": "The Torah gathers judges, judging and judgment into one verse. A Punic inscription in Carthage records the cognate magistrate’s title ŠPṬ, which Latin authors preserve as sufetes. This is a documented linguistic connection, not proof of a common political system.",
+    "blocks": [
+      {
+        "heading": "Three forms of one Hebrew root",
+        "body": "Deuteronomy 16:18 calls for שֹׁפְטִים (shoftim, judges) and officers at the gates, saying וְשָׁפְטוּ אֶת־הָעָם מִשְׁפַּט־צֶדֶק (ve-shaftu et-ha’am mishpat-tsedeq): they shall judge the people with righteous judgment. שׁ־פ־ט expresses the persons, the action and the judgment. The verse spells שֹׁפְטִים without a vowel-letter vav; the usual modern unpointed spelling is שופטים. The Torah calls for the exercise of justice, not simply possession of authority. [Deuteronomy 16:18 (Hebrew)](https://www.sefaria.org/Deuteronomy.16.18)."
+      },
+      {
+        "heading": "The title on a Carthaginian stone",
+        "body": "Louvre stele AO 23867 / CIS 210, catalogue 502, lines 2–4, records Gersakkon son of Adonibaʿal HŠPṬ, son of ʿAbdimilqart HŠPṬ. The title ŠPṬ (with the definite article H-) is the cognate Punic word for a senior magistrate, not a personal name here. A third ancestral title belonging to Magon is partially restored as H[ŠPṬ …]; the bracketed letters are not intact. The museum’s epigraphic study §60 explains the governing/judging root and these annual chief magistrates. [Louvre catalogue 502, transcription and photograph](https://livres.louvre.fr/steles-puniques-carthage/catalogue/502/) · [Louvre epigraphic study, §60](https://livres.louvre.fr/steles-puniques-carthage/essai/4/index.html#essai4_p_59)."
+      },
+      {
+        "heading": "The word enters Latin",
+        "body": "Livy, Ab urbe condita 30.7.5, calls the Carthaginian officials sufetes, comparing their authority with consular power. This is a recorded Latin rendering of the Punic title, not a direct borrowing from the Torah. [Livy 30.7.5, Latin](https://beta.perseus.tufts.edu/urn%3Acts%3ALatinLit%3Aphi0914.phi001.perseus-lat4/section%3A30.7.5/)."
+      },
+      {
+        "heading": "Classification",
+        "body": "Historical; high confidence in the cognate Canaanite root and Punic-to-Latin title transmission. The damaged third title is a scholarly restoration. Nothing here demonstrates that Carthage borrowed its offices from the Torah, that the institutions were constitutionally equivalent, or that Carthaginian officials applied Torah standards. The contrast between a shared title and righteous judgment is a literary and moral reflection."
+      },
+      {
+        "heading": "Chapter theme",
+        "body": "The Judges Across the Sea: a familiar root travels across the Mediterranean through the language of governance. What difference does Deuteronomy 16:18 make between having authority and exercising it with justice?"
+      }
+    ],
+    "related": [
+      "05",
+      "10",
+      "35"
+    ]
+  },
+  {
+    "id": "35",
+    "title": "The Courtier Whose Title Crossed Empires",
+    "theme": "Words That Traveled",
+    "kind": "Historical",
+    "word": "סָרִיס · סְרִיס · רַב־סָרִיס",
+    "verse": "Genesis 39:1; Jeremiah 39:3; Babylonian tablet BM 114789",
+    "abstract": "Potiphar’s title סְרִיס belongs to royal court vocabulary. An Akkadian administrative tablet records the chief court official rab ša-rēši, corresponding to Jeremiah’s רַב־סָרִיס. The tablet’s editor strongly identifies its owner with a biblical official; the title does not establish anyone’s bodily status.",
+    "blocks": [
+      {
+        "heading": "Royal vocabulary in Joseph’s story",
+        "body": "Genesis 39:1 calls Potiphar סְרִיס פַּרְעֹה (səris Parʿoh, a court official of Pharaoh), construct of סָרִיס. The title is rendered courtier or eunuch in different biblical contexts. It does not establish a particular official’s bodily status. [Genesis 39:1 (Hebrew)](https://www.sefaria.org/Genesis.39.1)."
+      },
+      {
+        "heading": "A specific Babylonian tablet",
+        "body": "Jeremiah 39:3 preserves רַב־סָרִיס (rav-saris), corresponding to Akkadian rab ša-rēši. In Michael Jursa’s edition of BM 114789, lines 2–3 contain the signs LÚ.GAL.SAG and LÚ.SAG, read rab ša-rēši and ša-rēši. The document records the delivery of one and a half minas of gold belonging to Nabû-šarrūssu-ukīn to the temple of Esangila through another official. Its date is month XI, day 18, year 10 of Nebuchadnezzar II. Jursa dates it to 594 BCE; later accounts differ by a year, so the ancient regnal date is preserved here. [Jeremiah 39:3](https://www.sefaria.org/Jeremiah.39.3) · [Jursa’s original 2008 tablet edition, pp. 9–10](https://sepoa.fr/wp/wp-content/uploads/2012/06/2008-1.pdf#page=9)."
+      },
+      {
+        "heading": "The linguistic connection and its limits",
+        "body": "Tadmor and Yamada discuss the loan of Akkadian ša-rēši into Hebrew and Aramaic in their edition of Neo-Assyrian royal inscriptions. Mary Frazer reviews early attestations for royal personnel in eighteenth-century BCE Mari and the disputed meanings courtier and eunuch. Her proposed literal derivation is a hypothesis, not a settled definition. [Tadmor and Yamada, RINAP 1, p. 61](https://oracc.museum.upenn.edu/rinap/downloads/Tadmor_Yamada_RINAP_1.pdf#page=61) · [Frazer, Heads and Beds, 2022, pp. 96–97](https://epub.ub.uni-muenchen.de/92389/)."
+      },
+      {
+        "heading": "The name is a scholarly identification",
+        "body": "Jursa argues that the rare name, office and chronological proximity strongly identify the tablet’s owner with Jeremiah’s Nebo-Sarsekim. His suggested final-letter change from m to n is a philological reconstruction, not a surviving Hebrew manuscript reading. Preserve the transmitted Hebrew and distinguish this proposed reconstruction from the inscription itself. [Jursa, original tablet edition](https://sepoa.fr/wp/wp-content/uploads/2012/06/2008-1.pdf#page=9)."
+      },
+      {
+        "heading": "Classification",
+        "body": "Historical; high confidence in the documented title relationship and actual tablet. The named official is a strong specialist identification, not a direct archaeological attestation of Potiphar or independent proof of every event in Jeremiah. The underlying literal derivation and physical implications of ša-rēši remain debated. The source basis is the published tablet edition; independent access to the museum catalogue and ORACC HTML was not verified."
+      },
+      {
+        "heading": "Chapter theme",
+        "body": "The Courtier Whose Title Crossed Empires: an obscure biblical administrative word is illuminated by ordinary imperial record-keeping. Which evidence is firmest: the title, the identification of the named individual, or the broader biblical narrative? Keep them separate."
+      }
+    ],
+    "related": [
+      "13",
+      "28",
+      "34"
+    ]
   }
 ]

@@ -48,6 +48,15 @@
     result.focus();
   });
 
+  // A changed answer invalidates the last submitted recommendation. Do not
+  // leave its lesson or printable links active until the learner submits again.
+  form.addEventListener("change", (event) => {
+    if (result.hidden || !event.target.matches('input[type="radio"]')) return;
+    const note = document.createElement("p");
+    note.textContent = "Your answers have changed. Choose Suggest a starting doorway again to get an updated recommendation.";
+    result.replaceChildren(note);
+  });
+
   form.addEventListener("reset", () => {
     result.replaceChildren();
     result.hidden = true;
