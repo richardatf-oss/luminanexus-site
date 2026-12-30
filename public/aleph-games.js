@@ -155,8 +155,8 @@ makeGame({
     }));
   },
   isCorrect(choice, target) { return choice.value === target.id; },
-  goodMessage(_, target) { return target.contextual ? 'Correct. Sheva is recognized by its two-dot mark; use a whole word and your teacher’s model for its sound.' : `Correct—that is ${target.name}.`; },
-  retryMessage(choice, target) { return `That pattern shows ${choice.label.split(' on ')[0]}. Try the ${target.name} pattern again.`; },
+  goodMessage(_, target) { return target.contextual ? 'Correct. The tiny lights vowel is recognized by its two-dot mark; use a whole word and your teacher’s model for its sound.' : `Correct—that is ${childPatternName(target.name)}.`; },
+  retryMessage(choice, target) { return `That pattern shows ${childPatternName(choice.label.split(' on ')[0])}. Try the ${childPatternName(target.name)} pattern again.`; },
   doneMessage(score, total) { return `All ${total} vowel signs completed. You found ${score} patterns.`; },
 });
 
@@ -197,7 +197,7 @@ makeGame({
   },
   isCorrect(choice, target) { return choice.value === target.id; },
   goodMessage(_, target) { return `Correct. ${target.word} (${target.reading}) means ${target.meaning.toLowerCase()}.`; },
-  retryMessage(choice, target) { return `${choice.label} does not fit this word. Read ${target.word} from the right, then try again.`; },
+  retryMessage(choice, target) { return `${childPatternName(choice.label)} does not fit this word. Read ${target.word} from the right, then try again.`; },
   doneMessage(score, total) { return `Word round complete! You matched ${score} of ${total} meanings.`; },
 });
 
@@ -238,7 +238,7 @@ function makeWordBuilder() {
       }
       button.disabled = true;
       button.setAttribute('aria-pressed', 'true');
-      glyph(preview, item.glyph, item.label);
+      glyph(preview, item.glyph, childPatternName(item.label));
       step++;
       progress.textContent = `Word ${index + 1} of ${deck.length} · ${score + (step === target.pieces.length ? 1 : 0)} built`;
       status.dataset.result = 'correct';

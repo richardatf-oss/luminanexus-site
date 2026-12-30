@@ -27,17 +27,17 @@ with sync_playwright() as engine:
         def key(name): keyboard.get_by_role('button',name=name,exact=True).click()
         key('Shin'); key('Shin dot'); key('Sin dot')
         assert field.input_value()=='שׂ',repr(field.input_value())
-        key('Patach'); key('Tsere')
+        key('ahh vowel (the stick)'); key('ay vowel (the brake)')
         assert field.input_value()=='שֵׂ',repr(field.input_value())
         key('Dagesh'); key('Dagesh')
         assert field.input_value()=='שֵּׂ',repr(field.input_value())
-        key('Insert a space'); key('Patach')
+        key('Insert a space'); key('ahh vowel (the stick)')
         assert field.input_value()=='שֵּׂ ',repr(field.input_value())
         assert 'Place the cursor' in keyboard.get_by_role('status').inner_text()
         key('Bet'); key('Shin dot')
         assert field.input_value()=='שֵּׂ ב',repr(field.input_value())
         assert 'Shin and Sin dots belong' in keyboard.get_by_role('status').inner_text()
-        key('Dagesh'); key('Patach')
+        key('Dagesh'); key('ahh vowel (the stick)')
         assert field.input_value()=='שֵּׂ בַּ'
         key('Delete before the cursor')
         assert field.input_value()=='שֵּׂ '
@@ -49,7 +49,7 @@ with sync_playwright() as engine:
         assert field.input_value()=='שֵּׂ שׁשׁ'
         # Mark inside a Hebrew cluster updates the whole cluster rather than creating duplicates.
         field.evaluate("el => el.setSelectionRange(1,1)")
-        key('Qamatz')
+        key('ahh vowel (the stick has a handle)')
         assert field.input_value()=='שָּׂ שׁשׁ'
         # Preserve existing cantillation and untouched mixed text.
         field.fill('x שׁ֑ y')

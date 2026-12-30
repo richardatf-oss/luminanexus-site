@@ -1,6 +1,6 @@
 // One first-party app; no cached live page content, requests or user data.
 const CACHE_PREFIX='lumina-app-offline-';
-const CACHE=CACHE_PREFIX+'v1';
+const CACHE=CACHE_PREFIX+'v2';
 const OFFLINE='/offline-app.html';
 const PUBLIC_ROUTES=new Set(["/", "/index.html", "/231-gates.html", "/about.html", "/aleph-track.html", "/bet-track.html", "/bridge-campaign.html", "/bridge-of-letters.html", "/discover.html", "/gematria.html", "/gimel-track.html", "/hidden-threads.html", "/jewish-study.html", "/letter-lab.html", "/letter-vowel-foundations.html", "/noahide-parcha.html", "/placement-quick-check.html", "/root-explorer.html", "/script-museum.html", "/sources.html", "/study.html", "/teacher-guide.html", "/teacher-resources.html", "/torah-engine.html", "/week-1-teaching-packet.html", "/word-garden.html", "/install-app.html", "/hebrew-challenges.html"]);
 // Netlify serves the same public documents at extensionless URLs.

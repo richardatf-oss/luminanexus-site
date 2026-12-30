@@ -20,6 +20,8 @@ const source = await readFile(scriptPath, "utf8");
 const dataMatch = source.match(/const lessons = (\[[\s\S]*?\]);\s*const firstLessonData/);
 if (!dataMatch) throw new Error("Could not find the Gimel lesson data array.");
 const lessons = JSON.parse(dataMatch[1]);
+const mnemonicData=JSON.parse(await readFile(path.join(root,"docs/curriculum/letter-vowel-foundations.json"),"utf8"));
+const byId=Object.fromEntries(mnemonicData.mnemonics.map(v=>[v.id,v]));
 if (lessons.length < 1) throw new Error(`Expected lessons after lesson 1; found ${lessons.length}.`);
 
 const lessonCards = lessons.map((lesson, index) => {
@@ -30,6 +32,7 @@ const lessonCards = lessons.map((lesson, index) => {
             <details>
               <summary>Lesson ${number} · ${escapeHTML(lesson.title)}</summary>
               <p><strong>Goal:</strong> ${escapeHTML(lesson.focus)}</p>
+              ${(lesson.vowel_recall||[]).length?`<p class="vowel-recall"><strong>Vowel warm-up:</strong> ${lesson.vowel_recall.map(id=>escapeHTML(byId[id].name+" "+byId[id].sound)).join(" · ")}</p>`:""}
               <p class="gimel-word" lang="he" dir="rtl">${escapeHTML(lesson.word)}</p>
               <p><strong>Read it:</strong> ${escapeHTML(lesson.say)} · <strong>Meaning:</strong> ${escapeHTML(lesson.meaning)}.</p>
               <p><strong>Practice:</strong> ${escapeHTML(lesson.cue)}</p>

@@ -6,10 +6,10 @@ const LETTER_ROWS = [
 ];
 
 const MARKS = [
-  ['ַ', 'Patach'], ['ָ', 'Qamatz'], ['ֶ', 'Segol'], ['ֵ', 'Tsere'],
-  ['ִ', 'Hiriq'], ['ֹ', 'Holam'], ['ֻ', 'Kubutz'], ['ְ', 'Sheva'],
+  ['ַ', "ahh vowel (the stick)"], ['ָ', "ahh vowel (the stick has a handle)"], ['ֶ', "eh vowel (the eggs)"], ['ֵ', "ay vowel (the brake)"],
+  ['ִ', "eee vowel (the pea)"], ['ֹ', "oh vowel (the dot)"], ['ֻ', "ooo vowel (the staircase)"], ['ְ', "tiny lights vowel (short or silent)"],
   ['ּ', 'Dagesh'], ['ׁ', 'Shin dot'], ['ׂ', 'Sin dot'],
-  ['ֲ', 'Hataf Patach'], ['ֱ', 'Hataf Segol'], ['ֳ', 'Hataf Qamatz'],
+  ['ֲ', "quick ahh vowel (stick and tiny lights)"], ['ֱ', "quick eh vowel (eggs and tiny lights)"], ['ֳ', "quick oh vowel (handled stick and tiny lights)"],
 ];
 
 const FIELD_SELECTOR = 'input[lang="he"], textarea[lang="he"], [data-hebrew-keyboard]';

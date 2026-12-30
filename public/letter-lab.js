@@ -1,5 +1,6 @@
 import { letters, finals, vowels, letterVariants, canUseVowel, vowelAvailability, makeSample } from './letter-lab-model.js';
 import { getSpeech } from './speech.js';
+import { GAME_VOWEL_NAMES, CHILD_CUES, childPatternName } from './hebrew-challenge-model.js';
 
 const byId=id=>document.getElementById(id);
 const speech=getSpeech();
@@ -31,24 +32,26 @@ function button(text,action,hebrew=false){
   if(hebrew){element.lang='he';element.dir='rtl';}
   element.addEventListener('click',()=>action(element));return element;
 }
+function vowelButtonName(id){ const item=vowels.find(v=>v.id===id);return GAME_VOWEL_NAMES[id]+(byId('lab-formal-names').checked?' · '+item.name:''); }
 function render(){
   const sample=makeSample(selectedLetter,selectedVowel,selectedVariant);
   byId('shape').textContent=selectedLetter;
   byId('letter-description').textContent=sample.letterName;
   byId('vowel-heading').textContent=sample.final?'2. See the final form in a word':'2. Explore vowels with '+sample.letterName;
   byId('vowel-shape').textContent=sample.display;
-  byId('vowel-description').textContent=(sample.final?'Example: ':sample.vowel.name+': ')+sample.say+'. '+sample.note;
+  byId('vowel-description').textContent=(sample.final?'Example: ':vowelButtonName(sample.vowel.id)+' · '+CHILD_CUES[sample.vowel.id]+' · ')+sample.say+'. '+(byId('lab-formal-names').checked?sample.note:childPatternName(sample.note));
   byId('regular-letter').hidden=!sample.final;
   byId('regular-letter').textContent=sample.final?'Practice regular '+sample.final.name:'';
   for(const [letter,b] of letterButtons)b.setAttribute('aria-pressed',String(letter===selectedLetter));
-  byId('combination-status').textContent=combinationMessage || (sample.final
+  byId('combination-status').textContent=(byId('lab-formal-names').checked?combinationMessage:childPatternName(combinationMessage)) || (sample.final
     ? 'Final forms are shown at word endings. Choose the regular letter to practice vowels.'
     : 'A practice sound is not automatically a Hebrew word. You can select a shaded choice to learn why it is unavailable here.');
   for(const [id,b] of vowelButtons){
     const availability=vowelAvailability(selectedLetter,id);
     b.dataset.unavailable=String(!availability.allowed);
+    b.textContent=vowelButtonName(id);
     b.setAttribute('aria-label',b.textContent+(availability.allowed?'':' — why unavailable?'));
-    b.title=availability.message;
+    b.title=byId('lab-formal-names').checked?availability.message:childPatternName(availability.message);
     b.setAttribute('aria-pressed',String(!sample.final && id===selectedVowel));
   }
   const variantGroup=byId('letter-variants');
@@ -74,7 +77,7 @@ function updateSpeech(){
 function chooseLetter(letter){
   stopLabSpeech('');combinationMessage='';selectedLetter=letter;selectedVariant='primary';
   if(!finals.some(item=>item.letter===letter) && !canUseVowel(letter,selectedVowel)){
-    combinationMessage=vowelAvailability(letter,selectedVowel).message+' The pattern has changed to Patach.';
+    combinationMessage=vowelAvailability(letter,selectedVowel).message+' The pattern has changed to the ahh vowel (the stick).';
     selectedVowel='patach';
   }
   render();
@@ -86,15 +89,16 @@ for(const item of finals){
   const b=button(item.letter,()=>chooseLetter(item.letter),true);b.setAttribute('aria-label','Final '+item.name);letterButtons.set(item.letter,b);byId('finals').append(b);
 }
 for(const item of vowels){
-  const b=button(item.name,()=>{
+  const b=button(vowelButtonName(item.id),()=>{
     stopLabSpeech('');
     const availability=vowelAvailability(selectedLetter,item.id);
     combinationMessage=availability.allowed?'':availability.message+' The current example has been kept.';
     if(availability.allowed)selectedVowel=item.id;
     render();
   });
-  b.setAttribute('aria-describedby','combination-status');b.setAttribute('aria-pressed','false');vowelButtons.set(item.id,b);byId('vowels').append(b);
+  b.dataset.vowelId=item.id;b.setAttribute('aria-describedby','combination-status');b.setAttribute('aria-pressed','false');vowelButtons.set(item.id,b);byId('vowels').append(b);
 }
+byId('lab-formal-names').addEventListener('change',render);
 byId('regular-letter').addEventListener('click',()=>{
   chooseLetter(finals.find(item=>item.letter===selectedLetter).normal);
   letterButtons.get(selectedLetter).focus();

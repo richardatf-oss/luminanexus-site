@@ -40,7 +40,7 @@ with sync_playwright() as engine:
         page.evaluate("finishSpeech(new Response(new Blob(['fixture'],{type:'audio/mpeg'}),{headers:{'Content-Type':'audio/mpeg'}}))")
         assert page.evaluate("document.querySelector('#lab-audio audio').hidden")
         assert page.inner_text('#speech-status')==''
-        page.locator('#vowels button',has_text='Hataf Patach').click()
+        page.locator('#vowels [data-vowel-id=hataf-patach]').click()
         assert 'kept' in page.inner_text('#combination-status')
         assert page.inner_text('#vowel-shape')=='לַ'
         page.tap('#letters [aria-label=Chet]')
@@ -55,16 +55,16 @@ with sync_playwright() as engine:
         field.click()
         keyboard=page.get_by_role('region',name='On-screen Hebrew keyboard')
         keyboard.get_by_role('button',name='Chet',exact=True).click()
-        keyboard.get_by_role('button',name='Patach',exact=True).click()
+        keyboard.get_by_role('button',name='ahh vowel (the stick)',exact=True).click()
         assert field.input_value()=='חַ'
         keyboard.get_by_role('button',name='Remove mark',exact=True).click()
         assert field.input_value()=='ח'
-        for name,mark in [('Hataf Patach','ֲ'),('Hataf Segol','ֱ'),('Hataf Qamatz','ֳ')]:
+        for name,mark in [('quick ahh vowel (stick and tiny lights)','ֲ'),('quick eh vowel (eggs and tiny lights)','ֱ'),('quick oh vowel (handled stick and tiny lights)','ֳ')]:
             keyboard.get_by_role('button',name=name,exact=True).click()
             assert field.input_value()=='ח'+mark
             keyboard.get_by_role('button',name='Remove mark',exact=True).click()
             assert field.input_value()=='ח'
-        keyboard.get_by_role('button',name='Patach',exact=True).click()
+        keyboard.get_by_role('button',name='ahh vowel (the stick)',exact=True).click()
         keyboard.get_by_role('button',name='Close Hebrew keyboard').click()
         assert keyboard.is_hidden()
         assert page.evaluate("document.activeElement.id==='lab-hebrew-entry'")
@@ -107,7 +107,7 @@ with sync_playwright() as engine:
     field.click()
     keyboard=page.get_by_role('region',name='On-screen Hebrew keyboard')
     keyboard.get_by_role('button',name='Chet',exact=True).click()
-    keyboard.get_by_role('button',name='Patach',exact=True).click()
+    keyboard.get_by_role('button',name='ahh vowel (the stick)',exact=True).click()
     assert field.input_value()=='חַ'
     keyboard.get_by_role('button',name='Close Hebrew keyboard').click()
     assert page.evaluate("document.activeElement.id==='chavruta-question'")

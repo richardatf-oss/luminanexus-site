@@ -1,0 +1,18 @@
+"""Regenerate shared illustrated mnemonic chart from the canonical foundation JSON."""
+from pathlib import Path
+from vowel_mnemonics import cards_html, DATA
+from html import escape
+ROOT=Path(__file__).resolve().parents[1]; p=ROOT/'public/letter-vowel-foundations.html'; s=p.read_text()
+a=s.index('  <section class="lesson-card" aria-labelledby="vowels-title">'); b=s.index('  <section class="lesson-card practice"',a)
+formal=''.join('<li><bdi lang="he" dir="rtl">'+escape(m['example'])+'</bdi> '+escape(m['name'])+' — '+escape(m['formal'])+'</li>' for m in DATA['mnemonics'])
+section='''  <section class="lesson-card" aria-labelledby="vowels-title">
+<h2 id="vowels-title">Meet the vowel friends</h2><p>Look, say the nickname, remember the story, and blend the sound with the letter. The pictured cue is a memory aid. These are classroom sounds, not rules for every word or community.</p>
+<div class="mnemonic-grid">'''+cards_html()+'''</div>
+<p class="note">In our classroom the ay vowel (the brake) cues AY as in brake; the eh vowel (the eggs) cues EH as in egg. Many modern Israeli speakers pronounce these alike. A handled stick may sound O in particular whole words such as <bdi lang="he" dir="rtl">כָּל</bdi> (kol, all). Tiny lights can be silent; quick vowels vary by word. Follow your teacher’s model.</p>
+<details><summary>Teacher and advanced reference: formal names</summary><ul>'''+formal+'''</ul></details>
+</section>
+<section class="lesson-card" aria-labelledby="vowel-games-title"><h2 id="vowel-games-title">Three ways to learn the vowels · 30 minutes</h2><p>Work with a few familiar marks at a time. Use the guided chart before hiding it for independent practice. These are new classroom activities, not scored games.</p>
+<h3>Aleph (K–2): Vowel friends</h3><ol><li>5 min: choose two cards, make the doctor AH or Princess-and-the-Pea EEE motion.</li><li>10 min: match the large glyph to a picture cue, say the sound, and swap roles.</li><li>10 min: blend a familiar letter with each mark; draw the mnemonic from memory.</li><li>5 min: hide the chart, point to one mark, say its nickname and sound; celebrate a careful attempt.</li></ol>
+<h3>Bet (3–5): Sound detectives</h3><ol><li>5 min: contrast stick vs handled stick, eggs vs brake and staircase vs ball.</li><li>10 min: sort real patterns on Mem and Vav by their mnemonic and sound.</li><li>10 min: blend the patterns in taught words such as <bdi lang="he" dir="rtl">מַיִם</bdi> and <bdi lang="he" dir="rtl">סוּס</bdi> before showing the meaning.</li><li>5 min: close the chart and play Recognition or Mixed challenge; discuss one mistake afterward.</li></ol>
+<h3>Gimel (6–8): Transfer and explain</h3><ol><li>5 min: retrieve a nickname and sound without a card.</li><li>10 min: mark the vowel families in a known phrase; compare the two OH patterns and two OOO patterns.</li><li>10 min: read a different consonant with the same mark, explain how the mark helps, and read the entire word.</li><li>5 min: compare <bdi lang="he" dir="rtl">בֵּן</bdi> and <bdi lang="he" dir="rtl">בֶּן־</bdi> with a teacher, then use Mixed or Pattern expert if ready.</li></ol><p><a href="/hebrew-challenges.html">Try the Hebrew Challenge Lab</a> · <a href="/letter-lab.html">Explore a letter and vowel together</a></p></section>\n'''
+s=s[:a]+section+s[b:];s=s.replace('Name the three hataf vowels and notice how each reduced mark differs from the full vowel.','Compare the three quick vowel friends with their full vowel patterns.').replace('Name the mark before saying its cue.','Say the sound cue first, then the shape nickname.').replace('Compare the three-dot Segol','Compare the eh vowel (the eggs)').replace('three-dot Qubutz','ooo vowel (the staircase)');p.write_text(s)

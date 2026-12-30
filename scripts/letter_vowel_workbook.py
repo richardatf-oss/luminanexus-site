@@ -6,7 +6,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 FOUNDATION = json.loads((ROOT / "docs/curriculum/letter-vowel-foundations.json").read_text())
 
-def _docx_run(paragraph, text, size=9, bold=False):
+def _docx_run(paragraph, text, size=9, bold=False, explicit_cs=False):
     from docx.shared import Pt
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
@@ -25,6 +25,8 @@ def _docx_run(paragraph, text, size=9, bold=False):
             if fonts is not None:
                 fonts.set(qn("w:cs"), "Frank Ruhl Libre")
                 fonts.set(qn("w:eastAsia"), "Frank Ruhl Libre")
+            if explicit_cs:
+                complex_size = OxmlElement("w:szCs"); complex_size.set(qn("w:val"), str(int(size * 2))); props.append(complex_size)
             rtl = OxmlElement("w:rtl"); rtl.set(qn("w:val"), "1"); props.append(rtl)
     return paragraph
 
@@ -33,7 +35,7 @@ def add_to_docx(doc):
     from docx.shared import Pt
     doc.add_page_break()
     doc.add_heading("Start here: the Hebrew letter and vowel set", 0)
-    doc.add_paragraph("Complete this shared foundation before Lesson 1: all 22 letters, five ending forms, and all 13 common vowel signs, including Sheva and the three reduced Hataf vowels. Pronunciation cues are introductory; communities differ. Follow your teacher's model, especially for Aleph, Ayin, Chet, Qof, and Tav.")
+    doc.add_paragraph("Complete this shared foundation before Lesson 1: all 22 letters, five ending forms, and all 13 common vowel signs, including the tiny lights and the three quick vowels. Pronunciation cues are introductory; communities differ. Follow your teacher's model, especially for Aleph, Ayin, Chet, Qof, and Tav.")
     doc.add_paragraph("Read each alphabet row from right to left, then continue to the next row below.")
     table = doc.add_table(rows=11, cols=2)
     table.style = "Table Grid"
@@ -59,19 +61,20 @@ def add_to_docx(doc):
     doc.add_paragraph("Only use the special form at the end of a word. Bet/Vet, Kaf/Khaf, and Peh/Feh can change sound with dagesh; dagesh is not a vowel. In Shin/Sin, the dot's position distinguishes שׁ and שׂ.")
     doc.add_page_break()
     doc.add_heading("Common vowel signs", 0)
-    doc.add_paragraph("Find the consonant first, then the vowel mark. These are cues for common beginner examples, not rules for every word or tradition.")
+    doc.add_paragraph("Say the nickname, recall the story, then blend the classroom sound. These are memory cues, not rules for every word or tradition.")
     table = doc.add_table(rows=1, cols=3)
     table.style = "Table Grid"
-    headers = ["Example", "Name", "Learning cue"]
+    headers = ["Example", "Our nickname", "Sound and story"]
     for cell, label in zip(table.rows[0].cells, headers):
         _docx_run(cell.paragraphs[0], label, 9, True)
     for example, name, cue in FOUNDATION["vowels"]:
         row = table.add_row().cells
-        _docx_run(row[0].paragraphs[0], example, 13, True)
-        _docx_run(row[1].paragraphs[0], name, 8, True)
-        _docx_run(row[2].paragraphs[0], cue, 8)
+        for cell in row: cell.paragraphs[0].paragraph_format.space_after = Pt(2)
+        _docx_run(row[0].paragraphs[0], example, 16, True, explicit_cs=True)
+        _docx_run(row[1].paragraphs[0], name, 9, True)
+        _docx_run(row[2].paragraphs[0], cue, 8.5)
     doc.add_paragraph("Qamatz qatan uses the same written sign as qamatz but sounds like o in particular words, such as כָּל (kol, “all”). Check the word rather than guessing from the sign alone.")
-    doc.add_paragraph("Hataf vowels are reduced sounds, especially common with guttural letters. Their sound and use vary by word and tradition; practice them with your teacher.")
+    doc.add_paragraph("Quick vowels are reduced sounds, especially common with guttural letters. Their sound and use vary by word and tradition; practice them with your teacher.")
     doc.add_heading("Practice before reading", 2)
     for item in FOUNDATION["practice"][:3]:
         p = doc.add_paragraph(style="List Number")
@@ -102,14 +105,14 @@ def add_to_reportlab(c, begin, end, tx, glyph, para):
     tx(47, 124, "Read each mark with its consonant. Cues vary by word and pronunciation tradition.", 9)
     for i, (example, name, cue) in enumerate(FOUNDATION["vowels"]):
         y = 151 + i * 30
-        glyph(example, y + 12, 20, x=75, maxw=48)
-        tx(115, y + 5, name, 9, True)
-        tx(262, y + 5, cue, 8.4)
+        glyph(example, y + 12, 24, x=75, maxw=48)
+        para(name, y + 4, 9, width=130, x=115)
+        para(cue, y + 4, 9, width=290, x=262)
         if i < len(FOUNDATION["vowels"]) - 1:
             c.setStrokeColorRGB(.82, .85, .89)
             c.line(47, 792 - (y + 24), 565, 792 - (y + 24))
-    tx(47, 574, "Qamatz qatan uses the qamatz sign but sounds like o in some words, for example:", 8.2)
+    tx(47, 574, "The handled stick sounds like O in some complete words, for example:", 8.2)
     glyph("כָּל", 592, 16, x=75, maxw=50)
-    tx(105, 592, "(kol, all). Hataf vowels are reduced; their use varies by word and tradition.", 8.2)
-    tx(47, 626, "Practice: name each mark before its sound cue. Explain why dagesh is not a vowel.", 8.6, True)
+    tx(105, 592, "(kol, all). Quick vowels are reduced; their use varies by word and tradition.", 8.2)
+    tx(47, 626, "Practice: say the sound first, then the nickname. Explain why dagesh is not a vowel.", 8.6, True)
     end()

@@ -20,6 +20,10 @@
       "answer": 0,
       "teach": [
         "Before reading, find Gimel ג in גָּדוֹל (gadol, big). Name the letter and practice its classroom g sound."
+      ],
+      "vowel_recall": [
+        "qamatz",
+        "vav-holam"
       ]
     },
     {
@@ -36,7 +40,10 @@
         "book",
         "horse"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "segol"
+      ]
     },
     {
       "id": 3,
@@ -52,7 +59,10 @@
         "hand",
         "bread"
       ],
-      "answer": 1
+      "answer": 1,
+      "vowel_recall": [
+        "qamatz"
+      ]
     },
     {
       "id": 4,
@@ -68,7 +78,10 @@
         "tree",
         "day"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "qamatz"
+      ]
     },
     {
       "id": 5,
@@ -84,7 +97,11 @@
         "light",
         "friend"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "patach",
+        "hiriq"
+      ]
     },
     {
       "id": 6,
@@ -100,7 +117,11 @@
         "song",
         "bread"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "patach",
+        "hiriq"
+      ]
     },
     {
       "id": 7,
@@ -116,7 +137,10 @@
         "strawberry",
         "water"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "segol"
+      ]
     },
     {
       "id": 8,
@@ -132,7 +156,11 @@
         "סוּס",
         "יָם"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "qamatz",
+        "shuruk"
+      ]
     },
     {
       "id": 9,
@@ -148,7 +176,10 @@
         "ם",
         "ת"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "qamatz"
+      ]
     },
     {
       "id": 10,
@@ -164,7 +195,10 @@
         "where?",
         "what color?"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "hiriq"
+      ]
     },
     {
       "id": 11,
@@ -180,7 +214,15 @@
         "מַיִם",
         "סֵפֶר"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq",
+        "segol",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 12,
@@ -196,7 +238,13 @@
         "אַבָּא",
         "בֵּן"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq",
+        "tsere"
+      ]
     },
     {
       "id": 13,
@@ -212,7 +260,13 @@
         "אִמָּא",
         "מִי"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq",
+        "vav-holam"
+      ]
     },
     {
       "id": 14,
@@ -228,7 +282,11 @@
         "יֶלֶד",
         "לֵב"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "segol",
+        "tsere"
+      ]
     },
     {
       "id": 15,
@@ -244,7 +302,13 @@
         "שִׁיר",
         "יָד"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "qamatz",
+        "hiriq",
+        "segol",
+        "tsere"
+      ]
     },
     {
       "id": 16,
@@ -260,7 +324,14 @@
         "יַלְדָּה",
         "יוֹם"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "segol",
+        "vav-holam",
+        "sheva"
+      ]
     },
     {
       "id": 17,
@@ -276,7 +347,13 @@
         "יֶלֶד",
         "יָם"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "segol",
+        "sheva"
+      ]
     },
     {
       "id": 18,
@@ -292,7 +369,10 @@
         "house",
         "sun"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "tsere"
+      ]
     },
     {
       "id": 19,
@@ -308,7 +388,13 @@
         "מֶלֶךְ",
         "עֵץ"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "qamatz",
+        "segol",
+        "tsere",
+        "sheva"
+      ]
     },
     {
       "id": 20,
@@ -324,7 +410,10 @@
         "day",
         "water"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "vav-holam"
+      ]
     },
     {
       "id": 21,
@@ -340,7 +429,11 @@
         "קוֹל",
         "סוּס"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "vav-holam",
+        "shuruk"
+      ]
     },
     {
       "id": 22,
@@ -356,7 +449,12 @@
         "סֵפֶר",
         "עֵץ"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "hiriq",
+        "segol",
+        "tsere"
+      ]
     },
     {
       "id": 23,
@@ -372,7 +470,12 @@
         "לֶחֶם",
         "בֵּן"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "segol",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 24,
@@ -388,7 +491,13 @@
         "צִפּוֹר",
         "כֶּסֶף"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "patach",
+        "hiriq",
+        "segol",
+        "vav-holam"
+      ]
     },
     {
       "id": 25,
@@ -404,7 +513,12 @@
         "עֵץ",
         "יוֹם"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "hiriq",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 26,
@@ -420,7 +534,13 @@
         "מִי",
         "שָׁלוֹם"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "qamatz",
+        "hiriq",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 27,
@@ -428,7 +548,7 @@
       "word": "מֶלֶךְ",
       "say": "melekh",
       "meaning": "king",
-      "focus": "Final Kaf ך appears at the end. The small sheva here closes the word; follow the teacher’s model.",
+      "focus": "Final Kaf ך appears at the end. The small tiny lights vowel (short or silent) here closes the word; follow the teacher’s model.",
       "cue": "Read the word, then point to final ך. Do not add another syllable.",
       "question": "Which word means king?",
       "choices": [
@@ -436,7 +556,13 @@
         "כֶּסֶף",
         "מַיִם"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "patach",
+        "hiriq",
+        "segol",
+        "sheva"
+      ]
     },
     {
       "id": 28,
@@ -452,7 +578,13 @@
         "מֶלֶךְ",
         "חָבֵר"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "qamatz",
+        "segol",
+        "tsere",
+        "sheva"
+      ]
     },
     {
       "id": 29,
@@ -468,7 +600,13 @@
         "עֵץ",
         "לֵב"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "hiriq",
+        "segol",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 30,
@@ -484,7 +622,11 @@
         "This is a tree.",
         "I have a book."
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "segol",
+        "tsere"
+      ]
     },
     {
       "id": 31,
@@ -500,7 +642,13 @@
         "זֶה סֵפֶר",
         "יֵשׁ לִי"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "patach",
+        "hiriq",
+        "segol",
+        "tsere"
+      ]
     },
     {
       "id": 32,
@@ -516,7 +664,12 @@
         "What is this?",
         "This is a song."
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "hiriq",
+        "segol",
+        "tsere"
+      ]
     },
     {
       "id": 33,
@@ -532,7 +685,11 @@
         "Big",
         "A book"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "qamatz",
+        "segol"
+      ]
     },
     {
       "id": 34,
@@ -548,7 +705,13 @@
         "גָּדוֹל",
         "דָּג"
       ],
-      "answer": 1
+      "answer": 1,
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq",
+        "vav-holam"
+      ]
     },
     {
       "id": 35,
@@ -564,7 +727,12 @@
         "I have a tree",
         "This is a book"
       ],
-      "answer": 0
+      "answer": 0,
+      "vowel_recall": [
+        "hiriq",
+        "segol",
+        "tsere"
+      ]
     },
     {
       "id": 36,
@@ -580,7 +748,13 @@
         "מָה",
         "שָׁלוֹם"
       ],
-      "answer": 2
+      "answer": 2,
+      "vowel_recall": [
+        "qamatz",
+        "segol",
+        "tsere",
+        "vav-holam"
+      ]
     }
   ]
 }

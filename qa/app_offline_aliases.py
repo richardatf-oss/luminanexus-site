@@ -26,6 +26,8 @@ with sync_playwright() as p:
     for width in (320,390,1366):
         context=browser.new_context(viewport={'width':width,'height':800},service_workers='allow')
         page=context.new_page()
+        page.goto(base+'/offline-app.html',wait_until='domcontentloaded')
+        page.evaluate("async()=>{const old=await caches.open('lumina-app-offline-v1');await old.put('/offline-app.html',new Response('OLD SHELL'));}")
         page.goto(base+'/install-app.html',wait_until='domcontentloaded')
         page.evaluate('navigator.serviceWorker.ready')
         page.wait_for_function('!!navigator.serviceWorker.controller')
@@ -47,8 +49,8 @@ with sync_playwright() as p:
         assert page.goto(base+'/install-app',wait_until='domcontentloaded').status==200
         assert page.get_by_role('heading',name='Take LuminaNexus with you.').is_visible()
         keys=page.evaluate('async()=>{const n=await caches.keys();return await Promise.all(n.map(async x=>[x,(await (await caches.open(x)).keys()).map(r=>new URL(r.url).pathname)]))}')
-        assert keys==[['lumina-app-offline-v1',['/offline-app.html']]],keys
-        print(f'{width}px: clean URL offline, no private/unknown interception, reconnect, one static cache entry',flush=True)
+        assert keys==[['lumina-app-offline-v2',['/offline-app.html']]],keys
+        print(f'{width}px: clean URL offline, no private/unknown interception, reconnect, old v1 cache retired, one v2 static cache entry',flush=True)
         context.close()
     browser.close()
 server.shutdown()

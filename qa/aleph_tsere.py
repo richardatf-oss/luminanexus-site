@@ -40,7 +40,7 @@ with sync_playwright() as pw:
         right.locator('..').click()
         assert right.is_checked()
         lesson.get_by_role('button',name='Check my answer').click()
-        assert 'two dots are Tsere' in lesson.get_by_role('status').inner_text()
+        assert 'two dots are the ay vowel (the brake)' in lesson.get_by_role('status').inner_text()
         link = lesson.get_by_role('link',name='Ask Chavruta about Aleph lesson 37')
         question = norm(parse_qs(urlparse(link.get_attribute('href')).query)['chavrutaQuestion'][0])
         assert word + ' · son' in question

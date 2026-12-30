@@ -15,7 +15,7 @@ test('recognition opens with actual Aleph Qamatz and plausible distinct distract
   for(const o of q.options)assert.doesNotMatch(describePattern(o.glyph),/Aleph|Qamatz|Patach|Hiriq|Segol|Tsere/i);
  }
  const q=makeRound('identify',seeded(1))[0];
- assert.equal(q.prompt,'Find Aleph with the stick vowel with a handle.');
+ assert.equal(q.prompt,'Find Aleph with the ahh vowel (the stick has a handle).');
  assert.doesNotMatch(q.prompt,/Qamatz/);
 });
 test('four levels scale, options never duplicate, each question has one exact answer',()=>{
@@ -45,7 +45,7 @@ test('teacher mnemonics distinct and formal terms opt-in, Vav carriers written c
  const carrier=makeRound('identify',seeded(7)).filter(q=>q.kind==='carrier');
  assert.equal(carrier[0].options.find(o=>o.id===carrier[0].answer).glyph,'וּ');
  assert.equal(carrier[1].options.find(o=>o.id===carrier[1].answer).glyph,'וֹ');
- assert.equal(childPatternName('Shin with Qamatz'),'Shin with the stick vowel with a handle');
+ assert.equal(childPatternName('Shin with Qamatz'),'Shin with the ahh vowel (the stick has a handle)');
  assert.doesNotMatch(childPatternName('Vav with Cholam'),/Cholam/);
 });
 test('guided learning does not score and hinted or wrong responses do not earn unaided points',()=>{
@@ -61,7 +61,7 @@ test('Word Garden all 35 curriculum stages remain bounded, unique, and usable in
 });
 
 test('scored defaults and hints never expose vowel position; guided and review still teach',()=>{
- assert.deepEqual(Object.values(GAME_VOWEL_NAMES).slice(0,9),['stick vowel with a handle','stick vowel','pea vowel','eggs vowel','brake vowel','OH vowel','staircase vowel','OH vowel','ball vowel']);
+ assert.deepEqual(Object.values(GAME_VOWEL_NAMES).slice(0,9),['ahh vowel (the stick has a handle)','ahh vowel (the stick)','eee vowel (the pea)','eh vowel (the eggs)','ay vowel (the brake)','oh vowel (the dot)','ooo vowel (the staircase)','oh vowel (Vav carries the dot)','ooo vowel (the ball)']);
  const clue=/\b(?:above|below|beneath|under|inside|over|belly|doctor|tongue-depressor)\b/i;
  for(let n=1;n<50;n++)for(const mode of ['identify','transfer','expert'])for(const formal of [false,true])for(const q of makeRound(mode,seeded(n),formal)){
   assert.doesNotMatch(q.prompt,clue);assert.equal(q.hint,PRACTICE_HINT);
@@ -69,5 +69,7 @@ test('scored defaults and hints never expose vowel position; guided and review s
  }
  const example=makeRound('study',seeded(2))[0];assert.ok(example.options.find(o=>o.id===example.answer).label.includes('doctor'));
  assert.match(makeRound('identify',seeded(2))[0].explanation,/doctor.*handle below/);
- assert.equal(childPatternName('Yod with Chirik'),'Yod with the pea vowel');assert.equal(childPatternName('Bet with Patach'),'Bet with the stick vowel');assert.equal(childPatternName('Vav with Cholam'),'Vav with the OH vowel');
+ assert.equal(childPatternName('Yod with Chirik'),'Yod with the eee vowel (the pea)');assert.equal(childPatternName('Bet with Patach'),'Bet with the ahh vowel (the stick)');assert.equal(childPatternName('Vav with Cholam'),'Vav with the oh vowel (Vav carries the dot)');
 });
+
+test('sound-first names are shared by all 13 curriculum signs; no default formal vowel names',()=>{const records=JSON.parse(readFileSync('docs/curriculum/letter-vowel-foundations.json','utf8')).mnemonics;for(const m of records)assert.equal(GAME_VOWEL_NAMES[m.id],m.name);const formal=/\b(?:Qamatz|Patach|Hiriq|Chirik|Segol|Tsere|Holam|Cholam|Qubutz|Kubutz|Shuruk|Sheva|Hataf)\b/i; for(const mode of Object.keys(MODES))for(let n=1;n<40;n++)for(const q of makeRound(mode,seeded(n),false)){assert.doesNotMatch(q.prompt,formal);assert.doesNotMatch(q.explanation,formal);for(const o of q.options)if(!o.glyph||mode==='study')assert.doesNotMatch(o.label,formal);} });
