@@ -31,20 +31,16 @@ const markDescriptions={
   '\u05b9':'dot above', '\u05ba':'dot above', '\u05bb':'three diagonal dots below',
   '\u05bc':'dot inside', '\u05c1':'dot at upper right', '\u05c2':'dot at upper left',
 };
-// Accessible geometry rather than the answer name. Pointing is described literally.
-export function childPatternName(text){
-  return String(text).replaceAll('Vav with Cholam','Vav with the OH dot OVER it')
-    .replaceAll('Vav with Shuruk','Vav with the OOO ball in its belly')
-    .replaceAll('with Qamatz','with the AH stick with a handle below')
-    .replaceAll('with Patach','with the AH stick below')
-    .replaceAll('with Chirik','with the EEE pea under it')
-    .replaceAll('with Hiriq','with the EEE pea under it')
-    .replaceAll('with Segol','with the EH three eggs below')
-    .replaceAll('with Tsere','with the AY two dots below');
-}
-export function describePattern(glyph) {
-  return Array.from(glyph.normalize('NFD')).map(ch=>shapeDescriptions[ch]??markDescriptions[ch]??'additional mark').join(', ');
-}
+// Mnemonic names are the game vocabulary, not positional explanations.
+export const GAME_VOWEL_NAMES=Object.freeze({
+ qamatz:'stick vowel with a handle',patach:'stick vowel',hiriq:'pea vowel',segol:'eggs vowel',tsere:'brake vowel',holam:'OH vowel',qubutz:'staircase vowel','vav-holam':'OH vowel',shuruk:'ball vowel',sheva:'tiny lights vowel','hataf-patach':'quick stick vowel','hataf-segol':'quick eggs vowel','hataf-qamatz':'quick handled stick vowel',
+});
+const aliases={'Vav with Cholam':'Vav with the OH vowel','Vav with Holam':'Vav with the OH vowel','Vav with Shuruk':'Vav with the ball vowel','Hiriq (Chirik)':'pea vowel','Hataf Patach':'quick stick vowel','Hataf Segol':'quick eggs vowel','Hataf Qamatz':'quick handled stick vowel',Qamatz:'stick vowel with a handle',Patach:'stick vowel',Hiriq:'pea vowel',Chirik:'pea vowel',Segol:'eggs vowel',Tsere:'brake vowel',Cholam:'OH vowel',Holam:'OH vowel',Kubutz:'staircase vowel',Qubutz:'staircase vowel',Shuruk:'ball vowel',Sheva:'tiny lights vowel'};
+export function childPatternName(text){return Object.entries(aliases).sort((a,b)=>b[0].length-a[0].length).reduce((value,[formal,mnemonic])=>value.replaceAll('with '+formal,'with the '+mnemonic).replaceAll(formal,mnemonic),String(text));}
+export function describePattern(glyph) {return Array.from(glyph.normalize('NFD')).map(ch=>shapeDescriptions[ch]??markDescriptions[ch]??'additional mark').join(', ');}
+// Scored options have neutral geometry and never announce vowel position or name.
+export function describeScoredPattern(glyph){const marks={'\u05b0':'two dots in a vertical pair','\u05b1':'three-dot group and two-dot pair','\u05b2':'line and two-dot pair','\u05b3':'line with stem and two-dot pair','\u05b4':'single dot','\u05b5':'two dots in a horizontal pair','\u05b6':'three dots in a triangle','\u05b7':'short line','\u05b8':'short line with stem','\u05b9':'single dot','\u05ba':'single dot','\u05bb':'three dots in a diagonal group','\u05bc':'single dot','\u05c1':'single dot','\u05c2':'single dot'};return Array.from(glyph.normalize('NFD')).map(ch=>shapeDescriptions[ch]??marks[ch]??'additional mark').join(', ');}
+export const PRACTICE_HINT='Compare the entire patterns carefully. This is practice rather than an unaided point.';
 export function shuffled(items,rng=Math.random) {
   const out=[...items];
   for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
@@ -78,7 +74,7 @@ function options(target,pool,count,rng) {
   if(unique.size!==count)throw Error('Not enough distinct options');
   return shuffled([...unique.values()],rng);
 }
-function cueLabel(p,formal){return formal?p.label:letterName[p.letter]+' with '+CHILD_CUES[p.vowel];}
+function cueLabel(p,formal){return formal?p.label:letterName[p.letter]+' with the '+GAME_VOWEL_NAMES[p.vowel];}
 function childOption(option,formal){return option.glyph&&!formal&&option.vowel?{...option,label:cueLabel(option,formal)}:option;}
 function recognition(target,count,rng,formal){
   const sameLetter=shuffled(patterns.filter(p=>p.letter===target.letter&&p.vowel!==target.vowel),rng);
@@ -87,8 +83,8 @@ function recognition(target,count,rng,formal){
   return {kind:'recognition',prompt:'Find '+cueLabel(target,formal)+'.',answer:target.id,options:options(target,similar,count,rng).map(o=>childOption(o,formal)),explanation:target.label+' is '+target.glyph+'. '+markHint(target.vowel),hint:markHint(target.vowel)};
 }
 function identifyMark(target,count,rng,formal){
-  const correct={id:target.vowel,label:formal?vowelById[target.vowel].name:CHILD_CUES[target.vowel]};
-  const rest=shuffled(BASIC_VOWELS.filter(id=>id!==target.vowel).map(id=>({id,label:formal?vowelById[id].name:CHILD_CUES[id]})),rng);
+  const correct={id:target.vowel,label:formal?vowelById[target.vowel].name:GAME_VOWEL_NAMES[target.vowel]};
+  const rest=shuffled(BASIC_VOWELS.filter(id=>id!==target.vowel).map(id=>({id,label:formal?vowelById[id].name:GAME_VOWEL_NAMES[id]})),rng);
   return {kind:'mark',prompt:'Which vowel mark is attached to this letter?',promptGlyph:target.glyph,answer:correct.id,options:options(correct,rest,count,rng),explanation:target.label+'. '+markHint(target.vowel),hint:'Look at the mark above or below the letter, rather than the letter itself.'};
 }
 function transferMark(target,count,rng,formal){
@@ -99,7 +95,7 @@ function transferMark(target,count,rng,formal){
 }
 function identifyVariant(target,count,rng,formal){
   const rest=shuffled(variantPatterns.filter(p=>p.letter===target.letter&&p.id!==target.id),rng);
-  return {kind:'variant',prompt:'Find '+(formal?target.label:target.label.split(' with ')[0]+' with '+CHILD_CUES[target.vowel])+'.',answer:target.id,options:options(target,rest,count,rng),explanation:target.glyph+' is '+target.label+'. Both the vowel and the consonant dot pattern matter.',hint:'Compare the inside dot or right/left top dot as well as the vowel.'};
+  return {kind:'variant',prompt:'Find '+(formal?target.label:target.label.split(' with ')[0]+' with the '+GAME_VOWEL_NAMES[target.vowel])+'.',answer:target.id,options:options(target,rest,count,rng),explanation:target.glyph+' is '+target.label+'. Both the vowel and the consonant dot pattern matter.',hint:'Compare the inside dot or right/left top dot as well as the vowel.'};
 }
 function finalQuestion(target,rng){
   const correct={id:target.letter,glyph:target.letter,label:'Final '+target.name};
@@ -110,14 +106,14 @@ function carrierQuestion(id,count,rng,formal){
   const pool=[{id:'vav-holam',letter:'ו',vowel:'vav-holam',glyph:'וֹ',label:'Vav with Holam'},
     {id:'shuruk',letter:'ו',vowel:'shuruk',glyph:'וּ',label:'Shuruk'},
     ...['qamatz','patach','hiriq','segol'].map(vowel=>({id:vowel,letter:'ו',vowel,glyph:makeSample('ו',vowel).display,label:'Vav with '+vowelById[vowel].name}))].filter(p=>p.id!==id);
-  const label=formal?target.label:CHILD_CUES[id];
+  const label=formal?target.label:GAME_VOWEL_NAMES[id];
   return {kind:'carrier',prompt:'Find '+label+'.',answer:id,options:options(target,shuffled(pool,rng),count,rng).map(p=>childOption(p,formal)),explanation:target.glyph+' carries the vowel itself. '+(id==='shuruk'?'OOO: the ball is in Vav’s belly.':'OH: the dot is OVER Vav.')+' ('+target.label+'.)',hint:CHILD_CUES[id]};
 }
 function extraMarkQuestion(id,rng,formal){
   const p={id,letter:'א',vowel:id,glyph:makeSample('א',id).display,label:'Aleph with '+vowelById[id].name};
   const ids=['sheva','hataf-patach','hataf-segol','hataf-qamatz','patach','segol','qamatz'];
   const others=shuffled(ids.filter(v=>v!==id),rng).map(v=>({id:v,letter:'א',vowel:v,glyph:makeSample('א',v).display,label:'Aleph with '+vowelById[v].name}));
-  return {kind:'extra-mark',prompt:'Find Aleph with '+(formal?vowelById[id].name:CHILD_CUES[id])+'.',answer:id,
+  return {kind:'extra-mark',prompt:'Find Aleph with '+(formal?vowelById[id].name:'the '+GAME_VOWEL_NAMES[id])+'.',answer:id,
     options:options(p,others,6,rng).map(o=>childOption(o,formal)),explanation:p.glyph+' is '+vowelById[id].name+'. '+CHILD_CUES[id]+'. '+vowelById[id].cue+'. Use your teacher’s model for complete words.',hint:'Compare the tiny stacked dots and any adjacent mark. These reduced signs are a shape exercise.'};
 }
 export function makeRound(mode='identify',rng=Math.random,formal=false){
@@ -125,13 +121,13 @@ export function makeRound(mode='identify',rng=Math.random,formal=false){
   // Start the first practice round with the familiar exact example; the answer slot is shuffled.
   const first=patternMap.get('א:qamatz');
   const rest=shuffled(patterns.filter(p=>p!==first),rng);
-  if(mode==='study'||mode==='identify')return [...[first,...rest.slice(0,config.rounds-3)].map(p=>recognition(p,config.choices,rng,formal)),carrierQuestion('shuruk',config.choices,rng,formal),carrierQuestion('vav-holam',config.choices,rng,formal)];
+  if(mode==='study'||mode==='identify'){const questions=[...[first,...rest.slice(0,config.rounds-3)].map(p=>recognition(p,config.choices,rng,formal)),carrierQuestion('shuruk',config.choices,rng,formal),carrierQuestion('vav-holam',config.choices,rng,formal)];return questions.map(q=>mode==='study'?{...q,options:q.options.map(o=>!formal&&o.vowel?{...o,label:o.label+' · '+CHILD_CUES[o.vowel]}:o)}:{...q,hint:PRACTICE_HINT});}
   const variants=shuffled(variantPatterns,rng),endings=shuffled(finals,rng);
   const mixed=[recognition(first,6,rng,formal),identifyMark(rest[0],6,rng,formal),transferMark(rest[1],6,rng,formal),
     identifyVariant(variants[0],6,rng,formal),finalQuestion(endings[0],rng),transferMark(rest[2],6,rng,formal),
     carrierQuestion('shuruk',6,rng,formal),carrierQuestion('vav-holam',6,rng,formal),identifyVariant(variants[1],6,rng,formal),
     finalQuestion(endings[1],rng),transferMark(rest[5],6,rng,formal),identifyMark(rest[6],6,rng,formal)];
-  return mode==='expert'?[...mixed,...shuffled(['sheva','hataf-patach','hataf-segol','hataf-qamatz'],rng).map(id=>extraMarkQuestion(id,rng,formal))]:mixed;
+  return (mode==='expert'?[...mixed,...shuffled(['sheva','hataf-patach','hataf-segol','hataf-qamatz'],rng).map(id=>extraMarkQuestion(id,rng,formal))]:mixed).map(q=>({...q,hint:PRACTICE_HINT}));
 }
 export function resultFor({answer,selected,hintUsed,scored}) {
   return {correct:answer===selected,point:Boolean(scored&&!hintUsed&&answer===selected)};

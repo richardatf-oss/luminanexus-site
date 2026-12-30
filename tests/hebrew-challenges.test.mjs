@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeRound, patterns, MODES, CHILD_CUES, describePattern, childPatternName, resultFor } from '../public/hebrew-challenge-model.js';
+import { makeRound, patterns, MODES, CHILD_CUES, GAME_VOWEL_NAMES, PRACTICE_HINT, describeScoredPattern, describePattern, childPatternName, resultFor } from '../public/hebrew-challenge-model.js';
 import { gardenChoices,gardenDeck,gardenDirection,GARDEN_MODES } from '../public/word-garden-model.js';
 import {readFileSync} from 'node:fs';
 function seeded(n){let state=n;return ()=>{state=(state*1664525+1013904223)>>>0;return state/2**32;};}
@@ -15,7 +15,7 @@ test('recognition opens with actual Aleph Qamatz and plausible distinct distract
   for(const o of q.options)assert.doesNotMatch(describePattern(o.glyph),/Aleph|Qamatz|Patach|Hiriq|Segol|Tsere/i);
  }
  const q=makeRound('identify',seeded(1))[0];
- assert.match(q.prompt,/AH.*doctor.*stick with a handle below/);
+ assert.equal(q.prompt,'Find Aleph with the stick vowel with a handle.');
  assert.doesNotMatch(q.prompt,/Qamatz/);
 });
 test('four levels scale, options never duplicate, each question has one exact answer',()=>{
@@ -45,7 +45,7 @@ test('teacher mnemonics distinct and formal terms opt-in, Vav carriers written c
  const carrier=makeRound('identify',seeded(7)).filter(q=>q.kind==='carrier');
  assert.equal(carrier[0].options.find(o=>o.id===carrier[0].answer).glyph,'וּ');
  assert.equal(carrier[1].options.find(o=>o.id===carrier[1].answer).glyph,'וֹ');
- assert.match(childPatternName('Shin with Qamatz'),/AH.*handle/);
+ assert.equal(childPatternName('Shin with Qamatz'),'Shin with the stick vowel with a handle');
  assert.doesNotMatch(childPatternName('Vav with Cholam'),/Cholam/);
 });
 test('guided learning does not score and hinted or wrong responses do not earn unaided points',()=>{
@@ -58,4 +58,16 @@ test('Word Garden all 35 curriculum stages remain bounded, unique, and usable in
    for(const [index,card] of deck.entries()){const direction=gardenDirection(mode,index),choices=gardenChoices(stage.cards,card,direction,GARDEN_MODES[mode].choices,seeded(9));assert.equal(choices.filter(c=>c.correct).length,1);assert.equal(new Set(choices.map(c=>c.label.normalize('NFC'))).size,choices.length);assert.ok(choices.every(c=>stage.cards.some(item=>(direction==='reverse'?item.hebrew:item.meaning)===c.label)));assert.ok(card.lessonId<=stage.throughLesson);}
  }
  assert.equal(gardenDirection('mixed',0),'read');assert.equal(gardenDirection('mixed',1),'reverse');
+});
+
+test('scored defaults and hints never expose vowel position; guided and review still teach',()=>{
+ assert.deepEqual(Object.values(GAME_VOWEL_NAMES).slice(0,9),['stick vowel with a handle','stick vowel','pea vowel','eggs vowel','brake vowel','OH vowel','staircase vowel','OH vowel','ball vowel']);
+ const clue=/\b(?:above|below|beneath|under|inside|over|belly|doctor|tongue-depressor)\b/i;
+ for(let n=1;n<50;n++)for(const mode of ['identify','transfer','expert'])for(const formal of [false,true])for(const q of makeRound(mode,seeded(n),formal)){
+  assert.doesNotMatch(q.prompt,clue);assert.equal(q.hint,PRACTICE_HINT);
+  for(const o of q.options){if(!o.glyph)assert.doesNotMatch(o.label,clue);else assert.doesNotMatch(describeScoredPattern(o.glyph).split(', ').slice(1).join(', '),/\b(?:above|below|beneath|under|inside|over|belly)\b/i);}
+ }
+ const example=makeRound('study',seeded(2))[0];assert.ok(example.options.find(o=>o.id===example.answer).label.includes('doctor'));
+ assert.match(makeRound('identify',seeded(2))[0].explanation,/doctor.*handle below/);
+ assert.equal(childPatternName('Yod with Chirik'),'Yod with the pea vowel');assert.equal(childPatternName('Bet with Patach'),'Bet with the stick vowel');assert.equal(childPatternName('Vav with Cholam'),'Vav with the OH vowel');
 });

@@ -1,5 +1,5 @@
 import { letters, finals, vowels, makeSample } from './letter-lab-model.js';
-import { describePattern, childPatternName } from './hebrew-challenge-model.js';
+import { describeScoredPattern, childPatternName } from './hebrew-challenge-model.js';
 
 const byId = id => document.getElementById(id);
 const shuffle = items => {
@@ -48,8 +48,8 @@ function choiceButton(container, { value, label, sample }, onChoose) {
   button.type = 'button';
   button.className = 'aleph-game-choice';
   button.dataset.value = value;
-  button.setAttribute('aria-label', sample ? describePattern(sample) : label);
-  if (sample) glyph(button, sample, describePattern(sample));
+  button.setAttribute('aria-label', sample ? describeScoredPattern(sample) : label);
+  if (sample) glyph(button, sample, describeScoredPattern(sample));
   else button.textContent = label;
   button.addEventListener('click', () => onChoose(button));
   container.append(button);
