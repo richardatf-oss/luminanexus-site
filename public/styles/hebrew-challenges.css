@@ -1,0 +1,27 @@
+.challenge-wrap{max-width:960px;margin:0 auto;padding:1.4rem clamp(.75rem,3vw,2rem) 3rem;color:#1d2d49}
+.challenge-wrap header{max-width:75ch;margin-bottom:1.5rem}
+.challenge-wrap h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12}
+.challenge-card{background:#fff;border:1px solid #c8d2e2;border-radius:18px;padding:clamp(1rem,3vw,2rem);box-shadow:0 6px 20px #14213d12}
+.challenge-card[hidden],.challenge-card [hidden]{display:none!important}
+.challenge-card label{display:block;font-weight:700;margin-bottom:.35rem}
+.challenge-card select{display:block;width:100%;max-width:34rem;border-radius:8px;padding:.7rem;font:inherit;background:white;color:#14213d}
+.challenge-card button{padding:.7rem 1rem;border:1.5px solid #7286a4;border-radius:11px;cursor:pointer;font:inherit;font-weight:700;background:#f5f8fc;color:#14213d;min-height:44px;touch-action:manipulation}
+.challenge-card button:hover:not(:disabled){background:#e8eff8}
+.challenge-card button:focus-visible,.challenge-card select:focus-visible,.challenge-card h2:focus-visible{outline:3px solid #a16a27;outline-offset:3px}
+.challenge-card button.challenge-primary{background:#173d60;color:#fff;border-color:#173d60}
+.challenge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:.75rem;margin:1rem 0}
+.challenge-card .challenge-option{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;min-height:104px}
+.challenge-glyph{font:700 clamp(2.5rem,7vw,3.5rem)/1.4 "Frank Ruhl Libre",serif;unicode-bidi:isolate;color:#14213d}
+.challenge-name{font-size:.9rem}
+.challenge-card .challenge-option[data-result="correct"]{border-color:#1c6e48;background:#ecf7f0}
+.challenge-card .challenge-option[data-result="try"]{border-color:#955b20;background:#fff0d9}
+.challenge-card button:disabled{cursor:default;opacity:1}
+.challenge-progress{color:#425775;font-weight:700}
+.challenge-feedback{min-height:2.4em;line-height:1.5}
+.challenge-feedback[data-result="correct"]{color:#185b39}
+.challenge-feedback[data-result="try"]{color:#805019}
+.challenge-actions{display:flex;flex-wrap:wrap;gap:.65rem}
+.challenge-card li{margin:.5rem 0}
+
+.challenge-card .challenge-toggle{margin:.85rem 0;display:flex;gap:.5rem;align-items:center;font-weight:500}
+.challenge-toggle input{width:1.2rem;height:1.2rem}

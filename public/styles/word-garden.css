@@ -68,3 +68,6 @@ button,select{font:inherit}
 .wg-practice-review li{margin:.55rem 0;overflow-wrap:anywhere}
 .wg-practice-review bdi{font-family:"Frank Ruhl Libre",David,serif;font-size:1.35rem}
 .wg-practice-review a{color:var(--wg-blue-dark);text-underline-offset:.2em}
+
+.wg-choice.is-hebrew{font-family:"Frank Ruhl Libre",serif;font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.5;unicode-bidi:isolate}
+#garden-mode{display:block;max-width:100%;width:min(100%,31rem);font:inherit;padding:.65rem;margin:.4rem 0 .75rem;border:1px solid #8b9fa4;border-radius:8px;background:#fff;color:#14213d}

@@ -1,4 +1,5 @@
 import { letters, finals, vowels, makeSample } from './letter-lab-model.js';
+import { describePattern, childPatternName } from './hebrew-challenge-model.js';
 
 const byId = id => document.getElementById(id);
 const shuffle = items => {
@@ -28,7 +29,7 @@ const buildWords = [
   { id: 'came', word: 'בָּא', reading: 'Ba', meaning: 'came', pieces: [{ id: 'bet-qamatz', glyph: 'בָּ', label: 'Bet with Qamatz' }, { id: 'aleph', glyph: 'א', label: 'Aleph' }] },
   { id: 'light', word: 'אוֹר', reading: 'Or', meaning: 'light', pieces: [{ id: 'aleph', glyph: 'א', label: 'Aleph' }, { id: 'vav-cholam', glyph: 'וֹ', label: 'Vav with Cholam' }, { id: 'resh', glyph: 'ר', label: 'Resh' }] },
   { id: 'peace', word: 'שָׁלוֹם', reading: 'Shalom', meaning: 'peace or hello', pieces: [{ id: 'shin-qamatz', glyph: 'שָׁ', label: 'Shin with Qamatz' }, { id: 'lamed', glyph: 'ל', label: 'Lamed' }, { id: 'vav-cholam', glyph: 'וֹ', label: 'Vav with Cholam' }, { id: 'final-mem', glyph: 'ם', label: 'Final Mem' }] },
-  { id: 'house', word: 'בַּיִת', reading: 'Bayit', meaning: 'house', pieces: [{ id: 'bet-patach', glyph: 'בַּ', label: 'Bet with Patach' }, { id: 'yod', glyph: 'י', label: 'Yod' }, { id: 'tav', glyph: 'ת', label: 'Tav' }] },
+  { id: 'house', word: 'בַּיִת', reading: 'Bayit', meaning: 'house', pieces: [{ id: 'bet-patach', glyph: 'בַּ', label: 'Bet with Patach' }, { id: 'yod-hiriq', glyph: 'יִ', label: 'Yod with Hiriq' }, { id: 'tav', glyph: 'ת', label: 'Tav' }] },
 ];
 const buildPieceCatalog = [...new Map(buildWords.flatMap(item => item.pieces).map(item => [item.id, item])).values()];
 
@@ -47,8 +48,8 @@ function choiceButton(container, { value, label, sample }, onChoose) {
   button.type = 'button';
   button.className = 'aleph-game-choice';
   button.dataset.value = value;
-  button.setAttribute('aria-label', label);
-  if (sample) glyph(button, sample, label);
+  button.setAttribute('aria-label', sample ? describePattern(sample) : label);
+  if (sample) glyph(button, sample, describePattern(sample));
   else button.textContent = label;
   button.addEventListener('click', () => onChoose(button));
   container.append(button);
@@ -144,7 +145,7 @@ makeGame({
   nextLabel: 'Next vowel',
   allItems: vowels,
   newDeck: () => shuffle(vowels),
-  makeQuestion(node, target) { node.textContent = `Find the mark named ${target.name}${target.contextual ? ' (shape only)' : ''}.`; },
+  makeQuestion(node, target) { node.textContent = 'Find the mark: '+childPatternName(target.name)+(target.contextual?' (shape only)':'')+'.'; },
   makeChoices(target, render) {
     const options = takeChoices(vowels, target);
     render(options.map(item => {
@@ -231,7 +232,7 @@ function makeWordBuilder() {
     options.forEach(item => choiceButton(choices, { value: item.id, label: item.label, sample: item.glyph }, button => {
       if (step >= target.pieces.length) return;
       if (item.id !== target.pieces[step]?.id) {
-        status.textContent = `Look again. The next piece from the right is ${target.pieces[step].label}.`;
+        status.textContent = 'Look again. Read the pieces from the right before choosing.';
         status.dataset.result = 'try';
         return;
       }
@@ -249,8 +250,8 @@ function makeWordBuilder() {
         next.hidden = false;
         next.focus();
       } else {
-        status.textContent = `Good. Continue with ${target.pieces[step].label}.`;
-        choices.querySelector(`[data-value="${target.pieces[step].id}"]`)?.focus();
+        status.textContent = 'Good. Choose the next piece in reading order.';
+        choices.querySelector('button:not(:disabled)')?.focus();
       }
     }));
   }

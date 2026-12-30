@@ -2,7 +2,7 @@
 const CACHE_PREFIX='lumina-app-offline-';
 const CACHE=CACHE_PREFIX+'v1';
 const OFFLINE='/offline-app.html';
-const PUBLIC_ROUTES=new Set(["/", "/index.html", "/231-gates.html", "/about.html", "/aleph-track.html", "/bet-track.html", "/bridge-campaign.html", "/bridge-of-letters.html", "/discover.html", "/gematria.html", "/gimel-track.html", "/hidden-threads.html", "/jewish-study.html", "/letter-lab.html", "/letter-vowel-foundations.html", "/noahide-parcha.html", "/placement-quick-check.html", "/root-explorer.html", "/script-museum.html", "/sources.html", "/study.html", "/teacher-guide.html", "/teacher-resources.html", "/torah-engine.html", "/week-1-teaching-packet.html", "/word-garden.html", "/install-app.html"]);
+const PUBLIC_ROUTES=new Set(["/", "/index.html", "/231-gates.html", "/about.html", "/aleph-track.html", "/bet-track.html", "/bridge-campaign.html", "/bridge-of-letters.html", "/discover.html", "/gematria.html", "/gimel-track.html", "/hidden-threads.html", "/jewish-study.html", "/letter-lab.html", "/letter-vowel-foundations.html", "/noahide-parcha.html", "/placement-quick-check.html", "/root-explorer.html", "/script-museum.html", "/sources.html", "/study.html", "/teacher-guide.html", "/teacher-resources.html", "/torah-engine.html", "/week-1-teaching-packet.html", "/word-garden.html", "/install-app.html", "/hebrew-challenges.html"]);
 // Netlify serves the same public documents at extensionless URLs.
 // Derive only exact aliases from the existing allowlist, never arbitrary paths.
 const PUBLIC_NAVIGATIONS=new Set([...PUBLIC_ROUTES,...[...PUBLIC_ROUTES].filter(path=>path.endsWith('.html')).map(path=>path.slice(0,-5))]);

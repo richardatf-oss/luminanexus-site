@@ -1,3 +1,4 @@
+import { GARDEN_MODES, gardenDirection, gardenChoices, gardenDeck } from './word-garden-model.js';
 (() => {
   const byId = (id) => document.getElementById(id);
   const lessonRange = byId('lesson-range');
@@ -9,7 +10,9 @@
   const feedback = byId('answer-feedback');
   const reviewLink = byId('review-lesson');
   const nextButton = byId('next-word');
-  const standardRoundLength = 5;
+  const modeControl = byId("garden-mode");
+  let mode = "read";
+  let direction = "read";
   let responses = [];
   let stages = [];
   let activeStage;
@@ -43,23 +46,13 @@
   }
 
   function buildChoiceCards(card) {
-    const distractorsByMeaning = new Map(activeStage.cards
-      .filter((item) => item.meaning !== card.meaning)
-      .map((item) => [item.meaning, item]));
-    const distractors = [...distractorsByMeaning.values()];
-    const selected = shuffle(distractors).slice(0, 2);
-    if (selected.length < 2) throw new Error('This lesson range needs more vocabulary to make a round.');
-    const options = shuffle([
-      {meaning: card.meaning, correct: true},
-      ...selected.map((item) => ({meaning: item.meaning, correct: false})),
-    ]);
-    let correctPosition = options.findIndex((option) => option.correct);
-    if (options.length > 1 && correctPosition === previousCorrectPosition) {
-      const alternate = (correctPosition + 1) % options.length;
-      [options[correctPosition], options[alternate]] = [options[alternate], options[correctPosition]];
-      correctPosition = alternate;
+    const options=gardenChoices(activeStage.cards,card,direction,GARDEN_MODES[mode].choices);
+    let correctPosition=options.findIndex(option=>option.correct);
+    if(options.length>1&&correctPosition===previousCorrectPosition){
+      const alternate=(correctPosition+1)%options.length;
+      [options[correctPosition],options[alternate]]=[options[alternate],options[correctPosition]];correctPosition=alternate;
     }
-    previousCorrectPosition = correctPosition;
+    previousCorrectPosition=correctPosition;
     return options;
   }
 
@@ -73,11 +66,16 @@
   function showQuestion() {
     answered = false;
     const card = deck[questionIndex];
+    direction=gardenDirection(mode,questionIndex);
     byId('round-counter').textContent = `Card ${questionIndex + 1} of ${deck.length}`;
     byId('lesson-source').textContent = `From Bet Lesson ${card.lessonId}`;
     const prompt=byId('hebrew-word');
-    prompt.textContent=card.hebrew;
-    prompt.classList.toggle('is-passage', /\s/u.test(card.hebrew));
+    prompt.textContent=direction==='reverse'?card.meaning:card.hebrew;
+    prompt.lang=direction==='reverse'?'en':'he';
+    prompt.dir=direction==='reverse'?'ltr':'rtl';
+    prompt.classList.toggle('is-passage',direction==='reverse'||/\s/u.test(card.hebrew));
+    byId('garden-instruction').textContent=direction==='reverse'?'Read the English meaning. Choose the matching Hebrew word or phrase.':'Read from right to left, then choose the meaning.';
+    choices.setAttribute('aria-label',direction==='reverse'?'Choose the Hebrew word or phrase':'Choose the word meaning');
     byId('round-progress').setAttribute('aria-valuemax',String(deck.length));
     byId('answer-choices').replaceChildren();
     feedback.hidden = true;
@@ -89,7 +87,8 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'wg-choice';
-      button.textContent = choice.meaning;
+      button.textContent = choice.label;
+      if(direction==='reverse'){button.lang='he';button.dir='rtl';button.classList.add('is-hebrew');}
       button.addEventListener('click', () => chooseAnswer(button, choice.correct, card));
       choices.append(button);
     }
@@ -105,7 +104,7 @@
     for (const button of choices.querySelectorAll('button')) {
       button.disabled = true;
       if (button === selectedButton) button.classList.add(correct ? 'is-correct' : 'is-practice');
-      if (button !== selectedButton && button.textContent === card.meaning) button.classList.add('is-correct');
+      if (button !== selectedButton && button.textContent === (direction==='reverse'?card.hebrew:card.meaning)) button.classList.add('is-correct');
     }
     const quote=document.createElement('bdi');
     quote.lang='he';quote.dir='rtl';quote.textContent=card.hebrew;
@@ -124,7 +123,7 @@
   function finishRound() {
     roundPanel.hidden = true;
     resultsPanel.hidden = false;
-    byId('final-score').textContent = `${blooms} of ${deck.length} meanings matched`;
+    byId('final-score').textContent = `${blooms} of ${deck.length} ${mode==='read'?'meanings':'cards'} matched`;
     byId('result-message').textContent = blooms === deck.length
       ? 'Wonderful reading. Your garden is full of blooms.'
       : 'Every card was useful practice. Review the missed cards, then grow another garden when you are ready.';
@@ -159,8 +158,9 @@
   }
   function startRound() {
     activeStage=stages.find(stage=>stage.throughLesson===Number(lessonRange.value));
-    if(!activeStage||activeStage.cards.length<standardRoundLength)return;
-    beginRound(shuffle(activeStage.cards).slice(0,standardRoundLength));
+    if(!activeStage||activeStage.cards.length<5)return;
+    mode=modeControl.value;
+    beginRound(gardenDeck(activeStage.cards,GARDEN_MODES[mode].length));
   }
 
   startButton.addEventListener('click', startRound);

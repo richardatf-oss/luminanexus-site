@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/styles/site-navigation.css">
   <link rel="stylesheet" href="/styles/word-garden.css?v=20261225-1">
   <script src="/site-navigation.js" defer></script>
-  <script src="/word-garden.js?v=20261225-1" defer></script>
+  <script type="module" src="/word-garden.js?v=20261230-1"></script>
 <meta name="theme-color" content="#14213d"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app-icons/apple-touch-icon.png"><script src="/app-install.js" defer></script></head>
 <body>
   <luminanexus-navigation></luminanexus-navigation>
@@ -18,7 +18,7 @@
       <p class="wg-eyebrow">Ivrit HaOr · Bet Track game</p>
       <h1>Word Garden</h1>
       <p class="wg-lead">Read a Hebrew word. Choose its meaning. Grow your garden.</p>
-      <p><strong>Goal:</strong> Complete five reading cards from lessons you have finished. Read each word or phrase first, choose its meaning, and practice missed cards if needed. Your score is practice, not a ranking.</p>
+      <p><strong>Goal:</strong> Complete a short or longer round of reading cards from lessons you have finished. Read each word or phrase first, choose its meaning, and practice missed cards if needed. Your score is practice, not a ranking.</p>
       <p>No timer and no lives to lose. Take your time sounding out each word.</p>
     </div>
   </header>
@@ -28,7 +28,7 @@
     <section class="wg-card" aria-labelledby="game-title">
       <div class="wg-card-heading">
         <div>
-          <p class="wg-eyebrow">A five-card round</p>
+          <p class="wg-eyebrow">Choose the kind of practice</p>
           <h2 id="game-title">Practice words you have learned</h2>
         </div>
         <span class="wg-badge" aria-hidden="true">א · ב</span>
@@ -43,7 +43,7 @@
           </select>
           <button class="wg-button wg-button-primary" id="start-round" type="button" disabled>Start a round</button>
         </div>
-        <p class="wg-small-note">Your score stays on this page. Nothing is saved or ranked.</p>
+        <label for="garden-mode">Challenge mode</label><select id="garden-mode"><option value="read">Read Hebrew → meaning · 5 cards</option><option value="reverse">Meaning → Hebrew · up to 10 cards</option><option value="mixed">Mixed reading &amp; recall · up to 15 cards</option></select><p class="wg-small-note">Longer rounds use only the vocabulary already taught at your selected lesson. More choices appear as your vocabulary grows.</p><p class="wg-small-note">Your score stays on this page. Nothing is saved or ranked.</p>
         <p class="wg-error" id="load-error" role="status" aria-live="polite" hidden></p>
       </div>
 
@@ -58,7 +58,7 @@
         <div class="wg-word-card">
           <p class="wg-eyebrow" id="lesson-source">From Bet Lesson 1</p>
           <p class="wg-hebrew" id="hebrew-word" lang="he" dir="rtl" tabindex="-1">אִמָּא</p>
-          <p class="wg-instruction">Read from right to left, then choose the meaning.</p>
+          <p class="wg-instruction" id="garden-instruction">Read from right to left, then choose the meaning.</p>
         </div>
         <div class="wg-choices" id="answer-choices" role="group" aria-label="Choose the word meaning"></div>
         <div class="wg-feedback" id="answer-feedback" role="status" aria-live="polite" hidden></div>

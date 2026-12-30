@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { selectedTorahReference, loadStudyPassage, checkHebrewWordField } from '../netlify/functions/lib/studyPassage.js';
+import { selectedTorahReference, loadStudyPassage, checkHebrewWordField, passageShape, validateStudyPassage } from '../netlify/functions/lib/studyPassage.js';
 import { handler } from '../netlify/functions/chavruta.js';
 
 const source = {
-  ref: 'Genesis 37:1-11',
+  ref: 'Genesis 37:1-11', indexTitle:'Genesis', sections:['37','1'],toSections:['37','11'],isSpanning:false,warnings:[],
   versions: [
-    { language: 'he', text: ['יוֹסֵ֞ף', 'כְּתֹ֥נֶת פַּסִּֽים'] },
-    { language: 'en', text: ['Joseph', 'An ornamented tunic'] },
+    { language: 'he', text: ['יוֹסֵ֞ף', 'כְּתֹ֥נֶת פַּסִּֽים', ...Array(9).fill('א')] },
+    { language: 'en', text: ['Joseph', 'An ornamented tunic', ...Array(9).fill('Synthetic fixture')] },
   ],
 };
 
@@ -27,7 +27,9 @@ test('the exact range is fetched from the bilingual source and empty or mismatch
     requested = url; return { ok: true, json: async () => source };
   } });
   assert.match(requested, /api\/v3\/texts\/Genesis%2037%3A1-11/);
-  assert.deepEqual(evidence.en, ['Joseph', 'An ornamented tunic']);
+  assert.deepEqual(evidence.en, source.versions[1].text);
+  assert.equal(evidence.verseRefs.length,11);
+  assert.deepEqual(evidence.missing,{he:[],en:[]});
   assert.equal(evidence.reference, 'Genesis 37:1-11');
   for (const invalid of [null, { ...source, ref: 'Genesis 37:12-22' }, { ...source, versions: [] }]) {
     await assert.rejects(() => loadStudyPassage('Genesis 37:1-11', {
@@ -46,7 +48,7 @@ test('Hebrew output must match source spelling and vowels; cantillation is optio
   assert.match(checkHebrewWordField(exact, null), /Choose a word directly/);
 });
 
-function mockService(context, { sourceAvailable = true, calendarAvailable = true } = {}) {
+function mockService(context, { sourceAvailable = true, calendarAvailable = true, payload = source } = {}) {
   const originalFetch = globalThis.fetch;
   const originalKey = process.env.OPENAI_API_KEY;
   context.after(() => {
@@ -57,7 +59,7 @@ function mockService(context, { sourceAvailable = true, calendarAvailable = true
   process.env.OPENAI_API_KEY = 'test-key';
   const state = { modelCalls: 0, prompt: '' };
   globalThis.fetch = async (url, options) => {
-    if (url.includes('/api/v3/texts/')) return { ok: sourceAvailable, json: async () => source };
+    if (url.includes('/api/v3/texts/')) return { ok: sourceAvailable, json: async () => payload };
     if (url.includes('/api/calendars')) {
       const params = new URL(url).searchParams;
       const date = `${params.get('year')}-${params.get('month')}-${params.get('day')}`;
@@ -106,4 +108,71 @@ test('a calendar outage still permits study of a loaded named passage without cl
   assert.match(state.prompt, /Selected passage text from Sefaria/);
   assert.match(state.prompt, /Calendar verification is unavailable/);
   assert.doesNotMatch(state.prompt, /Verified calendar data from Sefaria/);
+});
+
+test('reject mislabeled coordinates, truncation in either language, warnings and duplicate editions', () => {
+  const variants = [
+    {...source, sections:['37','12'],toSections:['37','22']},
+    {...source, indexTitle:'Exodus'},
+    {...source, isSpanning:true},
+    {...source, warnings:[{message:'fixture warning'}]},
+    {...source, warnings:undefined},
+    {...source, versions:[{language:'he',text:['א','ב']},{language:'en',text:['one','two']}]},
+    {...source, versions:[source.versions[0],{language:'en',text:['one']}]},
+    {...source, versions:[...source.versions,source.versions[0]]},
+  ];
+  for(const value of variants) assert.throws(()=>validateStudyPassage(value,source.ref));
+  assert.throws(()=>passageShape('Genesis 37:36-37'));
+  assert.throws(()=>passageShape('Genesis 37:11-1'));
+});
+
+test('live-provider spanning geometry preserves chapter boundaries and rejects equal truncation',()=>{
+  const ref='Genesis 36:41-37:2';
+  const payload={ref,indexTitle:'Genesis',sections:['36','41'],toSections:['37','2'],isSpanning:true,warnings:[],
+    versions:[{language:'he',text:[['א','ב','ג'],['ד','ה']]},{language:'en',text:[['first','second','third'],['fourth','fifth']]}]};
+  const evidence=validateStudyPassage(payload,ref);
+  assert.deepEqual(evidence.verseRefs,['Genesis 36:41','Genesis 36:42','Genesis 36:43','Genesis 37:1','Genesis 37:2']);
+  assert.equal(evidence.he.length,5);
+  const malformed={...payload,versions:[{language:'he',text:[['א','ב'],['ד','ה']]},{language:'en',text:[['first','second'],['fourth','fifth']]}]};
+  assert.throws(()=>validateStudyPassage(malformed,ref));
+  assert.throws(()=>validateStudyPassage({...payload,versions:[{language:'he',text:['א','ב','ג','ד','ה']}]},ref));
+});
+
+test('single-text provider response and explicit omissions retain actual source coordinates',()=>{
+  const single={ref:'Psalms 23:1',indexTitle:'Psalms',sections:['23','1'],toSections:['23','1'],isSpanning:false,warnings:[],
+    versions:[{language:'he',text:'מִזְמוֹר'}]};
+  const evidence=validateStudyPassage(single,single.ref);
+  assert.deepEqual(evidence.verseRefs,['Psalms 23:1']);
+  assert.deepEqual(evidence.en,['']);
+  assert.deepEqual(evidence.missing,{he:[],en:['Psalms 23:1']});
+  const joshua={ref:'Joshua 21:35-38',indexTitle:'Joshua',sections:['21','35'],toSections:['21','38'],isSpanning:false,warnings:[],
+    versions:[{language:'he',text:['א','—','—','ב']},{language:'en',text:['one','--','--','four']}]};
+  const gaps=validateStudyPassage(joshua,joshua.ref);
+  assert.deepEqual(gaps.he,['א','','','ב']);
+  assert.deepEqual(gaps.en,['one','','','four']);
+  assert.deepEqual(gaps.missing,{he:['Joshua 21:36','Joshua 21:37'],en:['Joshua 21:36','Joshua 21:37']});
+  assert.equal(gaps.verseRefs.at(-1),'Joshua 21:38');
+});
+
+test('incomplete provider evidence returns a retry instead of an AI answer in both source-based entry points',async context=>{
+  const payload={...source,versions:[{language:'he',text:['א','ב']},{language:'en',text:['one','two']}]};
+  const state=mockService(context,{payload});
+  for(const mode of ['noahide-parcha','source-library','judaism-study']){
+    const response=await handler({httpMethod:'POST',body:JSON.stringify({question:'Study Genesis 37:1-11',mode})});
+    assert.equal(response.statusCode,503,mode);
+    assert.match(JSON.parse(response.body).error,/retry/i);
+  }
+  assert.equal(state.modelCalls,0);
+});
+
+test('source-based model prompt labels coordinate-preserving missing verses explicitly',async context=>{
+  const payload={ref:'Joshua 21:35-38',indexTitle:'Joshua',sections:['21','35'],toSections:['21','38'],isSpanning:false,warnings:[],
+    versions:[{language:'he',text:['א','—','—','ב']},{language:'en',text:['one','--','--','four']}]};
+  const state=mockService(context,{payload});
+  const response=await handler({httpMethod:'POST',body:JSON.stringify({question:'Study Joshua 21:35-38',mode:'source-library'})});
+  assert.equal(response.statusCode,200);
+  assert.equal(state.modelCalls,1);
+  assert.match(state.prompt,/"verseRefs":\["Joshua 21:35","Joshua 21:36","Joshua 21:37","Joshua 21:38"\]/);
+  assert.match(state.prompt,/"missing":\{"he":\["Joshua 21:36","Joshua 21:37"\],"en":\["Joshua 21:36","Joshua 21:37"\]\}/);
+  assert.match(state.prompt,/never reconstruct or quote missing verse content/);
 });

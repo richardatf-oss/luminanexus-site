@@ -25,6 +25,7 @@ const navigation = [
     ["Gematria calculator", "/gematria.html"],
   ]},
   { label: "Play", links: [
+    ["Hebrew Challenge Lab", "/hebrew-challenges.html"],
     ["Blaze · Three adventures", "/bridge-campaign.html"],
     ["Lantern Bridge", "/bridge-of-letters.html"],
     ["Word Garden", "/word-garden.html"],
