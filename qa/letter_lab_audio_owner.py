@@ -44,7 +44,7 @@ with sync_playwright() as p:
   expect(page.locator('#speech-status')).to_contain_text('Another audio tool')
   reader.locator('summary').click()
   page.get_by_role('button',name='Chet',exact=True).click()
-  page.get_by_role('button',name='Patach',exact=True).click()
+  page.locator('#vowels [data-vowel-id=patach]').click()
   assert page.locator('#vowel-shape').inner_text()=='חַ'
   assert page.evaluate('!requests[0].signal.aborted')
   # A deliberate Hear request can replace narration; old response cannot play.

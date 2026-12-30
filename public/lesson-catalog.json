@@ -35,7 +35,7 @@
       "title": "Aleph: The First Silent Carrier",
       "goal": "Aleph carries a vowel mark in these examples; hear the modeled ahhh sound without adding an Aleph consonant.",
       "practice": [
-        "Circle Patach and box Qamatz.",
+        "Circle ahh vowel (the stick) and box ahh vowel (the stick has a handle).",
         "Point to א then the mark below; say ahhh for אַ and אָ."
       ],
       "href": "/aleph-track.html#lesson-4"
@@ -56,14 +56,14 @@
       "goal": "Recognize Aleph and Ayin, then pair them with the two ahhh marks.",
       "practice": [
         "Sort Aleph and Ayin letter cards.",
-        "Pair each letter with a Stick Vowel and explain which part gives the sound."
+        "Pair each letter with an ahh vowel (the stick) and explain which part gives the sound."
       ],
       "href": "/aleph-track.html#lesson-6"
     },
     {
       "id": 7,
       "title": "Bet and Vet: The Dot Matters",
-      "goal": "Distinguish Bet’s inside dot from Vet’s open center; learn the Pea Vowel beneath the letter.",
+      "goal": "Distinguish Bet’s inside dot from Vet’s open center; learn the eee vowel (the pea) beneath the letter.",
       "practice": [
         "Circle the Bet ball and underline the Pea below.",
         "Read בִּ and בִ after naming the inside dot and the beneath dot."
@@ -122,8 +122,8 @@
     },
     {
       "id": 13,
-      "title": "The Dot Over and Vav-Cholam: Oh",
-      "goal": "Cholam is the dot over a letter; Vav-Cholam carries the oh sound.",
+      "title": "oh vowel (the dot): the dot over the letter",
+      "goal": "Read the oh vowel (the dot) and the Vav-carried OH pattern.",
       "practice": [
         "Point to the dot over the letter in בֹּ and name oh.",
         "Find the dot over Vav in בוֹ and compare the two oh patterns."
@@ -146,7 +146,7 @@
       "goal": "Recognize Yod as a small but important letter.",
       "practice": [
         "Find Yod without relying on its place in a row.",
-        "Trace י and blend יַ using the already taught Patach."
+        "Trace י and blend יַ using the already taught ahh vowel (the stick)."
       ],
       "href": "/aleph-track.html#lesson-15"
     },
@@ -162,11 +162,11 @@
     },
     {
       "id": 17,
-      "title": "Name-Building Review and the Three Eggs",
-      "goal": "Recognize Yod, Vav, and Hey; introduce Segol, the Three Eggs eh vowel.",
+      "title": "Name-building review and the eh vowel (the eggs)",
+      "goal": "Recognize Yod, Vav, and Hey; introduce the eh vowel (the eggs) (EH).",
       "practice": [
         "Compare Yod, Vav, and Hey by size and opening.",
-        "Count the three Segol dots; read בֶּ and מֶ as eh."
+        "Count the three eggs; read בֶּ and מֶ as EH."
       ],
       "href": "/aleph-track.html#lesson-17"
     },
@@ -242,10 +242,10 @@
     },
     {
       "id": 25,
-      "title": "The OOOH Vowel Pair: Kubutz and Vav-Shuruk",
-      "goal": "Kubutz is the three-dot staircase “OOOH belly”; Vav with its middle dot (Shuruk) also says oo.",
+      "title": "The OOO pair: staircase and ball",
+      "goal": "Read the ooo vowel (the staircase) and ooo vowel (the ball).",
       "practice": [
-        "Count the three Kubutz dots in בֻ and trace their staircase.",
+        "Count the three ooo vowel (the staircase) dots in בֻ and trace their staircase.",
         "Point to the dot inside וּ in בוּ; compare the two oo patterns."
       ],
       "href": "/aleph-track.html#lesson-25"
@@ -303,7 +303,7 @@
     {
       "id": 31,
       "title": "Simple Word: Or — Light",
-      "goal": "Decode אוֹר and connect it to light; Vav-Cholam was taught earlier.",
+      "goal": "Decode אוֹר and connect it to light; oh vowel carried by Vav was taught earlier.",
       "practice": [
         "Cover the gloss and picture; decode אוֹר.",
         "Uncover the meaning and explain which mark cues oh."
@@ -437,7 +437,7 @@
     },
     {
       "id": 4,
-      "title": "Read the belly vowel oo",
+      "title": "Read the staircase and ball vowels (OOO)",
       "goal": "Read both oo patterns and decode two pictured words.",
       "practice": [
         "Find the belly dot and the three-dot staircase.",
@@ -448,7 +448,7 @@
     },
     {
       "id": 5,
-      "title": "Read eh and ay carefully",
+      "title": "Compare the eggs and brake vowels",
       "goal": "Distinguish the three eggs from the two side-by-side dots.",
       "practice": [
         "Point to each vowel and say eh or the class ay cue.",
@@ -637,7 +637,7 @@
     {
       "id": 22,
       "title": "Read a city word",
-      "goal": "Blend the hiriq sound with familiar Yud and Resh.",
+      "goal": "Blend the eee vowel (the pea) sound with familiar Yud and Resh.",
       "practice": [
         "Point to the rightmost letter first, then move left as you read.",
         "Say the word or phrase aloud: ir.",
@@ -1035,7 +1035,7 @@
     {
       "id": 27,
       "title": "Read King",
-      "goal": "Final Kaf ך appears at the end. The small sheva here closes the word; follow the teacher’s model.",
+      "goal": "Final Kaf ך appears at the end. The small tiny lights vowel (short or silent) here closes the word; follow the teacher’s model.",
       "practice": [
         "Read the word, then point to final ך. Do not add another syllable."
       ],

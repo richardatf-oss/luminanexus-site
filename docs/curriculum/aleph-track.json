@@ -30,7 +30,8 @@
       "answer": 0,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
       "feedback": "Correct. Start Hebrew at the right edge and move toward the left.",
-      "direction_demo": true
+      "direction_demo": true,
+      "vowel_recall": []
     },
     {
       "id": 2,
@@ -58,7 +59,8 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize that Hebrew has its own letter shapes and names."
+      "feedback": "Correct. Recognize that Hebrew has its own letter shapes and names.",
+      "vowel_recall": []
     },
     {
       "id": 3,
@@ -87,7 +89,8 @@
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
       "feedback": "Correct. Track a Hebrew line from right to left, one word at a time.",
-      "direction_demo": true
+      "direction_demo": true,
+      "vowel_recall": []
     },
     {
       "id": 4,
@@ -96,14 +99,14 @@
       "goal": "Aleph carries a vowel mark in these examples; hear the modeled ahhh sound without adding an Aleph consonant.",
       "teach": [
         "Aleph does not add a consonant sound in these examples; it carries the vowel.",
-        "Patach is the Stick Vowel and Qamatz the Stick with a Handle. Point below the letter; both say ahhh in today’s examples."
+        "The ahh vowel (the stick) and ahh vowel (the stick has a handle) both say AH here. Imagine the doctor’s tongue depressor; say AH as you point to each mark."
       ],
       "examples": [
         "אַ  אָ",
-        "Patach · Qamatz"
+        "ahh vowel (the stick) · ahh vowel (the stick has a handle)"
       ],
       "practice": [
-        "Circle Patach and box Qamatz.",
+        "Circle ahh vowel (the stick) and box ahh vowel (the stick has a handle).",
         "Point to א then the mark below; say ahhh for אַ and אָ."
       ],
       "check": "Point to Aleph and its vowel mark, then say the modeled ahhh sound.",
@@ -114,8 +117,12 @@
         "The vowel mark is part of the picture"
       ],
       "answer": 0,
-      "teacher_note": "Model the Stick Vowel patach and Stick with Handle qamatz with an ahhh sound for these examples. The cue names are memory aids, not formal vowel definitions.",
-      "feedback": "Correct. The vowel mark supplies the modeled sound carried by Aleph."
+      "teacher_note": "Teacher reference: Patach and Qamatz. Qamatz can sound O in particular words. The shapes are memory cues, not formal definitions.",
+      "feedback": "Correct. The vowel mark supplies the modeled sound carried by Aleph.",
+      "vowel_recall": [
+        "patach",
+        "qamatz"
+      ]
     },
     {
       "id": 5,
@@ -143,7 +150,11 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Ayin is a distinct letter; use a gentle class pronunciation and respect tradition differences."
+      "feedback": "Correct. Ayin is a distinct letter; use a gentle class pronunciation and respect tradition differences.",
+      "vowel_recall": [
+        "patach",
+        "qamatz"
+      ]
     },
     {
       "id": 6,
@@ -160,7 +171,7 @@
       ],
       "practice": [
         "Sort Aleph and Ayin letter cards.",
-        "Pair each letter with a Stick Vowel and explain which part gives the sound."
+        "Pair each letter with an ahh vowel (the stick) and explain which part gives the sound."
       ],
       "check": "Recognize Aleph and Ayin, then pair them with the two ahhh marks.",
       "question": "Which Hebrew form or cue did we practice in “Silent Carriers Review: Aleph and Ayin”?",
@@ -171,16 +182,20 @@
       ],
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize Aleph and Ayin, then pair them with the two ahhh marks."
+      "feedback": "Correct. Recognize Aleph and Ayin, then pair them with the two ahhh marks.",
+      "vowel_recall": [
+        "patach",
+        "qamatz"
+      ]
     },
     {
       "id": 7,
       "title": "Bet and Vet: The Dot Matters",
       "focus": "בִּ בִ",
-      "goal": "Distinguish Bet’s inside dot from Vet’s open center; learn the Pea Vowel beneath the letter.",
+      "goal": "Distinguish Bet’s inside dot from Vet’s open center; learn the eee vowel (the pea) beneath the letter.",
       "teach": [
         "Bet has a dot inside—the ball—and Vet has an open center—the void.",
-        "The Pea Vowel is one dot beneath a letter and says eee. The dot inside Bet and the dot below it do different jobs."
+        "The eee vowel (the pea) is one tiny pea under the letter, like the Princess and the Pea. Say EEE as in pea. Bet’s consonant dot is not a vowel."
       ],
       "examples": [
         "בִּ  בִ",
@@ -190,8 +205,8 @@
         "Circle the Bet ball and underline the Pea below.",
         "Read בִּ and בִ after naming the inside dot and the beneath dot."
       ],
-      "check": "Distinguish Bet’s inside dot from Vet’s open center; learn the Pea Vowel beneath the letter.",
-      "question": "Where is the Pea Vowel?",
+      "check": "Distinguish Bet’s inside dot from Vet’s open center; learn the eee vowel (the pea) beneath the letter.",
+      "question": "Where is the eee vowel (the pea)?",
       "options": [
         "Beneath the letter",
         "Inside the letter",
@@ -199,7 +214,10 @@
       ],
       "answer": 0,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Distinguish Bet’s inside dot from Vet’s open center; learn the Pea Vowel beneath the letter."
+      "feedback": "Correct. Distinguish Bet’s inside dot from Vet’s open center; learn the eee vowel (the pea) beneath the letter.",
+      "vowel_recall": [
+        "hiriq"
+      ]
     },
     {
       "id": 8,
@@ -227,7 +245,8 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Notice the dagesh dot inside a letter before saying its modeled consonant sound."
+      "feedback": "Correct. Notice the dagesh dot inside a letter before saying its modeled consonant sound.",
+      "vowel_recall": []
     },
     {
       "id": 9,
@@ -235,7 +254,7 @@
       "focus": "בַּת · בָּא",
       "goal": "Read two Bet examples that use the previously taught ahhh marks.",
       "teach": [
-        "Only use marks already introduced: Patach and Qamatz.",
+        "Only use marks already introduced: ahh vowel (the stick) and ahh vowel (the stick has a handle).",
         "Point to the letters from the right, blend each known part, then say the word."
       ],
       "examples": [
@@ -255,7 +274,12 @@
       ],
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Read two Bet examples that use the previously taught ahhh marks."
+      "feedback": "Correct. Read two Bet examples that use the previously taught ahhh marks.",
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "vav-holam"
+      ]
     },
     {
       "id": 10,
@@ -283,7 +307,8 @@
       ],
       "answer": 0,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize Mem in its regular form and its final form at a word’s end."
+      "feedback": "Correct. Recognize Mem in its regular form and its final form at a word’s end.",
+      "vowel_recall": []
     },
     {
       "id": 11,
@@ -311,7 +336,8 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. The right-side dot cues Shin; the left-side dot cues Sin."
+      "feedback": "Correct. The right-side dot cues Shin; the left-side dot cues Sin.",
+      "vowel_recall": []
     },
     {
       "id": 12,
@@ -339,27 +365,31 @@
       ],
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize Lamed by its tall stroke and blend it with known ahhh vowels."
+      "feedback": "Correct. Recognize Lamed by its tall stroke and blend it with known ahhh vowels.",
+      "vowel_recall": [
+        "patach",
+        "qamatz"
+      ]
     },
     {
       "id": 13,
-      "title": "The Dot Over and Vav-Cholam: Oh",
+      "title": "oh vowel (the dot): the dot over the letter",
       "focus": "בֹּ · בוֹ",
-      "goal": "Cholam is the dot over a letter; Vav-Cholam carries the oh sound.",
+      "goal": "Read the oh vowel (the dot) and the Vav-carried OH pattern.",
       "teach": [
-        "The Cholam dot above a letter cues oh: “Over says Ohhhver Oh.”",
-        "When the dot is above Vav, Vav-Cholam carries oh. Point to the mark before reading."
+        "Say OH! The dot over the letter is the oh vowel (the dot).",
+        "Vav may carry the oh vowel (the dot) too. Look at both patterns before reading."
       ],
       "examples": [
         "בֹּ (over dot: oh)",
-        "בוֹ (Vav-Cholam: oh)"
+        "בוֹ (oh vowel carried by Vav: oh)"
       ],
       "practice": [
         "Point to the dot over the letter in בֹּ and name oh.",
         "Find the dot over Vav in בוֹ and compare the two oh patterns."
       ],
-      "check": "Cholam is the dot over a letter; Vav-Cholam carries the oh sound.",
-      "question": "What sound does the Cholam dot cue here?",
+      "check": "oh vowel (the dot) is the dot over a letter; oh vowel carried by Vav carries the oh sound.",
+      "question": "What sound does the oh vowel (the dot) cue here?",
       "options": [
         "Oh",
         "Ah",
@@ -367,7 +397,11 @@
       ],
       "answer": 0,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Cholam is the dot over a letter; Vav-Cholam carries the oh sound."
+      "feedback": "Correct. Both OH patterns cue OH.",
+      "vowel_recall": [
+        "holam",
+        "vav-holam"
+      ]
     },
     {
       "id": 14,
@@ -380,7 +414,7 @@
       ],
       "examples": [
         "ו  וֹ",
-        "Vav · Vav-Cholam"
+        "Vav · oh vowel carried by Vav"
       ],
       "practice": [
         "Find Vav in a mixed letter row.",
@@ -395,7 +429,10 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize Vav in its upright shape and in a familiar vowel pattern."
+      "feedback": "Correct. Recognize Vav in its upright shape and in a familiar vowel pattern.",
+      "vowel_recall": [
+        "vav-holam"
+      ]
     },
     {
       "id": 15,
@@ -408,11 +445,11 @@
       ],
       "examples": [
         "י  יַ",
-        "Yod · Yod with Patach"
+        "Yod · Yod with ahh vowel (the stick)"
       ],
       "practice": [
         "Find Yod without relying on its place in a row.",
-        "Trace י and blend יַ using the already taught Patach."
+        "Trace י and blend יַ using the already taught ahh vowel (the stick)."
       ],
       "check": "Recognize Yod as a small but important letter.",
       "question": "Which Hebrew form or cue did we practice in “Yod: Small but Important”?",
@@ -423,7 +460,10 @@
       ],
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize Yod as a small but important letter."
+      "feedback": "Correct. Recognize Yod as a small but important letter.",
+      "vowel_recall": [
+        "patach"
+      ]
     },
     {
       "id": 16,
@@ -436,7 +476,7 @@
       ],
       "examples": [
         "ה  הַ",
-        "Hey · Hey with Patach"
+        "Hey · Hey with ahh vowel (the stick)"
       ],
       "practice": [
         "Point to the opening in Hey.",
@@ -451,27 +491,30 @@
       ],
       "answer": 0,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize Hey by its open shape and gentle breath sound."
+      "feedback": "Correct. Recognize Hey by its open shape and gentle breath sound.",
+      "vowel_recall": [
+        "patach"
+      ]
     },
     {
       "id": 17,
-      "title": "Name-Building Review and the Three Eggs",
+      "title": "Name-building review and the eh vowel (the eggs)",
       "focus": "בֶּ מֶ",
-      "goal": "Recognize Yod, Vav, and Hey; introduce Segol, the Three Eggs eh vowel.",
+      "goal": "Recognize Yod, Vav, and Hey; introduce the eh vowel (the eggs) (EH).",
       "teach": [
         "Yod, Vav, and Hey have distinct sizes and openings.",
-        "Segol is three dots beneath a letter: three eggs cue eh. Say the vowel after naming the letter and the mark."
+        "The eh vowel (the eggs) has three dots like three eggs. Say EH as in egg, then blend the letter and vowel."
       ],
       "examples": [
         "בֶּ  מֶ",
-        "Segol · Three Eggs eh"
+        "eh vowel (the eggs) · EH as in egg"
       ],
       "practice": [
         "Compare Yod, Vav, and Hey by size and opening.",
-        "Count the three Segol dots; read בֶּ and מֶ as eh."
+        "Count the three eggs; read בֶּ and מֶ as EH."
       ],
-      "check": "Recognize Yod, Vav, and Hey; introduce Segol, the Three Eggs eh vowel.",
-      "question": "How many dots make the Three Eggs vowel?",
+      "check": "Recognize Yod, Vav, and Hey and read the eh vowel (the eggs).",
+      "question": "How many dots make the eh vowel (the eggs)?",
       "options": [
         "One",
         "Three",
@@ -479,7 +522,10 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize Yod, Vav, and Hey; introduce Segol, the Three Eggs eh vowel."
+      "feedback": "Correct. Three eggs cue EH as in egg.",
+      "vowel_recall": [
+        "segol"
+      ]
     },
     {
       "id": 18,
@@ -507,7 +553,8 @@
       ],
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Compare Dalet and Resh by their small corner and stroke differences."
+      "feedback": "Correct. Compare Dalet and Resh by their small corner and stroke differences.",
+      "vowel_recall": []
     },
     {
       "id": 19,
@@ -535,7 +582,8 @@
       ],
       "answer": 0,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Distinguish Kaf, Khaf, and final Kaf; the dot and final position matter."
+      "feedback": "Correct. Distinguish Kaf, Khaf, and final Kaf; the dot and final position matter.",
+      "vowel_recall": []
     },
     {
       "id": 20,
@@ -563,7 +611,8 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Match Mem, Nun, and Kaf with their final forms."
+      "feedback": "Correct. Match Mem, Nun, and Kaf with their final forms.",
+      "vowel_recall": []
     },
     {
       "id": 21,
@@ -591,7 +640,8 @@
       ],
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Match Peh and Tsadi with their final forms."
+      "feedback": "Correct. Match Peh and Tsadi with their final forms.",
+      "vowel_recall": []
     },
     {
       "id": 22,
@@ -619,7 +669,8 @@
       ],
       "answer": 0,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Review all five final letter shapes and place each at a word’s end."
+      "feedback": "Correct. Review all five final letter shapes and place each at a word’s end.",
+      "vowel_recall": []
     },
     {
       "id": 23,
@@ -647,7 +698,8 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize Chet as a distinct letter and learn its pronunciation from the teacher."
+      "feedback": "Correct. Recognize Chet as a distinct letter and learn its pronunciation from the teacher.",
+      "vowel_recall": []
     },
     {
       "id": 24,
@@ -675,35 +727,40 @@
       ],
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize Tet and Tav as different letters, even when both represent t."
+      "feedback": "Correct. Recognize Tet and Tav as different letters, even when both represent t.",
+      "vowel_recall": []
     },
     {
       "id": 25,
-      "title": "The OOOH Vowel Pair: Kubutz and Vav-Shuruk",
+      "title": "The OOO pair: staircase and ball",
       "focus": "בֻ · בוּ",
-      "goal": "Kubutz is the three-dot staircase “OOOH belly”; Vav with its middle dot (Shuruk) also says oo.",
+      "goal": "Read the ooo vowel (the staircase) and ooo vowel (the ball).",
       "teach": [
-        "Kubutz uses three small dots in a staircase and cues the “OOOH belly.”",
-        "Shuruk is Vav with a dot in its middle—the “ball hit the Vav.” Both patterns cue oo."
+        "OOO, look at the three-dot staircase! The ooo vowel (the staircase) says OOO.",
+        "OOO, a ball in Vav’s belly! The ooo vowel (the ball) also says OOO."
       ],
       "examples": [
-        "בֻ (Kubutz: oo)",
-        "בוּ (Shuruk: oo)"
+        "בֻ (ooo vowel (the staircase): oo)",
+        "בוּ (ooo vowel (the ball): oo)"
       ],
       "practice": [
-        "Count the three Kubutz dots in בֻ and trace their staircase.",
+        "Count the three ooo vowel (the staircase) dots in בֻ and trace their staircase.",
         "Point to the dot inside וּ in בוּ; compare the two oo patterns."
       ],
-      "check": "Kubutz is the three-dot staircase “OOOH belly”; Vav with its middle dot (Shuruk) also says oo.",
+      "check": "Say OOO with both the staircase and the ball in Vav. Explain how their shapes differ.",
       "question": "Which two patterns cue oo?",
       "options": [
-        "Kubutz and Shuruk",
-        "Patach and Qamatz",
-        "Chirik and Segol"
+        "OOO (staircase and ball)",
+        "AHH (stick and handled stick)",
+        "EEE (pea) and EH (eggs)"
       ],
       "answer": 0,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Kubutz is the three-dot staircase “OOOH belly”; Vav with its middle dot (Shuruk) also says oo."
+      "feedback": "Correct. The ooo vowel (the staircase) and ooo vowel (the ball) both cue OOO.",
+      "vowel_recall": [
+        "qubutz",
+        "shuruk"
+      ]
     },
     {
       "id": 26,
@@ -731,7 +788,8 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize Qof by its descending shape and learn its class pronunciation."
+      "feedback": "Correct. Recognize Qof by its descending shape and learn its class pronunciation.",
+      "vowel_recall": []
     },
     {
       "id": 27,
@@ -759,7 +817,8 @@
       ],
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Compare the rounded shape of Samekh with the angled shape of Zayin."
+      "feedback": "Correct. Compare the rounded shape of Samekh with the angled shape of Zayin.",
+      "vowel_recall": []
     },
     {
       "id": 28,
@@ -787,7 +846,8 @@
       ],
       "answer": 0,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Recognize Gimel by its distinct shape and modeled g sound."
+      "feedback": "Correct. Recognize Gimel by its distinct shape and modeled g sound.",
+      "vowel_recall": []
     },
     {
       "id": 29,
@@ -815,7 +875,8 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Sort carrier, dotted, and final-form families."
+      "feedback": "Correct. Sort carrier, dotted, and final-form families.",
+      "vowel_recall": []
     },
     {
       "id": 30,
@@ -843,16 +904,17 @@
       ],
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Use tall, small, open, closed, and corner features to identify letters."
+      "feedback": "Correct. Use tall, small, open, closed, and corner features to identify letters.",
+      "vowel_recall": []
     },
     {
       "id": 31,
       "title": "Simple Word: Or — Light",
       "focus": "אוֹר",
-      "goal": "Decode אוֹר and connect it to light; Vav-Cholam was taught earlier.",
+      "goal": "Decode אוֹר and connect it to light; oh vowel carried by Vav was taught earlier.",
       "teach": [
         "Point to each letter and mark in אוֹר; read from the right.",
-        "Connect the decoded word to light after reading. The Vav-Cholam dot was taught in lesson 13."
+        "Connect the decoded word to light after reading. The oh vowel carried by Vav was taught in lesson 13."
       ],
       "examples": [
         "אוֹר",
@@ -862,7 +924,7 @@
         "Cover the gloss and picture; decode אוֹר.",
         "Uncover the meaning and explain which mark cues oh."
       ],
-      "check": "Decode אוֹר and connect it to light; Vav-Cholam was taught earlier.",
+      "check": "Decode אוֹר and connect it to light; oh vowel carried by Vav was taught earlier.",
       "question": "What does אוֹר mean?",
       "options": [
         "Light",
@@ -871,7 +933,10 @@
       ],
       "answer": 0,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Decode אוֹר and connect it to light; Vav-Cholam was taught earlier."
+      "feedback": "Correct. Decode אוֹר and connect it to light; oh vowel carried by Vav was taught earlier.",
+      "vowel_recall": [
+        "vav-holam"
+      ]
     },
     {
       "id": 32,
@@ -880,7 +945,7 @@
       "goal": "Decode שָׁלוֹם and connect it to hello or peace.",
       "teach": [
         "Point to each letter and mark in שָׁלוֹם.",
-        "Decode before using the familiar greeting meaning. The Shin dot and Cholam have already been introduced."
+        "Decode before using the familiar greeting meaning. The Shin dot and oh vowel (the dot) have already been introduced."
       ],
       "examples": [
         "שָׁלוֹם",
@@ -899,7 +964,13 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Decode שָׁלוֹם and connect it to hello or peace."
+      "feedback": "Correct. Decode שָׁלוֹם and connect it to hello or peace.",
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq",
+        "vav-holam"
+      ]
     },
     {
       "id": 33,
@@ -908,7 +979,7 @@
       "goal": "Decode בַּיִת and connect it to house.",
       "teach": [
         "Point to each part of בַּיִת and follow its known marks.",
-        "Read the word first, then connect it to a house. Yod and the Pea Vowel are already familiar."
+        "Read the word first, then connect it to a house. Yod and the eee vowel (the pea) are already familiar."
       ],
       "examples": [
         "בַּיִת",
@@ -927,7 +998,11 @@
       ],
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Decode בַּיִת and connect it to house."
+      "feedback": "Correct. Decode בַּיִת and connect it to house.",
+      "vowel_recall": [
+        "patach",
+        "hiriq"
+      ]
     },
     {
       "id": 34,
@@ -955,7 +1030,13 @@
       ],
       "answer": 0,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Read Hebrew names from their letters and taught vowel marks."
+      "feedback": "Correct. Read Hebrew names from their letters and taught vowel marks.",
+      "vowel_recall": [
+        "qamatz",
+        "hiriq",
+        "segol",
+        "holam"
+      ]
     },
     {
       "id": 35,
@@ -983,7 +1064,12 @@
       ],
       "answer": 1,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Show recognition of letters, marks, and familiar words without picture guessing."
+      "feedback": "Correct. Show recognition of letters, marks, and familiar words without picture guessing.",
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "vav-holam"
+      ]
     },
     {
       "id": 36,
@@ -1011,7 +1097,12 @@
       ],
       "answer": 2,
       "teacher_note": "Model a consistent community pronunciation, respect established differences, and use class cues as memory aids rather than formal definitions.",
-      "feedback": "Correct. Reflect on growth and choose a comfortable next learning step."
+      "feedback": "Correct. Reflect on growth and choose a comfortable next learning step.",
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "vav-holam"
+      ]
     },
     {
       "id": 37,
@@ -1019,7 +1110,7 @@
       "focus": "בַּת · בָּא · בֵּן",
       "goal": "Notice the vowel mark before blending familiar letters into a word.",
       "teach": [
-        "Review the Stick Vowels and Tsere before reading. Tsere has two dots (AY, as in brake, in our class cue); Segol has three (EH, as in egg).",
+        "Review the stick vowels. ay vowel (the brake): two side-by-side dots (AY, as in brake); eh vowel (the eggs): three dots (EH, as in egg).",
         "Keep the focus on the marks already introduced; do not guess from a picture."
       ],
       "examples": [
@@ -1040,7 +1131,12 @@
       ],
       "answer": 1,
       "teacher_note": "The standalone word בֵּן has Tsere (Genesis 4:25); the linked form בֶּן־ can have Segol (Genesis 5:32). Our AY cue is a classroom aid; many modern Israeli speakers pronounce both vowels as e.",
-      "feedback": "Correct. בֵּן means son. The two dots are Tsere."
+      "feedback": "Correct. בֵּן means son. The two dots are the ay vowel (the brake).",
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "tsere"
+      ]
     },
     {
       "id": 38,
@@ -1048,7 +1144,7 @@
       "focus": "שָׁלוֹם · בַּת · אוֹר",
       "goal": "Read a familiar word as a whole and connect it to a simple speaking moment.",
       "teach": [
-        "Review Shin, Lamed, Vav-Cholam, and final Mem before reading שָׁלוֹם.",
+        "Review Shin, Lamed, oh vowel carried by Vav, and final Mem before reading שָׁלוֹם.",
         "Introduce זֶה as a familiar two-letter word meaning “this,” then read זֶה אוֹר as “This is light.”",
         "Explain that שָׁלוֹם can mean peace and is also used as a greeting."
       ],
@@ -1070,7 +1166,13 @@
       ],
       "answer": 1,
       "teacher_note": "Translate זֶה as ‘this’ in this simple classroom phrase; avoid overexplaining grammar at this level.",
-      "feedback": "Yes. שָׁלוֹם means peace and is also used as hello."
+      "feedback": "Yes. שָׁלוֹם means peace and is also used as hello.",
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "segol",
+        "vav-holam"
+      ]
     },
     {
       "id": 39,
@@ -1100,7 +1202,12 @@
       ],
       "answer": 0,
       "teacher_note": "Hebrew reads right to left across the phrase; the first word appears on the right.",
-      "feedback": "Correct. זֶה בַּיִת means this is a house."
+      "feedback": "Correct. זֶה בַּיִת means this is a house.",
+      "vowel_recall": [
+        "patach",
+        "hiriq",
+        "segol"
+      ]
     },
     {
       "id": 40,
@@ -1132,7 +1239,14 @@
       ],
       "answer": 1,
       "teacher_note": "This is a confidence check, not a speed test. Prompt the learner to name the letters and taught vowel marks.",
-      "feedback": "Yes. Start with the letters and vowel marks, then check the meaning."
+      "feedback": "Yes. Start with the letters and vowel marks, then check the meaning.",
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq",
+        "tsere",
+        "vav-holam"
+      ]
     }
   ]
 }

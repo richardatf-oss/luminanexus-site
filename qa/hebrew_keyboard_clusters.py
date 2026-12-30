@@ -43,11 +43,11 @@ with sync_playwright() as p:
                 assert field.input_value()=='x שׂ֑ y'
                 specify('שָׁב',0,0)
                 field.evaluate("el=>{window.edits=0;el.addEventListener('input',()=>window.edits++)}")
-                key('Patach')
+                key('ahh vowel (the stick)')
                 assert field.input_value()=='שָׁב' and page.evaluate('window.edits')==0
                 specify('שָׁב',3,3)
                 page.evaluate('window.edits=0')
-                key('Qamatz')
+                key('ahh vowel (the stick has a handle)')
                 assert field.input_value()=='שָׁב' and page.evaluate('window.edits')==0
                 key('Remove mark')
                 assert field.input_value()=='שָב'

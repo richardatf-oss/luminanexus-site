@@ -1,51 +1,320 @@
 {
   "letters": [
-    ["א", "Aleph", "often silent; may carry a vowel"],
-    ["ב", "Bet", "b; often v without dagesh"],
-    ["ג", "Gimel", "g"],
-    ["ד", "Dalet", "d"],
-    ["ה", "Hey", "h"],
-    ["ו", "Vav", "v; can carry a vowel"],
-    ["ז", "Zayin", "z"],
-    ["ח", "Chet", "kh / ch; follow your teacher"],
-    ["ט", "Tet", "t"],
-    ["י", "Yod", "y; can mark a vowel"],
-    ["כ", "Kaf", "k; often kh without dagesh"],
-    ["ל", "Lamed", "l"],
-    ["מ", "Mem", "m"],
-    ["נ", "Nun", "n"],
-    ["ס", "Samekh", "s"],
-    ["ע", "Ayin", "often silent in Israeli Hebrew"],
-    ["פ", "Peh", "p; often f without dagesh"],
-    ["צ", "Tsadi", "ts"],
-    ["ק", "Qof", "k; q in some transliterations"],
-    ["ר", "Resh", "r"],
-    ["שׁ / שׂ", "Shin / Sin", "sh / s; dot position matters"],
-    ["ת", "Tav", "t; traditions differ"]
+    [
+      "א",
+      "Aleph",
+      "often silent; may carry a vowel"
+    ],
+    [
+      "ב",
+      "Bet",
+      "b; often v without dagesh"
+    ],
+    [
+      "ג",
+      "Gimel",
+      "g"
+    ],
+    [
+      "ד",
+      "Dalet",
+      "d"
+    ],
+    [
+      "ה",
+      "Hey",
+      "h"
+    ],
+    [
+      "ו",
+      "Vav",
+      "v; can carry a vowel"
+    ],
+    [
+      "ז",
+      "Zayin",
+      "z"
+    ],
+    [
+      "ח",
+      "Chet",
+      "kh / ch; follow your teacher"
+    ],
+    [
+      "ט",
+      "Tet",
+      "t"
+    ],
+    [
+      "י",
+      "Yod",
+      "y; can mark a vowel"
+    ],
+    [
+      "כ",
+      "Kaf",
+      "k; often kh without dagesh"
+    ],
+    [
+      "ל",
+      "Lamed",
+      "l"
+    ],
+    [
+      "מ",
+      "Mem",
+      "m"
+    ],
+    [
+      "נ",
+      "Nun",
+      "n"
+    ],
+    [
+      "ס",
+      "Samekh",
+      "s"
+    ],
+    [
+      "ע",
+      "Ayin",
+      "often silent in Israeli Hebrew"
+    ],
+    [
+      "פ",
+      "Peh",
+      "p; often f without dagesh"
+    ],
+    [
+      "צ",
+      "Tsadi",
+      "ts"
+    ],
+    [
+      "ק",
+      "Qof",
+      "k; q in some transliterations"
+    ],
+    [
+      "ר",
+      "Resh",
+      "r"
+    ],
+    [
+      "שׁ / שׂ",
+      "Shin / Sin",
+      "sh / s; dot position matters"
+    ],
+    [
+      "ת",
+      "Tav",
+      "t; traditions differ"
+    ]
   ],
   "final_forms": [
-    ["Kaf", "כ", "ך"], ["Mem", "מ", "ם"], ["Nun", "נ", "ן"],
-    ["Peh", "פ", "ף"], ["Tsadi", "צ", "ץ"]
+    [
+      "Kaf",
+      "כ",
+      "ך"
+    ],
+    [
+      "Mem",
+      "מ",
+      "ם"
+    ],
+    [
+      "Nun",
+      "נ",
+      "ן"
+    ],
+    [
+      "Peh",
+      "פ",
+      "ף"
+    ],
+    [
+      "Tsadi",
+      "צ",
+      "ץ"
+    ]
   ],
   "vowels": [
-    ["מַ", "Patach", "short ah · Stick Vowel"],
-    ["מָ", "Qamatz", "usually ah in beginner words"],
-    ["מִ", "Hiriq", "i / ee · Pea Vowel"],
-    ["מֶ", "Segol", "eh · Three Eggs"],
-    ["מֵ", "Tsere", "e in common Israeli pronunciation; follow the class model"],
-    ["מֹ", "Holam", "oh · over-dot cue"],
-    ["מוֹ", "Vav with Holam", "oh; Vav carries the vowel"],
-    ["מֻ", "Qubutz", "oo · OOOH belly"],
-    ["מוּ", "Shuruk", "oo; dot inside Vav carries the vowel"],
-    ["מְ", "Sheva", "very short or silent, depending on the word"],
-    ["אֲ", "Hataf Patach", "reduced ah; commonly with guttural letters"],
-    ["אֱ", "Hataf Segol", "reduced eh; commonly with guttural letters"],
-    ["אֳ", "Hataf Qamatz", "reduced o / ah by tradition; commonly with guttural letters"]
+    [
+      "מַ",
+      "ahh vowel (the stick)",
+      "AH · Doctor’s tongue-depressor stick: open your mouth and say AH."
+    ],
+    [
+      "מָ",
+      "ahh vowel (the stick has a handle)",
+      "AH · A stick with a little handle. AH here; some whole words use O."
+    ],
+    [
+      "מִ",
+      "eee vowel (the pea)",
+      "EEE · Princess and the pea: one tiny pea underneath. EEE as in pea."
+    ],
+    [
+      "מֶ",
+      "eh vowel (the eggs)",
+      "EH · Three eggs in a triangle. EH as in egg."
+    ],
+    [
+      "מֵ",
+      "ay vowel (the brake)",
+      "AY · Two side-by-side dots. AY as in brake, our class cue."
+    ],
+    [
+      "מֹ",
+      "oh vowel (the dot)",
+      "OH · OH! The dot is over the letter."
+    ],
+    [
+      "מוֹ",
+      "oh vowel (Vav carries the dot)",
+      "OH · OH! Vav carries the dot over it."
+    ],
+    [
+      "מֻ",
+      "ooo vowel (the staircase)",
+      "OOO · OOO! Look at the three-dot staircase."
+    ],
+    [
+      "מוּ",
+      "ooo vowel (the ball)",
+      "OOO · OOO! The ball is in Vav’s belly."
+    ],
+    [
+      "מְ",
+      "tiny lights vowel (short or silent)",
+      "word cue · Two tiny lights stacked vertically. Very short or silent in a word."
+    ],
+    [
+      "אֲ",
+      "quick ahh vowel (stick and tiny lights)",
+      "quick AH · Stick and tiny lights: reduced AH; model in the whole word."
+    ],
+    [
+      "אֱ",
+      "quick eh vowel (eggs and tiny lights)",
+      "quick EH · Eggs and tiny lights: reduced EH; model in the whole word."
+    ],
+    [
+      "אֳ",
+      "quick oh vowel (handled stick and tiny lights)",
+      "quick O · Handled stick and lights: reduced O in this class; traditions differ."
+    ]
   ],
   "practice": [
     "Point to each letter and say its name, moving from right to left.",
     "Match the five ending forms with their regular letters.",
-    "Name each vowel mark before practicing its sound cue.",
+    "Say each sound and its shape cue before reading the example.",
     "Explain that dagesh is a consonant mark, not a vowel; notice the dot in Bet, Kaf, Peh, Shin, and Sin."
+  ],
+  "mnemonics": [
+    {
+      "id": "patach",
+      "example": "מַ",
+      "name": "ahh vowel (the stick)",
+      "sound": "AH",
+      "formal": "Patach",
+      "story": "Doctor’s tongue-depressor stick: open your mouth and say AH."
+    },
+    {
+      "id": "qamatz",
+      "example": "מָ",
+      "name": "ahh vowel (the stick has a handle)",
+      "sound": "AH",
+      "formal": "Qamatz",
+      "story": "A stick with a little handle. AH here; some whole words use O."
+    },
+    {
+      "id": "hiriq",
+      "example": "מִ",
+      "name": "eee vowel (the pea)",
+      "sound": "EEE",
+      "formal": "Hiriq (Chirik)",
+      "story": "Princess and the pea: one tiny pea underneath. EEE as in pea."
+    },
+    {
+      "id": "segol",
+      "example": "מֶ",
+      "name": "eh vowel (the eggs)",
+      "sound": "EH",
+      "formal": "Segol",
+      "story": "Three eggs in a triangle. EH as in egg."
+    },
+    {
+      "id": "tsere",
+      "example": "מֵ",
+      "name": "ay vowel (the brake)",
+      "sound": "AY",
+      "formal": "Tsere",
+      "story": "Two side-by-side dots. AY as in brake, our class cue."
+    },
+    {
+      "id": "holam",
+      "example": "מֹ",
+      "name": "oh vowel (the dot)",
+      "sound": "OH",
+      "formal": "Holam (Cholam)",
+      "story": "OH! The dot is over the letter."
+    },
+    {
+      "id": "vav-holam",
+      "example": "מוֹ",
+      "name": "oh vowel (Vav carries the dot)",
+      "sound": "OH",
+      "formal": "Vav with Holam",
+      "story": "OH! Vav carries the dot over it."
+    },
+    {
+      "id": "qubutz",
+      "example": "מֻ",
+      "name": "ooo vowel (the staircase)",
+      "sound": "OOO",
+      "formal": "Qubutz (Kubutz)",
+      "story": "OOO! Look at the three-dot staircase."
+    },
+    {
+      "id": "shuruk",
+      "example": "מוּ",
+      "name": "ooo vowel (the ball)",
+      "sound": "OOO",
+      "formal": "Shuruk",
+      "story": "OOO! The ball is in Vav’s belly."
+    },
+    {
+      "id": "sheva",
+      "example": "מְ",
+      "name": "tiny lights vowel (short or silent)",
+      "sound": "word cue",
+      "formal": "Sheva",
+      "story": "Two tiny lights stacked vertically. Very short or silent in a word."
+    },
+    {
+      "id": "hataf-patach",
+      "example": "אֲ",
+      "name": "quick ahh vowel (stick and tiny lights)",
+      "sound": "quick AH",
+      "formal": "Hataf Patach",
+      "story": "Stick and tiny lights: reduced AH; model in the whole word."
+    },
+    {
+      "id": "hataf-segol",
+      "example": "אֱ",
+      "name": "quick eh vowel (eggs and tiny lights)",
+      "sound": "quick EH",
+      "formal": "Hataf Segol",
+      "story": "Eggs and tiny lights: reduced EH; model in the whole word."
+    },
+    {
+      "id": "hataf-qamatz",
+      "example": "אֳ",
+      "name": "quick oh vowel (handled stick and tiny lights)",
+      "sound": "quick O",
+      "formal": "Hataf Qamatz",
+      "story": "Handled stick and lights: reduced O in this class; traditions differ."
+    }
   ]
 }

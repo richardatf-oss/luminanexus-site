@@ -6,6 +6,7 @@ import subprocess
 import sys
 from urllib.parse import urlencode
 from curriculum_text import sample_html, direction_html
+from vowel_mnemonics import recall, recall_html, MNEMONICS
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 import re
@@ -55,9 +56,10 @@ def make_page(data):
 <link rel="stylesheet" href="/styles/learning-journey.css">
 <script src="/learning-places.js" defer></script>
 <script src="/learning-journey.js" defer></script>
+<meta name="theme-color" content="#14213d"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/app-icons/apple-touch-icon.png"><script src="/app-install.js" defer></script>
 </head>
 <body><luminanexus-navigation></luminanexus-navigation><header><p>Ivrit HaOr · LuminaNexus Foundation</p><h1>{escape(track)} Track</h1><p class="lead">{escape(data['description'])}</p></header>
-<nav class="course-nav" aria-label="{escape(track)} Track navigation"><a href="/downloads/{escape(track)}_Track_Printable.pdf">Printable workbook</a><a href="#lessons">Lesson map</a>{'<a href="/bridge-of-letters.html">Play the Lantern Bridge game with Elijah and Blaze</a><a href="/bridge-campaign.html">Play the three-adventure story trail</a>' if track == 'Aleph' else ''}<a href="/letter-vowel-foundations.html">All letters and vowels</a></nav>
+<nav class="course-nav" aria-label="{escape(track)} Track navigation"><a href="/downloads/{escape(track)}_Track_Printable.pdf">Printable workbook</a><a href="#lessons">Lesson map</a>{'<a href="/hebrew-challenges.html">Hebrew Challenge Lab</a><a href="/bridge-of-letters.html">Play the Lantern Bridge game with Elijah and Blaze</a><a href="/bridge-campaign.html">Play the three-adventure story trail</a>' if track == 'Aleph' else ''}<a href="/letter-vowel-foundations.html">All letters and vowels</a></nav>
 <main id="main-content" tabindex="-1"><section class="curriculum-foundations" aria-labelledby="foundation-title"><h2 id="foundation-title">Start here: the full Hebrew letter and vowel set</h2><p>Before Lesson 1, complete the shared Hebrew Letters and Vowels lesson: all 22 letters, five ending forms, and all 13 common vowel signs, including Sheva and the three reduced Hataf vowels. This required foundation belongs to every Ivrit HaOr track.</p><p><a href="/letter-vowel-foundations.html">Open the Hebrew Letters and Vowels lesson</a></p></section><section class="intro"><h2>Welcome to {escape(track)}</h2><p>{escape(data['description'])}</p><p>Use a steady rhythm: look carefully, listen to a model, practice together, then try independently. The printable workbook and online lessons follow this same sequence.</p></section>
 <section id="lessons"><h2>{len(lessons)} lessons</h2><ol class="lesson-map">'''
     for lesson in lessons:
@@ -71,7 +73,7 @@ def make_page(data):
             game_link = f'<p><a class="lesson-practice-link" href="/bridge-campaign.html?adventure={adventure}">Practice this word in the story trail with Elijah and Blaze</a></p>'
         html += f'''<section class="track-lesson" id="lesson-{n}"><p class="eyebrow">{escape(track)} lesson {n} of {len(lessons)}</p>
 <h2>{escape(lesson['title'])}</h2><p><strong>Focus:</strong> {hebrew(lesson['focus'])}</p><p><strong>Goal:</strong> {escape(lesson['goal'])}</p>{game_link}
-<h3>Learn together</h3><ul>{''.join(f'<li>{escape(line)}</li>' for line in lesson['teach'])}</ul>
+{recall_html(lesson)}<h3>Learn together</h3><ul>{''.join(f'<li>{escape(line)}</li>' for line in lesson['teach'])}</ul>
 <h3>Read or notice</h3>{direction_html() if lesson.get("direction_demo") else ""}<div class="examples">{''.join(f'<p>{hebrew(item)}</p>' for item in lesson['examples'])}</div>
 <h3>Practice</h3><ol>{''.join(f'<li>{escape(item)}</li>' for item in lesson['practice'])}</ol>
 <form class="practice-check" data-answer="{lesson['answer']}" data-correct="{escape(lesson['feedback'], quote=True)}" data-retry="Look at the focus and examples above, then try once more.">
@@ -90,6 +92,7 @@ def make_gimel_runtime(data):
     first = {key: value for key, value in data["lessons"][0].items() if key != "id"}
     runtime = template.replace("__LESSONS_JSON__", json.dumps(records, ensure_ascii=False))
     runtime = runtime.replace("__FIRST_LESSON_JSON__", json.dumps(first, ensure_ascii=False))
+    runtime = runtime.replace("__VOWEL_MNEMONICS__", json.dumps(MNEMONICS, ensure_ascii=False))
     (PUBLIC / "gimel-track.js").write_text(runtime)
     page = PUBLIC / "gimel-track.html"
     text = page.read_text()
@@ -116,6 +119,10 @@ def make_gimel_runtime(data):
         text,
         count=1,
     )
+    begin='<!-- GIMEL VOWEL WARMUP START -->'; end='<!-- GIMEL VOWEL WARMUP END -->'
+    chunk=begin+recall_html(data['lessons'][0])+end
+    if begin in text: text=re.sub(re.escape(begin)+r'.*?'+re.escape(end),lambda _:chunk,text,flags=re.S)
+    else: text=text.replace('<h2>Reading with Meaning</h2>','<h2>Reading with Meaning</h2>'+chunk,1)
     page.write_text(text)
 
 
@@ -215,12 +222,15 @@ def make_workbook(data):
     doc.add_paragraph("Use one lesson at a time. A learner may repeat a lesson or split it across sessions.")
 
     for lesson in data["lessons"]:
+        lesson_start = len(doc.paragraphs)
         heading = doc.add_heading(f"Lesson {lesson['id']}: {lesson['title']}", 0)
         heading.paragraph_format.page_break_before = True
         doc.add_heading("Focus", 2)
         add_sample(doc, lesson.get("word", lesson["focus"]), size=28 if re.search(r"[\u0590-\u05ff]", lesson.get("word", lesson["focus"])) else 12, centered=True)
         doc.add_heading("Goal", 2)
         add_sample(doc, lesson.get("goal", lesson.get("focus", "")))
+        if recall(lesson):
+            p=doc.add_paragraph("Vowel warm-up: "+recall(lesson)); p.paragraph_format.space_after=Pt(3); p.runs[0].font.size=Pt(9)
         if lesson.get("say"):
             doc.add_paragraph(f"Read it: {lesson['say']} · Meaning: {lesson['meaning']}")
         if lesson.get("teach"):
@@ -248,6 +258,11 @@ def make_workbook(data):
         doc.add_heading("Check your learning", 2)
         add_sample(doc, lesson.get("check", lesson.get("focus", "")))
         doc.add_paragraph("□ Not yet     □ With help     □ By myself")
+        if track == "Aleph" and lesson["id"] in (25,37,38,40):
+            # One-page review: retain all examples and readable font sizes; use less paragraph spacing.
+            for para in doc.paragraphs[lesson_start+1:]:
+                para.paragraph_format.space_after = Pt(2)
+                para.paragraph_format.space_before = Pt(0)
     heading = doc.add_heading("Teacher answer key", 0)
     heading.paragraph_format.page_break_before = True
     for lesson in data["lessons"]:

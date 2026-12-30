@@ -87,7 +87,7 @@ export function transition(state, action) {
         next.stage = "build";
         next.message = "You found all three. Build the word starting at the right edge.";
       } else {
-        next.message = next.findIndex === 1 ? "Aleph collected. Now find Vav with the dot above it." : "Vav with Cholam collected. Now find Resh.";
+        next.message = next.findIndex === 1 ? "Aleph collected. Now find Vav with the oh vowel (the dot)." : "Vav with Cholam collected. Now find Resh.";
       }
       return next;
     }
@@ -181,7 +181,7 @@ if (root) {
       stageMarkup = panel("Restore the lantern", '<p>A storm scattered the letter stones beside the bridge. Find the three stones you practiced, build a word, and help Elijah and Blaze light the way.</p><p class="hebrew-card">' + he("אוֹר", "game-word") + '<span lang="en">Aleph lesson 31 · reading begins at the right</span></p><div class="game-actions"><button type="button" data-action="start">' + (resume ? "Continue adventure" : "Begin adventure") + '</button><a class="secondary-button" href="/aleph-track.html#lesson-31">Visit lesson 31 first</a></div><p class="small-note">The game is practice, not a test of mastery. Help is always available.</p>');
     } else if (state.stage === "find") {
       const target = stoneById(TARGET_ORDER[state.findIndex]);
-      const names = { aleph: "Aleph", cholam: "Vav with the OH vowel", resh: "Resh" };
+      const names = { aleph: "Aleph", cholam: "Vav with the oh vowel (Vav carries the dot)", resh: "Resh" };
       const clues = state.hintLevel >= 2 ? state.message : "";
       if (findOrderKey !== state.findIndex) {
         previousFindCorrectPosition = currentFindCorrectPosition;

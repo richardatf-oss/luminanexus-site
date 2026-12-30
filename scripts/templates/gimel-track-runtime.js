@@ -2,6 +2,8 @@
   const lessons = __LESSONS_JSON__;
   const firstLessonData = __FIRST_LESSON_JSON__;
   const totalLessons = lessons.length + 1;
+  const mnemonics = __VOWEL_MNEMONICS__;
+  function recallMarkup(item){ const cues=(item.vowel_recall||[]).map(id=>mnemonics[id]);if(!cues.length)return '';return '<aside class="vowel-recall" aria-label="Vowel warm-up"><p><strong>Vowel warm-up:</strong> Say the sound first and recall the shape before reading.</p><p>'+cues.map(m=>'<span><bdi lang="he" dir="rtl">'+escapeHTML(m.example)+'</bdi> '+escapeHTML(m.name)+' <strong>'+escapeHTML(m.sound)+'</strong></span>').join(' <span aria-hidden="true">·</span> ')+'</p><a href="/letter-vowel-foundations.html#vowels-title">Review the vowel stories</a></aside>'; }
   const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
   const firstCard = document.querySelector("main > section.card");
   const intro = document.createElement("section");
@@ -158,7 +160,7 @@
     const card=document.createElement("section");
     card.id="lesson-"+number;
     card.className="lesson-card";
-    card.innerHTML='<p class="lesson-meta">Gimel Track · Lesson '+number+' of '+totalLessons+'</p><h2>'+escapeHTML(item.title)+'</h2><p><strong>Goal:</strong> '+escapeHTML(item.focus)+'</p><h3>Look, read, find meaning</h3><p class="gimel-word" lang="he" dir="rtl">'+escapeHTML(item.word)+'</p><p><strong>Read it:</strong> '+escapeHTML(item.say)+' · <strong>Meaning:</strong> '+escapeHTML(item.meaning)+'.</p><p class="note">'+escapeHTML(item.cue)+'</p>';
+    card.innerHTML='<p class="lesson-meta">Gimel Track · Lesson '+number+' of '+totalLessons+'</p><h2>'+escapeHTML(item.title)+'</h2><p><strong>Goal:</strong> '+escapeHTML(item.focus)+'</p>'+recallMarkup(item)+'<h3>Look, read, find meaning</h3><p class="gimel-word" lang="he" dir="rtl">'+escapeHTML(item.word)+'</p><p><strong>Read it:</strong> '+escapeHTML(item.say)+' · <strong>Meaning:</strong> '+escapeHTML(item.meaning)+'.</p><p class="note">'+escapeHTML(item.cue)+'</p>';
     const form=document.createElement("form");
     form.className="practice-check";
     form.dataset.answer=String(item.answer);

@@ -20,7 +20,7 @@
         ]
       ],
       "teach": [
-        "The stick and the stick with a handle say ahhh in these examples. The pea beneath says eee.",
+        "The ahh vowel (the stick) and ahh vowel (the stick has a handle) say AH here. The eee vowel (the pea) says EEE as in pea.",
         "Find the letter, look beneath, then join the sounds: m plus ahhh makes mah; m plus eee makes mee.",
         "A dot inside Mem keeps its m sound. A final Aleph is quiet in our two family words."
       ],
@@ -99,6 +99,11 @@
         "מַ מִ בַּ בִּ בִ",
         "אִמָּא",
         "אַבָּא"
+      ],
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq"
       ]
     },
     {
@@ -203,6 +208,10 @@
         "יָם יָד",
         "יָד",
         "יָם"
+      ],
+      "vowel_recall": [
+        "qamatz",
+        "hiriq"
       ]
     },
     {
@@ -264,7 +273,7 @@
           "prompt": "What does Vav contribute in וֹ?",
           "options": [
             "v plus oh",
-            "The oh vowel sound"
+            "The oh vowel (the dot) sound"
           ],
           "answer": 1,
           "why": "In this pattern Vav carries oh. Do not add v."
@@ -295,11 +304,16 @@
         "מֹ מוֹ",
         "אוֹר",
         "אוֹר"
+      ],
+      "vowel_recall": [
+        "qamatz",
+        "holam",
+        "vav-holam"
       ]
     },
     {
       "id": 4,
-      "title": "Read the belly vowel oo",
+      "title": "Read the staircase and ball vowels (OOO)",
       "goal": "Read both oo patterns and decode two pictured words.",
       "new": [
         [
@@ -316,7 +330,7 @@
         ]
       ],
       "teach": [
-        "A dot touching Vav at its belly gives oo, as in moon. Say oo without adding v.",
+        "OOO, look at the three-dot staircase; OOO, a ball in Vav’s belly. Both vowel patterns cue OOO.",
         "Three descending dots beneath a letter also give oo. The two Mem models below both say moo.",
         "Keep oo smooth between the first and last consonants: s-oo-s and t-oo-t."
       ],
@@ -394,11 +408,17 @@
         "מֻ מוּ",
         "תּוּת",
         "סוּס"
+      ],
+      "vowel_recall": [
+        "hiriq",
+        "holam",
+        "qubutz",
+        "shuruk"
       ]
     },
     {
       "id": 5,
-      "title": "Read eh and ay carefully",
+      "title": "Compare the eggs and brake vowels",
       "goal": "Distinguish the three eggs from the two side-by-side dots.",
       "new": [
         [
@@ -415,7 +435,7 @@
         ]
       ],
       "teach": [
-        "Three eggs beneath the letter give eh, as in eggs. The two side-by-side dots use our class cue ay, as in brake.",
+        "eh vowel (the eggs) has three dots: EH as in egg. ay vowel (the brake) has two side-by-side dots: AY as in brake in our class.",
         "Many modern Hebrew speakers pronounce both signs as eh. Follow one teacher model consistently; do not mark a familiar community pronunciation wrong.",
         "Use final Mem and final Nun to close the words. Pictures check meaning; the marks tell you how to read."
       ],
@@ -493,6 +513,11 @@
         "לֶ לֵ",
         "לֶחֶם",
         "בֵּן"
+      ],
+      "vowel_recall": [
+        "segol",
+        "tsere",
+        "shuruk"
       ]
     },
     {
@@ -584,6 +609,13 @@
         "שָׁלוֹם אַבָּא / שָׁלוֹם אִמָּא",
         "שָׁלוֹם",
         "שָׁלוֹם אַבָּא"
+      ],
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq",
+        "vav-holam",
+        "shuruk"
       ]
     },
     {
@@ -669,7 +701,10 @@
         "דָּג",
         "דָּג"
       ],
-      "icon": "fish"
+      "icon": "fish",
+      "vowel_recall": [
+        "qamatz"
+      ]
     },
     {
       "id": 8,
@@ -761,7 +796,11 @@
         "בַּת",
         "בֵּן"
       ],
-      "icon": "family"
+      "icon": "family",
+      "vowel_recall": [
+        "patach",
+        "tsere"
+      ]
     },
     {
       "id": 9,
@@ -846,7 +885,11 @@
         "פֶּה",
         "פֶּה"
       ],
-      "icon": "mouth"
+      "icon": "mouth",
+      "vowel_recall": [
+        "segol",
+        "tsere"
+      ]
     },
     {
       "id": 10,
@@ -931,7 +974,12 @@
         "טוֹב",
         "טוֹב"
       ],
-      "icon": "sunshine"
+      "icon": "sunshine",
+      "vowel_recall": [
+        "qamatz",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 11,
@@ -1016,7 +1064,12 @@
         "כֶּלֶב",
         "כֶּלֶב"
       ],
-      "icon": "dog"
+      "icon": "dog",
+      "vowel_recall": [
+        "qamatz",
+        "segol",
+        "tsere"
+      ]
     },
     {
       "id": 12,
@@ -1101,7 +1154,11 @@
         "זֶה",
         "זֶה"
       ],
-      "icon": "pointing"
+      "icon": "pointing",
+      "vowel_recall": [
+        "segol",
+        "vav-holam"
+      ]
     },
     {
       "id": 13,
@@ -1192,7 +1249,12 @@
         "עֵץ",
         "עֵץ"
       ],
-      "icon": "tree"
+      "icon": "tree",
+      "vowel_recall": [
+        "qamatz",
+        "hiriq",
+        "tsere"
+      ]
     },
     {
       "id": 14,
@@ -1277,7 +1339,11 @@
         "קוֹל",
         "קוֹל"
       ],
-      "icon": "sound"
+      "icon": "sound",
+      "vowel_recall": [
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 15,
@@ -1362,7 +1428,12 @@
         "לֵב",
         "לֵב"
       ],
-      "icon": "heart"
+      "icon": "heart",
+      "vowel_recall": [
+        "segol",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 16,
@@ -1447,7 +1518,11 @@
         "נֵר",
         "נֵר"
       ],
-      "icon": "candle"
+      "icon": "candle",
+      "vowel_recall": [
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 17,
@@ -1532,7 +1607,11 @@
         "קָטָן",
         "קָטָן"
       ],
-      "icon": "small"
+      "icon": "small",
+      "vowel_recall": [
+        "qamatz",
+        "vav-holam"
+      ]
     },
     {
       "id": 18,
@@ -1617,7 +1696,11 @@
         "גָּדוֹל",
         "גָּדוֹל"
       ],
-      "icon": "big"
+      "icon": "big",
+      "vowel_recall": [
+        "qamatz",
+        "vav-holam"
+      ]
     },
     {
       "id": 19,
@@ -1702,7 +1785,11 @@
         "יוֹם",
         "יוֹם"
       ],
-      "icon": "calendar"
+      "icon": "calendar",
+      "vowel_recall": [
+        "qamatz",
+        "vav-holam"
+      ]
     },
     {
       "id": 20,
@@ -1787,7 +1874,12 @@
         "מַיִם",
         "מַיִם"
       ],
-      "icon": "water"
+      "icon": "water",
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq"
+      ]
     },
     {
       "id": 21,
@@ -1872,12 +1964,18 @@
         "שֶׁמֶשׁ",
         "שֶׁמֶשׁ"
       ],
-      "icon": "sun"
+      "icon": "sun",
+      "vowel_recall": [
+        "qamatz",
+        "segol",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 22,
       "title": "Read a city word",
-      "goal": "Blend the hiriq sound with familiar Yud and Resh.",
+      "goal": "Blend the eee vowel (the pea) sound with familiar Yud and Resh.",
       "new": [
         [
           "ע י ר",
@@ -1885,7 +1983,7 @@
         ]
       ],
       "teach": [
-        "The pea vowel beneath Ayin gives the ee sound. Continue through Yud and finish with Resh.",
+        "The eee vowel (the pea) beneath Ayin gives the ee sound. Continue through Yud and finish with Resh.",
         "Read Hebrew from right to left. Notice each vowel mark before blending the word; use the picture to check meaning only after you have tried to decode."
       ],
       "model": [
@@ -1923,12 +2021,12 @@
         {
           "prompt": "Which vowel cue begins עִיר?",
           "options": [
-            "pea vowel, eee",
+            "eee vowel (the pea), eee",
             "three eggs, eh",
             "dot over, oh"
           ],
           "answer": 0,
-          "why": "pea vowel, eee is correct. The pea vowel beneath Ayin gives the ee sound. Continue through Yud and finish with Resh."
+          "why": "eee vowel (the pea), eee is correct. The eee vowel (the pea) beneath Ayin gives the ee sound. Continue through Yud and finish with Resh."
         }
       ],
       "tasks": [
@@ -1957,7 +2055,12 @@
         "עִיר",
         "עִיר"
       ],
-      "icon": "city"
+      "icon": "city",
+      "vowel_recall": [
+        "qamatz",
+        "hiriq",
+        "tsere"
+      ]
     },
     {
       "id": 23,
@@ -2042,7 +2145,12 @@
         "רֹאשׁ",
         "רֹאשׁ"
       ],
-      "icon": "head"
+      "icon": "head",
+      "vowel_recall": [
+        "segol",
+        "holam",
+        "vav-holam"
+      ]
     },
     {
       "id": 24,
@@ -2127,7 +2235,12 @@
         "סֵפֶר טוֹב",
         "סֵפֶר טוֹב"
       ],
-      "icon": "book"
+      "icon": "book",
+      "vowel_recall": [
+        "segol",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 25,
@@ -2212,7 +2325,13 @@
         "בַּיִת · גַּן",
         "בַּיִת · גַּן"
       ],
-      "icon": "house"
+      "icon": "house",
+      "vowel_recall": [
+        "patach",
+        "hiriq",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 26,
@@ -2297,7 +2416,11 @@
         "גָּדוֹל · קָטָן",
         "גָּדוֹל · קָטָן"
       ],
-      "icon": "compare"
+      "icon": "compare",
+      "vowel_recall": [
+        "qamatz",
+        "vav-holam"
+      ]
     },
     {
       "id": 27,
@@ -2382,7 +2505,13 @@
         "מָה זֶה?",
         "מָה זֶה?"
       ],
-      "icon": "question"
+      "icon": "question",
+      "vowel_recall": [
+        "qamatz",
+        "hiriq",
+        "segol",
+        "tsere"
+      ]
     },
     {
       "id": 28,
@@ -2467,7 +2596,13 @@
         "זֶה סֵפֶר",
         "זֶה סֵפֶר"
       ],
-      "icon": "book"
+      "icon": "book",
+      "vowel_recall": [
+        "qamatz",
+        "segol",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 29,
@@ -2552,7 +2687,12 @@
         "כֶּלֶב גָּדוֹל",
         "כֶּלֶב גָּדוֹל"
       ],
-      "icon": "dogbig"
+      "icon": "dogbig",
+      "vowel_recall": [
+        "qamatz",
+        "segol",
+        "vav-holam"
+      ]
     },
     {
       "id": 30,
@@ -2637,7 +2777,11 @@
         "דָּג קָטָן",
         "דָּג קָטָן"
       ],
-      "icon": "fishsmall"
+      "icon": "fishsmall",
+      "vowel_recall": [
+        "qamatz",
+        "vav-holam"
+      ]
     },
     {
       "id": 31,
@@ -2722,7 +2866,13 @@
         "אַבָּא · אִמָּא · בֵּן · בַּת",
         "אַבָּא · אִמָּא · בֵּן · בַּת"
       ],
-      "icon": "family"
+      "icon": "family",
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq",
+        "tsere"
+      ]
     },
     {
       "id": 32,
@@ -2807,7 +2957,13 @@
         "מָה זֶה? זֶה דָּג.",
         "מָה זֶה? זֶה דָּג. דָּג קָטָן."
       ],
-      "icon": "fishsmall"
+      "icon": "fishsmall",
+      "vowel_recall": [
+        "qamatz",
+        "segol",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 33,
@@ -2891,7 +3047,15 @@
         "הַבַּיִת גָּדוֹל",
         "הַבַּיִת גָּדוֹל"
       ],
-      "icon": "house"
+      "icon": "house",
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq",
+        "segol",
+        "tsere",
+        "vav-holam"
+      ]
     },
     {
       "id": 34,
@@ -2971,7 +3135,13 @@
         "קָטָן",
         "הַבַּיִת גָּדוֹל. הַבַּיִת קָטָן."
       ],
-      "icon": "house"
+      "icon": "house",
+      "vowel_recall": [
+        "patach",
+        "qamatz",
+        "hiriq",
+        "vav-holam"
+      ]
     },
     {
       "id": 35,
@@ -3051,7 +3221,12 @@
         "מָה זֶה?",
         "מָה זֶה? זֶה סֵפֶר."
       ],
-      "icon": "book"
+      "icon": "book",
+      "vowel_recall": [
+        "qamatz",
+        "segol",
+        "tsere"
+      ]
     },
     {
       "id": 36,
@@ -3132,7 +3307,11 @@
         "Small",
         "מָה זֶה? זֶה דָּג. דָּג קָטָן."
       ],
-      "icon": "fish"
+      "icon": "fish",
+      "vowel_recall": [
+        "qamatz",
+        "segol"
+      ]
     }
   ]
 }
