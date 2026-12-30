@@ -1,10 +1,10 @@
-import { describePattern, childPatternName } from './hebrew-challenge-model.js';
+import { describeScoredPattern, childPatternName } from './hebrew-challenge-model.js';
 export const TARGET_ORDER = Object.freeze(["aleph", "cholam", "resh"]);
 export const STONES = Object.freeze([
   { id: "aleph", glyph: "א", name: "Aleph", hint: "Look for the diagonal stroke and two arms." },
   { id: "ayin", glyph: "ע", name: "Ayin", hint: "Compare its two arms with the diagonal in Aleph." },
-  { id: "cholam", glyph: "וֹ", name: "Vav with Cholam", hint: "Look for the dot above Vav. Its dot stays attached." },
-  { id: "shuruk", glyph: "וּ", name: "Vav with Shuruk", hint: "Its dot sits inside Vav, not above it." },
+  { id: "cholam", glyph: "וֹ", name: "Vav with Cholam", hint: "Compare the whole letter and its mark." },
+  { id: "shuruk", glyph: "וּ", name: "Vav with Shuruk", hint: "Compare the whole letter and its mark." },
   { id: "resh", glyph: "ר", name: "Resh", hint: "Look for the rounded upper corner." },
   { id: "dalet", glyph: "ד", name: "Dalet", hint: "Compare its sharper upper corner with Resh." }
 ]);
@@ -181,7 +181,7 @@ if (root) {
       stageMarkup = panel("Restore the lantern", '<p>A storm scattered the letter stones beside the bridge. Find the three stones you practiced, build a word, and help Elijah and Blaze light the way.</p><p class="hebrew-card">' + he("אוֹר", "game-word") + '<span lang="en">Aleph lesson 31 · reading begins at the right</span></p><div class="game-actions"><button type="button" data-action="start">' + (resume ? "Continue adventure" : "Begin adventure") + '</button><a class="secondary-button" href="/aleph-track.html#lesson-31">Visit lesson 31 first</a></div><p class="small-note">The game is practice, not a test of mastery. Help is always available.</p>');
     } else if (state.stage === "find") {
       const target = stoneById(TARGET_ORDER[state.findIndex]);
-      const names = { aleph: "Aleph", cholam: "Vav with the OH dot OVER it", resh: "Resh" };
+      const names = { aleph: "Aleph", cholam: "Vav with the OH vowel", resh: "Resh" };
       const clues = state.hintLevel >= 2 ? state.message : "";
       if (findOrderKey !== state.findIndex) {
         previousFindCorrectPosition = currentFindCorrectPosition;
@@ -194,9 +194,9 @@ if (root) {
       const tiles = findOrder.map((stone, position) => {
         const found = state.collected.includes(stone.id);
         const highlighted = state.message.startsWith("The named stone is highlighted") && stone.id === target.id;
-        return '<button type="button" class="stone-button' + (found ? " is-found" : "") + (highlighted ? " is-highlighted" : "") + '" data-action="chooseStone" data-id="' + stone.id + '" ' + (found ? "disabled" : "") + ' aria-label="' + escapeText("Choice " + (position + 1) + ": " + describePattern(stone.glyph) + (found ? ", collected" : "")) + '">' + he(stone.glyph, "stone-glyph") + (found ? '<span>Collected</span>' : '') + '</button>';
+        return '<button type="button" class="stone-button' + (found ? " is-found" : "") + (highlighted ? " is-highlighted" : "") + '" data-action="chooseStone" data-id="' + stone.id + '" ' + (found ? "disabled" : "") + ' aria-label="' + escapeText("Choice " + (position + 1) + ": " + describeScoredPattern(stone.glyph) + (found ? ", collected" : "")) + '">' + he(stone.glyph, "stone-glyph") + (found ? '<span>Collected</span>' : '') + '</button>';
       }).join("");
-      stageMarkup = panel("Find " + names[target.id], '<p class="task-copy">Choose the stone named below. Look carefully at its shape and marks.</p><p class="target-prompt">' + escapeText(names[target.id]) + (target.id === "cholam" ? " — the dot above Vav" : "") + '</p><div class="progress-dots" aria-label="Letters collected: ' + state.collected.length + ' of 3">' + TARGET_ORDER.map(id => '<span class="' + (state.collected.includes(id) ? "is-complete" : "") + '">' + (state.collected.includes(id) ? "✓" : "•") + '</span>').join("") + '</div><div class="stone-grid" aria-label="Six letter stones">' + tiles + '</div><div class="game-actions"><button type="button" class="secondary-button" data-action="help">Help me</button><button type="button" class="quiet-button" data-action="showTarget">Show me</button></div><p class="live-message">' + escapeText(childPatternName(clues || state.message)) + '</p>');
+      stageMarkup = panel("Find " + names[target.id], '<p class="task-copy">Choose the stone named below. Look carefully at its shape and marks.</p><p class="target-prompt">' + escapeText(names[target.id]) + '</p><div class="progress-dots" aria-label="Letters collected: ' + state.collected.length + ' of 3">' + TARGET_ORDER.map(id => '<span class="' + (state.collected.includes(id) ? "is-complete" : "") + '">' + (state.collected.includes(id) ? "✓" : "•") + '</span>').join("") + '</div><div class="stone-grid" aria-label="Six letter stones">' + tiles + '</div><div class="game-actions"><button type="button" class="secondary-button" data-action="help">Help me</button><button type="button" class="quiet-button" data-action="showTarget">Show me</button></div><p class="live-message">' + escapeText(childPatternName(clues || state.message)) + '</p>');
     } else if (state.stage === "build") {
       const slotButtons = TARGET_ORDER.map((id, index) => '<div class="word-slot"><span class="slot-number" aria-hidden="true">' + (index + 1) + '</span><span class="slot-glyph">' + (state.placed[index] ? he(stoneById(state.placed[index]).glyph, "slot-hebrew") : '<span aria-hidden="true">·</span>') + '</span></div>').join("");
       const trayKey = state.placed.join(",");
@@ -204,7 +204,7 @@ if (root) {
       const availableIds = buildOrder;
       const available = availableIds.map(id => {
         const stone = stoneById(id);
-        return '<button type="button" class="tray-button" data-action="placeStone" data-id="' + id + '" aria-label="Place ' + escapeText(describePattern(stone.glyph)) + '">' + he(stone.glyph, "tray-glyph") + '</button>';
+        return '<button type="button" class="tray-button" data-action="placeStone" data-id="' + id + '" aria-label="Place ' + escapeText(describeScoredPattern(stone.glyph)) + '">' + he(stone.glyph, "tray-glyph") + '</button>';
       }).join("");
       stageMarkup = panel("Build the word", '<p>Place the stones in reading order. Start at the right edge. The dot stays with Vav.</p><div class="word-builder" dir="rtl" lang="he" aria-label="Word slots, first slot on the right">' + slotButtons + '</div><div class="letter-tray" aria-label="Collected stones">' + available + '</div><div class="game-actions"><button type="button" data-action="checkWord">Check the word</button><button type="button" class="secondary-button" data-action="undo">Undo</button><button type="button" class="secondary-button" data-action="resetWord">Start word again</button><button type="button" class="quiet-button" data-action="help">Help me</button></div><p class="live-message">' + escapeText(childPatternName(state.message)) + '</p>');
     } else if (state.stage === "read") {

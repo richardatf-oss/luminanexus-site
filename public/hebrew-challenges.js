@@ -1,4 +1,4 @@
-import { MODES, makeRound, describePattern, resultFor } from './hebrew-challenge-model.js';
+import { MODES, makeRound, describePattern, describeScoredPattern, resultFor } from './hebrew-challenge-model.js';
 const byId=id=>document.getElementById(id);
 let mode='identify',round=[],index=0,points=0,correct=0,attempted=false,hintUsed=false,review=[];
 const prompt=byId('challenge-prompt'),choices=byId('challenge-choices'),feedback=byId('challenge-feedback'),next=byId('challenge-next'),hint=byId('challenge-hint'),progress=byId('challenge-progress');
@@ -8,7 +8,7 @@ function hebrew(text){
 function render(){
  const q=round[index],config=MODES[mode];attempted=false;hintUsed=false;feedback.textContent='';feedback.removeAttribute('data-result');choices.replaceChildren();
  prompt.replaceChildren(document.createTextNode(q.prompt+' '));
- if(q.promptGlyph){const h=hebrew(q.promptGlyph);h.setAttribute('aria-label',describePattern(q.promptGlyph));prompt.append(h);}
+ if(q.promptGlyph){const h=hebrew(q.promptGlyph);h.setAttribute('aria-label',(config.scored?describeScoredPattern:describePattern)(q.promptGlyph));prompt.append(h);}
  progress.textContent=config.scored?'Question '+(index+1)+' of '+round.length+' · unaided '+points:'Guided example '+(index+1)+' of '+round.length+' · not scored';
  next.hidden=true;hint.hidden=false;hint.disabled=false;hint.textContent='Show a hint';
  q.options.forEach((option,n)=>{
@@ -16,7 +16,7 @@ function render(){
   if(option.glyph){
    b.append(hebrew(option.glyph));
    if(!config.scored){const label=document.createElement('span');label.className='challenge-name';label.textContent=option.label;b.append(label);}
-   b.setAttribute('aria-label','Option '+(n+1)+': '+(config.scored?describePattern(option.glyph):option.label));
+   b.setAttribute('aria-label','Option '+(n+1)+': '+(config.scored?describeScoredPattern(option.glyph):option.label));
   }else b.textContent=option.label;
   b.addEventListener('click',()=>choose(b,option,q,config));choices.append(b);
  });

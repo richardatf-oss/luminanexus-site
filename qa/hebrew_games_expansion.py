@@ -28,14 +28,16 @@ with sync_playwright() as p:
   page.set_viewport_size({'width':width,'height':850})
   open_play(width,'Hebrew Challenge Lab')
   start()
-  assert 'doctor' in page.locator('#challenge-prompt').inner_text()
+  assert page.locator('#challenge-prompt').inner_text()=='Find Aleph with the stick vowel with a handle.'
   assert options().count()==4
   assert all(len(x.strip())<=3 for x in options().all_inner_texts())
   assert options().filter(has_text='אָ').count()==1
   assert not page.locator('#challenge-choices .challenge-name').count()
   for attr in options().evaluate_all('es=>es.map(e=>e.getAttribute("aria-label"))'):
-   assert not re.search('Aleph|Qamatz|Patach|Segol|Tsere|Hiriq',attr,re.I),attr
-  page.locator('#challenge-hint').click();options().filter(has_text='אָ').click()
+   assert not re.search('Aleph|Qamatz|Patach|Segol|Tsere|Hiriq|above|below|beneath|under|inside|belly',attr,re.I),attr
+  page.locator('#challenge-hint').click()
+  assert page.locator('#challenge-feedback').inner_text()=='Compare the entire patterns carefully. This is practice rather than an unaided point.'
+  options().filter(has_text='אָ').click()
   assert 'unaided 0' in page.locator('#challenge-progress').inner_text()
   assert 'Hint used' in page.locator('#challenge-feedback').inner_text()
   assert page.locator('#challenge-next').evaluate('e=>document.activeElement===e')
@@ -46,6 +48,7 @@ with sync_playwright() as p:
   assert 'Qamatz' in page.locator('#challenge-feedback').inner_text()
   page.locator('#challenge-exit').click();start('study')
   assert page.locator('#challenge-choices .challenge-name').count()==4
+  assert 'doctor' in options().filter(has_text='אָ').inner_text()
   options().filter(has_text='אָ').click()
   assert 'not scored' in page.locator('#challenge-progress').inner_text()
   page.locator('#challenge-exit').click();start('expert')
@@ -84,7 +87,7 @@ with sync_playwright() as p:
   page.goto(base+'/bridge-campaign.html?adventure=shalom')
   page.locator('[data-action=start]').click()
   target=page.locator('.target-prompt')
-  assert 'AH' in target.inner_text() and 'Qamatz' not in target.inner_text()
+  assert target.inner_text()=='Shin with the stick vowel with a handle'
   for a in page.locator('.stone-button').evaluate_all('es=>es.map(e=>[e.innerText,e.getAttribute("aria-label")])'):
    assert not re.search('Shin|Qamatz|Vav with|Lamed',a[0]+a[1],re.I),a
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
@@ -93,7 +96,9 @@ with sync_playwright() as p:
   for a in page.locator('.stone-button').evaluate_all('es=>es.map(e=>[e.innerText,e.getAttribute("aria-label")])'):
    assert not re.search('Aleph|Ayin|Cholam|Shuruk|Resh|Dalet',a[0]+a[1],re.I),a
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-  print(width,'story games: visible and accessible names do not disclose answers',flush=True)
+  page.locator('[data-action=chooseStone][data-id=aleph]').click()
+  assert page.locator('.target-prompt').inner_text()=='Vav with the OH vowel'
+  print(width,'story games: simple mnemonic names without positional answers',flush=True)
  assert not errors,errors
  b.close()
 server.shutdown()

@@ -1,4 +1,4 @@
-import { describePattern, childPatternName } from './hebrew-challenge-model.js';
+import { describeScoredPattern, childPatternName } from './hebrew-challenge-model.js';
 import { ADVENTURES, STONE_POOL } from "./bridge-campaign-content.js";
 import { freshState, transitionState, validState } from "./bridge-campaign-state.js";
 const KEY = "luminanexus.bridge-campaign.v1";
@@ -63,10 +63,10 @@ if (adventure) {
 function targetIndex() { return state.found.length; }
 function clusterHint(glyph) {
   const clues = {
-    "א": "Look for Aleph’s diagonal stroke and two arms.", "וֹ": "The Cholam dot sits above Vav and stays attached to it.",
-    "ר": "Look for Resh’s rounded upper corner.", "שָׁ": "Shin has its dot on the right side; the Qamatz is beneath it.",
+    "א": "Look for Aleph’s diagonal stroke and two arms.", "וֹ": "Compare the whole cluster.",
+    "ר": "Look for Resh’s rounded upper corner.", "שָׁ": "Compare the full letter and both marks.",
     "ל": "Lamed is the tall letter with a stroke above the usual letter height.", "ם": "Final Mem is the closed form used at the end of this word.",
-    "בַּ": "Bet has a dot inside; Patach sits beneath the letter.", "יִ": "Yod is small, with Chirik beneath it.", "ת": "Look for Tav’s distinctive crossbar and corners."
+    "בַּ": "Compare the full letter and both marks.", "יִ": "Compare the full letter and the mark.", "ת": "Look for Tav’s distinctive crossbar and corners."
   };
   return clues[glyph] || "Look closely at the full letter cluster, including any marks.";
 }
@@ -86,7 +86,7 @@ function mapMarkup() {
     const status = finished ? "Adventure complete" : running ? "In progress" : "Ready to play";
     const href = item.id === "or" ? "/bridge-of-letters.html" : "/bridge-campaign.html?adventure=" + item.id;
     const imageSrc = finished ? item.sceneImages.after : item.sceneImages.before;
-    const focus = item.targets.join(" · ");
+    const focus = item.targets.map(childPatternName).join(" · ");
     return '<article class="trail-card"><img class="trail-art" src="' + imageSrc + '" alt="" width="960" height="640" loading="lazy"><div class="trail-card-body"><p class="eyebrow">Aleph lesson ' + item.lesson + '</p><h2>' + item.title + '</h2><p class="trail-word">' + he(item.word) + ' <span>·</span> ' + escapeText(item.gloss) + '</p><p>Practice ' + escapeText(focus) + ', then use the word in the story.</p><p class="trail-status">' + status + '</p><a class="trail-play" href="' + href + '">' + (running ? "Continue" : finished ? "Replay" : "Play adventure") + '</a></div></article>';
   }).join("");
   const completed = Object.values(ADVENTURES).filter(item => campaign.done[item.id]).length;
@@ -120,14 +120,14 @@ function renderAdventure() {
     }
     const tiles = findOrder.map((item, position) => {
       const found = state.found.includes(item.glyph);
-      return '<button class="stone-button' + (found ? ' is-found' : '') + (state.highlight === item.glyph ? ' is-highlighted' : '') + '" data-action="choose" data-id="' + escapeText(item.glyph) + '" ' + (found ? 'disabled' : '') + ' aria-label="' + escapeText("Choice " + (position + 1) + ": " + describePattern(item.glyph)) + '">' + he(item.glyph, "stone-glyph") + (found ? '<span>Collected</span>' : '') + '</button>';
+      return '<button class="stone-button' + (found ? ' is-found' : '') + (state.highlight === item.glyph ? ' is-highlighted' : '') + '" data-action="choose" data-id="' + escapeText(item.glyph) + '" ' + (found ? 'disabled' : '') + ' aria-label="' + escapeText("Choice " + (position + 1) + ": " + describeScoredPattern(item.glyph)) + '">' + he(item.glyph, "stone-glyph") + (found ? '<span>Collected</span>' : '') + '</button>';
     }).join("");
     content = panel("Find " + escapeText(targetName()), '<p>Choose the named letter cluster. Keep any vowel mark or dot attached to its letter.</p><p class="target-prompt">' + escapeText(targetName()) + '</p><div class="progress-dots" aria-label="Clusters found: ' + state.found.length + ' of ' + adventure.clusters.length + '">' + adventure.clusters.map((id, index) => '<span class="' + (index < state.found.length ? 'is-complete' : '') + '">' + (index < state.found.length ? '✓' : '•') + '</span>').join("") + '</div><div class="stone-grid" aria-label="Letter cluster choices">' + tiles + '</div><div class="game-actions"><button class="quiet-button" data-action="help">Help me</button><button class="quiet-button" data-action="show">Show me</button><a class="secondary-button" href="' + adventure.returnLink + '">Review lesson ' + adventure.lesson + '</a></div><p class="live-message">' + escapeText(childPatternName(state.message)) + '</p>');
   } else if (state.stage === "build") {
     const slots = adventure.clusters.map((id, i) => '<div class="word-slot"><span class="slot-number" aria-hidden="true">' + (i + 1) + '</span><span class="slot-glyph">' + (state.placed[i] ? he(state.placed[i], "slot-hebrew") : '<span aria-hidden="true">·</span>') + '</span></div>').join("");
     const trayKey = adventure.id + ":" + state.placed.join(",");
     if (buildOrderKey !== trayKey) { buildOrder = shuffled(state.found.filter(id => !state.placed.includes(id))); buildOrderKey = trayKey; }
-    const tray = buildOrder.map(id => '<button class="tray-button" data-action="place" data-id="' + escapeText(id) + '" aria-label="Place ' + escapeText(describePattern(id)) + '">' + he(id, "tray-glyph") + '</button>').join("");
+    const tray = buildOrder.map(id => '<button class="tray-button" data-action="place" data-id="' + escapeText(id) + '" aria-label="Place ' + escapeText(describeScoredPattern(id)) + '">' + he(id, "tray-glyph") + '</button>').join("");
     content = panel("Build the word", '<p>Place every cluster in reading order. The first cluster belongs on the right.</p><div class="word-builder" style="--word-slots:' + adventure.clusters.length + '" dir="rtl" lang="he" aria-label="Word slots, first slot on the right">' + slots + '</div><div class="letter-tray" aria-label="Found clusters">' + tray + '</div><div class="game-actions"><button data-action="check">Check the word</button><button class="secondary-button" data-action="undo">Undo</button><button class="secondary-button" data-action="reset">Start word again</button><button class="quiet-button" data-action="help">Help me</button></div><p class="live-message">' + escapeText(childPatternName(state.message)) + '</p>');
   } else if (state.stage === "read") {
     if (meaningOrderKey !== adventure.id) { meaningOrder = choicesWithCorrectAnswer(adventure.choices.map((choice, index) => ({ choice, index })), adventure.answer).ordered; meaningOrderKey = adventure.id; }
