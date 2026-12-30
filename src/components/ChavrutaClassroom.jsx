@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { readLessonContext } from "../data/chavruta-navigation.js";
 import { createStudyRequestSlot, fetchStudyAnswer } from "../data/chavruta-request.js";
+import { studyProfileChange } from "../data/study-profile-context.js";
 import { createDictationController, appendDictation, DICTATION_LANGUAGES } from "../data/speech-recognition.js";
 
 const STORAGE_KEY = "chavrutaStudentProfile";
@@ -157,6 +158,8 @@ function ChavrutaClassroom() {
           return;
         }
         cancelPending();
+        setConversation([]);
+        setAnswer("");
         setError("");
         if (!detail.lessonHref) setLessonContext(null);
       }
@@ -199,7 +202,20 @@ function ChavrutaClassroom() {
   );
 
   function updateProfile(field, value) {
-    setProfile(currentProfile => ({ ...currentProfile, [field]: value }));
+    const change = studyProfileChange(profile, field, value, { hasConversation: conversation.length > 0, loading });
+    if (!change.changed) return;
+    if (change.confirmReset && !window.confirm(
+      "Changing this learning preference starts a new study conversation. Your current conversation will be cleared, but your question draft will stay. Continue?"
+    )) return;
+    cancelPending();
+    setConversation([]);
+    setAnswer("");
+    setError("");
+    if (change.clearLesson) setLessonContext(null);
+    setProfile(change.profile);
+    setProfileStatus(change.confirmReset
+      ? "New study context. Your previous conversation was cleared; review your question before asking again. Save your profile to remember the changes."
+      : "Learning preferences updated for this session. Save your profile to remember the changes.");
   }
 
   function saveProfile() {
@@ -229,6 +245,7 @@ function ChavrutaClassroom() {
       setProfileStatus("Profile reset for this session. This browser could not remove the saved copy.");
     }
     setProfile(defaultProfile);
+    setLessonContext(null);
     setConversation([]);
     setAnswer("");
     setError("");
@@ -506,7 +523,7 @@ function ChavrutaClassroom() {
         </article>
         <details className="feature-card chavruta-profile">
           <summary>Learning preferences (optional)</summary>
-          <p className="note">You can ask a question without filling in a profile.</p>
+          <p className="note">You can ask a question without filling in a profile. Changing a name, grade, track, or skill starts a new study conversation; your question draft stays so you can review it before asking again.</p>
           <div className="form-stack">
             <label htmlFor="student-name">Name or nickname</label>
             <input

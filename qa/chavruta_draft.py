@@ -66,11 +66,17 @@ with sync_playwright() as p:
         accept[0]=False
         # A local link fixture exercises the public same-page link contract.
         page.evaluate("""() => {const a=document.createElement('a');a.id='draft-handoff-fixture';a.href='/?chavrutaMode=hebrew-classroom#chavruta';a.textContent='Fixture lesson handoff';document.querySelector('#chavruta').prepend(a)}""")
+        # Close the on-screen keyboard before following the synthetic handoff.
+        # The injected link must be centered below the fixed site header.
+        keyboard=page.get_by_role('button',name='Close Hebrew keyboard')
+        if keyboard.is_visible(): keyboard.click()
         link=page.locator('#draft-handoff-fixture')
+        link.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
         link.click()
         assert field.input_value()=='Keep this other draft' and page.url==old_url
         assert mode.input_value()=='source-library'
         accept[0]=True
+        link.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
         link.click()
         page.wait_for_function("document.querySelector('#chavruta-mode').value==='hebrew-classroom' && document.querySelector('#chavruta-question').value===''")
         assert page.url.endswith('?chavrutaMode=hebrew-classroom#chavruta')

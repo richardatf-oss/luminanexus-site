@@ -58,7 +58,7 @@ test('Source Library fetches the cited Torah text and labels that evidence narro
  globalThis.fetch=async (url,options)=>{
   if(url.includes('/api/v3/texts/')){
    fetchedSource=true;
-   return {ok:true,json:async()=>({ref:'Genesis 1:1',versions:[
+   return {ok:true,json:async()=>({ref:'Genesis 1:1',indexTitle:'Genesis',sections:['1','1'],toSections:['1','1'],isSpanning:false,warnings:[],versions:[
     {language:'he',text:['בְּרֵאשִׁית']},{language:'en',text:['In the beginning']},
    ]})};
   }
