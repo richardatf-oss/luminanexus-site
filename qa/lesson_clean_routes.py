@@ -53,7 +53,14 @@ with sync_playwright() as p:
                 page.locator('.chavruta-lesson').wait_for()
                 assert f'{track.capitalize()} Track · Lesson {n}' in page.locator('.chavruta-lesson').inner_text()
                 page.get_by_role('link',name='Return to this lesson').click()
+                # The React link starts a full document navigation. Wait for the
+                # canonical URL and focused lesson rather than sampling visibility
+                # before the returned document has initialized its journey.
+                page.wait_for_url(f'{base}/{track}-track.html#lesson-{n}',wait_until='load')
+                page.locator(f'#lesson-{n}').wait_for(state='visible')
                 assert page.locator(f'#lesson-{n}').is_visible()
+                assert page.locator(f'#lesson-{n+1}').is_hidden()
+                assert page.locator('.journey-foundation-complete').is_hidden()
                 assert page.locator('.journey-continue').get_attribute('href')==f'#lesson-{n}'
                 page.locator(f'#lesson-{n} .learning-next').click()
                 page.locator(f'#lesson-{n+1}').wait_for(state='visible')
