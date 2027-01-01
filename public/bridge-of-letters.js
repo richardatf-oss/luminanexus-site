@@ -140,6 +140,19 @@ export function transition(state, action) {
   }
 }
 
+function focusGameElement(target, revealPrompt = false) {
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  if (!revealPrompt) return;
+  const rect = target.getBoundingClientRect();
+  const nav = document.querySelector(".ln-navigation");
+  const top = Math.max(12, (nav?.getBoundingClientRect().bottom || 0) + 12);
+  const compact = window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+  if (compact || rect.top < top || rect.bottom > window.innerHeight) {
+    window.scrollBy({ top: rect.top - top, behavior: "instant" });
+  }
+}
+
 const root = typeof document === "undefined" ? null : document.getElementById("game-root");
 if (root) {
   const STORAGE_KEY = "luminanexus.bridge-of-letters.v1";
@@ -226,6 +239,7 @@ if (root) {
     if (!button) return;
     const action = button.dataset.action;
     const previousStage = state.stage;
+    const previousFindIndex = state.findIndex;
     const chosenId = button.dataset.id;
     if (action === "chooseStone") state = transition(state, { type: action, id: chosenId });
     else if (action === "placeStone") state = transition(state, { type: action, id: chosenId });
@@ -235,8 +249,8 @@ if (root) {
     if (stageChanged) { buildOrderKey = null; meaningOrderKey = null; findOrderKey = null; }
     saveState();
     render();
-    if (stageChanged) {
-      root.querySelector("#stage-title")?.focus({ preventScroll: true });
+    if (stageChanged || state.findIndex !== previousFindIndex) {
+      focusGameElement(root.querySelector("#stage-title"), true);
       return;
     }
     let focusTarget = null;
@@ -245,7 +259,7 @@ if (root) {
         ? root.querySelector("#stage-title")
         : root.querySelector('[data-action="chooseStone"][data-id="' + chosenId + '"]');
     } else if (action === "placeStone") {
-      focusTarget = root.querySelector('[data-action="checkWord"]');
+      focusTarget = root.querySelector('[data-action="placeStone"]') || root.querySelector('[data-action="checkWord"]');
     } else if (action === "chooseMeaning") {
       focusTarget = root.querySelector('[data-action="chooseMeaning"][data-meaning="' + button.dataset.meaning + '"]');
     } else {

@@ -6,8 +6,20 @@ const root = document.getElementById("game-root");
 const announcement = document.getElementById("game-announcement");
 const params = new URLSearchParams(location.search);
 const selectedId = params.get("adventure");
-const adventure = ADVENTURES[selectedId] || null;
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const adventure = Object.prototype.hasOwnProperty.call(ADVENTURES, selectedId) ? ADVENTURES[selectedId] : null;
+function focusGameElement(target, revealPrompt = false) {
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  if (!revealPrompt) return;
+  const rect = target.getBoundingClientRect();
+  const nav = document.querySelector(".ln-navigation");
+  const top = Math.max(12, (nav?.getBoundingClientRect().bottom || 0) + 12);
+  const compact = window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+  if (compact || rect.top < top || rect.bottom > window.innerHeight) {
+    window.scrollBy({ top: rect.top - top, behavior: "instant" });
+  }
+}
+
 function shuffled(items) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -37,7 +49,14 @@ function loadCampaign() {
   let data = { version: 1, done: {}, runs: {} };
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (parsed && parsed.version === 1 && parsed.done && typeof parsed.done === "object") data = parsed;
+    if (parsed && parsed.version === 1) {
+      // Preserve recognized earned badges, but repair incomplete or malformed saves.
+      for (const item of Object.values(ADVENTURES)) {
+        if (parsed.done?.[item.id] === true) data.done[item.id] = true;
+        const run = parsed.runs?.[item.id];
+        if (validState(run, item)) data.runs[item.id] = run;
+      }
+    }
   } catch (_) { /* use a fresh local save */ }
   try {
     const lantern = JSON.parse(localStorage.getItem("luminanexus.bridge-of-letters.v1") || "null");
@@ -149,13 +168,24 @@ root.addEventListener("click", event => {
   if (!button) return;
   const action = button.dataset.action;
   const oldStage = state.stage;
+  const oldFoundCount = state.found.length;
+  const chosenId = button.dataset.id;
+  const chosenIndex = button.dataset.index;
   if (action === "chooseMeaning" || action === "chooseStoryAction") transition({ type: action, index: Number(button.dataset.index) });
   else if (action === "choose" || action === "place") transition({ type: action, id: button.dataset.id });
   else transition({ type: action });
   const changed = oldStage !== state.stage;
   if (changed) { findOrderKey = null; buildOrderKey = null; meaningOrderKey = null; storyOrderKey = null; }
   render();
-  const focus = changed ? root.querySelector("#stage-title") : root.querySelector('[data-action="' + action + '"]');
-  focus?.focus({ preventScroll: true });
+  if (changed || oldFoundCount !== state.found.length) {
+    focusGameElement(root.querySelector("#stage-title"), true);
+    return;
+  }
+  let focus;
+  if (action === "choose") focus = [...root.querySelectorAll('[data-action="choose"]')].find(el => el.dataset.id === chosenId);
+  else if (action === "place") focus = root.querySelector('[data-action="place"]') || root.querySelector('[data-action="check"]');
+  else if (action === "chooseMeaning" || action === "chooseStoryAction") focus = [...root.querySelectorAll('[data-action="' + action + '"]')].find(el => el.dataset.index === chosenIndex);
+  else focus = root.querySelector('[data-action="' + action + '"]');
+  focusGameElement(focus);
 });
 render();
