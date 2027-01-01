@@ -9,6 +9,7 @@
 .challenge-card button:hover:not(:disabled){background:#e8eff8}
 .challenge-card button:focus-visible,.challenge-card select:focus-visible,.challenge-card h2:focus-visible{outline:3px solid #a16a27;outline-offset:3px}
 .challenge-card button.challenge-primary{background:#173d60;color:#fff;border-color:#173d60}
+.challenge-card button.challenge-primary:hover:not(:disabled){background:#214d72}
 .challenge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:.75rem;margin:1rem 0}
 .challenge-card .challenge-option{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;min-height:104px}
 .challenge-glyph{font:700 clamp(2.5rem,7vw,3.5rem)/1.4 "Frank Ruhl Libre",serif;unicode-bidi:isolate;color:#14213d}

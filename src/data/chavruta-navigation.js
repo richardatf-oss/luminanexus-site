@@ -15,11 +15,11 @@ export function openChavruta(detail = {}) {
 
 export function readLessonContext(search) {
   const params = new URLSearchParams(search);
-  const match = /^\/(aleph|bet|gimel)-track\.html#lesson-([1-9]\d?)$/.exec(params.get("chavrutaLesson") || "");
+  const match = /^\/(aleph|bet|gimel)-track(?:\.html)?#lesson-([1-9]\d?)$/.exec(params.get("chavrutaLesson") || "");
   if (!match) return {};
   const lesson = Number(match[2]);
   if (lesson > lessonLimits[match[1]]) return {};
   const track = match[1][0].toUpperCase() + match[1].slice(1);
   const title = (params.get("chavrutaSkill") || `${track} lesson ${lesson}`).slice(0, 160);
-  return { track, currentSkill: title, lesson, lessonHref: match[0] };
+  return { track, currentSkill: title, lesson, lessonHref: `/${match[1]}-track.html#lesson-${lesson}` };
 }

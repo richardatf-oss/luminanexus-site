@@ -60,6 +60,11 @@ with sync_playwright() as engine:
         for lesson in range(last-3,last+1):
             path=f'/{track.lower()}-track.html#lesson-{lesson}'
             goto(path)
+            # A lesson behind the prerequisite gate has not been opened yet.
+            # Study the foundation through the real control before checking bookmarks.
+            if page.locator(".journey-foundation-complete").is_visible():
+                page.locator(".journey-foundation-complete").click()
+            assert page.locator(f"#lesson-{lesson}").is_visible()
             page.wait_for_function(f"JSON.parse(localStorage.getItem('luminanexus-learning-place-v1')||'{{}}').lesson==={lesson} && JSON.parse(localStorage.getItem('luminanexus-learning-place-v1')||'{{}}').track==='{track}'")
             goto('/')
             link=page.get_by_role('link',name='Continue learning',exact=True)

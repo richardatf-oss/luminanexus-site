@@ -1,7 +1,9 @@
 (() => {
   function initializeJourney() {
-    const match = /^\/(aleph|bet|gimel)-track\.html$/.exec(location.pathname);
+    const match = /^\/(aleph|bet|gimel)-track(?:\.html)?$/.exec(location.pathname);
     if (!match || document.querySelector('.course-journey')) return;
+    // Netlify exposes both exact clean and explicit HTML track routes.
+    const canonicalTrackPath = `/${match[1]}-track.html`;
     const track = match[1][0].toUpperCase() + match[1].slice(1);
     const lessons = [...document.querySelectorAll('main [id^="lesson-"]')]
       .filter(element => /^lesson-[1-9]\d*$/.test(element.id) && !element.closest('[hidden]'))
@@ -113,11 +115,11 @@
         });
         return;
       }
-      remember(index);
       if (!foundationReviewed) {
         requestAnimationFrame(() => foundationNotice.scrollIntoView({block:'start',behavior:'instant'}));
         return;
       }
+      remember(index);
       const heading = lessons[index].querySelector('h2');
       heading?.setAttribute('tabindex', '-1');
       heading?.focus({preventScroll:true});
@@ -154,7 +156,7 @@
       }
       const goal = [...lesson.querySelectorAll('p')].find(p => /^Goal\b/.test(p.textContent.trim()))?.textContent.trim().slice(0,220) || '';
       const question = `I'm studying ${track} Track, lesson ${index+1}: ${titles[index]}. ${goal} Please explain the lesson in small steps, then offer one practice question. Use the letters and vowels taught in this lesson; ask me if you need a detail rather than guessing.`;
-      const params = new URLSearchParams({chavrutaMode:'hebrew-classroom',chavrutaQuestion:(originalQuestion || question).slice(0,1200),chavrutaLesson:`${location.pathname}#${lesson.id}`,chavrutaSkill:titles[index]});
+      const params = new URLSearchParams({chavrutaMode:'hebrew-classroom',chavrutaQuestion:(originalQuestion || question).slice(0,1200),chavrutaLesson:`${canonicalTrackPath}#${lesson.id}`,chavrutaSkill:titles[index]});
       link('Help with this lesson', `/?${params}#chavruta`, `Ask Chavruta about ${track} lesson ${index+1}`).className = 'learning-help';
       if (printable) link('Print lesson', printable).className = 'learning-print';
       // Replace repeated course controls while retaining their lesson-specific prompts.

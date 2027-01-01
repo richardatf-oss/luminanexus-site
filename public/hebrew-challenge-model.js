@@ -34,7 +34,7 @@ const markDescriptions={
 // Mnemonic names are the game vocabulary, not positional explanations.
 export const GAME_VOWEL_NAMES=Object.freeze({"qamatz": "ahh vowel (the stick has a handle)", "patach": "ahh vowel (the stick)", "hiriq": "eee vowel (the pea)", "segol": "eh vowel (the eggs)", "tsere": "ay vowel (the brake)", "holam": "oh vowel (the dot)", "qubutz": "ooo vowel (the staircase)", "vav-holam": "oh vowel (Vav carries the dot)", "shuruk": "ooo vowel (the ball)", "sheva": "tiny lights vowel (short or silent)", "hataf-patach": "quick ahh vowel (stick and tiny lights)", "hataf-segol": "quick eh vowel (eggs and tiny lights)", "hataf-qamatz": "quick oh vowel (handled stick and tiny lights)"});
 const aliases={"Qamatz": "ahh vowel (the stick has a handle)", "Patach": "ahh vowel (the stick)", "Hiriq": "eee vowel (the pea)", "Segol": "eh vowel (the eggs)", "Tsere": "ay vowel (the brake)", "Holam": "oh vowel (the dot)", "Qubutz": "ooo vowel (the staircase)", "Vav with Holam": "Vav with the oh vowel (Vav carries the dot)", "Shuruk": "ooo vowel (the ball)", "Sheva": "tiny lights vowel (short or silent)", "Hataf Patach": "quick ahh vowel (stick and tiny lights)", "Hataf Segol": "quick eh vowel (eggs and tiny lights)", "Hataf Qamatz": "quick oh vowel (handled stick and tiny lights)", "Vav with Cholam": "Vav with the oh vowel (Vav carries the dot)", "Vav with Shuruk": "Vav with the ooo vowel (the ball)", "Hiriq (Chirik)": "eee vowel (the pea)", "Chirik": "eee vowel (the pea)", "Cholam": "oh vowel (the dot)", "Kubutz": "ooo vowel (the staircase)", "Tzere": "ay vowel (the brake)"};
-const formalPattern=new RegExp('(?:with )?\\b(?:'+Object.keys(aliases).sort((a,b)=>b.length-a.length).map(v=>v.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&')).join('|')+')(?=\\b|[)])','gi');
+const formalPattern=new RegExp('(?:with )?\\b(?:'+Object.keys(aliases).sort((a,b)=>b.length-a.length).map(v=>v.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&')).join('|')+')(?=\\W|$)','gi');
 export function childPatternName(text){return String(text).replace(formalPattern,match=>{const withPrefix=/^with /i.test(match),name=withPrefix?match.slice(5):match;const alias=Object.keys(aliases).find(a=>a.toLowerCase()===name.toLowerCase());return (withPrefix?'with the ':'')+(aliases[alias]??name);});}
 export function describePattern(glyph) {return Array.from(glyph.normalize('NFD')).map(ch=>shapeDescriptions[ch]??markDescriptions[ch]??'additional mark').join(', ');}
 // Scored options have neutral geometry and never announce vowel position or name.
@@ -127,6 +127,11 @@ export function makeRound(mode='identify',rng=Math.random,formal=false){
     carrierQuestion('shuruk',6,rng,formal),carrierQuestion('vav-holam',6,rng,formal),identifyVariant(variants[1],6,rng,formal),
     finalQuestion(endings[1],rng),transferMark(rest[5],6,rng,formal),identifyMark(rest[6],6,rng,formal)];
   return (mode==='expert'?[...mixed,...shuffled(['sheva','hataf-patach','hataf-segol','hataf-qamatz'],rng).map(id=>extraMarkQuestion(id,rng,formal))]:mixed).map(q=>({...q,explanation:formal?q.explanation:childPatternName(q.explanation),hint:PRACTICE_HINT}));
+}
+// Revisit only questions that needed help, with the same correct pattern but
+// freshly shuffled answer positions. Never carry a guided positional hint over.
+export function makePracticeRound(questions,rng=Math.random) {
+  return shuffled(questions,rng).map(q=>({...q,options:shuffled(q.options,rng),hint:PRACTICE_HINT}));
 }
 export function resultFor({answer,selected,hintUsed,scored}) {
   return {correct:answer===selected,point:Boolean(scored&&!hintUsed&&answer===selected)};
