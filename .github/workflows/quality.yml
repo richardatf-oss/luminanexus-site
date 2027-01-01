@@ -40,6 +40,7 @@ jobs:
       - run: python qa/learning_places.py
       - run: python qa/lesson_clean_routes.py
       - run: python qa/hebrew_challenge_practice.py
+      - run: python qa/bridge_mobile_touch.py
       - run: python qa/page_reader.py
       - run: python qa/speech_timeout.py
       - run: python qa/hidden_threads.py
