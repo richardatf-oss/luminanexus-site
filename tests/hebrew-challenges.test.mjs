@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeRound, patterns, MODES, CHILD_CUES, GAME_VOWEL_NAMES, PRACTICE_HINT, describeScoredPattern, describePattern, childPatternName, resultFor } from '../public/hebrew-challenge-model.js';
+import { makeRound, makePracticeRound, patterns, MODES, CHILD_CUES, GAME_VOWEL_NAMES, PRACTICE_HINT, describeScoredPattern, describePattern, childPatternName, resultFor } from '../public/hebrew-challenge-model.js';
 import { gardenChoices,gardenDeck,gardenDirection,GARDEN_MODES } from '../public/word-garden-model.js';
 import {readFileSync} from 'node:fs';
 function seeded(n){let state=n;return ()=>{state=(state*1664525+1013904223)>>>0;return state/2**32;};}
@@ -73,3 +73,32 @@ test('scored defaults and hints never expose vowel position; guided and review s
 });
 
 test('sound-first names are shared by all 13 curriculum signs; no default formal vowel names',()=>{const records=JSON.parse(readFileSync('docs/curriculum/letter-vowel-foundations.json','utf8')).mnemonics;for(const m of records)assert.equal(GAME_VOWEL_NAMES[m.id],m.name);const formal=/\b(?:Qamatz|Patach|Hiriq|Chirik|Segol|Tsere|Holam|Cholam|Qubutz|Kubutz|Shuruk|Sheva|Hataf)\b/i; for(const mode of Object.keys(MODES))for(let n=1;n<40;n++)for(const q of makeRound(mode,seeded(n),false)){assert.doesNotMatch(q.prompt,formal);assert.doesNotMatch(q.explanation,formal);for(const o of q.options)if(!o.glyph||mode==='study')assert.doesNotMatch(o.label,formal);} });
+
+
+test('targeted practice keeps only selected questions, retains answers, removes positional hints and reshuffles without mutation',()=>{
+ for(const mode of Object.keys(MODES))for(const formal of [false,true])for(let seed=1;seed<40;seed++){
+  const initial=makeRound(mode,seeded(seed),formal);
+  const misses=[initial[1],initial[initial.length-1]];
+  const snapshot=JSON.stringify(initial);
+  const retry=makePracticeRound(misses,seeded(seed+3));
+  assert.equal(retry.length,2);
+  assert.deepEqual(new Set(retry.map(q=>q.prompt)),new Set(misses.map(q=>q.prompt)));
+  for(const q of retry){
+   const prior=misses.find(p=>p.prompt===q.prompt&&p.promptGlyph===q.promptGlyph&&p.answer===q.answer);
+   assert.ok(prior);
+   assert.equal(q.answer,prior.answer);
+   assert.equal(q.explanation,prior.explanation);
+   assert.deepEqual(new Set(q.options.map(o=>o.id)),new Set(prior.options.map(o=>o.id)));
+   assert.equal(q.options.filter(o=>o.id===q.answer).length,1);
+   assert.equal(q.hint,PRACTICE_HINT);
+   assert.notStrictEqual(q,prior);assert.notStrictEqual(q.options,prior.options);
+  }
+  assert.equal(JSON.stringify(initial),snapshot);
+ }
+ const q=makeRound('identify',seeded(8))[0];
+ const slots=new Set(Array.from({length:50},(_,i)=>makePracticeRound([q],seeded(i*1009))[0].options.findIndex(o=>o.id===q.answer)));
+ assert.equal(slots.size,q.options.length);
+ assert.deepEqual(makePracticeRound([],seeded(1)),[]);
+});
+
+test('a parenthesized formal synonym becomes one mnemonic, not two',()=>{assert.equal(childPatternName('Shin with Hiriq (Chirik)'),'Shin with the eee vowel (the pea)');});

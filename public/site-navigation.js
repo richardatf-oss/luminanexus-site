@@ -128,10 +128,11 @@ class LuminaNexusNavigation extends HTMLElement {
         });
       }
     }, { signal });
+    const trackRoute = path => /^\/(aleph|bet|gimel)-track(?:\.html)?$/.test(path) ? path.replace(/\.html$/, "") : path;
     const markCurrent = () => {
       this.querySelectorAll(".ln-dropdown a, .ln-direct, .ln-app").forEach(link => {
         const url = new URL(link.href);
-        const current = url.pathname === location.pathname && (url.hash ? url.hash === location.hash : true);
+        const current = url.origin === location.origin && trackRoute(url.pathname) === trackRoute(location.pathname) && (url.hash ? url.hash === location.hash : true);
         if (current) link.setAttribute("aria-current", url.hash ? "location" : "page");
         else link.removeAttribute("aria-current");
       });
