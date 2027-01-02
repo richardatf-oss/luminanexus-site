@@ -33,6 +33,7 @@ jobs:
       - run: python qa/aleph_print_layout.py dist/downloads/Aleph_Track_Printable.pdf
       - run: python qa/hebrew_keyboard.py
       - run: python qa/root_explorer_marks.py
+      - run: python qa/klein_references.py
       - run: python qa/script_museum_finals.py
       - run: python qa/weekly_study.py
       - run: python qa/journal_tabs.py
