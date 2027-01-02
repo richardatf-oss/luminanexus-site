@@ -29,3 +29,5 @@ main{max-width:1240px;padding:1.25rem;margin:auto;min-height:70vh}.narrow{max-wi
 .alternate-reflections summary{font-weight:700;color:var(--blue);cursor:pointer}
 .alternate-reflection{border-top:1px solid var(--line);padding-top:.65rem;margin-top:.65rem}
 .alternate-reflection p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.35rem 0}
+
+.klein-references{padding:1rem;margin:1rem 0;border:1px solid #d8c99b;border-radius:12px;background:#fffaf0;color:#14213d}.klein-word-links{display:flex;flex-wrap:wrap;gap:.5rem}.klein-word-link{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;background:white;color:#163d65;border:1px solid #b9c4d2;border-radius:8px;padding:.3rem .7rem;text-decoration:none;font-weight:700}.klein-word-link bdi{font-size:1.45rem}.klein-word-link:focus-visible{outline:3px solid #986014;outline-offset:3px}

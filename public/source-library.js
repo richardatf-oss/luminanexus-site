@@ -1,3 +1,4 @@
+import {kleinLookupHref} from "./klein-reference.js";
 import {createSourceProgress, legacyProgressKey, cardProgressPrefix} from "./source-progress.js";
 (() => {
   const form = document.querySelector("#library-filter");
@@ -16,6 +17,22 @@ import {createSourceProgress, legacyProgressKey, cardProgressPrefix} from "./sou
 
   if (!form || !search || !category || !level || !progressFilter || !status || cards.length === 0) return;
 
+  // Add one word-level lookup next to each literal vocabulary span inside a
+  // study card. Do not decorate the verse reader or any assessment prompts.
+  for(const card of cards){
+    for(const vocab of card.querySelectorAll('.study-details p')){
+      if(!vocab.querySelector('strong')?.textContent.startsWith('Vocabulary:'))continue;
+      const seen=new Set();
+      for(const word of vocab.querySelectorAll('[lang="he"]')){
+        const lookup=kleinLookupHref(word.textContent);
+        if(!lookup||seen.has(lookup))continue;
+        seen.add(lookup);
+        const link=document.createElement('a');link.href=lookup;link.className='klein-inline-link';
+        link.textContent='Klein ↗';link.setAttribute('aria-label','Look up '+word.textContent+' in Klein Dictionary');
+        word.after(document.createTextNode(' '),link);
+      }
+    }
+  }
   const progress = createSourceProgress(() => window.localStorage, cards.map(card=>card.dataset.studyId));
 
   function storageNote() {
